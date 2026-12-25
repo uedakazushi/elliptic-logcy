@@ -1,0 +1,370 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+ linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Cat}{\mathcal C}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\SH}{SH}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\tors}{tors}
+\setlength{\emergencystretch}{2em}
+\title{楕円境界を持つ三次元多様体の wrapped 深谷圏\\
+\large 三次 Veronese 錐と Hochschild コホモロジーの捩れ}
+\author{}
+\date{2026年12月25日\quad v0.1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+単元射の一般ファイバーが楕円曲線を除いた三次曲面または四次 del Pezzo 曲面となる
+三族を調べる。二つの錐を境界に持つ三次三様体では、境界の交叉から得られる
+随伴次数環の積を巻数と三重被覆で復元し、次数零のシンプレクティック
+コホモロジー環を三次 Veronese 環と同定する。他の二族では中心はともに
+多項式環であるが、次数二の Hochschild コホモロジーの捩れの台から両者を区別できる。
+この区別は整数次数付き圏から係数拡大で得る二周期圏にも残る。
+\end{abstract}
+
+\section{問題と主結果}
+複素数体上で次の三族を考える。まず $m=3,2$ に対し、それぞれ
+$M=\PP^3$ および滑らかな二次三様体 $M=Q^3\subset\PP^4$ を取る。
+滑らかな超平面切断 $H$ と滑らかな次数 $m$ の切断 $S$ が横断するとし、
+\[
+ X_m=M\setminus(H\cup S),\qquad E=H\cap S
+\]
+と置く。$H+S\sim-K_M$ で $E$ は楕円曲線である。
+$X_3$ はアフィン三次曲面の補集合で、$1+\sum x_i^3\ne0$ を含む。
+$X_2$ は $\mathrm{SL}_2(\C)$ の二次切断の補集合である。
+$H,S$ の方程式を $h,f$ とすれば単元 $f/h^m$ の一般ファイバーの射影閉包は
+それぞれ次数三、四の del Pezzo 曲面である。
+
+第三の族を混合型と呼ぶ。$x=(x_1,x_2,x_3)$ とし、$F$ は滑らかな平面三次曲線を
+定める斉次三次式、$L$ は零を許す線形形式、$\alpha,\beta\in\C^\times$ とする。
+\begin{equation}\label{eq:mixed}
+ X_*=\{F(x)+t L(x)+\alpha t+\beta t^2=0\}
+ \subset\A^3\times\mathbb G_m
+\end{equation}
+が滑らかであると仮定する。単元 $t$ の一般ファイバーは、無限遠に同じ平面三次曲線を
+持つアフィン三次曲面である。実際、一般滑らかさと無限遠での横断性を使えばよい。
+
+各 $X$ に後述の正の対の Liouville 完備化を取り、
+対数体積形式による整数次数、背景類零、係数 $\C$ で
+$\Cat(X)=\Perf\mathcal W(X)$ を考える。これは停止条件を加えない
+wrapped 深谷圏の冪等完備な完全包であり、増強を含めて扱う。
+$R_X=\HH^0(\Cat(X))$ を中心と呼ぶ。整域上の加群の捩れ部分を $\tors$ と記す。
+
+\begin{theorem}\label{th:main}
+上の三族について次が成り立つ。
+\begin{align*}
+ R_{X_*}&\simeq\C[s^3,s^2r,sr^2,r^3],&
+ R_{X_3}&\simeq R_{X_2}\simeq R=\C[u,v],\\
+ \tors_R\HH^2(\Cat(X_3))&\simeq (R/(u))^6,&
+ \tors_R\HH^2(\Cat(X_2))&\simeq (R/(u))^5\oplus R/(v).
+\end{align*}
+ここで $u,v$ は順に $H,S$ の正の法円周に対応する。
+$X_*,X_3,X_2$ の任意の二族から取った圏は
+巻数を忘れても森田同値にならない。
+同じ結論が $\C[\tau,\tau^{-1}]$、$|\tau|=2$ への係数拡大と完全包による
+二周期化の後の、同じ係数環上の森田同値についても成り立つ。
+\end{theorem}
+
+\subsection{先行研究と手法}
+Ganatra--Pomerleano \cite[第3節、定理4.31、系5.20]{GP} の乗法的スペクトル系列は
+$X_3,X_2$ では第一頁で退化する。退化後にも加群の拡大が残り得るため、
+巻数を併用して面の制限写像を持ち上げる。
+Fermat の場合は関連草稿 \cite[第2節]{Fermat} で積を含む計算がある。
+二次三様体については \cite[第2、7節]{Quadric} に二周期化の被約中心と
+次数一の計算がある。本稿では二例を同じ加群の議論で扱い、中心の上の
+捩れの台を二周期化の冪零根基からも取り出す。
+
+混合型については Pomerleano \cite[定理1.2]{P} が与える次数零の随伴次数環から、
+積の変形を二つの係数に絞る。有限被覆への持ち上げでその非消滅が決まる。
+被覆を用いた wrapped 深谷圏の記述には、パンツに対する
+Lekili--Polishchuk \cite[第5.3節]{LP} の先例がある。
+最後に一つの三次三様体の開部分に作用する二つの巡回群を使って、
+同一の被覆から二種類の圏を得る方法を述べる。
+本稿の区別には個々の族についてのホモロジー的ミラー対称性を仮定しない。
+全圏のミラーの同定と、以下の計算の新規性の確定は今後に残る。
+
+\section{対数フィルトレーションと被覆}\label{sec:cover}
+滑らかな射影多様体 $M$ 上の被約単純正規交叉反標準因子 $D=\sum D_i$ に対し、
+$P=\sum k_iD_i$ が豊富で $k_i$ が全て正の整数であるとする。
+この正の対の開部分 $X=M\setminus D$ では、$P$ を切り出す切断の
+正の計量でのノルムの二乗の負の対数をポテンシャルに使う。
+十分大きな正則値で切り、接触型境界に円筒端を付ける。
+\cite[式(5.13)、定理5.5]{P} の閉開同型と滑らかさの定理により
+\begin{equation}\label{eq:co}
+ \SH^*(X)\xrightarrow{\sim}\HH^*(\Cat(X))
+\end{equation}
+は次数環同型で、$\Cat(X)$ は滑らかでありコンパクト生成元を持つ。
+
+実有向ブローアップの添字 $I$ に対応する閉面を $B_I$ とする。
+その内部は開層上の法円周束の積で、$B_\varnothing$ は $X$ とホモトピー同値である。
+\cite[定理4.31、式(4.97)とその直後]{GP} による第一頁は
+\begin{equation}\label{eq:page}
+ \bigoplus_{n\in\Z_{\ge0}^{\#D}} z^n H^*(B_{\operatorname{supp} n},\C),
+ \qquad w(n)=\sum_i k_i n_i .
+\end{equation}
+ここで $w$ は増大フィルトレーションの重みである。全て単純極ゆえ $z_i$ の次数は零。
+積は添字の和に対応する面へ制限してのカップ積であり、空の面は零とする。
+軌道の $H_1(X,\Z)$ 類で分解できる。単元 $t$ で測った巻数は
+$\sum_i n_i\operatorname{ord}_{D_i}(t)$ である。法円周を正に読む規約で記す。
+次数零の随伴次数環は \cite[式(1.3)]{P} により第一頁の次数零部分に等しい。
+以下の例では各非空交叉は連結なので、これは双対複体の Stanley--Reisner 環である。
+
+\begin{lemma}\label{lem:lift}
+有限正則被覆 $\pi\colon W\to X$ の被覆変換群を $G$ とし、
+完備化、次数を引き戻す。閉軌道が閉曲線に持ち上がる自由ホモトピー類の
+直和部分 $\SH^*(X)_{\mathrm{lift}}$ には環同型
+\[
+ \SH^*(X)_{\mathrm{lift}}\ \simeq\ \SH^*(W)^G
+\]
+がある。
+\end{lemma}
+\begin{proof}
+下で円筒端の傾きが無限大に向かう共終的な Hamiltonian と正則な
+Floer データを取り、上に引き戻す。上の Reeb 軌道は同じ周期で下に射影され、
+持ち上げた列も共終的である。各生成軌道を全ての閉じた持ち上げの和に送る。
+向き直線と線形化作用素は局所同型で同定され、下の横断性が上にも成り立つ。
+円筒と継続解は一端の持ち上げを一つ指定すれば一意に持ち上がる。
+従ってこの写像は各段階で不変部分複体への同型を与える。
+二入力が持ち上がるパンツ解では基本群の二生成元がともに被覆の核に入る。
+出力の持ち上げを固定するごとに解の持ち上げは一つで、入力の持ち上げもそれで決まる。
+従って余分な被覆次数の係数は付かず積が保たれる。有限群の平均が取れ、
+不変部分はコホモロジーおよび直極限と可換である。
+\end{proof}
+
+\begin{remark}\label{rem:potential}
+有限エタールな代数的被覆で $W$ 自身にも正の対による表示があれば、
+その完備化を使って補題\ref{lem:lift}の右辺の元を比較できる。
+実際、二つの射影模型の間のグラフ閉包を $W$ の外で解消し、境界を単純正規交叉とする。
+$\pi$ の固有性より共通模型上で $X$ の逆像はちょうど $W$ である。
+両ポテンシャルはそこで局所的に $-\sum a_i\log|z_i|^2$ と滑らかな項の和であり、
+全ての境界成分で $a_i>0$ である。線形補間は $W$ 上狭義多重劣調和で、
+法方向微分から境界の近くでは一様に臨界点を持たない。
+共通の十分大きな値で切った部分の族を Liouville 襟とともに自明化する。
+完備化上で $\iota_{V_s}d\lambda_s=-\partial_s\lambda_s$ を解くと、
+端で $\lambda_s=e^\rho\gamma_s$ なので $V_s$ は $\rho$ の平行移動不変であり、
+有限時間流が存在する。$\lambda_s(V_s)$ は端で零なので強完全同型を得る。
+同じ体積形式の自明化を補間に沿って運べば次数も保たれる。
+\end{remark}
+
+\section{混合型の中心}\label{sec:cone}
+\eqref{eq:mixed} の射影閉包は座標 $[x:t:w]$ で
+\[
+ M_*=\{F(x)+tw(L(x)+\alpha w+\beta t)=0\}\subset\PP^4
+\]
+となる。$t=0,w=0$ の二切断は同じ楕円曲線を底とする錐である。
+頂点ではそれぞれ $t,w$ に関する偏微分が非零で、他の境界点では
+$F$ の勾配が消えない。従って $M_*$ は滑らかで両切断は交線上横断する。
+二頂点をブローアップし、$t=0$ 側から順に例外面、狭義変換、狭義変換、例外面を
+$A,B,C,D$ と記す。各頂点の局所座標は $x$ であり錐の重複度は三である。
+ブローアップで滑らかな狭義変換と例外面が楕円曲線に沿って横断し、
+標準因子の補正が二なので被約境界は反標準である。
+超平面類の引き戻しを $H_*$ とすると
+\[
+ k(B+C)+(3k-1)(A+D)\sim 2kH_*-A-D
+\]
+は $k\gg0$ で豊富である。単元 $t/w$ の四成分での位数は順に $3,1,-1,-3$ である。
+
+\begin{proposition}\label{prop:cone}
+$R_{X_*}$ は三次 Veronese 環である。
+\end{proposition}
+\begin{proof}
+第\ref{sec:cover}節より次数零の随伴次数環は
+$\C[a,b,c,d]/(ac,bd,ad)$ である。四元を同じ巻数を持つ元に持ち上げ、
+再び $a,b,c,d$ と書く。隣接二変数以内の相異なる単項式は初項の独立性と
+重みに関する帰納法から基底をなす。$ac$ の巻数は二で、重みは $4k-1$ 未満に下がる。
+該当する基底元は $b^2$ だけである。実際、$b^{j+2}c^j$ では
+$j\ge1$ なら重みが $4k$ 以上となる。他端でも同様である。
+$ad$ の巻数は零で重みは $6k-2$ 未満だから
+\[
+ ac=\lambda b^2,\qquad bd=\mu c^2,\qquad ad=P(bc),\quad \deg P\le2 .
+\]
+結合則から $cP(bc)=\lambda\mu bc^2$ となり、$b,c$ の単項式の独立性より
+$P(z)=\lambda\mu z$ である。三関係式による簡約では重みが真に下がり、
+残る単項式が上の基底なのでこれで関係は尽きる。
+
+係数を決めるためアフィン座標に戻り、$t=q^3,\ x=qy$ とする。
+得られる三重被覆は
+\begin{equation}\label{eq:W}
+ W=\{F(y)+q L(y)+\alpha+\beta q^3=0,\ q\ne0\}.
+\end{equation}
+射影閉包の式は $F(y)+qwL(y)+\alpha w^3+\beta q^3=0$ であり、
+$q=0,w=0$ の二切断は滑らかな三次曲面で互いに横断する。
+内部はエタール性により滑らかである。二切断の和が豊富な反標準因子となる。
+次数についても、\eqref{eq:mixed} の左辺を $G$、
+\eqref{eq:W} の左辺を $G'$ と書けば
+\[
+ \pi^*\Res\frac{d^3x\wedge dt}{tG}
+   =3\Res\frac{d^3y\wedge dq}{qG'}
+\]
+である。両形式は随伴公式で得られる対数体積形式である。
+従って注意\ref{rem:potential}が適用できる。
+$\SH^0(W)$ の随伴次数環は二変数多項式環であり、二生成元を持ち上げると
+$\SH^0(W)$ 自体も多項式環となる。
+補題\ref{lem:lift}により $\SH^0(X_*)$ の巻数が三の倍数の部分は整域である。
+$\lambda=0$ ならそこで $a c^3=0$ となるが両因子は非零である。
+同様に $b^3d$ を考えれば $\mu\ne0$ である。
+$a,d$ をそれぞれ $\lambda,\mu$ で割れば三関係式は
+$ac=b^2,\ bd=c^2,\ ad=bc$ となる。
+$(a,b,c,d)\mapsto(s^3,s^2r,sr^2,r^3)$ は隣接単項式の基底を
+全次数が三の倍数の単項式の基底に移す。これで同型が従う。
+\end{proof}
+
+\section{二成分境界と中心上の捩れ}\label{sec:two}
+$X=X_m$ として $H+S$ で偏極する。二法円周の巻数は $(-m,1)$ である。
+以下、面の添字に成分名を直接使う。
+
+\begin{lemma}\label{lem:split}
+$R_X=\C[u,v]$ であり、$\SH^*(X)$ はこの環上の加群として
+\eqref{eq:page} の第一頁と同型である。$u,v$ の作用は指数を一つ増やし、
+台が増えるときは対応する閉面への制限を取る。
+\end{lemma}
+\begin{proof}
+$H,S$ が同じ超平面類の一倍と $m$ 倍であり $m>1$ なので
+\cite[系5.20]{GP} より第一頁で退化する。次数零では多項式環の二生成元を
+持ち上げればよい。指数 $n$ と巻数が同じで重みが小さい指数は
+$n-j(1,m)$、$j\ge1$ に限られる。従って両座標が零か一である指数
+$\epsilon$ の類には同じ巻数での持ち上げが一意に存在する。
+指数 $n$ の類を、その台の特性ベクトル $\epsilon$ での同じ面の類に戻し、
+一意な持ち上げに $u^{n_1-\epsilon_1}v^{n_2-\epsilon_2}$ を掛ける。
+新しい変数を一つ加える積は特性ベクトル同士の間の写像なので、
+一意性から面への制限と一致する。よってこの構成は $R_X$ 線形で、
+随伴次数で恒等写像を誘導するから同型である。
+特に $m=2$ でも、正次数同士の任意の積が分裂するとの仮定は要らない。
+\end{proof}
+
+\begin{proposition}\label{prop:tors}
+$D=H,S$ について $N_D=H^2(D,\C)/\C[E]$ と置くと
+\[
+ \tors_R\SH^2(X)=
+ (R/(v)\otimes_\C N_H)\oplus(R/(u)\otimes_\C N_S)
+\]
+が加群の同型を除いて成り立つ。さらに $\SH^4(X)$ は階数一の自由 $R$ 加群で、
+次数二同士の積で生成される。
+\end{proposition}
+\begin{proof}
+$D^\circ=D\setminus E$ とする。$D$ は有理曲面で $[E]\ne0$ なので
+Gysin 列から $H^1(D^\circ)=0$ と
+\[
+ 0\longrightarrow N_D\longrightarrow H^2(D^\circ)
+       \xrightarrow{\Res}H^1(E)\longrightarrow0
+\]
+を得る。以下係数は $\C$ である。$M\setminus H$ は可縮または三球面と
+ホモトピー同値なので、ここから $S^\circ$ を除く Gysin 列により $H^2(X)=0$。
+$D^\circ$ 上の法束の第一 Chern 類は、$D$ 上で $[E]$ の有理数倍だから
+開部分では消える。法円周束の Gysin 列より $H^2(B_D)=H^2(D^\circ)$ である。
+
+$P_H,P_S$ をそれぞれ $H,S$ の $M$ 内の法円周束の $E$ への制限とする。
+角 $B_{HS}=P_H\times_E P_S$ への $H^2(B_H)$ の制限は
+$H^2(P_S)$ を経由する。これは $H$ の中で $E$ のリンクが $P_S$ であるためで、
+$S$ 側では添字を逆にする。両円周束の Euler 数は非零だから
+円周積分は $H^2(P_i)\simeq H^1(E)$ を与え、面からの制限との合成は
+上の留数写像となる。二つの $H^2(P_i)$ から角へ引き戻した類の積を
+二つのファイバー方向で積分すると、向きによる符号を除いて
+対応する $H^1(E)$ の積を得る。この対は完全で、各側の自己積は
+三次元多様体からの引き戻しゆえ零である。従って各側からの引き戻しは単射である。
+
+補題\ref{lem:split}で全ての係数を角に制限し、指数を保って
+$H^2(B_{HS})\otimes R$ に写す。核は $uN_H[u]\oplus vN_S[v]$ で、
+第一項は $v$、第二項は $u$ で消える。像は捩れを持たないからこれが全捩れである。
+また $X$ と $D^\circ$ は滑らかなアフィン多様体であり、それぞれ三次、二次を超える
+コホモロジーがない。従って四次には角の最高次だけが残る。指数 $(1,1)$ の
+その生成元は上の完全対により二面の二次類の積で得られ、低い重みでの補正はない。
+\end{proof}
+
+\begin{proof}[定理\ref{th:main}の証明]
+$X_3$ の $H,S$ の第二 Betti 数は $1,7$、$X_2$ では $2,6$ なので
+命題\ref{prop:tors}と \eqref{eq:co} が所要の加群を与える。
+捩れの台の既約成分数は一と二であり、中心の座標を指定せずに区別できる。
+命題\ref{prop:cone}の錐は頂点の接空間が四次元で、滑らかな平面と区別できる。
+
+$K=\C[\tau,\tau^{-1}]$ とし、二周期化の $K$ 相対 Hochschild コホモロジーの
+次数零部分を $T$ とする。コンパクト生成元の自己射代数の対角両側加群は
+滑らかさにより完全である。その導来自己射を取る操作は、有限個の自由加群の
+錐と直和因子に帰着して $K$ への係数拡大と可換である。よって積を含めて
+\[
+ T=\bigoplus_{i\ge0}\SH^{2i}(X)\tau^{-i}
+\]
+を得る。\eqref{eq:page} により負次数はなく上にも有界である。
+次数零は三例とも被約なので、$i>0$ の和が冪零根基 $J$ であり $T/J=R_X$。
+二成分の場合、第一頁で四次を超える項がなく、命題\ref{prop:tors}から
+$J^2=\SH^4(X)\tau^{-2}$ である。従って $J/J^2$ が $T/J$ 加群として
+$\SH^2(X)\tau^{-1}$ を復元する。相対 Hochschild 環の森田不変性により結論を得る。
+\end{proof}
+
+\section{共通の三重被覆と二つの商}\label{sec:orbit}
+$L=0$ とする。\eqref{eq:W} 上で原始三乗根 $\zeta$ に対し
+\[
+ g(y,q)=(y,\zeta q),\qquad h(y,q)=(\zeta^{-1}y,\zeta q)
+\]
+と置く。$\langle g\rangle$ による商は $y$ を座標とする
+$F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} である。
+両作用とも自由である。第一の商の体積形式 $d^3y/(F(y)+\alpha)$ も
+引き戻すと \eqref{eq:W} の対数体積形式の定数倍となる。
+特に $F=\sum y_i^3,\ \alpha=1$ で Fermat 型と混合型が同じ被覆を持つ。
+
+\begin{proposition}\label{prop:orbit}
+各商 $X=W/G$ について、下の Weinstein 表示の固有に埋め込まれた臨界余芯を
+一つずつ上へ持ち上げて $K_i$ と記す。このとき $\Cat(X)$ は対象を $i$ とし、
+射複体を
+\[
+ \bigoplus_{\gamma\in G} CW^*(K_i,\gamma K_j)
+\]
+とする軌道圏の完全包に同値である。演算は前の入力の群元の積で次の入力を
+移して上で合成する。各商について下から引き戻す Floer データを用いる。
+\end{proposition}
+\begin{proof}
+有限型の Weinstein 表示を用い、臨界余芯が固有となるよう選ぶ。
+持ち上げたハンドル表示では $K_i$ の全移動が臨界余芯である。
+従って上下で \cite[定理1.13]{GPS} が適用できる。
+余芯は可縮なので下の弦は始点のシートを指定すると一意に持ち上がり、
+終点で直和の成分が決まる。境界穿孔円板は単連結だから、多角形解の持ち上げには
+最初のシートの指定だけで十分である。隣り合う弦の間の境界は同じ余芯の持ち上げに
+入るため、これが記述した演算を与える。向き、次数、継続も補題\ref{lem:lift}と
+同様に対応する。従って下の余芯の充満部分圏がこの軌道圏であり、生成性から従う。
+\end{proof}
+
+この表示により、共通被覆のミラー上で二作用の違いを問える。
+両表示を一つの代数的ミラー上で実現するには、被覆変換の作用とその合成の
+高次の整合性を運び、得られる二つの軌道圏を幾何的に同定する必要がある。
+定理\ref{th:main}はその際に両者の中心が満たすべき条件を与える。
+個々の同値から作用を同定する問題、ならびに混合型の全 wrapped HMS は未解決である。
+
+\begin{thebibliography}{99}
+\bibitem{GP} S.~Ganatra and D.~Pomerleano,
+\emph{Symplectic cohomology rings of affine varieties in the topological limit},
+\href{https://arxiv.org/abs/1811.03609}{arXiv:1811.03609}.
+\bibitem{P} D.~Pomerleano,
+\emph{Intrinsic mirror symmetry and categorical crepant resolutions},
+\href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}.
+\bibitem{GPS} S.~Ganatra, J.~Pardon and V.~Shende,
+\emph{Sectorial descent for wrapped Fukaya categories},
+\href{https://arxiv.org/abs/1809.03427}{arXiv:1809.03427}.
+\bibitem{LP} Y.~Lekili and A.~Polishchuk,
+\emph{Homological mirror symmetry for higher dimensional pairs of pants},
+\href{https://arxiv.org/abs/1811.04264}{arXiv:1811.04264}.
+\bibitem{Fermat} 『Fermat 三次曲面の補集合と Hesse 族』草稿 v0.6、
+\href{https://github.com/uedakazushi/a3-logcy-mirror/blob/main/papers/sections/fermat-sh.tex}{二成分の境界とシンプレクティックコホモロジー}。
+\bibitem{Quadric} 『三次元二次曲面の境界補空間のホモロジー的ミラー対称性』草稿、
+\href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/main/papers/sections/geometry.tex}{正の境界、移送と圏の中心}、
+\href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/main/papers/sections/generic.tex}{巻き数と一般ファイバーの変動}。
+\end{thebibliography}
+\end{document}
