@@ -28,7 +28,7 @@
 \title{楕円境界を持つ三次元多様体の wrapped 深谷圏\\
 \large 三次 Veronese 錐と Hesse 族の捻れた貼合せ}
 \author{}
-\date{2026年12月25日\quad v0.6}
+\date{2026年12月25日\quad v0.7}
 \begin{document}
 \maketitle
 
@@ -45,7 +45,7 @@
 補助 Lefschetz 束で八つの消滅球面を同時に同定することで、全 wrapped 圏と
 二変数の積で基底変換した Hesse 族の有限商の完全圏との同値の証明案を与える。
 またこの比較と独立に、両側の中心上の全捩れが次数三の錐頂点に
-六次元だけあることを示す。三次ホモロジーの整数交叉形式と錐頂点上の
+六次元だけあることを示す。さらに全次数の一般階数により、Hesse 族を定数族で置き換えた商を排除する。三次ホモロジーの整数交叉形式と錐頂点上の
 Grothendieck 群の Euler 形式は、いずれも根基の階数が二で、
 非退化部分の交代基本因子は $1,3,3$ となる。
 \end{abstract}
@@ -107,7 +107,87 @@ $Q=\mu_3^3/\mu_{3,\mathrm{diag}}$、$\chi(\lambda)=(\lambda_1\lambda_2\lambda_3)
 という整数次数付きの増強された同値がある。$h,z$ はともに指標 $\chi^{-1}$ を持つ。
 \end{theorem}
 
-\subsection{先行研究と手法}
+\subsection{局所ミラーとの比較}
+
+混合型の多項式には物理での先例がある。
+Haghighat--Klemm--Lockhart--Vafa \cite[式(2.3)、(A.12)--(A.15)]{HKLV}
+と Del Zotto--Vafa--Xie \cite[第5.1節、式(5.1)、(A.1)]{DVX} は
+$\mathcal O(-3)$ の模型に対し、三つのアフィン変数と二つの可逆変数による
+斉次三次式を扱った。最後の可逆変数を一とするチャートでは
+\[
+ F_{\mathrm{Hesse}}(y)+qL(y)+\alpha+\beta q^3=0,\qquad q\ne0
+\]
+となる。これは式\eqref{eq:W}の三重被覆である。実際、滑らかな平面三次は
+Hesse 標準形に取れる。各純三乗と三つの $qy_i$ を含む
+単項式系のトーラス上の共通核は $(y,q)\mapsto(\zeta^{-1}y,\zeta q)$
+であり、$x=qy,\ t=q^3$ と置いて $q^3$ を掛けると式\eqref{eq:mixed}を得る。
+実際、$y_i=0$ を許しても不変式環は
+$\C[qy_1,qy_2,qy_3,q^{\pm3}]$ である。ここで比較するのは
+単項式によるパラメータ表示であり、この区別はトーラス上でも必要である。
+\cite[式(A.12)--(A.14)]{HKLV} の記号で四本の関係式だけを課すと
+\[
+ (Y_0Y_4Y_5)^3=(Y_6Y_7Y_8)^3
+\]
+となる。全て可逆なら $Y_1,Y_2,Y_3$ を消去でき、この式は三成分を持つ。
+単項式の像は $Y_0Y_4Y_5=Y_6Y_7Y_8$ を満たす一成分である。
+その $Y_5=1$ で $Y_4$ だけを可逆に保つ閉包の座標は
+$t=Y_4,\ x_i=Y_{5+i}$ であり、$Y_i=x_i^3/t,\ Y_0=x_1x_2x_3/t$ となる。
+従ってどの座標超平面を戻すかも指定している。
+
+同文献の局所商を代数的に取った $[(E'\times\A^2)/\mu_3]$ と、
+本稿の $\mathcal Y_*$ には重要な違いがある。前者は Hesse 項の
+係数を零にしたときに現れる。中心と錐頂点上の固定点のデータが合っても、
+定理\ref{th:genericrank}によれば、中心上の一次 Hochschild コホモロジーの
+一般階数は前者で四、後者と $\Cat(X_*)$ で三である。
+従って混合型の次数付き全圏には、定数族の商をそのまま使えない。
+これは対数フィルトレーションと Kodaira--Spencer 写像を用いる
+独立の検査である。より一般に、系\ref{cor:variation}の仮定の下で
+全圏のミラーとなる種数一の族には変動が必要である。
+
+\subsection{どの Milnor ファイバーを扱うか}
+
+$f(x)=\sum x_i^3$ とし、代表 $f(x)=u(1-u)$、$u\ne0$ を取る。
+$X=4^{1/3}x,\ v=2u-1$ とすれば
+$f(X)+v^2=1$ から $v=-1$ の特異な錐を除いたものとなる。
+また式\eqref{eq:W}の対応する被覆では、定数倍を除き四変数の
+Fermat 三次の Milnor ファイバーから滑らかな座標切断を除く。
+Lekili--Ueda \cite[予想3.2の式(3.13)、定理4.1]{LUBP} は
+Calabi--Yau 型でない Brieskorn--Pham 多項式に対して
+\emph{全} wrapped 圏の同値を与えるので、いずれの除去前の例も含む。
+一方、全座標を可逆にした部分は
+\[
+ (x,u)\longmapsto (x_1^3/u,x_2^3/u,x_3^3/u,u)
+\]
+により、四座標の和が一のパンツの $27$ 重被覆である。
+Lekili--Polishchuk \cite[定理5.3.3、式(5.10)]{LP} は
+パンツから引き戻した次数でこの種の被覆を扱う。
+トーラス内の超曲面を扱う Gammage--Shende \cite{GS} の結果もある。
+Gammage--Jeffs \cite[第1.2節、定理5.0.2]{GJ} はトーラス内の超曲面と
+その補集合の間の関手を調べた。ここでは $x_i=0$ の三つを戻して
+$u$ だけを可逆に保つ必要がある。
+
+ミラーの式と有限指標は別の仕方でも予測できる。
+$x_i=uX_i$ と置くと $W=u+u^2\sum X_i^3=1$ となる。
+指数行列を転置し、Gammage \cite[式(1.9)]{Ga} と同じ操作を形式的に行えば
+\[
+ W^\vee+hzabc=a^3+b^3+c^3+z(abc)^2+hzabc .
+\]
+$W^\vee$ を保つ対角群では $a,b,c$ の倍率は三乗根、
+$z$ の倍率はそれらの積であり、積の項を保つ $h$ も同じ倍率となる。
+$h'=h+abc$ と置くと $h'$ も同じ指標で、式は
+$a^3+b^3+c^3+h'zabc$ になる。対角の $\mu_3$ は $h',z$ に
+自明に作用するので、三変数の射影化で残る群は $Q$ である。
+
+ただし $\partial_u W(0)=1$ であり、$\deg W=3$ とすると
+$\deg u=3,\ \deg X_i=-1$ となる。転置式の臨界集合は
+$z$ 軸を含む。従って Lekili--Ueda \cite[式(1.21)、予想1.4]{LU} の
+孤立特異点の仮定を満たさない。また \cite[定理1.8、5.21]{Ga} の
+一般形は予想4.21の下での二周期の主張である。
+実際、式\eqref{eq:mixed}の対数体積形式はこの座標で定数倍を除き
+$u\Res(d^3X\wedge du/(W-1))$ となる。$u$ は非自明な巻数を持つ。
+多項式の比較から行列因子化圏の同値や整数次数の一致を仮定することはできない。
+
+\subsection{既存の圏同値と本稿の手法}
 Ganatra--Pomerleano \cite[第3節、定理4.31、系5.20]{GP} の乗法的スペクトル系列は
 $X_3,X_2$ では第一頁で退化する。退化後にも加群の拡大が残り得るため、
 巻数を併用して面の制限写像を持ち上げる。
@@ -124,6 +204,20 @@ Lekili--Polishchuk \cite[第5.3節]{LP} の先例がある。
 同一の被覆から二種類の圏を得る方法を述べる。
 第\ref{sec:allcovers}節では任意の $n>0$ に対して巡回被覆の中心を求める。
 本稿の区別には個々の族についてのホモロジー的ミラー対称性を仮定しない。
+なお Budur \cite[定理1.8]{Bud} のループコホモロジーの多重ベクトル場との比較は
+境界の零次元層と滑らかなループミラーを仮定する。ここでは最小層が曲線である。
+
+各族内の変形に沿う移送には Varolgunes \cite[定理1.1]{Var} の一般原理がある。
+同論文の定理1.4は次数三を含む楕円境界のアフィン曲面に対して
+三角圏の同値を与える。特に $T_{3,3,3}$ については、既に Keating
+\cite[定理6.3、第7.1節]{Ke} が全 wrapped 圏の同値を与え、
+さらに消滅球面の腕と中央の二項を曲線上の層に対応させている。
+Hacking--Keating \cite[命題5.2]{HKsym} は $(-2)$ 曲線上の
+次数 $-1$ の層に対応する matching sphere を構成している。
+本稿ではこれらの曲面上の対応自体の優先性は主張しない。
+とくに第\ref{sec:mark}節では変異やテンソルによって変わり得る
+腕の番号と線束の次数を本稿の同値で計算し、指定した扇の順序で
+軌道体曲線からの順像を得る。挿入と回転を同じ同値で追うためである。
 
 定理\ref{th:mhms}の入力は Fermat 補集合の HMS より手前の、Milnor 曲面における
 順序付き八球面の同時の対応である。\cite[第8--13節]{Marked} にはその証明案と
@@ -135,6 +229,12 @@ Lekili--Polishchuk \cite[第5.3節]{LP} の先例がある。
 第\ref{sec:anncat}節では Ganatra--Pardon--Shende \cite{GPS} の降下と
 Sylvan \cite[命題3.6、定理1.3]{Sy} の停止円板およびモノドロミーの公式から、
 遷移のある環帯の圏と挿入を同時に決定する。
+反時計回りの作用 $\mu$ で捻った射 $\mu X\to X$ と
+線束の全空間、零切断の押し出しによる貼合せは、
+Gammage \cite[命題5.8、式(5.9)、補題5.11]{Ga} が既に
+トーラス内のセクターで用いた。ここで必要なのは
+$M$ の全圏をファイバーとする環帯で、対数次数と円板側への挿入の
+座標も指定した比較である。
 円板の圏と挿入を図式の大域切断から得る枠組みは、
 Christ \cite[定理6.1、構成6.3]{Christ} にある。
 同定理は Weinstein ファイバーの wrapped 圏の弱左 Calabi--Yau 構造を仮定し、
@@ -157,12 +257,16 @@ $h,z$ の指標は $\chi,1$ であり、混合型では双方が変わる。
 代数側では Negron--Schedler \cite{NS} の固定点の記述と Hesse 族の
 Kodaira--Spencer 写像を用いる。
 さらに定理\ref{th:integral}は交代形式を整数上で比較する。
-分類稿 \cite[定理7.1]{Class} の有理係数の計算では見えない指数三を、
-境界の捩れから取り出す。他方、錐頂点上では正則埋め込みの
-法束の二つの指標を使う。ここでは全圏の同値も標識 (M) も使わない。
-命題\ref{prop:sweep}の絡み数の公式も標識を必要としない。
-さらに (M) を使うと、消滅球面を底で一周させた三次サイクルと
-錐頂点上の例外列の順像を、符号を除いて交代形式を保つように対応させられる。
+絡み数と Brieskorn 多項式の Seifert 行列には
+Sakamoto \cite[定理2、系3]{Sak} の古典的な計算がある。
+ここでは底の一点を抜くため、帰着時のモノドロミーを両端の絡み数に入れる。
+Morrison--Sch\"afer-Nameki--Willett \cite[第6.2節、表4]{MSW} は
+$(3,\mathfrak{su}(3))$ に対し曲面と曲線の交叉から
+$(\Z/3)^2$ を得た。本稿は開部分の三次交叉および台付き圏の
+交代形式を扱い、有理係数では見えない指数三を境界から復元する。
+Rota \cite[第4節、命題4.5]{Rota} の軌道体曲線の標準束上の
+球面的対象は余次元一で、ここでは余次元二の二つの法指標が効く。
+命題\ref{prop:sweep}の基底の比較には有向圏の同値で十分である。
 第\ref{sec:mark}節では Keating \cite[命題2.2]{Ke} の補助束に戻る。
 \cite[定理7.1]{KeT} は有向圏についての同値であり、ここで必要な
 全圏内での八球面の位置は別に指定する必要がある。
@@ -430,6 +534,33 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 \input{sections/mixed-hms}
 \input{sections/marking}
 \begin{thebibliography}{99}
+\bibitem{HKLV} B.~Haghighat, A.~Klemm, G.~Lockhart and C.~Vafa, \emph{Strings of minimal 6d SCFTs},
+\href{https://arxiv.org/abs/1412.3152}{arXiv:1412.3152}.
+\bibitem{DVX} M.~Del Zotto, C.~Vafa and D.~Xie, \emph{Geometric engineering, mirror symmetry and 6d $(1,0)\to$ 4d, $N=2$},
+\href{https://arxiv.org/abs/1504.08348}{arXiv:1504.08348}.
+\bibitem{MSW} D.~R.~Morrison, S.~Sch\"afer-Nameki and B.~Willett, \emph{Higher-form symmetries in 5d},
+\href{https://arxiv.org/abs/2005.12296}{arXiv:2005.12296}.
+\bibitem{LU} Y.~Lekili and K.~Ueda, \emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
+\href{https://arxiv.org/abs/1806.04345}{arXiv:1806.04345}.
+\bibitem{LUBP} Y.~Lekili and K.~Ueda, \emph{Rabinowitz Fukaya categories as cluster categories},
+\href{https://arxiv.org/abs/2406.15915v2}{arXiv:2406.15915v2}.
+\bibitem{Ga} B.~Gammage, \emph{Mirror symmetry for Berglund--H\"ubsch Milnor fibers},
+\href{https://arxiv.org/abs/2010.15570v3}{arXiv:2010.15570v3}.
+\bibitem{GS} B.~Gammage and V.~Shende, \emph{Mirror symmetry for very affine hypersurfaces},
+\href{https://arxiv.org/abs/1707.02959}{arXiv:1707.02959}.
+\bibitem{GJ} B.~Gammage and M.~Jeffs, \emph{Homological mirror symmetry for functors between Fukaya categories of very affine hypersurfaces},
+\href{https://arxiv.org/abs/2210.03227}{arXiv:2210.03227}.
+\bibitem{Var} U.~Varolgunes, \emph{Homological mirror symmetry for affine log Calabi--Yau surfaces},
+\href{https://arxiv.org/abs/2608.13779}{arXiv:2608.13779}.
+\bibitem{HKsym} P.~Hacking and A.~Keating, \emph{Symplectomorphisms of some Weinstein $4$-manifolds},
+\href{https://arxiv.org/abs/2112.06797}{arXiv:2112.06797}.
+\bibitem{Rota} F.~Rota, \emph{The stability manifold of local orbifold elliptic quotients},
+\href{https://arxiv.org/abs/1906.03733}{arXiv:1906.03733}.
+\bibitem{Bud} N.~Budur, \emph{Loops and mirrors},
+\href{https://arxiv.org/abs/2611.14110}{arXiv:2611.14110}.
+\bibitem{Sak} K.~Sakamoto, \emph{The Seifert matrices of Milnor fiberings defined by holomorphic functions},
+J. Math. Soc. Japan \textbf{26} (1974),
+\href{https://doi.org/10.2969/jmsj/02640714}{doi:10.2969/jmsj/02640714}.
 \bibitem{GP} S.~Ganatra and D.~Pomerleano,
 \emph{Symplectic cohomology rings of affine varieties in the topological limit},
 \href{https://arxiv.org/abs/1811.03609}{arXiv:1811.03609}.
@@ -485,7 +616,7 @@ European Mathematical Society, 2008.
 \bibitem{Quadric} 『三次元二次曲面の境界補空間のホモロジー的ミラー対称性』草稿、
 \href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/13bf619a61948c17252e5d2b6ba95f8d766355b4/papers/sections/geometry.tex}{正の境界、移送と圏の中心}、
 \href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/13bf619a61948c17252e5d2b6ba95f8d766355b4/papers/sections/generic.tex}{巻き数と一般ファイバーの変動}。
-\bibitem{Class} 『楕円境界を持つアフィン log Calabi--Yau 三次元多様体』、分類稿 v0.1、
+\bibitem{Class} 『楕円境界を持つアフィン log Calabi--Yau 三次元多様体』、分類稿 v0.2、
 \href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/elliptic-logcy.tex}{第2、5、7節}。
 \end{thebibliography}
 \end{document}

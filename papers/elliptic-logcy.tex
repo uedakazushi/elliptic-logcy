@@ -39,7 +39,7 @@
 \title{楕円境界を持つアフィン log Calabi--Yau 三次元多様体\\
 \large 単元射の次数三・四のファイバーと二つの端}
 \author{}
-\date{2026年12月25日\quad v0.1}
+\date{2026年12月25日\quad v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,7 +50,7 @@ Picard 群が零、単元階数が一のものを考える。原始単元の一�
 完全交叉から復元する。Euler 標数は $-8n$ となる。任意の $n$ について
 逆構成と抽象同型の判定を与える。$n=1$ には、アフィン三空間および
 $\mathrm{SL}_2$ の補集合のほか、滑らかな三次超曲面から
-二つの錐を除く族がある。最後の族は中間次元の交叉形式で識別できる。
+二つの錐を除く族がある。最後の族は中間次元の交叉形式で識別できる。この族の開同型は二錐を指定した射影対に一意に延びる。
 \end{abstract}
 
 \section{問題と結論}\label{sec:first}
@@ -103,6 +103,28 @@ $L$ は一次形式（零も許す）、$\alpha\beta\ne0$、$\lambda_i$ は相�
 \end{corollary}
 
 \subsection{既存研究との関係}
+この問題には三つの異なる分類が関係する。
+まず準 Albanese 射について、Zhu \cite[定理1.2--1.4]{Zhu} は
+射影 log canonical 対の一般ファイバーの既約性、log CY の場合の
+余次元一での全射性と局所安定性、双有理模型での延長を扱う。
+本稿では境界因子による局所化列と \eqref{eq:hyp} から $\Pic Y$ は有限生成で
+$\Pic^0Y=0$、準 Albanese は単元から来る $\Gm$ である。
+また境界成分数を $s$ とすれば $\rank\Pic Y=s-1$ だから、
+Moraga--Ya\~nez \cite[式(1.1)、定理1.4]{MY} の意味での複雑度は
+$3+(s-1)-s=2$ である。同定理は Fano 型の仮定の下で
+クレパント双有理変換による還元を与える。本稿の同型判定では
+開部分に残る因子も記録する必要がある。
+
+次に、滑らかな楕円境界を持つ一般ファイバーの補集合から対を復元することは
+Koll\'ar \cite[定理1とその直後]{Kol} の場合である。
+固定楕円曲線の錐の変形の重みについても、
+Friedman--Morgan--Witten \cite[式(4.16)--(4.19)]{FMW} は
+次数三の $1,1,1,2,2,2,3$ とその相対化を扱い、
+Rains \cite[第2節、例2.1の末尾]{Rains} には次数四の $1,1,1,1,2,2$ もある。
+本稿の問題は、抽象的な開三様体から被覆と二端の付値を復元し、
+重み $j$ の係数を $\PP^1$ 上の次数 $nj$ の切断のうち
+$p\equiv ja_0\bmod e$ の成分に限定し、逆構成と全同型の記述を得ることである。
+
 Dubouloz--Kishimoto \cite{DK} は反標準曲面と超平面の倍数から生じる
 鉛筆を調べた。Dubouloz--Kishimoto--Nagaoka \cite[特に命題15]{DKN}
 は指定した三次 del Pezzo 曲面と素反標準因子を含む $\A^3$ の完備化を構成した。
@@ -114,12 +136,22 @@ Dubouloz--Kishimoto \cite{DK} は反標準曲面と超平面の倍数から生�
 特に水平面上の切断の次数を表す整数 $k$ は負にもなり得る。両端で重複度三を許すとき、
 この可能性を落とすと混合型を失う。
 
-一方、$\PP^4$ 内の滑らかな三次超曲面上の錐の配置は古典的な問題である。
-Roulleau \cite[第3節、定理26]{Roulleau} の Fano 曲面上の楕円曲線の分類との関係を
-第\ref{sec:small}節で述べる。ここで扱うのは開補集合の認識とその抽象同型である。
-最後に第\ref{sec:lines}節で、一般ファイバー間の境界上の一点の爆発を
-族で実現する際の障害を調べる。先行研究と本稿の結果との重複の精査は残る。
-全 wrapped 深谷圏の比較は別稿で扱う。
+最後に、最小正値の射影模型については、一つの三次曲面と滑らかな
+超平面切断の対は Casalaina-Martin--Zhang \cite[定理0.1]{CMZ} が
+Eckardt 点を持つ三次三様体を用いて周期写像を調べた対象である。
+二つの錐を持つ三次三様体の方程式は Cools--Coppens
+\cite[定理6.1の証明、式(1)]{CC} にあり、Roulleau
+\cite[第3節]{Roulleau} の $G(3,3,2)$ の場合と
+Gonz\'alez-Aguilera--Liendo \cite[定理2.5の $T_3^3$]{GAL} にも
+同じ射影族が現れる。四次元という数も既知である。
+第\ref{sec:small}節では二錐を除いた開部分の任意の同型が
+射影対の同型に一意に延びることを示す。
+
+通常の二族には、Ducat \cite[定理1.2]{Ducat} と
+Loginov--Moraga--Vasilkov \cite[補題3.3]{LMV} の
+体積形式を保つ双有理変換を適用できる。
+第\ref{sec:lines}節の障害は、単元の冪に沿って一般ファイバー間の
+開埋め込みを求めるときに現れる。全 wrapped 深谷圏の比較は別稿で扱う。
 
 \section{巡回被覆上の方程式}\label{sec:model}
 以下 $c=d-2$、従って $ce=d$ である。
@@ -585,6 +617,24 @@ $27htr'=(-L)^3+p^3+q^3+3Lpq$ である。
 従って射影方程式は \cite{Roulleau} に現れる $G(3,3,2)$ 対称性を持つ形である。
 開部分の同型判定には除去する二切断の組も必要である。
 
+\begin{corollary}[二錐の補集合からの延長]\label{cor:extend}
+混合型の二つの開部分の任意の同型は、射影三様体と除去する二錐の
+順序を忘れた組の同型に一意に延びる。
+\end{corollary}
+\begin{proof}
+第\ref{sec:model}節の同次座標とここでの射影座標との関係は
+\[
+ [x:t:h]=[uvX:u^3:v^3] .
+\]
+実際、代入した式を $(uv)^3$ で割れば被覆の式である。
+$n=1$、$a_0=a_\infty=2$ では $0\le p\le1$ かつ
+$p\equiv2\bmod3$ の項がないので、許される平行移動は零である。
+第\ref{sec:iso}節の同型の記述より、端の交換を除き
+$X$ の定数線形変換と $u,v$ の定数倍だけが残る。
+従って射影座標では $[Ax:bt:ch]$ または $[Ax:bh:ct]$
+（$A$ は可逆、$bc\ne0$）であり、稠密性により延長は一意である。
+\end{proof}
+
 \begin{corollary}[Fermat 補集合の認識]
 系\ref{cor:small}の第一行で $U$ が
 $\A^3\setminus(1+x_1^3+x_2^3+x_3^3=0)$ と同型であるための必要十分条件は
@@ -599,6 +649,26 @@ $j=0$ の平面三次曲線は Fermat 曲線に射影同型であり、スカラ
 \input{sections/lines}
 
 \begin{thebibliography}{99}
+\bibitem{Zhu} Y.~Zhu, \emph{On quasi-Albanese morphisms for log canonical Calabi--Yau pairs},
+\href{https://arxiv.org/abs/2511.14580v2}{arXiv:2511.14580v2}.
+\bibitem{MY} J.~Moraga and J.~I.~Ya\~nez, \emph{Calabi--Yau pairs of complexity two},
+\href{https://arxiv.org/abs/2412.18830}{arXiv:2412.18830}.
+\bibitem{Kol} J.~Koll\'ar, \emph{Log K3 surfaces with irreducible boundary},
+\href{https://arxiv.org/abs/2407.08051}{arXiv:2407.08051}.
+\bibitem{FMW} R.~Friedman, J.~Morgan and E.~Witten, \emph{Vector bundles and F theory},
+\href{https://arxiv.org/abs/hep-th/9701162}{arXiv:hep-th/9701162}.
+\bibitem{Rains} E.~M.~Rains, \emph{Filtered deformations of elliptic algebras},
+\href{https://arxiv.org/abs/2107.13540v2}{arXiv:2107.13540v2}.
+\bibitem{CMZ} S.~Casalaina-Martin and Z.~Zhang, \emph{The moduli space of cubic surface pairs via the intermediate Jacobians of Eckardt cubic threefolds},
+\href{https://arxiv.org/abs/2002.09861}{arXiv:2002.09861}.
+\bibitem{CC} F.~Cools and M.~Coppens, \emph{Star points on smooth hypersurfaces},
+\href{https://arxiv.org/abs/0903.2005}{arXiv:0903.2005}.
+\bibitem{GAL} V.~Gonz\'alez-Aguilera and A.~Liendo, \emph{Automorphisms of prime order of smooth cubic $n$-folds},
+\href{https://arxiv.org/abs/1002.4136}{arXiv:1002.4136}.
+\bibitem{Ducat} T.~Ducat, \emph{Quartic surfaces up to volume preserving equivalence},
+\href{https://arxiv.org/abs/2212.02151}{arXiv:2212.02151}.
+\bibitem{LMV} K.~Loginov, J.~Moraga and A.~Vasilkov, \emph{Toric models of smooth Fano threefolds},
+\href{https://arxiv.org/abs/2407.09420}{arXiv:2407.09420}.
 \bibitem{DK} A.~Dubouloz and T.~Kishimoto,
 \emph{Explicit biregular/birational geometry of affine threefolds:
 completions of $\A^3$ into del Pezzo fibrations and Mori conic bundles},
