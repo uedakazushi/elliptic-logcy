@@ -136,6 +136,44 @@ def mixed():
     print("Mixed chart, six twisted sectors, scaling and weight test OK")
 
 
+def handle_and_cuts():
+    # Contact form 2 z.dw + w.dz on the rounded exit, dV = d(g-f).
+    # f', g' are separate variables. Check the identities before judging signs.
+    z = symbols("z0:3")
+    w = symbols("w0:3")
+    fp, gp = symbols("fp gp")
+    dz = [2*fp*x for x in w]
+    dw = [2*gp*x for x in z]
+    time_derivative = sum(z[i]*dw[i]+w[i]*dz[i] for i in range(3))
+    alpha = sum(2*z[i]*dw[i]+w[i]*dz[i] for i in range(3))
+    assert expand(time_derivative - 2*sum(gp*x*x for x in z)
+                  - 2*sum(fp*x*x for x in w)) == 0
+    assert expand(alpha-time_derivative-2*sum(gp*x*x for x in z)) == 0
+    for i, j in permutations(range(3), 2):
+        assert expand(dw[i]*z[j] + w[i]*dz[j] - dw[j]*z[i] - w[j]*dz[i]) == 0
+    # Keating Figure 10, clockwise. u,v delimit the outer detour.
+    order = 'u r1 q1 p1 v r2 r3 q2 q3 p2 p3 e1 e2 e3'.split()
+    labels = set(order) - {'u', 'v'}
+    tests = {label: [] for label in labels}
+    for arm in 'rqp':
+        for i in (1, 2):
+            pair = (arm+str(i), arm+str(i+1))
+            for end in pair:
+                tests[end].append(pair)
+    detour = set(order[order.index('u')+1:order.index('v')])
+    assert detour == {'r1', 'q1', 'p1'}
+    for i in (1, 2):
+        a, b = 'e'+str(i), 'e'+str(i+1)
+        # Chords from a to v and from u to b do not alternate.
+        assert order.index('u') < order.index('v') < order.index(a) < order.index(b)
+        assert not detour.intersection({a, b})
+        for end in (a, b):
+            tests[end].append((a, b))
+    assert len(tests) == 12 and all(tests.values())
+    assert sorted(map(len, tests.values())) == [1]*8 + [2]*4
+    print("Handle identities and incidence of eight arcs at twelve cuts OK")
+
+
 def marked_fibre():
     # Order: two central objects, then the near and far object of each arm.
     # Directed Euler form on the stacky line and symmetric form after i_*.
@@ -186,4 +224,5 @@ if __name__ == '__main__':
     veronese()
     mixed()
     marked_fibre()
+    handle_and_cuts()
     print("All checks passed.")

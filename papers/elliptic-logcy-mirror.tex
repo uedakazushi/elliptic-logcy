@@ -28,7 +28,7 @@
 \title{楕円境界を持つ三次元多様体の wrapped 深谷圏\\
 \large 三次 Veronese 錐と Hesse 族の捻れた貼合せ}
 \author{}
-\date{2026年12月25日\quad v0.4}
+\date{2026年12月25日\quad v0.5}
 \begin{document}
 \maketitle
 
@@ -132,7 +132,16 @@ Lekili--Polishchuk \cite[第5.3節]{LP} の先例がある。
 ハンドル表示を用いて三重被覆の作用を保つ摂動と切断を与える。
 第\ref{sec:anncat}節では Ganatra--Pardon--Shende \cite{GPS} の降下と
 Sylvan \cite[命題3.6、定理1.3]{Sy} の停止円板およびモノドロミーの公式から、
-遷移のある環帯の圏と挿入を同時に決定する。Seidel \cite{SePL,SeGr} の
+遷移のある環帯の圏と挿入を同時に決定する。
+円板の圏と挿入を図式の大域切断から得る枠組みは、
+Christ \cite[定理6.1、構成6.3]{Christ} にある。
+同定理は Weinstein ファイバーの wrapped 圏の弱左 Calabi--Yau 構造を仮定し、
+弱相対 Calabi--Yau 構造まで扱う。ここでは同定理を仮定せず、
+挿入の右随伴と各余芯からの射を同じ旗の上で比較する。
+とくに \cite[系1.29、第11.1、11.3節]{GPS} のハンドルと Viterbo 制限を
+組み合わせ、\cite[命題2.21]{Sy} でコンパクトな零切断の加群を引き戻す。
+さらに二つの次元で、\cite[第3、4節]{VK} の手術を正の向きに直接計算して、
+この加群の同定を別に証明する。Seidel \cite{SePL,SeGr} の
 Picard--Lefschetz 公式と斉次模型の比較を用い、同じ標識で一周の作用を計算する。
 第\ref{sec:mixb}節では Gammage--Le \cite[定理4.13]{GL} の
 爆発と開部分の公式を非自明な法束に適用する。通常の Fermat 型の
@@ -149,10 +158,11 @@ Kodaira--Spencer 写像を用いる。
 その際、内向きと外向きの両円板で原始形式を零にし、外向きの円板を
 同時に余芯として追跡する。Reeb 流の時間を原始函数で補正すると、
 付着と外部停止に共通の変形でそれぞれの接触座標を厳密に保てる。
-停止解除後には \cite[定理1.2]{BKR} の同値で
+別証明では外向き円板を枝ごとに切り出し、各枝で一つの試験球面との
+一交点から生成元を判定する。停止解除後には \cite[定理1.2]{BKR} の同値で
 八対象を指定し、三項の次数から巡回順を定める。
 定理\ref{th:mhms}には追加仮定を置かない証明案を記す。
-特に外端の停止を含む変形と挿入の比較には独立な検証を要し、新規性の確定も残る。
+以下の別証明は部分的な検証である。全議論の独立な検証と新規性の確定は残る。
 
 \section{対数フィルトレーションと被覆}\label{sec:cover}
 滑らかな射影多様体 $M$ 上の被約単純正規交叉反標準因子 $D=\sum D_i$ に対し、
@@ -422,6 +432,9 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 \bibitem{Sy} Z.~Sylvan,
 \emph{Orlov and Viterbo functors in partially wrapped Fukaya categories},
 \href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}.
+\bibitem{Christ} M.~Christ,
+\emph{Relative Calabi--Yau structures and perverse schobers on surfaces},
+\href{https://arxiv.org/abs/2311.16597}{arXiv:2311.16597}.
 \bibitem{GiPa} E.~Giroux and J.~Pardon,
 \emph{Existence of Lefschetz fibrations on Stein and Weinstein domains},
 \href{https://arxiv.org/abs/1411.6176}{arXiv:1411.6176}.
