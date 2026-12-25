@@ -1,6 +1,6 @@
 # 楕円境界を持つアフィン log Calabi–Yau 三次元多様体
 
-2026-12-25 / v0.1　日本語研究草稿
+2026-12-25 / v0.2　日本語研究草稿
 
 [研究方針](00_research_plan.md) → [分類稿](papers/elliptic-logcy.tex) · [ミラー稿](papers/elliptic-logcy-mirror.tex) · [研究ノート](01_research_notes.md) · [作業指示](AGENTS.md)
 
@@ -20,7 +20,18 @@
 - [分類稿定理9.1](papers/sections/lines.tex) は通常三次型と二次型で、単元を任意の非零整数冪で対応させても幾何学的一般ファイバー間に開埋め込みが存在しないことを示す。
 - [ミラー稿定理1.1・命題5.1](papers/elliptic-logcy-mirror.tex) は三族の圏を区別し、通常三次型と混合型の特別な例を同じ三重被覆の二つの商として記述する。[定理6.1・系6.3](papers/sections/cover-center.tex) は $n>0$ の分類用被覆の中心 $AB=H^n$ と、$n=1$ での全 wrapped 圏の三つの森田同値類を与える。複素係数、対数体積形式による整数次数、背景類零を用いる。
 
-いずれも原稿中の証明であり、独立査読・形式証明・網羅的な新規性判定は未了。**混合型の全 wrapped HMS は未解決**である。次は共通被覆上の二作用と合成の整合性をミラーに移す。特に、一般 $n$ の被覆の中心と商の中心を区別する。
+## 混合型の全 wrapped HMS
+
+[ミラー稿定理1.2、第7–9節](papers/sections/mixed-hms.tex) は **曲面の標識条件 (M) の下での全同値** である。$Q=\mu_3^3/\mu_{3,\mathrm{diag}}$ として
+
+$
+\operatorname{Perf}\mathcal W(X_*)\simeq
+\operatorname{Perf}\left[\{a^3+b^3+c^3+hzabc=0\}\subset\mathbb P^2\times\mathbb A^2\ \big/\ Q\right].
+$
+
+$Q$ は射影座標に対角的に作用し、$h,z$ はともに三指標の積で変換される。命題7.1で底を切り、命題8.2で環帯の挿入を回収し、命題8.3で八球面から円板と回転を同時に同定する。条件 (M) は [Fermat 草稿 v0.6 の命題13.2](https://github.com/uedakazushi/a3-logcy-mirror/blob/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections/fermat-order.tex) に証明案がある。特に補助束での余芯と八球面の同時対応の独立検証が残り、無条件の全 HMS は未確定である。
+
+**定理10.1は (M) を使わない。** 両側の Hochschild コホモロジーの中心上の全捩れは次数三に限り、錐頂点の剰余体六個の直和となる。混合型では三次の交叉形式の像、ミラーでは六群元の固定点から生じる。各主張は原稿内の証明または証明案であり、独立査読・形式証明・網羅的な新規性判定は未了。
 
 ## 組版と検算
 
@@ -38,6 +49,6 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/elliptic-logcy.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/elliptic-logcy-mirror.tex"
 ```
 
-出力は build/ の PDF と SyncTeX。v0.1 は LuaHBTeX 1.18.0 と latexmk 4.86 で分類稿15頁、ミラー稿9頁。ローカルの TeX Live に不足した LuaTeX-ja 等を TEXMF の追加設定で補った。両稿でレシピ相当コマンド、未解決参照・引用と欠字・はみ出しがないこと、SyncTeX の生成と主原稿からの検索を確認した。VS Code UI は未操作。
+出力は build/ の PDF と SyncTeX。LuaHBTeX 1.18.0 と latexmk 4.86 で分類稿 v0.1 は15頁、ミラー稿 v0.2 は19頁。ローカルの TeX Live に不足した LuaTeX-ja 等を TEXMF の追加設定で補った。分類稿は v0.1、ミラー稿は v0.2 でレシピ相当コマンド、未解決参照・引用と欠字・はみ出しがないこと、SyncTeX の生成と主原稿からの検索を確認した。VS Code UI は未操作。
 
-[検算コード](checks/formulas.py) は Chern 数の記号計算、$1\le n\le60$ の係数・パラメータ数と交叉階数、$1\le n\le12$ の境界行列と細分例、Veronese 環の重み制約と標準単項式を検算する。代数幾何の全称命題や Floer 理論の解析的基礎を機械検証するものではない。GitHub の main を正本とし、PDF と組版生成物は追跡しない。
+[検算コード](checks/formulas.py) は Chern 数の記号計算、$1\le n\le60$ の係数・パラメータ数と交叉階数、$1\le n\le12$ の境界行列と細分例、Veronese 環の重み制約と標準単項式、二変数の三通りの指標での不変単項式数（全次数24まで）、六群元の接表現、摂動の座標変換と捩れ排除の重み差を検算する。代数幾何の全称命題や Floer 理論の解析的基礎を機械検証するものではない。GitHub の main を正本とし、PDF と組版生成物は追跡しない。

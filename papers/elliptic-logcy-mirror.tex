@@ -26,9 +26,9 @@
 \DeclareMathOperator{\tors}{tors}
 \setlength{\emergencystretch}{2em}
 \title{楕円境界を持つ三次元多様体の wrapped 深谷圏\\
-\large 三次 Veronese 錐と Hochschild コホモロジーの捩れ}
+\large 三次 Veronese 錐と Hesse 族の捻れた貼合せ}
 \author{}
-\date{2026年12月25日\quad v0.1}
+\date{2026年12月25日\quad v0.2}
 \begin{document}
 \maketitle
 
@@ -41,6 +41,11 @@
 この区別は整数次数付き圏から係数拡大で得る二周期圏にも残る。
 この三族で各々一つの森田同値類が得られる。さらに $-\chi_c(U)=8n>0$ に対し、単元の三乗根または平方根を添加する
 分類稿の被覆の中心は $AB=H^n$ の座標環となる。
+混合型を三乗根の回転を持つ環帯と八つの臨界ハンドルに分解し、
+曲面の八つの消滅球面に関する一つの標識条件の下で全 wrapped 圏を
+二変数の積で基底変換した Hesse 族の有限商の完全圏と同定する。
+さらにこの仮定を外しても、両側の中心上の全捩れが次数三の錐頂点に
+六次元だけあることを示す。
 \end{abstract}
 
 \section{問題と主結果}
@@ -86,6 +91,21 @@ $X_*,X_3,X_2$ の任意の二族から取った圏は
 二周期化の後の、同じ係数環上の森田同値についても成り立つ。
 \end{theorem}
 
+混合型については、さらに次の条件付き同値を得る。
+$Q=\mu_3^3/\mu_{3,\mathrm{diag}}$、$\chi(\lambda)=(\lambda_1\lambda_2\lambda_3)^{-1}$
+とし、$Q$ を $\PP^2$ に対角的に作用させる。
+
+\begin{theorem}[混合型の全 wrapped HMS、条件付き]\label{th:mhms}
+第\ref{sec:mixedcut}節の曲面の標識条件 (M) を仮定する。
+式\eqref{eq:mixed}の全ての滑らかな混合型に対して
+\[
+ \Cat(X_*)\simeq\Perf(\mathcal Y_*),\qquad
+ \mathcal Y_*=
+ \left[\{a^3+b^3+c^3+hzabc=0\}\subset\PP^2\times\A^2_{h,z}\ \big/\ Q\right]
+\]
+という整数次数付きの増強された同値がある。$h,z$ はともに指標 $\chi^{-1}$ を持つ。
+\end{theorem}
+
 \subsection{先行研究と手法}
 Ganatra--Pomerleano \cite[第3節、定理4.31、系5.20]{GP} の乗法的スペクトル系列は
 $X_3,X_2$ では第一頁で退化する。退化後にも加群の拡大が残り得るため、
@@ -103,7 +123,23 @@ Lekili--Polishchuk \cite[第5.3節]{LP} の先例がある。
 同一の被覆から二種類の圏を得る方法を述べる。
 第\ref{sec:allcovers}節では任意の $n>0$ に対して巡回被覆の中心を求める。
 本稿の区別には個々の族についてのホモロジー的ミラー対称性を仮定しない。
-全圏のミラーの同定と、以下の計算の新規性の確定は今後に残る。
+
+定理\ref{th:mhms}の入力は Fermat 補集合の HMS より手前の、Milnor 曲面における
+順序付き八球面の同時の対応である。\cite[第8--13節]{Marked} にはその証明案と
+通常の Fermat 型での適用がある。本稿ではそのうち命題13.2を条件として明示する。
+第\ref{sec:mixedcut}節では Giroux--Pardon \cite[第6節]{GiPa} の
+ハンドル表示を用いて三重被覆の作用を保つ摂動と切断を与える。
+第\ref{sec:anncat}節では Ganatra--Pardon--Shende \cite{GPS} の降下と
+Sylvan \cite[命題3.6、定理1.3]{Sy} の停止円板およびモノドロミーの公式から、
+遷移のある環帯の圏と挿入を同時に決定する。Seidel \cite{SePL,SeGr} の
+Picard--Lefschetz 公式と斉次模型の比較を用い、同じ標識で一周の作用を計算する。
+第\ref{sec:mixb}節では Gammage--Le \cite[定理4.13]{GL} の
+爆発と開部分の公式を非自明な法束に適用する。通常の Fermat 型の
+$h,z$ の指標は $\chi,1$ であり、混合型では双方が変わる。
+独立な検査として、定理\ref{th:torsmixed}は両側の Hochschild コホモロジーの
+中心上の全捩れを決定する。シンプレクティック側では境界面と巻数を使い、
+代数側では Negron--Schedler \cite{NS} の固定点の記述と Hesse 族の
+Kodaira--Spencer 写像を用いる。標識条件の独立な証明と新規性の確定は残されている。
 
 \section{対数フィルトレーションと被覆}\label{sec:cover}
 滑らかな射影多様体 $M$ 上の被約単純正規交叉反標準因子 $D=\sum D_i$ に対し、
@@ -351,9 +387,11 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 両表示を一つの代数的ミラー上で実現するには、被覆変換の作用とその合成の
 高次の整合性を運び、得られる二つの軌道圏を幾何的に同定する必要がある。
 定理\ref{th:main}はその際に両者の中心が満たすべき条件を与える。
-個々の同値から作用を同定する問題、ならびに混合型の全 wrapped HMS は未解決である。
+この同時同定は未解決である。第\ref{sec:mixedcut}節以降では商の底を直接切り、
+一周の関手だけを使って混合型の全圏を求める。
 
 \input{sections/cover-center}
+\input{sections/mixed-hms}
 \begin{thebibliography}{99}
 \bibitem{GP} S.~Ganatra and D.~Pomerleano,
 \emph{Symplectic cohomology rings of affine varieties in the topological limit},
@@ -367,12 +405,36 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 \bibitem{LP} Y.~Lekili and A.~Polishchuk,
 \emph{Homological mirror symmetry for higher dimensional pairs of pants},
 \href{https://arxiv.org/abs/1811.04264}{arXiv:1811.04264}.
+\bibitem{Sy} Z.~Sylvan,
+\emph{Orlov and Viterbo functors in partially wrapped Fukaya categories},
+\href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}.
+\bibitem{GiPa} E.~Giroux and J.~Pardon,
+\emph{Existence of Lefschetz fibrations on Stein and Weinstein domains},
+\href{https://arxiv.org/abs/1411.6176}{arXiv:1411.6176}.
+\bibitem{VK} O.~van Koert, \emph{Lecture notes on stabilization of contact open books},
+\href{https://arxiv.org/abs/1012.4359}{arXiv:1012.4359}.
+\bibitem{SePL} P.~Seidel, \emph{A long exact sequence for symplectic Floer cohomology},
+\href{https://arxiv.org/abs/math/0105186}{arXiv:math/0105186}.
+\bibitem{SeGr} P.~Seidel, \emph{Graded Lagrangian submanifolds},
+\href{https://arxiv.org/abs/math/9903049}{arXiv:math/9903049}.
+\bibitem{SeBook} P.~Seidel, \emph{Fukaya categories and Picard--Lefschetz theory},
+European Mathematical Society, 2008.
+\bibitem{GL} B.~Gammage and I.~Le, \emph{Mirror symmetry for truncated cluster varieties},
+\href{https://sigma-journal.com/2022/055/sigma22-055.pdf}{SIGMA 18 (2022), 055}.
+\bibitem{Khan} A.~A.~Khan, \emph{Algebraic K-theory of quasi-smooth blow-ups and cdh descent},
+\href{https://arxiv.org/abs/1810.12858}{arXiv:1810.12858}.
+\bibitem{NS} C.~Negron and T.~Schedler,
+\emph{The Hochschild cohomology ring of a global quotient orbifold},
+\href{https://arxiv.org/abs/1809.08715}{arXiv:1809.08715}.
+\bibitem{Marked} 『Fermat 三次曲面の補集合と Hesse 族』草稿 v0.6、
+\href{https://github.com/uedakazushi/a3-logcy-mirror/tree/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections}{第3、8--13節}、
+特に \href{https://github.com/uedakazushi/a3-logcy-mirror/blob/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections/fermat-order.tex}{命題13.2}。
 \bibitem{Fermat} 『Fermat 三次曲面の補集合と Hesse 族』草稿 v0.6、
 \href{https://github.com/uedakazushi/a3-logcy-mirror/blob/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections/fermat-sh.tex}{二成分の境界とシンプレクティックコホモロジー}。
 \bibitem{Quadric} 『三次元二次曲面の境界補空間のホモロジー的ミラー対称性』草稿、
 \href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/13bf619a61948c17252e5d2b6ba95f8d766355b4/papers/sections/geometry.tex}{正の境界、移送と圏の中心}、
 \href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/13bf619a61948c17252e5d2b6ba95f8d766355b4/papers/sections/generic.tex}{巻き数と一般ファイバーの変動}。
 \bibitem{Class} 『楕円境界を持つアフィン log Calabi--Yau 三次元多様体』、分類稿 v0.1、
-\href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/elliptic-logcy.tex}{第2、5節}。
+\href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/elliptic-logcy.tex}{第2、5、7節}。
 \end{thebibliography}
 \end{document}

@@ -100,6 +100,42 @@ def veronese():
     print("Veronese relations: weight bounds and standard monomials OK")
 
 
+def mixed():
+    # Representatives (u,v,0) of Q. In units of chi the parameter m has weight 1.
+    # Count invariant monomials on each possible chart m=h*z.
+    for j in range(3):
+        for degree in range(25):
+            count = sum(((1-j)*i+j*(degree-i)) % 3 == 0
+                        for i in range(degree+1))
+            assert count == ((degree+1 if degree % 3 == 0 else 0)
+                             if j == 2 else degree//3+1)
+    orbits = []
+    for u, v in product(range(3), repeat=2):
+        if u == v == 0:
+            continue
+        weights = [u, v, 0]
+        delta = (u+v) % 3
+        if delta == 0:
+            assert len(set(weights)) == 3
+            continue
+        # A repeated eigenvalue cuts out three points of the Fermat curve.
+        repeated, = [i for i in set(weights) if weights.count(i) == 2]
+        single, = [i for i in weights if i != repeated]
+        tangent = [(single-repeated) % 3, delta, delta]
+        assert all(tangent) and sum(tangent) % 3 == 0
+        orbits.append(weights.index(single))
+    assert sorted(orbits) == [0,0,1,1,2,2]
+    # u=q^3, y=q^(lambda/2)*Y. Write q^lambda as w^2.
+    w, x, a = symbols("w x a")
+    assert expand((w*x)**3-3*w**2*a**2*w*x-w**3*(x**3-3*a**2*x)) == 0
+    # Highest weight of a^(l-i)*b^(3i) is strictly increasing with i.
+    for ell in range(1, 25):
+        for k in (2, 5, 100):
+            assert [(ell-i)*(3*k-1)+3*i*k for i in range(ell+1)] == [
+                ell*(3*k-1)+i for i in range(ell+1)]
+    print("Mixed chart, six twisted sectors, scaling and weight test OK")
+
+
 if __name__ == '__main__':
     for d, e in [(3,3), (4,2)]:
         chern(d,e)
@@ -115,5 +151,5 @@ if __name__ == '__main__':
                 if n <= 12:
                     check_matrix(e,n,a,b)
     veronese()
+    mixed()
     print("All checks passed.")
-
