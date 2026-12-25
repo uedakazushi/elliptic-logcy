@@ -46,6 +46,28 @@ def leg(e, a):
     return [(0, 1), (1, 1), (e, a)]
 
 
+def check_refinements():
+    # Refine by inserting sums of neighbouring multiplicities at corners.
+    chains = {tuple(m for m, _ in leg(e, s)) for e in (2, 3) for s in range(e)}
+    for _ in range(6):
+        chains |= {m[:j]+(m[j-1]+m[j],)+m[j:] for m in chains for j in range(1, len(m))}
+    for m in chains:
+        a = [None]*len(m)
+        # Equation (4.1): the penultimate multiplicity matters for M=3.
+        a[-1] = next(b for b in range(m[-1]) if (1+m[-2]*b) % m[-1] == 0)
+        for j in range(len(m)-1, 0, -1):
+            a[j-1], remainder = divmod(1+m[j-1]*a[j], m[j])
+            assert not remainder
+        assert a[0] == 1 and min(a) >= 0
+        for h in (-3, -1, 0, 2):
+            b = [x+h*y for x, y in zip(a, m)]
+            assert b[-1]//m[-1] == h
+            assert all(m[j]*b[j-1]-m[j-1]*b[j] == 1 for j in range(1, len(m)))
+        for j in range(1, len(m)-1):
+            assert m[j]*(a[j-1]+a[j+1]) == a[j]*(m[j-1]+m[j+1])
+    print(len(chains), "boundary chains: integral lift and slope conditions OK")
+
+
 def check_matrix(e, n, a, b):
     legs = [leg(e, s) for s in (a, b)]
     for subdivision in range(4):
@@ -280,6 +302,7 @@ def marked_fibre():
 
 
 if __name__ == '__main__':
+    check_refinements()
     # A diagonal pencil, fixed smooth infinity section and smooth fibre at t=0.
     x, t = symbols("x t")
     delta = discriminant(prod(x-a for a in range(1, 5)) * (x-5-t), x)
