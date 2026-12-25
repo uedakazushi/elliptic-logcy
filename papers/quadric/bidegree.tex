@@ -1,8 +1,8 @@
-% !TeX root = ../quadric.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \subsection{階数二の模型のコンパクト化と解消}\label{sec:bidegree}
 三次曲線表示では右辺から特異ファイバーの型を読み取れる。
 もう一つの表示では、四標点と三曲線の同時収縮が自然に現れる。
-ブローアップの変数 $u,v$ と区別するため、定理 B の二つの変数を
+ブローアップの変数 $u,v$ と区別するため、第\ref{sec:quadric-intro}節の $\mathfrak B$ の座標 $u,v$ を
 ここでは $\lambda,\mu$ と書く。次の開三次元多様体とその閉包を取る。
 \[
  \mathfrak T=\{p\lambda(1-\lambda)\mu(2q-\mu)=1\}
@@ -23,7 +23,7 @@
 \end{equation}
 は底上の同型
 \[
-             Y_*\ \simeq\ \operatorname{Bl}_{\operatorname{Sing}(\mathfrak B)_{\mathrm{red}}}
+             Y_{\mathrm q}\ \simeq\ \operatorname{Bl}_{\operatorname{Sing}(\mathfrak B)_{\mathrm{red}}}
                                     \mathfrak B
 \]
 に延びる。$\mathfrak B$ の点 $(\lambda,\mu,p,q)=(\infty,0,0,0)$ の上の
@@ -70,7 +70,7 @@ $\lambda=\infty$ の近くでは $U$ が零に近く、\eqref{eq:bl2v} では
 $y/(px)=h/(1-U)$、\eqref{eq:bl2u} では $b/(a(1-U))$ である。
 後者で $U'=U+a(1-U)^2q^2$ とすると $b^2=aU'$ で、
 $[b:a]=[U':b]$ は横断 $A_1$ の解消で射に延びる。
-従って $\mu$ も延び、固有双有理射 $Y_*\to\mathfrak B$ を得る。
+従って $\mu$ も延び、固有双有理射 $Y_{\mathrm q}\to\mathfrak B$ を得る。
 
 \paragraph{三軸を同時に吹くチャート}
 式\eqref{eq:hv-quotient}の三軸の和を被約構造で吹く。
@@ -81,7 +81,7 @@ $d$ のチャートでは $r=BC/d,\ s=CA/d,\ w=AB/d$ として
 $AB$ のチャートでは $(d/(AB),A,B)$ が座標で $C=AB(d/(AB))^2$、
 残り二つも同様である。いずれも $1-d$ を逆にする。
 この対称な局所解消は \cite[§3.1, Figure 1]{fine-panov} にも現れる。
-これらが $Y_*$ のチャートであることを底の函数とともに確かめる。
+これらが $Y_{\mathrm q}$ のチャートであることを底の函数とともに確かめる。
 
 \eqref{eq:bl3w} で $1-vw$ を逆にして
 \[
@@ -125,7 +125,7 @@ $-e_i+e_j+e_k$ に置き換えた三つの錐、およびそれらの面から�
 （$\{i,j,k\}=\{1,2,3\}$）。新しい二錐の共通部分は置き換えなかった
 共通の生成元の射線である。
 各チャートで $rsw$ は正則であり、例えば $w$ の遠端では $aR'S'$ である。
-以上の計算は $Z$ で $1-rsw$ を逆にした部分と $Y_*$ における
+以上の計算は $Z$ で $1-rsw$ を逆にした部分と $Y_{\mathrm q}$ における
 三曲線の開近傍を同定する。遠端チャートのうち中心チャートに入らない部分は、
 最初の二つでは $D$ 上の $l=0$ の異なる二切断の上、最後では
 \eqref{eq:bl2u} の $a=0$ の上にあるので、互いに交わらない。
@@ -227,7 +227,7 @@ $V$ の $ab\ne0$ で $\lambda=c/(ab)$ とし、次の三つの標識を取る。
 \begin{theorem}\label{th:canonical-charts}
 各行は $V_{ab\ne0}\simeq\mathfrak T$ を与え、$P=p+2q$ とすると
 $(V,W_{\mathrm{can}})\hookrightarrow(Y_i,P)$ という開埋め込みに延びる。
-この開同型を固定すると、残る二つの $Y_j$ および $Y_*$ へは
+この開同型を固定すると、残る二つの $Y_j$ および $Y_{\mathrm q}$ へは
 $V$ 全体からの射として延びない。
 \end{theorem}
 \begin{proof}
@@ -262,12 +262,12 @@ $\mathfrak B$ への合成は分離性により一意である。各行で三軸
 \end{proof}
 
 \begin{corollary}\label{cor:critical-trace}
-$Y_*,Y_A,Y_B,Y_C$ のいずれでも $P$ の臨界点は四つですべて Morse 型である。
+$Y_{\mathrm q},Y_A,Y_B,Y_C$ のいずれでも $P$ の臨界点は四つですべて Morse 型である。
 射影 $(p,q)$ は臨界スキームを
 \[
                  \{p=q,\ p^4=4p\}\subset\A^2
 \]
-に同型に写す。$Y_*$ で臨界値零の点は三曲線の交点であり、
+に同型に写す。$Y_{\mathrm q}$ で臨界値零の点は三曲線の交点であり、
 各 $Y_i$ では式\eqref{eq:pr-markings}の延長による $(0,0,-1)$ の像である。
 \end{corollary}
 \begin{proof}

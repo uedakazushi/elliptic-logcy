@@ -1,4 +1,4 @@
-% !TeX root = ../fermat.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{二成分の境界とシンプレクティックコホモロジー}\label{sec:sh}
 
 完全シンプレクティック構造は正の因子 $H+S$ の補集合のものとする。
@@ -7,20 +7,12 @@
 第\ref{sec:slag}節の Ricci 平坦計量との Liouville 同型は仮定しない。
 
 \subsection{フィルトレーションを環として分裂する}
-$D$ を正の単純正規交叉因子とし、実有向ブローアップの閉じた面を
-$B_I$ と書く。$B_\varnothing$ は全空間で、内部への制限はコホモロジー同型である。
-$B_I$ の内部は開層上の法円周束の積。
-$m\in\mathbb N^{\#D}$ の台を $I(m)$、その特性ベクトルを $\epsilon(m)$ とおく。
-Ganatra--Pomerleano \cite[第3節、定理4.31とその直後]{GP} の乗法的
-スペクトル系列の第一頁は
-\[
- \mathcal L=\bigoplus_m t^m H^*(B_{I(m)},\C).
-\]
-積は台の和集合に対応する面に両者を制限してカップ積をとり、指数を加える。
-全成分が対数体積形式の単純極なら $t_i$ のコホモロジー次数は零。
-空の面は零とする。
+補題\ref{lem:split}では加群としての分裂を見た。ここでは三次型で
+積も分裂する理由を一般の正の対 $(M,D)$ とその補空間 $X=M\setminus D$ について述べる。
+式\eqref{eq:page}の第一頁を $\mathcal L$、指数 $m$ の単項式を $t^m$、
+その台を $I(m)$、台の特性ベクトルを $\epsilon(m)$ と書く。
 
-\begin{lemma}[低い接触次数による分裂]\label{lem:split}
+\begin{lemma}[低い接触次数による分裂]\label{lem:fm-split}
 この設定で連結な各成分のメリディアンによる写像
 $\mathbb Z^{\#D}\to H_1(X,\mathbb Z)$ の核が、正の整数ベクトル
 $d$ の生成する部分群で、ある $d_j\ge3$ とする。

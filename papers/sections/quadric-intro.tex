@@ -1,25 +1,11 @@
-\RequirePackage{fix-cm}
-\documentclass[a4paper,11pt]{ltjsarticle}
-\input{quadric/preamble}
-\theoremstyle{plain}
-\newtheorem*{mainmirror}{定理 A}
-\newtheorem*{mainmarked}{定理 B}
-\title{楕円境界を持つ三次元二次曲面の\\ホモロジー的ミラー対称性}
-\begin{document}
-\maketitle
-\begin{abstract}
-滑らかな三次元射影二次曲面から、互いに横断する滑らかな超平面切断と二次切断を除く。
-境界の交線は楕円曲線で、補空間のシンプレクティックコホモロジーの次数零部分は
-二変数多項式環 $\C[p,q]$ である。wrapped 深谷圏の完全包を、この平面上の三次曲線族
-$y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と同定する。
-五つの余芯の高次積から四点付き種数一曲線を復元し、二つの特異な模型上で
-制限米田加群と dg 商を用いて同値を底全体に延ばす。
-十四個の実余芯の像を決定し、三つの Lagrangian 球面が生成する部分圏を
-三曲線の同時収縮によって記述する。さらに射影二次曲面の標準ミラーの
-座標が延びるフロップを決定し、境界の貼り合わせから対の Torelli 定理を得る。
-\end{abstract}
+% !TeX root = ../elliptic-logcy-mirror.tex
+\section{二次切断の補空間と四点付き種数一曲線}\label{sec:quadric-intro}
+ここからは $\mathrm{SL}_2$ 楕円型 $X=X_2$ を扱う。
+通常三次型と同じく中心はアファイン平面の座標環である。
+一方、定理\ref{th:main}で見たように、二次の Hochschild コホモロジーの
+捩れは両方の座標軸に現れる。以下ではこの二つの軸上での退化を含め、
+中心の上でミラーを構成する。三次型の圏同値は仮定しない。
 
-\section{Introduction}
 滑らかな三次元二次曲面 $Q\subset\PP^4$ に、超平面切断 $H$ と二次切断 $S$ を取る。
 $H,S$ は滑らかで互いに横断すると仮定する。すると
 \[
@@ -28,16 +14,17 @@ $H,S$ は滑らかで互いに横断すると仮定する。すると
 において、境界の最深層 $E$ は楕円曲線である。
 $Q\setminus H$ を $\mathrm{SL}_2(\C)\simeq\{\sum_{i=1}^4 x_i^2=1\}$ と同一視すると、
 $X$ はこのアファイン二次曲面上でさらに一つの二次式 $f$ を可逆にした空間である。
+$f\colon X\to\C^\times$ の一般ファイバーの射影閉包は二つの二次曲面の
+滑らかな完全交叉、すなわち次数四の del Pezzo 曲面となる。
 
-$X$ のミラーを次数零のシンプレクティックコホモロジーからどこまで復元できるだろうか。
-境界の双対複体は一本の辺である。Ganatra--Pomerleano \cite{gp} のスペクトル系列と
-Pomerleano \cite[Theorems 1.1, 1.2, 5.5]{pom} の結果により、
-wrapped 深谷圏の冪等完備な完全包 $\mathcal C=\operatorname{Perf}\cW(X)$ に対して
+この部では $Q$ は上の二次曲面を、$\mathcal C$ は圏 $\Cat(X)=\operatorname{Perf}\cW(X)$ を表す。
+系\ref{cor:threecats}により $\mathcal C$ はこの族の中で森田同値を除いて一定である。
+補題\ref{lem:split}の $u,v$ をそれぞれ $p,q$ と書けば
 \[
                 R=\HH^0(\mathcal C)\simeq\SH^0(X)=\C[p,q]
 \]
-となる。実際、随伴次数環には二つの法円に対応する生成元の間に関係がない。
-$p,q$ はそれぞれ $H,S$ の法円を初項とし、$f$ の巻き数は $-2,1$ である。
+となる。$p,q$ はそれぞれ $H,S$ の法円を初項とし、$f$ の巻き数は $-2,1$ である。
+以下 $u,v$ は曲線族の座標に用いる。
 こうして得られる平面を底とすると、三次元のミラーを定めるには、
 なお一般ファイバーの曲線と、その退化の仕方を決める必要がある。
 
@@ -46,39 +33,45 @@ $X$ には標準のアファイン Liouville 完備化を取り、係数は $\C$
 アファイン二次曲面の留数形式を $f$ で割った対数体積形式 $\eta$ で整数次数を入れる。
 以下、$p,q$ はそれぞれ非零定数倍を許す。
 
-\begin{mainmirror}[定理\ref{th:elliptic-hms}、系\ref{cor:full-linear}、命題\ref{prop:fourteen}]
+定理\ref{th:elliptic-hms}と系\ref{cor:full-linear}に次の全圏の同値の証明案を与える。
 $\A^2_{p,q}$ 上の三次曲線族
 \[
                       y^2=x(x-p)^2+(pqx)^2
 \]
-の射影閉包の、定理\ref{th:resolution}で構成する射影的クレパント解消を $Y_*$ とする。
+の射影閉包の、定理\ref{th:resolution}で構成する射影的クレパント解消を $Y_{\mathrm q}$ とする。
 底全体で整数次数付き $R$ 線形 dg 森田同値
 \[
-                 \Phi\colon\mathcal C\xrightarrow{\ \sim\ }\operatorname{Perf}(Y_*)
+                 \Phi\colon\mathcal C\xrightarrow{\ \sim\ }\operatorname{Perf}(Y_{\mathrm q})
 \]
 が存在する。実基点 \eqref{eq:real-sphere} では式\eqref{eq:actual-disks}の
 八つの生成余芯を、垂直因子上の層 $\mathcal O_{D_3}[-1]$ と七本の直線束に移すように取れる。
-このとき残る六つの実余芯の像も決まる。
-\end{mainmirror}
+このとき残る六つの実余芯の像も決まる（命題\ref{prop:fourteen}）。
+
+混合型で付加した八余芯が生成するのは一つの因子に台を持つ部分圏である
+（系\ref{cor:eightcoc}）。二次切断では十四個のうち式\eqref{eq:eight-disks}の
+八余芯が全圏を生成する（定理\ref{th:eight-disks}）。
+同値で像を指定する式\eqref{eq:actual-disks}の八余芯は、そこから三個を
+選び直した生成系である。
 
 ここで底全体という条件が重要である。例えば $D_3$ 上の層は
 $p$ を可逆にした途端に消える。特異ファイバー上の対象を決める際には、
 通常の積を保つ八対象の対応であっても、高次積を保つ同値への持ち上げが存在しない場合がある
 （定理\ref{th:cone-obstruction}、命題\ref{prop:twist-required}）。
 
-\begin{mainmarked}[定理\ref{th:bidegree}、系\ref{cor:marked-spheres}、定理\ref{th:five-orthogonal}]
+\paragraph{三球面と三曲線の同時収縮}
+定理\ref{th:bidegree}の二重次数 $(2,2)$ の表示を使う。
 $pu(1-u)v(2q-v)=1$ の $\PP^1_u\times\PP^1_v\times\A^2_{p,q}$ における
-閉包を $\mathfrak B$ とする。$Y_*$ は $\mathfrak B$ の被約特異集合のブローアップに同型で、
+閉包を $\mathfrak B$ とする。$Y_{\mathrm q}$ は $\mathfrak B$ の被約特異集合のブローアップに同型で、
 $(u,v,p,q)=(\infty,0,0,0)$ の上の被約ファイバーは一点で交わる三曲線である。
-定理 A の同値は、三本の弧から作る完全 Lagrangian 三球面を
+定理\ref{th:elliptic-hms}の同値は、三本の弧から作る完全 Lagrangian 三球面を
 \[
        K_0\longmapsto\mathcal O_{L_+}(-1),\qquad
        K_m\longmapsto\mathcal O_{E_2}(-1),\qquad
        K_1\longmapsto\mathcal O_{L_-}(-1)
 \]
-と移す。三球面の生成する完全部分圏は、八余芯のうち三球面と交わらない五つの
-右直交圏で $p,q$ がともに冪零に作用する対象全体に等しい。
-\end{mainmarked}
+と移す（系\ref{cor:marked-spheres}）。三球面の生成する完全部分圏は、
+八余芯のうち三球面と交わらない五つの右直交圏で $p,q$ がともに冪零に作用する
+対象全体に等しい（定理\ref{th:five-orthogonal}）。
 
 五余芯の右直交圏全体は、三軸の上だけを収縮する射の導来直像の核に対応する。
 原点の外にも、座標軸に沿って対象が残る。三曲線はそれぞれ単独でフロップでき、
@@ -112,7 +105,7 @@ Pech--Rietsch \cite[Theorems 6.4, 9.1, §12]{pr-quad} により標準ミラー�
 Pech--Rietsch--Williams \cite[§2.3, Proposition 2.3]{prw-quad} に明示されている。
 
 この一点をどこに加えるかを考える。$\mathfrak B$ は三曲線の収縮先で
-$d^2=ABC$ という局所方程式を持つ。三本の特異軸を同時に吹くと $Y_*$ となり、
+$d^2=ABC$ という局所方程式を持つ。三本の特異軸を同時に吹くと $Y_{\mathrm q}$ となり、
 一本を先に吹くと、その選び方に従って三通りのフロップ $Y_A,Y_B,Y_C$ を得る。
 系\ref{cor:critical-trace}により、どの模型でも $P$ の臨界スキームは
 底の $p=q,\ p^4=4p$ に同型に写る。ところが
@@ -122,8 +115,8 @@ $d^2=ABC$ という局所方程式を持つ。三本の特異軸を同時に吹�
 \]
 を固定すると、標準ミラー全体が開集合として入るのは四つのうち $Y_C$ だけである。
 三項の割り当てを変えれば $Y_A,Y_B$ も同様に特徴付けられる
-（定理\ref{th:canonical-charts}）。$Y_*$ で臨界値零を持つ点は三曲線の交点である。
-この比較は定理 A を使わず、フロップと球面を対応させる段階で初めて圏同値が必要になる。
+（定理\ref{th:canonical-charts}）。$Y_{\mathrm q}$ で臨界値零を持つ点は三曲線の交点である。
+この比較は定理\ref{th:elliptic-hms}を使わず、フロップと球面を対応させる段階で初めて圏同値が必要になる。
 
 二つの函数は曲線の数え上げからも現れる。Gross--Siebert \cite{gs-intrinsic} の
 代数で $H,S$ に対応する原始テータ函数を $U,V$、直線の類を $z$ とする。
@@ -145,7 +138,7 @@ Arg\"uz--Bousseau \cite[§1.3.1, Theorems 3.2, 3.3]{ab-hdtv} は
 混合トレースを実区間に値を取る函数のモーメントで表して非退化性を示す。
 
 \subsection{既存の構成の適用範囲}
-アファイン log Calabi--Yau 曲面では Varolg\"une\c{s} \cite{var} が
+アファイン log Calabi--Yau 曲面では Varolg\"une\c{s} \cite{Var} が
 次数付きの完全シンプレクティック模型からミラーを構成している。
 三次元の本例では、境界の最深層が正次元であることが二つの形で効く。
 
@@ -160,17 +153,17 @@ $W_5H^3(X)=H^3(X)$ であり、トーラスの三次は純重み六である。�
 
 $X$ をより大きなトーラスに閉埋め込みすることもできない。
 実際、$Q$ の因子類を取ると $\mathcal O(X)^\times/\C^\times$ は $f$ で生成される。
-従って Gammage--Shende \cite[Theorem 1.0.1]{gammage-shende} の
+従って Gammage--Shende \cite[Theorem 1.0.1]{GS} の
 トーラス内の超曲面の定理は直接は使えない。また Gammage--Le
-\cite[Construction 4.7, Proposition 4.8]{gammage-le} の三次元の Weinstein 模型は
+\cite[Construction 4.7, Proposition 4.8]{GL} の三次元の Weinstein 模型は
 三次元トーラスに $D^2\times S^1$ を境界に沿って付けるため Euler 数が零となる。
 本例では $\chi(X)=\chi(Q)-\chi(H)-\chi(S)+\chi(E)=-8$ である。
 これらは幾何的な仮定の違いであり、圏同値に対する障害を主張するものではない。
 
 第二に、ホモロジー的切断と傾斜生成元の存在が問題になる。
-Pomerleano \cite[Theorem 5.47, Question 5.57]{pom} が背景とする極大退化の仮定を外すと、
+Pomerleano \cite[Theorem 5.47, Question 5.57]{P} が背景とする極大退化の仮定を外すと、
 本例ではいずれも存在しない。実際、中心が自己射環に同型に写り、他の次数の自己射が消える
-対象があれば、$R$ は滑らかなので \cite[Proposition 1.3, Corollary 1.4]{pom} により
+対象があれば、$R$ は滑らかなので \cite[Proposition 1.3, Corollary 1.4]{P} により
 $\mathcal C\simeq\operatorname{Perf}(\A^2)$ となる。
 しかし式\eqref{eq:real-sphere}の完全三球面の自己射は $H^*(S^3;\C)$ である。
 アファイン平面上で自己射の有限次元な完全複体は固有台を持ち、非零なら
@@ -181,9 +174,9 @@ Serre 双対性により次数二の自己射を持つ。従ってこのよう�
  \operatorname{rank}_R\operatorname{Hom}^1(D,D)
    =\operatorname{rank}_R\operatorname{Hom}^0(D,D)
 \]
-を得る（系\ref{cor:rank-duality}）。このため本稿では、一次の射を残し、
+を得る（系\ref{cor:rank-duality}）。このため二次切断の補空間では、一次の射を残し、
 一般ファイバー上の階数と次数の両方を扱う生成系を構成する。
-定理\ref{th:criterion}では、充満忠実性から生成を導くPomerleano の判定と
+定理\ref{th:criterion}では、充満忠実性から生成を導く Pomerleano の判定と
 本例の幾何的ミラーの一意性を、具体的な生成元の自己射 dg 代数による判定と結び付ける。
 
 \subsection{同値の構成}
@@ -200,20 +193,20 @@ Serre 双対性により次数二の自己射を持つ。従ってこのよう�
 Keating--Smith \cite[Theorems 1.1, 1.3]{ks} は conifold の平滑化に関して
 コンパクト台の写像類と球状対象を調べている。ここで用いる移送は無限遠にも作用し得る。
 定理\ref{th:numerical}でこの格子を固有対象の Euler 汎関数の格子と同定する。
-Ganatra \cite{gan}、Zhao \cite{zhao} と \cite[Lemma 5.28]{pom} の巡回理論の比較により
+Ganatra \cite{gan}、Zhao \cite{zhao} と \cite[Lemma 5.28]{P} の巡回理論の比較により
 階数を抑え、Lazarev \cite{laz} と Bosshard \cite{bos,bosc} の写像から
 数値評価の同変な整数上の分裂を得る。冪等完備化後に幾何的対象が
 Grothendieck 群を生成することは仮定しない。
 
 \paragraph{八つの余芯と通常の積}
-Ganatra--Pardon--Shende \cite[Theorems 1.10, 1.13]{gps} の巻き付けの三角と
+Ganatra--Pardon--Shende \cite[Theorems 1.10, 1.13]{GPS} の巻き付けの三角と
 生成定理、Lazarev \cite[§2]{laz} の交点ごとの関係を用い、
 十四個の実余芯から八個の生成系を選ぶ（定理\ref{th:eight-disks}）。
 有界な一つの自己射は $\C[q,\varepsilon]/(\varepsilon^2)$、$|\varepsilon|=2$ である。
 他の七つは無限遠の $E$ 上に円を定め、円の交叉数が射の交代階数を与える
-（系\ref{cor:generic-euler}）。Pomerleano \cite[Theorem 4.42]{pom} が一般に与えるのは射の有限生成性である。
+（系\ref{cor:generic-euler}）。Pomerleano \cite[Theorem 4.42]{P} が一般に与えるのは射の有限生成性である。
 本例で必要なのは生成元の個数と次数である。面と角で余芯を同時に動かし、
-\cite[Lemma 4.36, (4.100)--(4.107)]{pom} の最低エネルギー項の計算を
+\cite[Lemma 4.36, (4.100)--(4.107)]{P} の最低エネルギー項の計算を
 短い弦ごとに適用する。濾過と $f$ の巻き数を併用して二つの法方向の周数を分離し、
 双対性で関係を調べて式\eqref{eq:match}の八対象との射複体を照合する
 （定理\ref{th:corner}、\ref{th:all-complexes}）。
@@ -226,11 +219,11 @@ Ganatra--Pardon--Shende \cite[Theorems 1.10, 1.13]{gps} の巻き付けの三角
 
 \paragraph{五対象から曲線を復元する}
 式\eqref{eq:five}の五対象から四つの錐を取ると、構造層と四点の点層の代数が現れる。
-Lekili--Polishchuk \cite[Theorems 1.4.2, 2.2.8, 2.2.11]{lp} のモジュライ定理により、
+Lekili--Polishchuk \cite[Theorems 1.4.2, 2.2.8, 2.2.11]{lp-moduli} のモジュライ定理により、
 その極小 $A_\infty$ 構造から、退化を許した四点付き種数一曲線と微分を得る。
 同著者の算術的ミラー対称性 \cite[Theorems A, B]{lp-ams} では、
 標点付き二次元トーラスの相対深谷圏と $n$-Tate 曲線、および特殊ファイバーを扱う。
-本稿で決定するのは、三次元の余芯から得た $\C[p,q]$ 上の族のモジュライ写像である。
+ここで決定するのは、三次元の余芯から得た $\C[p,q]$ 上の族のモジュライ写像である。
 
 $p$ を可逆にすると五対象が全圏を生成し、対応する曲線族の全空間はそこで滑らかになる。
 符号反転から四標点が一般点で巡回四捩れ群をなすことが分かり、
@@ -257,21 +250,21 @@ Anno--Logvinenko \cite[Theorem 5.1]{al} の判定を使う。
 式\eqref{eq:actual-disks}の同値を得る。
 
 \subsection{移送と周期から何が復元できるか}
-滑らかな準射影ミラーの存在だけを仮定しても、定理 A の一般ファイバーを予測できる。
+滑らかな準射影ミラーの存在だけを仮定しても、$Y_{\mathrm q}$ の一般ファイバーを予測できる。
 固有対象の数値格子から平坦性と有理切断を導き（定理\ref{th:flat-section}）、
 巻き数を使って $t=pq^2$ の一変数の有理楕円曲面に降ろす。
 余芯を一般ファイバーに制限すると、残る別の型では $D_5$ の重み格子内で
 指数二の部分群が指数四の部分群に含まれるという矛盾が生じる（定理\ref{th:unique-model}）。
 こうして得る極値曲面 $X_{141}$ は Miranda--Persson \cite[Table 5.2, Theorem 5.4]{mp}
 の分類にあり、四捩れ点を持つ標準形も既知である \cite[§3.5]{ho-tate}。
-本稿では特定の wrapped 圏がこの曲面と二変数への戻し方を強制することを示す。
+この部では特定の wrapped 圏がこの曲面と二変数への戻し方を強制することを示す。
 解消間の比較には Kawamata \cite{kaw} と Chen \cite{chen} を用いる。
 
 他方、滑らかさと横断性を保つ $S$ の変形に沿って $\mathcal C$ は一定であり（補題\ref{lem:transport}）、
 対そのものを復元するには付加データが要る。Lutz \cite[Conjecture 1.1, Theorem 1.2]{lutz}
 は、平行移送が補空間の中間混合 Hodge 構造を保つとき両端の対が同型になると予想し、
 トーリック模型を持つ三次元の対の一群について非常に一般の点でこれを示した。
-本稿の族では、すべての点で、移送が $F^3$ の直線を保つだけで
+この二次切断の族では、すべての点で、移送が $F^3$ の直線を保つだけで
 その移送を誘導する対の射影同型が存在する（系\ref{cor:transport-torelli}）。
 
 この復元の要点は二つの曲面の周期を一緒に取ることにある。
@@ -287,19 +280,20 @@ II 型の K3 退化の貼り合わせにも現れる \cite[Construction 4.3]{ale
 ここでは二つの法束の次数の和が $8+4=12$ であり、半安定退化の二成分とは状況が異なる。
 
 \subsection{証明の依存関係と関連する計算}
-定理 A には第\ref{sec:geometry}--\ref{sec:numerical}節の移送と数値格子、
+定理\ref{th:elliptic-hms}のために第\ref{sec:geometry}--\ref{sec:numerical}節の移送と数値格子、
 第\ref{sec:resolution}節の解消を準備し、第\ref{sec:cocores}--\ref{sec:comparison}節で
 生成と二項積を比較する。第\ref{sec:marked}節で五対象の高次積を復元し、
 第\ref{sec:seven}節で七対象、次いで全圏に進む。
 この構成は幾何的ミラーの存在を仮定しない。
 
 \paragraph{三球面の直接計算}
-第\ref{sec:neck}節の二角形と閉開写像の比較は定理 A にも定理 B にも必要ない。
+第\ref{sec:neck}節の二角形と閉開写像の比較は、全圏の同値（定理\ref{th:elliptic-hms}）にも、
+三球面の像と生成部分圏の同定（系\ref{cor:marked-spheres}、定理\ref{th:five-orthogonal}）にも必要ない。
 この計算の目的は、全圏の同値を経由せずに三球面上の中心作用を記述することである。
 二対象では交点の巻き数の差が高次積を消す（定理\ref{th:pair}）。
 相対演算を閉開写像と比較する原理は Tonkonog \cite{ton} と
 Ganatra--Hanlon--Hicks--Pomerleano--Sheridan
-\cite[Proposition 6.11]{ghhps} に現れる。本稿の混合入力では原始形式の境界積分が残る。
+\cite[Proposition 6.11]{ghhps} に現れる。ここで扱う混合入力では原始形式の境界積分が残る。
 \cite[Lemma 4.14]{gppss} のエネルギー評価を有限長の円筒に適用してこの項を相殺する。
 定理\ref{th:three}では Ganatra \cite[公刊版 Corollary 1.13]{gan} と
 Davison \cite[Proposition 4.8]{davison} による巡回模型と単位の厳密化を用い、
@@ -310,16 +304,16 @@ Koszul 双対性の比較と Keller \cite[Theorem 5.2]{keldg} の局所化を使
 
 三曲線の配置は Bryan--Karp \cite{bryankarp} の closed topological vertex である。
 Klein 四元群の商の解消 \cite[§4]{bc-vertex} と
-Bridgeland--King--Reid \cite[Theorem 1.2]{bkr} による局所同値を用いる。
+Bridgeland--King--Reid \cite[Theorem 1.2]{BKR} による局所同値を用いる。
 構造層に対応する頂点を経由する射で割る操作は Donovan--Wemyss
 \cite[§§1.1, 2]{dw-contr} の縮約代数にも現れる。第\ref{sec:mckay}節で
 五余芯からの消滅条件とこの商を結び付ける。右直交圏は、対応する心の有界導来圏とは異なる。
 
-未査読の分類稿 \cite{sl,sl-intrinsic} は対象の選択、網羅性とモジュライの説明に使う。
+三族の網羅性には系\ref{cor:threecats}で引用した分類稿 \cite[系1.2]{Class} を用いる。
+$\mathrm{SL}_2$ の開部分としての位置付けとモジュライについては
+未査読の研究稿 \cite{sl,sl-intrinsic} を参照されたい。
 個々の方程式についての証明は分類の完成に依存しない。
 
-\setcounter{tocdepth}{1}
-\tableofcontents
 \input{quadric/geometry}
 \input{quadric/elliptic}
 \input{quadric/hidden}
@@ -337,6 +331,3 @@ Bridgeland--King--Reid \cite[Theorem 1.2]{bkr} による局所同値を用いる
 \input{quadric/bounded}
 \input{quadric/generators}
 \input{quadric/comparison}
-\bibliographystyle{alpha}
-\bibliography{quadric}
-\end{document}

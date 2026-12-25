@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示
 
-2026-12-25 / v0.9
+2026-12-26 / v0.10
 
 ## 入口と正本
 
@@ -40,6 +40,8 @@
 
 [分類稿](papers/elliptic-logcy.tex)の命題3.1、補題4.1・系4.2、命題5.1は、[アフィン三空間](https://github.com/uedakazushi/a3-logcy)と [SL₂](https://github.com/uedakazushi/sl2-logcy) の分類稿からも使う。仮定・記号・参照番号を変える際は引用箇所も確認する。抽象開部分の分類に、周囲の座標の復元や指定した零因子の性質を仮定しない。
 
-## 個別のミラー稿
+## 三族のミラー稿
 
-[Fermat 稿](papers/fermat.tex) は通常三次型の代表例で全 wrapped HMS の証明案、例外濾過と SYZ 計量を扱う。[二次型稿](papers/quadric.tex) は SL₂ 楕円型の全同値（定理19.5）、十四余芯と三球面の対応、周期と標識を扱う。両稿の証明案は未査読。混合型との比較は[ミラー稿](papers/elliptic-logcy-mirror.tex)を参照する。
+[ミラー稿](papers/elliptic-logcy-mirror.tex)が通常三次型・混合型・SL₂ 楕円型の全 wrapped HMS を扱う。いずれも独立検証の残る証明案である。第I部の区別と第III部末の一般階数は全同値を仮定しない。二つの三次型では第II部の標識 (M) を共用し、環帯での遷移を区別する。第IV部の局所 SYZ は Fermat 代表に限る。
+
+ミラー稿の分割原稿は papers/sections/ および papers/quadric/ に置き、root は ../elliptic-logcy-mirror.tex とする。分類稿の分割原稿は ../elliptic-logcy.tex が root である。ミラー稿の文献は papers/mirror.bib で管理する。両稿の参照と計算を [README](README.md) の手順で確認する。

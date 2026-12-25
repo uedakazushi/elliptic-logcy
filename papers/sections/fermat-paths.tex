@@ -1,7 +1,7 @@
-% !TeX root = ../fermat.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \subsection{補助 Lefschetz 束の八つの matching sphere}\label{sec:fm-paths}
 
-Keating \cite{fgKeating} の
+Keating \cite{Ke} の
 \href{https://arxiv.org/abs/1510.08911v2}{arXiv 第2版}の図4、5、10を使う。
 以下で扱う束は同論文の命題2.2の $\Xi\colon M\to\C$ である。
 $M$ は $T_{3,3,3}$ の Milnor ファイバーであり、$\Xi$ 自身には十二の臨界値がある。
@@ -20,12 +20,12 @@ $m_a$ は路 $a$ に沿って終点に近づき、時計回りに小円を一周
 は上三点だけを時計回りに囲む。残る三点を左下、頂上、右下の順に
 $\mathcal E_1,\mathcal E_2,\mathcal E_3$ と書く。
 左右下へ直接向かう路を $u,v$、上三点の左、右を通って頂上に至る路を
-$\ell,\rho$ とする。直接路は下六点の外側を通り、どの点も余分に回らない。
-$\ell$ と $\rho$ を頂上の手前でつなぐと $W$ になり、
+$\ell,\rho_\Xi$ とする。直接路は下六点の外側を通り、どの点も余分に回らない。
+$\ell$ と $\rho_\Xi$ を頂上の手前でつなぐと $W$ になり、
 図10の最後の路は頂上の点の下を通って上三点を囲む。
 従って図10の最後の三路を
 \[
-  (u,\ell,Wv),\qquad \ell\simeq W\rho
+  (u,\ell,Wv),\qquad \ell\simeq W\rho_\Xi
 \]
 と読む。ここで路の等式は他の臨界値を避け、終点での接線を固定しない相対ホモトピーを表す。
 
@@ -34,13 +34,15 @@ $\ell$ と $\rho$ を頂上の手前でつなぐと $W$ になり、
 共通部分を打ち消して基点付近で滑らかにつなぎ、単純な弧を取る。
 \[
  \begin{aligned}
-  A_\Xi &: u^{-1}\rho, & B_\Xi &: \ell^{-1}v,\\
+  A_\Xi &: u^{-1}\rho_\Xi, & B_\Xi &: \ell^{-1}v,\\
   C_{\nu1} &: a_1^{-1}a_2, & C_{\nu2} &: a_2^{-1}a_3
        &&(a=p,q,r\ \text{が順に}\ \nu=1,2,3).
  \end{aligned}
 \]
 同じ記号を対応する matching sphere にも使う。
 \end{definition}
+ここで $\rho_\Xi$ は頂上へ至る路であり、
+第\ref{sec:mixedcut}節の回転 $\rho$ とは別の記号である。
 
 \begin{proposition}\label{prop:fm-paths}
 定義\ref{def:fm-paths}の路に対し、各球面の次数を選べば、
@@ -53,12 +55,20 @@ $\ell$ と $\rho$ を頂上の手前でつなぐと $W$ になり、
  \end{aligned}
 \]
 となる。従ってこの順に取った八球面の有向部分からの包含は、
-命題\ref{prop:arms}の同値を合成すると、三角化・冪等完備化の後で
+補題\ref{lem:mckay}の同値を合成すると、三角化・冪等完備化の後で
 $i_*\colon\Perf(\mathcal C)\to\Perf(\mathcal T)$ と同定できる。
 \end{proposition}
+\begin{proof}
+第\ref{sec:mark}節で用いた $e_1=u,e_2=\ell,e_3=Wv$ を代入すると、
+$A_\Xi=e_1^{-1}W^{-1}e_2=A_0$、$B_\Xi=e_2^{-1}W^{-1}e_3=B_0$
+となる。従って補題\ref{lem:eightimages}を適用できる。
+各球面を表示の通りシフトすると、補題\ref{lem:mckay}の同値で
+列 $i_*\mathcal E$ を得る。命題\ref{prop:arms-directed}より
+順方向の射は次数零に集中するため、系\ref{cor:arms}の証明の最後と同じく
+最小模型上の包含が決まり、関手の比較も従う。
+\end{proof}
 
-証明は第\ref{sec:marked}節で与える。ここでは先に、有向圏の変異で
-なぜこの二つの中央の層が現れるかを見る。
+同じ二つの中央の層が有向圏の変異でどのように現れるかを調べる。
 
 \smallskip
 \noindent\textbf{有向圏での錐の計算。}
@@ -66,7 +76,7 @@ $i_*\colon\Perf(\mathcal C)\to\Perf(\mathcal T)$ と同定できる。
 とする。Hurwitz 移動との向きは \cite[§3、補題3.5の前後]{HK} に従う。
 隣接する二つの thimble が同じ消滅円を持つとき、円の Floer 単位に対応する
 射の錐が matching sphere を与える
-\cite[命題5.2の証明、式 (5.3) の直後]{fpHKS}。
+\cite[命題5.2の証明、式 (5.3) の直後]{HKsym}。
 同所で用いられる Seidel の命題18.21をこの形で使う。
 二つの thimble の間の射は $H^*(S^1;\C)$ のシフトで、
 単位は低い次数の生成元である。以下、球面の共通の記述を得るまでは
@@ -77,7 +87,7 @@ $i_*\colon\Perf(\mathcal C)\to\Perf(\mathcal T)$ と同定できる。
 \noindent\textbf{十二対象の選び方。}
 各腕の下二路 $(a_2,a_3)$ を左変異し、次いで下六路のブロックを
 上三路の左へ左変異する。異なる腕の消滅円は互いに素で、同じ腕の円は
-Hamilton 同位である \cite[§3.1.2、式 (3.5)--(3.6)]{fgKeating}。
+Hamilton 同位である \cite[§3.1.2、式 (3.5)--(3.6)]{Ke}。
 従ってどの腕の円も移動後はもとのメリディアンと同位である。
 上三路と最後の三路はそのまま残る。各腕のもとの thimble を
 $X_1,X_2,X_3$ と書くと、異なる腕同士の直交性により、新しい列のうち
@@ -94,16 +104,16 @@ Dehn twist を各々零回、一回、二回施したものである。
 の模型と比較できる。実際、命題\ref{prop:fg-pencil}の平面の三基点は
 座標三角形の各辺の座標 $-1$ の点であり、その後も各辺の狭義変換上を吹く。
 これは同論文の指定する複素構造である。
-$Y_{3,3,3}$ 上で、直線の引き戻しを $H_0$、各腕の第 $j$ 例外因子の
+$Y_{3,3,3}$ 上で、直線の引き戻しを $H_0=H$、各腕の第 $j$ 例外因子の
 全変換を $\Gamma_{\nu j}$、$D_{\nu j}=\OO_{\Gamma_{\nu j}}(\Gamma_{\nu j})$
 と置く。列 $(*)$ と終三路の像を一つの同値で
 \[
  (D_{\nu3},D_{\nu2},D_{\nu1}),\qquad
  (\OO,\OO(H_0),\OO(2H_0))
 \]
-と取ることを考える。例外因子の順は \cite[式 (5.3)]{fpHKS} による。
+と取ることを考える。例外因子の順は \cite[式 (5.3)]{HKsym} による。
 異なる腕の相対順は直交性により自由である。
-以下はこの対応で計算した場合の予測である。
+この対応を仮定した錐の計算を、補題\ref{lem:eightimages}の像と比較する。
 
 \smallskip
 \noindent\textbf{中央の二路。}
@@ -111,7 +121,7 @@ $Y_{3,3,3}$ 上で、直線の引き戻しを $H_0$、各腕の第 $j$ 例外因
 さらに $\ell$ を同じ三路の左へ左変異すると $W\ell$ になる。
 第一段階で $(Wu,\ell)$、第二段階で $(W\ell,Wv)$ を取り出すと、
 \[
- (Wu)^{-1}\ell\simeq u^{-1}\rho,\qquad
+ (Wu)^{-1}\ell\simeq u^{-1}\rho_\Xi,\qquad
  (W\ell)^{-1}Wv\simeq\ell^{-1}v .
 \]
 各対の消滅円は一致する。実際、上三路の左への移動は三つの
@@ -133,23 +143,31 @@ $R\operatorname{Hom}(D_{\nu1},\OO(dH_0))=\C[-1]$ で、
 \]
 となる。実際 $J\sim H_0-\Gamma$、$J^2=-2$ より $|J|$ は一点であり、
 低い次数の非零射はこの因子の切断で一意に決まる。
+最後に $\OO(-2H_0)$ を掛けて $\OO_J(-1),\OO_J$ を得る。
 
 \smallskip
 \noindent\textbf{各腕の二路。}
 もとの路で取った二球面は $X_1\to X_2$ と $X_2\to X_3$ の
 低い次数の非零射の錐である。列 $(*)$ に移るときの錐を追跡する。
-その計算は第\ref{sec:marked}節の証明の後半で行う。
-そこでは有向圏との比較が個々の錐を保ったまま停止解除に降りることを仮定せず、
-変異前の十二の路を固定して余芯からの射と境界への制限によって八対象を識別する。
+補題\ref{lem:eightimages}の証明では、余芯からの射と境界への制限を
+用いて同じ二つの錐を同定した。そこで用いた短完全列は
+\[
+ 0\longrightarrow D_{\nu,h+1}\longrightarrow D_{\nu h}
+   \longrightarrow\OO_{E_{\nu h}}(-1)\longrightarrow0
+ \qquad(h=1,2)
+\]
+である。実際 $\Gamma_{\nu h}=E_{\nu h}+\Gamma_{\nu,h+1}$ を使い、
+$D_{\nu h}$ を $E_{\nu h}$ に制限すると次数は $-1$ になる。
+この方法は有向圏での比較が個々の錐を保って停止解除に降りることを仮定しない。
 
 \begin{remark}\label{rem:fm-path-scope}
 ここで固定したのは定義\ref{def:fm-paths}の路の語である。
 図から標識を移す際には、とくに第三の終路が頂上を余分に回らないことと、
 青と緑の順を保つことが必要である。
-命題\ref{prop:fm-paths}は \cite[§7.1]{fgKeating} の特定の同値の
-作用を主張しない。\cite[式 (7.7)]{faLT} の幾何的な列に系\ref{cor:arms}
+命題\ref{prop:fm-paths}は \cite[§7.1]{Ke} の特定の同値の
+作用を主張しない。\cite[式 (7.7)]{KeT} の幾何的な列に系\ref{cor:arms}
 を適用するには、その列がこれらの八球面に順序を保って移ることを要する。
-第\ref{sec:order}節では旧標識を使わず、$F=1+\sum x_i^3$ の Morse 変形を
-Hurwitz 移動により扱う。幾何的な cap 関手をあらかじめ上の包含に
-同定することも要しない。
+命題\ref{prop:weakmark}では旧標識を使わず、$F=1+\sum x_i^3$ の
+Morse 変形を Hurwitz 移動により扱った。幾何的な cap 関手を
+あらかじめ上の包含に同定することも要しない。
 \end{remark}

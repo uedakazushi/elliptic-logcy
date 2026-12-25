@@ -1,4 +1,4 @@
-% !TeX root = ../quadric.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{中心を固定する作用と幾何的ミラーへの制約}\label{sec:hidden}
 本節は前節の楕円型に限る。$\mathcal C=\mathcal C(X)$ とし、
 族の対数体積形式に沿って恒等から連続に持ち上げた次数付き移送が生成する自己同値の同型類の群を $\mathcal M$ と書く。
@@ -14,21 +14,18 @@ $\mathcal M_0\subset\mathcal M$ の $\Gamma$ への像は $P_\Z$ に有限指数
 $\operatorname{Hom}(\Lambda/A_\Z,A_\Z)$ 方向の部分は階数十二である。
 \end{theorem}
 \begin{proof}
-$H,S$ と交叉 $E$ は連結である。\cite[Theorem 1.2]{pom} から
-$\SH^0$ の随伴次数環は二頂点を一本の辺で結んだ単体の Stanley--Reisner 環、
-すなわち二変数多項式環である。重みが正なので、二生成元の持ち上げ
-$p,q$ は帰納法で生成し、関係があれば最高重み部に関係ができる。従って自由である。
-
+中心の表示は定理\ref{th:main}と補題\ref{lem:split}から従う。
+移送が二生成元にどう作用するかを見るため、巻き数を確認する。
 $H_1(X)=\Z$ は $S^\circ$ の法円で生成される。これは $H_2(G)=H_1(G)=0$
 と Thom 同型から従う。$f$ の巻き数で同定すると $H$ の法円は $-2$ となる。
-\cite[(4.97) 直後]{gp} の $H_1$ 次数の整合性により $p,q$ はそれぞれ
+\cite[(4.97) 直後]{GP} の $H_1$ 次数の整合性により $p,q$ はそれぞれ
 $-2,1$ の斉次元に取れる（軌道の規約により両方を反転してもよい）。
 実際、フィルトレーションとそのスペクトル系列は軌道のホモロジー類で分解し、
 二つの初項は各法円のクラスに属する。
 
 この場合、次数零の退化は巻き数だけでも分かる。
 偏極を $H+S$ とし、両法円の重みを一とする。
-\cite[Theorem 1.1, (4.97)]{gp} の第一頁で負の総次数は現れず、
+\cite[Theorem 1.1, (4.97)]{GP} の第一頁で負の総次数は現れず、
 総次数零は二つの法円上の単位 $\bar p,\bar q$ が生成する多項式環である。
 入る微分はなく、これら二元から出る微分の標的は重み零の部分に限られる。
 そこでは巻き数も零なのでどちらからも微分は出ない。
@@ -65,7 +62,7 @@ $i>0$ がある。従ってホモロジー的切断も tilting 対象も存在�
 \end{proposition}
 \begin{proof}
 $R=\C[p,q]$ 上の線形模型と全次数の射空間の有限生成性は
-\cite[Corollaries 5.8, 5.46]{pom} による。$M=\operatorname{RHom}(D,D)$ が
+\cite[Corollaries 5.8, 5.46]{P} による。$M=\operatorname{RHom}(D,D)$ が
 非正次数に集中すると仮定する。$H^0(M)$ は単位射を含むので、その台の閉点 $z$ を取る。
 $D_z=D\otimes_R^{\mathbf L} k(z)$ を二変数の Koszul 複体で作る。
 これは固有対象であり、補題\ref{lem:shared-duality}から
@@ -85,7 +82,7 @@ $Y$ を滑らかな準射影多様体とし、$\mathcal C\simeq\operatorname{Per
 \end{theorem}
 \begin{proof}
 次数零の対角層の自己射から $\Gamma(Y,\mathcal O_Y)=R$ であり、
-射影性は全次数の射空間の有限生成性と \cite[Lemma A.1]{pom} による。
+射影性は全次数の射空間の有限生成性と \cite[Lemma A.1]{P} による。
 $R$ は整域であり、$Y$ は連結である。射は支配的で、
 $\pi_*\mathcal O_Y=\mathcal O_{\A^2}$ なので Stein 分解によりファイバーは連結である。
 $d=\dim Y$ とする。固有台を持つ完全複体 $B$ と任意の完全複体 $P$ について
@@ -110,7 +107,7 @@ $HW^0(K,K)=\C$ に作用し、$p,q$ はともに零に写る。
 
 各 $K$ は $\chi\operatorname{Hom}^*(K,-)$ により $K_0(\mathcal C)$ 上の線形汎関数を与える。
 全次数の射空間の有限次元性はコンパクトな側を巻かない計算と余芯生成
-\cite[Theorem 1.13]{gps} からも分かる。
+\cite[Theorem 1.13]{GPS} からも分かる。
 定理\ref{th:elliptic-spheres}の証明よりこれらの汎関数は有理数上で少なくとも八次元を張る。
 他方、ファイバーの次元が高々一で既約曲線成分が $r$ 個なら、この上に台を持つ
 完全複体の汎関数の張る空間は高々 $r+1$ 次元である。

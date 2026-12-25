@@ -1,13 +1,13 @@
-% !TeX root = ../quadric.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \subsection{七対象の圏と一つの節点}\label{sec:eighth}
 
-\begin{theorem}\label{th:elliptic-hms}
+\begin{theorem}[$\mathrm{SL}_2$ 楕円型の全 wrapped HMS、証明案]\label{th:elliptic-hms}
 楕円型の二次切断の補空間について、整数次数付きの同値
 \[
-                   \mathcal C \simeq \operatorname{Perf}(Y_*)
+                   \mathcal C \simeq \operatorname{Perf}(Y_{\mathrm q})
 \]
 が成り立つ。ここで $\mathcal C$ は wrapped 深谷圏の冪等完備な完全包で、
-$Y_*$ は定理\ref{th:resolution}のクレパント解消である。
+$Y_{\mathrm q}$ は定理\ref{th:resolution}のクレパント解消である。
 同値は $\C$ 線形 dg 森田同値であり、式\eqref{eq:real-sphere}の基点で $A_+$ を $\mathcal O_{D_3}[-1]$ に移すように取れる。
 さらに、以下の八行を同時に指定できる。右列で因子はそれに付随する直線束を表す。
 \begin{equation}\label{eq:actual-disks}
@@ -22,8 +22,8 @@ $Y_*$ は定理\ref{th:resolution}のクレパント解消である。
 \end{theorem}
 
 \begin{lemma}\label{lem:contract}
-$Y_*$ から $E_2$ だけを一点 $o$ に縮約する固有射
-$f:Y_*\to Y_0$ がある。$Y_0$ は底上射影的かつ平坦で、
+$Y_{\mathrm q}$ から $E_2$ だけを一点 $o$ に縮約する固有射
+$f:Y_{\mathrm q}\to Y_0$ がある。$Y_0$ は底上射影的かつ平坦で、
 標準層は自明、特異点は通常二重点 $o$ だけである。
 $\mathbf L f^*$ は $\operatorname{Perf}(Y_0)$ を
 定理\ref{th:seven}の解消側の圏に同定する。
@@ -45,7 +45,7 @@ $\mathbf L f^*$ は $\operatorname{Perf}(Y_0)$ を
 従って $Y_0$ は底上固有で、Gorenstein かつ全ファイバーが純一次元なので平坦である。
 標準層は節点の外で自明なので正規性により自明である。
 
-$\mathbf R f_*\mathcal O_{Y_*}=\mathcal O_{Y_0}$ である。
+$\mathbf R f_*\mathcal O_{Y_{\mathrm q}}=\mathcal O_{Y_0}$ である。
 小解消の二チャートの和は $\mathcal O_{\PP^1}(-1)^{\oplus2}$ の全空間の
 主開集合であり、局所化前の構造層の高次コホモロジーは
 $\mathcal O_{\PP^1}(m)$ ($m\ge0$) の計算で消える。
@@ -298,7 +298,7 @@ $\Theta$ を施す。最後の式\eqref{eq:dg-reconstruction}による比較は�
 その上の射の同定は制限米田と $\Theta$ で与えたものになる。
 ここで射影はこの生成元の自己射上では擬同型である。
 
-任意の $r\in R$ が全圏の同値で関数 $r'\in\Gamma(Y_*,\mathcal O)=R$ に移ったとする。
+任意の $r\in R$ が全圏の同値で関数 $r'\in\Gamma(Y_{\mathrm q},\mathcal O)=R$ に移ったとする。
 七対象の同値は既に $R$ 線形である。さらに $p\ne0$ へ制限すれば、
 捻りの評価の始域は台の条件で零となるので、捻り前後の対象と射は自然に一致する。
 よって上記の完全生成元の一般ファイバー上で $r$ と $r'$ の作用は等しい。
@@ -384,7 +384,7 @@ $U\to D_-$ は $\operatorname{Hom}^0(U,D_-)$ の生成元である。
 各直和因子を保つ。従って七対象の圏への制限は、定理\ref{th:seven}の
 同値に $\mathsf T^2$ と $\mathbf L f^*$ を順に施したものと同じ対象を与える。
 ここでは必要な有限個の完全対象を生成元に加えてよい。
-命題\ref{prop:twist-required}と $\mathbf L f^*\mathcal L_c=\mathcal O_{Y_*}(D_0+D_1+D_2)$
+命題\ref{prop:twist-required}と $\mathbf L f^*\mathcal L_c=\mathcal O_{Y_{\mathrm q}}(D_0+D_1+D_2)$
 から式\eqref{eq:actual-disks}を得る。これら八つは生成する。
 実際、$U_-,W',X'$ から $C_2^{++}$ を得れば $U$ が戻る。
 \end{proof}
@@ -469,7 +469,7 @@ $M_+=X',M_-=Y',\ U^\sharp=\mathsf S^2 U$ と置き、
 \begin{array}{c|l}
  C_1^{++}& U^\sharp\\
  C_2^{+\tau}&\operatorname{Cone}(Q_\tau\to V[1])[-1]\\
- C_3^{-\tau}&\mathcal O_{Y_*}(F-T-S_\tau)\\
+ C_3^{-\tau}&\mathcal O_{Y_{\mathrm q}}(F-T-S_\tau)\\
  A_-&(\mathsf S\mathsf N^{-1}\mathcal P_3)[-1]
 \end{array}
 \]

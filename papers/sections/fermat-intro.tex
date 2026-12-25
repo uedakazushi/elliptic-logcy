@@ -1,0 +1,133 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\section{通常三次型の代表と対数次数}
+\label{sec:intro}
+$F=1+x_1^3+x_2^3+x_3^3$ と置き、
+\[
+ X=\A^3\setminus V(F)=\mathbb P^3\setminus(H\cup S),\qquad
+ \Omega=\frac{dx_1\wedge dx_2\wedge dx_3}{F}
+\]
+を考える。$H$ は無限遠平面、$S$ は $V(F)$ の射影閉包である。
+滑らかな二成分は楕円曲線 $E$ で横断する。境界の深さは二なので、
+次数零のシンプレクティックコホモロジーのスペクトルは二次元である。
+三次元のミラーを得るために、その上にどの曲線を置けばよいか。
+第\ref{sec:fermat-marked}節まで、$X$ はこの Fermat 代表を指す。
+$\W^\pi(X)$ は第\ref{part:centres}部の $\Cat(X)$ と同じ完全包を表す。
+
+\subsection{被覆と整数次数}
+$P_3=\{1+U_1+U_2+U_3+T=0\}\subset(\C^*)^4$ を三次元のパンツと呼ぶ。
+$X^\circ=X\cap(\C^*)^3$ は $U_i=x_i^3,\ T=-F$ によって
+$P_3$ の被覆変換群 $G=\mu_3^3$ の連結な有限エタール被覆になる。
+$U_i=0$ を許した空間への延長は各座標面で分岐指数三を持つ。
+Sheridan \cite{fmSher} はパンツのはめ込み球面と被覆での自己準同型を調べた。
+Lekili--Polishchuk \cite[Theorem 5.3.3, (5.10)]{LP} は
+パンツから誘導された整数次数で、
+$\W^\pi(X^\circ)$ を
+$\C[b_1,b_2,b_3,b_4]/(b_1b_2b_3b_4)$ 上の
+双対群同変な有界有限生成導来圏に同定する。作用は四つのメリディアンから
+$G$ への写像の双対である。非常アフィンな超曲面の一般論については
+Gammage--Shende \cite{GSvol} も参照されたい。
+
+\begin{proposition}\label{prop:grading}
+$P_3$ 上のどの整数次数構造の引き戻しも $X$ に延長しない。
+\end{proposition}
+\begin{proof}
+次数構造を標準束の二乗の滑らかな自明化のホモトピー類として表す。
+$P_3$ で $\nu=dU_1\wedge dU_2\wedge dU_3/(U_1U_2U_3 T)$ とすると
+$\pi^*\nu=-27\Omega/(x_1x_2x_3)$ である。
+$\nu^2$ に任意の非消滅函数を掛けても、
+座標面の一般点を回る正のメリディアン上での引き戻しの
+$\Omega^2$ に対する巻数は $-2+3k$（$k\in\mathbb Z$）である。
+これは零にならず、横断円板に延長できない。
+\end{proof}
+
+\subsection{先行する階数二の模型と主結果}
+この対そのものに対する重要な先行研究がある。
+Doran--Kostiuk--You \cite[§6.1, pp.~25--27]{dky} は
+$\mathbb P^3$ の三次曲面に沿う法錐への退化を扱い、
+$(\mathbb P^3,\mathbb P^2+S)$ の階数二の Landau--Ginzburg 模型として
+\[
+ (\C^*)^3\longrightarrow\A^2,\qquad
+ (X_0,X_1,X_2)\longmapsto
+ \left(X_0,\ X_1+X_2+\frac{q_{1,1}}{X_0X_1X_2}\right)
+\]
+をファイバー方向にコンパクト化することを提案し、その相対周期を計算した。
+以下では $q_{1,1}=1$ とし、滑らかな商スタックによるコンパクト化を指定する。
+対象はその全空間での完全複体であって、二成分の和の特異圏をとる操作は行わない。
+トーラス上の模型と周期級数は同論文に帰属する。
+ここで比較するのはコンパクト化後の巻数付き環と、両側の無限遠にあるトーラス束である。
+
+以下では式\eqref{eq:characters}の第一行の商を $\mathcal Y=[Y/Q]=\mathcal Y_3$
+と書く。$Q$ は $h$ に指標 $\chi$ で作用し、$z$ を固定する。
+$R=\C[u,v]$ を $u=h^3,\ v=z$ で作用させる。
+この二変数の出所は五つのパンツの端にある。$T$ で割ったチャートでは
+三つの座標面と無限遠のメリディアンの像は
+$e_1,e_2,e_3,-(e_1+e_2+e_3)$、残る $T=0$ の像は零である。
+双対の作用で四変数を $a,b,c,h$ と見れば、五変数の積 $abchz$ に
+座標面の三乗 $a^3,b^3,c^3$ を加える式が自然に現れる。
+これは構成の動機であり、円板計数の結論ではない。
+
+\begin{claim}[定理\ref{thm:closed-bridge}で証明案を与える]\label{conj:hms}
+$\Omega$ で次数を定めた $X$ に対し、$\W^\pi(X)\simeq\Perf(\mathcal Y)$
+という整数次数付き同値が存在する。
+\end{claim}
+
+\begin{theorem}\label{thm:ring}
+$SH^*(X;\C)$ と $\HH^*(\Perf(\mathcal Y))$ は巻数を保つ次数付き
+$R$-代数として同型である。左辺の $u,v$ は $H,S$ の一周に対応する
+第\ref{sec:sh}節の元であり、巻数は $-3,1$ である。右辺の巻数は
+$(h,z)\mapsto(r^{-1}h,rz)$ の引き戻しの重みである。
+各次数の加群は次の通りで、その他は零である。
+\[
+\begin{array}{c|ccccc}
+ j&0&1&2&3&4\\\hline
+ &R&R^3&R^4\oplus(R/uR)^6&R^3\oplus(R/uR)^6&R
+\end{array}
+\]
+積は命題\ref{prop:sh}と式 \eqref{eq:corner} で与えられ、
+捩れ部分への積から直線 $u=0$ と点 $u=v=0$ を復元できる。
+\end{theorem}
+
+Ganatra--Pomerleano \cite[Theorem 4.31, Corollary 5.20]{GP}
+はここで使うスペクトル系列と第一頁での退化を与える。
+Pomerleano \cite[Corollary 4.22]{P} は一般の対数 Calabi--Yau 対の
+次数零の随伴次数環を扱う。本例では $H^2(X)=0$ である一方、
+単独面の二次群は消えず、\cite[Theorem 5.17]{GP} の全射性は使えない。
+補題\ref{lem:fm-split}では低い接触次数の積に巻数を適用して
+環全体の分裂を得る。もう一方では Hesse 束の節点での
+Kodaira--Spencer 写像を調べ、多重ベクトル場の積を底の全域で計算する。
+商スタックの一般論 \cite{NS} で局所の積から直ちに分かるのは
+随伴次数の情報なので、恒等成分と六つの固定曲線の寄与を分けて扱う。
+同型の構成には基底と切断の選択があり、BV 作用素や圏の同値までは含まない。
+
+\subsection{穿孔と全圏の比較}
+Lekili--Ueda \cite[Conjecture 1.1]{fmLU} の可逆多項式のミラー予想と
+Gammage \cite[Theorem 1.8, Conjecture 4.21]{Ga} の変形は、
+積に転置多項式を加える手がかりになる。後者の引用版の主張は二周期で
+一般には予想を仮定する。$X$ は $qF=1$ と書けるが、多項式 $qF$ は
+$\{q=F=0\}$ に沿って臨界的で、孤立特異点に対する定理の直接の範囲を外れる。
+一方、Jeffs \cite[Theorem 4]{fmJeffs} の滑らかな近傍ファイバーの構成に
+$qF$ を使えば十分小さい非零の $\varepsilon$ に対し $qF=\varepsilon$ から $p(qF-\varepsilon)$ への
+Landau--Ginzburg 模型が得られる。これはシンプレクティック側の別表示を与える。
+第\ref{sec:glue}節では Futaki--Ueda \cite[Theorems 1.1, 1.3, 1.4]{fmFU}
+の有向圏に現れる軌道体直線と、Keating \cite{Ke} の曲面を同じ
+押し出しの中に位置付ける。Gammage--Le \cite[Theorem 4.13]{GL} で
+代数側の押し出しは計算でき、シンプレクティック側では二関手を比較する必要がある。
+
+八球面の比較では、第\ref{sec:mark}節で得た同値を
+第\ref{sec:punctured-stein}節で通常三次型の穿孔に適用する。
+第\ref{sec:cup}節では、Sylvan \cite[定理1.3]{Sy} の球関手の記述と
+van Koert \cite[定理4.4]{VK} の手術後の頁の捻りを用い、
+挿入の右随伴を別の方法でも調べる
+（注意\ref{rem:one-critical}、命題\ref{prop:single}）。
+第\ref{sec:arms}節では、有向代数の非零積と標識の関係を詳しく見る。
+
+この過程で、曲面 $Y_{3,3,3}$ における球面的対象について
+圏同値に依存しない分類も得られる（定理\ref{thm:ninety}）。
+Hacking--Keating \cite[予想1.4]{HKsym} の述べる球面捻りの軌道の予想を、
+境界と交わらず、固定した例外濾過の各係数が高々一次元の場合に証明する。
+係数の台の大きさは二、五、八に限られ、それぞれ九、五十四、二十七個である。
+最後の二十七個の構成には中心成分を二重にした因子が現れる。
+吹き上げ点を動かすと三点を通る直線と三辺に接する二次曲線の存在が
+個数を決め、一般には九個、非自明な二捩れでは三十六個となる。
+系\ref{cor:wall}では任意の三本の腕の長さについて個数を与える。
+補助束側では各対象に具体的な matching sphere を与える（系\ref{cor:ninety}）。

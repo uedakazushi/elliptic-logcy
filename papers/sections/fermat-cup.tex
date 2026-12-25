@@ -1,24 +1,17 @@
-% !TeX root = ../fermat.tex
-\section{消滅サイクルの旗と二つの関手}\label{sec:cup}
+% !TeX root = ../elliptic-logcy-mirror.tex
+\section{通常三次型での二つの挿入の別証明}\label{sec:cup}
 
-八つの消滅サイクルの像が指定できたとき、Fukaya--Seidel 圏の側の
-同値を選ぶ自由を使うと、関手の比較を対象の比較に帰着できる。
-参考にするのは Christ \cite[§§4.2, 6.1]{fcChrist} の記述で、
-以下では旗の各商に係数空間を記録しておく。
-実際の挿入を同定するための別の証明を第\ref{sec:single}節で与える。
+定理\ref{thm:closed-bridge}では混合型と同じ方法で二つの挿入を比較した。
+ここでは環帯が積であることを用いて、別の経路でも両挿入を調べる。
+この経路では Künneth 同値を一つ固定したときに
+ファイバーの自己同値が残ってもよい。まず旗の評価と随伴の規約を確認する。
 
 \subsection{例外列から作る旗}
 $\mathcal D$ を $\C$ 上のコンパクト生成な安定 $\infty$ 圏、
-$V_1,\ldots,V_n$ をコンパクト対象とする。$\operatorname{Fil}_{\mathcal D}(V)$
-の対象は
-\[
- 0=B_0\longrightarrow B_1\longrightarrow\cdots\longrightarrow B_n,\qquad
- \operatorname{cofib}(B_{j-1}\to B_j)\simeq V_{n+1-j}\otimes U_{n+1-j}
-\]
-である。複体 $U_i\in D(\C)$ と表示の同値もデータに含める。
-すなわち旗の圏と $D(\C)^n$ を、随伴次数を取る関手と
-$(U_i)\mapsto(V_i\otimes U_i)$ により $\mathcal D^n$ 上で
-ホモトピー引き戻しする。終点評価を $e(B)=B_n$ と書く。
+$V_1,\ldots,V_n$ をコンパクト対象とする。
+補題\ref{lem:star}の旗の圏を $\operatorname{Fil}_{\mathcal D}(V)$ と書く。
+逐次商は $V_n,\ldots,V_1$ の順で、係数複体 $U_i$ と表示の同値を含む。
+終点評価を $e(B)=B_n$ とする。
 
 \begin{proposition}\label{prop:cup}
 $\iota=i:\mathcal C\hookrightarrow\mathcal T$ を命題\ref{prop:fg-glue}の包含、
@@ -32,39 +25,16 @@ $(E_1,\ldots,E_n)$ を $\Perf(\mathcal C)$ の充満例外列とする。
 なる同値で、終点評価が $\iota_*$ に対応するものがある。
 \end{proposition}
 \begin{proof}
-各シフトは係数複体に吸収する。$V_i$ が第 $p_i=n+1-i$ 段で現れ、
-それ以後は恒等射で続く旗を $P_i$ とする。係数は第 $i$ 成分の $\C$ だけである。
-旗だけの圏でこの段階函数から $B$ への射複体は
-$\operatorname{RHom}_{\mathcal D}(V_i,B_{p_i})$ である。
-係数の適合条件を課すと、射複体はこれと $U_i$ の
-$\operatorname{RHom}_{\mathcal D}(V_i,V_i\otimes U_i)$ 上の
-ホモトピー引き戻しになる。従って
-\[
- \operatorname{RHom}(P_i,P_j)\simeq
- \begin{cases}
- \operatorname{RHom}_{\mathcal D}(V_i,V_j)& i<j,\\
- \C & i=j,\\
- 0 & i>j .
- \end{cases}
-\]
-特に順方向の同値は終点評価による。各 $P_i$ はコンパクトである。
-実際、余極限は成分ごとに取り、上の有限極限はフィルター付き余極限と可換である。
-旗を各段で打ち切り、その先を恒等射で延長すれば、逐次商は
-$P_i\otimes U_i$ であり、$P_i$ は全体を生成する。
-
-$\mathcal C$ 上でも同じ旗を $E_i$ で作る。このとき終点評価は同値である。
-実際、後ろ向きの射は半直交性で消え、自己準同型は例外性で $\C$ であり、
-充満性により像は生成する。この旗の各段に $\iota_*$ を適用する関手を考える。
+補題\ref{lem:flagtransfer}で $G=\iota_*$ とする。
 Cartier 因子の自己交叉の三角と $N_{\mathcal C/\mathcal T}=\omega_{\mathcal C}$
-により、順方向での射複体の写像の余ファイバーは
+により、順方向での射複体の写像の余錐は
 \[
  \operatorname{RHom}_{\mathcal C}(E_i,E_j\otimes\omega_{\mathcal C})[-1]
  \simeq\operatorname{RHom}_{\mathcal C}(E_j,E_i)^\vee[-2]=0
  \qquad(i<j).
 \]
 ここでは滑らかで固有な軌道体曲線上の Serre 双対性を使った。
-他の射については上の表から同値であり、生成対象を生成対象に送る。
-従ってこの関手は同値である。構成から終点評価と可換である。
+従って同補題の仮定を満たす。個別のシフトは係数に吸収できる。
 \end{proof}
 
 \subsection{Lefschetz ファイブレーションへの適用条件}
@@ -73,7 +43,7 @@ Ganatra--Pardon--Shende の意味での Lefschetz ファイブレーション
 \cite[Corollary 1.17 の脚注]{GPS} を考える。正則ファイバーは
 Weinstein 多様体 $M$、全空間の実次元は六、各臨界値に臨界点は一つとし、
 $\W(M)$ に弱左 $2$-Calabi--Yau 構造を仮定する。
-Christ \cite[Theorem 6.1, Construction 6.3]{fcChrist} によると、
+Christ \cite[Theorem 6.1, Construction 6.3]{Christ} によると、
 導来 Fukaya--Seidel 圏は対応する perverse schober の大域切断であり、
 cup は外部辺の評価の右随伴に対応する（同論文の式 (19) の規約）。
 
@@ -89,7 +59,7 @@ $\operatorname{Fil}_{\mathcal D}(V)$ となる。辺のシフトは再び吸収�
 
 従って一つの増強付き同値 $\W^\pi(M)\simeq\Perf(\mathcal T)$ が
 この順（星の中心で外部辺の次から読む順）の消滅サイクルを、
-シフトを除き命題\ref{prop:arms-directed}の例外列の順像に移せば、
+シフトを除きある充満例外列の順像に移せば、
 命題\ref{prop:cup}により cup は
 \[
  i^!(-)=Li^*(-)\otimes\omega_{\mathcal C}[-1]
@@ -98,6 +68,16 @@ $\operatorname{Fil}_{\mathcal D}(V)$ となる。辺のシフトは再び吸収�
 $(-)\otimes\omega_{\mathcal C}^{-1}[1]$ と後合成すれば $Li^*$ を得る。
 外部辺の評価の左随伴を用いる規約では直接 $Li^*$ となる。
 この議論で選ぶ同値と、あらかじめ指定した有向圏の同値との一致は主張しない。
+
+弱左 $2$-Calabi--Yau 構造は標識 (M) の同値で移送できる。
+実際、補題\ref{lem:mckay}の同値により滑らかな曲面 $U$ で計算できる。
+平面の反標準三角形の滑らかな点を順次吹いたのでその狭義変換は反標準で、
+$U$ の標準束は自明である。対角は完全で、その導来双対は
+$\Delta_*\omega_U^{-1}[-2]\simeq\Delta_*\OO_U[-2]$ である。
+従って逆双対化双加群が恒等双加群の $[-2]$ シフトとなる。
+これは滑らかな圏の Hochschild ホモロジーを逆双対化双加群から
+恒等双加群への射複体と同定したときの非退化類を与える
+\cite[Definition 3.1]{Christ}。
 
 \subsection{穿孔側の次数と零切断}
 $P$ を外端に一点だけ停止点を持つ環帯とし、座標 $t$ による
@@ -127,21 +107,3 @@ $\Perf(\mathbb P^1)/\thick(\OO_\infty)\simeq\Perf(\A^1_z)$
 $t=0$ の近くでは $x=(1-t)^{1/3}y,\ y\in M$ と置くと $F(x)=t$ である。
 固定した $t$ で体積形式の変換係数と $dF$ の変換係数がともに $1-t$ なので
 $\Omega=(dt/t)\wedge\eta_M$ となる。従ってこの近傍での次数は積の次数である。
-
-以上より、主張\ref{conj:hms}には次の二つの幾何的同定で十分である。
-第一に $X$ を上述の Lefschetz セクターと積セクターに分け、
-共通のファイバーを同じ標識で取り、両関手を cup と積の襟の挿入とする
-整数次数付きの降下図式を得ること。第二に一つのファイバーの同値のもとで
-順序付き消滅サイクルが上記の像を持つこと。
-この増強付き同値があれば、上の弱左 $2$-Calabi--Yau 構造は移送できる。
-実際、命題\ref{prop:arms}の同値により滑らかな曲面 $U$ で計算できる。
-平面の反標準三角形の滑らかな点を順次吹いたのでその狭義変換は反標準で、
-$U$ の標準束は自明である。対角は完全で、その導来双対は
-$\Delta_*\omega_U^{-1}[-2]\simeq\Delta_*\OO_U[-2]$ である。
-従って逆双対化双加群が恒等双加群の $[-2]$ シフトとなる。
-これは滑らかな圏の Hochschild ホモロジーを逆双対化双加群から
-恒等双加群への射複体と同定したときの非退化類を与える
-\cite[Definition 3.1]{fcChrist}。
-以上の二つの同定のもとで両側の図式が同値になり、
-命題\ref{prop:fg-glue}から結論が従う。元の函数 $F$ の臨界点は退化しているので、
-第一の同定には停止条件と標識を保つ Morse 化を用いる。次節でこれを行う。

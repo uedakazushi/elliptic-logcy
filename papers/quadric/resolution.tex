@@ -1,9 +1,9 @@
-% !TeX root = ../quadric.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{七成分の解消と二つの球状対象}\label{sec:resolution}
 この節の解消の構成にはミラーの存在を仮定しない。
-$W\to\A^2$ を \eqref{eq:forced} の平面三次曲線による射影閉包とする。
+$W\to\A^2$ を \eqref{eq:q-forced} の平面三次曲線による射影閉包とする。
 \begin{theorem}\label{th:resolution}
-$W$ には滑らかで平坦な射影的クレパント解消 $Y_*\to W$ がある
+$W$ には滑らかで平坦な射影的クレパント解消 $Y_{\mathrm q}\to W$ がある
 （平坦性は底 $\A^2$ に関するもの）。中央ファイバーのサイクルは
 \[
  C_0+F_1+2E_1+2F_2+2E_2+L_++L_-
@@ -76,7 +76,7 @@ $H=\pm B$ の二直線となる。\eqref{eq:bl3q} の $S=\pm1$ でそれぞれ�
 各中心は周囲空間で余次元三、超曲面の中心に沿う重複度は二なので、
 随伴公式から全てクレパントである。$W$ は正規で、標準層は平面三次曲線の
 随伴公式から自明である。各操作の例外ファイバーは高々一次元であり、
-各中心は底の軸へ同型に写る。従って射影的な $Y_*\to\A^2$ の全ファイバーは
+各中心は底の軸へ同型に写る。従って射影的な $Y_{\mathrm q}\to\A^2$ の全ファイバーは
 純一次元で、平坦である。
 
 最後に $L_\sigma$ ($\sigma=\pm1$) の法方向の局所座標を
@@ -89,7 +89,7 @@ $H=\pm B$ の二直線となる。\eqref{eq:bl3q} の $S=\pm1$ でそれぞれ�
 \end{proof}
 
 \begin{corollary}\label{cor:two-branes}
-$P_\pm=\mathcal O_{L_\pm}(-1)$ を $Y_*$ へ押し出したものは三次元球状対象である。
+$P_\pm=\mathcal O_{L_\pm}(-1)$ を $Y_{\mathrm q}$ へ押し出したものは三次元球状対象である。
 両方向の相互 $\operatorname{Ext}$ は次数一、二でそれぞれ一次元、他で零である。
 \end{corollary}
 \begin{proof}
@@ -104,7 +104,7 @@ $(0,-2B)$ の Koszul 複体になる。その双対のコホモロジーは所�
 
 \subsection{二対象の形式性と平滑化}
 \begin{theorem}\label{th:formal}
-$\operatorname{RHom}_{Y_*}(P_+\oplus P_-,P_+\oplus P_-)$ は冪等元を保って形式的である。
+$\operatorname{RHom}_{Y_{\mathrm q}}(P_+\oplus P_-,P_+\oplus P_-)$ は冪等元を保って形式的である。
 従ってこの二対象の生成する部分圏の模型は次で与えられる。
 各方向に一本ずつの次数一の矢と、その双対となる逆向きの次数二の矢、
 各頂点の単位と次数三の跡類を取る。単位との積を除けば、非零の積は
@@ -157,7 +157,7 @@ $q=0,\ p=\alpha\beta$ であり、$\alpha\beta\ne0$ では $I_2$ の
 零切断を避ける成分上の次数 $-1$ の直線束となる。
 \end{proposition}
 \begin{proof}
-零切断 $D$ は最後のブローアップの例外因子であり全体が $Y_*$ に入る。
+零切断 $D$ は最後のブローアップの例外因子であり全体が $Y_{\mathrm q}$ に入る。
 $\PP^2\times\A^2_{\alpha,\beta}$ 上で次の余核を取る。
 \[
  \mathcal O(-2)^{\oplus2}\xrightarrow{
@@ -179,11 +179,11 @@ $\beta$ 方向は逆向きを与える。$\alpha\beta\ne0$ では行列は滑ら
 \subsection{幾何的ミラーの圏の一意性}
 \begin{corollary}\label{cor:only-category}
 楕円型の $\mathcal C$ に滑らかな準射影多様体による幾何的ミラーが存在するための
-必要十分条件は $\mathcal C\simeq\operatorname{Perf}(Y_*)$ である。
+必要十分条件は $\mathcal C\simeq\operatorname{Perf}(Y_{\mathrm q})$ である。
 \end{corollary}
 \begin{proof}
 存在を仮定しその一つを $Y$ とする。定理\ref{th:unique-model}により
-$Y$ と $Y_*$ は底上双有理である。ともに底上射影的で滑らかであり、
+$Y$ と $Y_{\mathrm q}$ は底上双有理である。ともに底上射影的で滑らかであり、
 標準束は自明である（$Y$ については定理\ref{th:generic-weights}の証明）。
 Kawamata \cite[Theorem 1]{kaw} を境界零、底 $\A^2$ として適用すれば、
 両者は底上のフロップの有限列で結ばれる。
@@ -200,12 +200,12 @@ $\mathcal C$ との同値は定理\ref{th:elliptic-hms}で別に構成する。
 この同値の下での $P_\pm$ の逆像は系\ref{cor:marked-spheres}で決定する。
 
 \subsection{二本の曲線が表す重み}
-$N_1(Y_*/\A^2)_\Z$ は固有曲線の整サイクルを全ての直線束の次数で割った群とする。
+$N_1(Y_{\mathrm q}/\A^2)_\Z$ は固有曲線の整サイクルを全ての直線束の次数で割った群とする。
 滑らかなファイバー類を $f_*$ と書く。
 \begin{proposition}\label{prop:weights}
-独立に構成した $Y_*$ について
+独立に構成した $Y_{\mathrm q}$ について
 \[
- N_1(Y_*/\A^2)_\Z/\Z f_*\simeq D_6 .
+ N_1(Y_{\mathrm q}/\A^2)_\Z/\Z f_*\simeq D_6 .
 \]
 二軸の可約ファイバーから来る部分は $D_5\oplus2\Z\epsilon_0$ で指数二である。
 $D_5$ の単純根を下記の順に選ぶと

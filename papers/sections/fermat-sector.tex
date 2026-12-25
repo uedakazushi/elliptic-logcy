@@ -1,20 +1,24 @@
-% !TeX root = ../fermat.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{穿孔した Stein ファイブレーションの分解}\label{sec:punctured-stein}
 
-Gammage--Jeffs \cite[Proposition 3.3.1]{fgGJ} はトーラス内の補集合を
+Gammage--Jeffs \cite[Proposition 3.3.1]{GJ} はトーラス内の補集合を
 セクターに分解した。ここでは周囲が $\C^3$ であることに加え、
 消滅サイクルの順序と両挿入関手の標識が重要である。
-Giroux--Pardon \cite[§6.2]{fsGP} のハンドル表示を得る議論で
+命題\ref{prop:mixedcut}と共通の局所計算を使い、
+通常三次型での領域の選択と環帯が積になる過程を詳しく述べる。
+Giroux--Pardon \cite[§6.2]{GiPa} のハンドル表示を得る議論で
 最初から正則値を穿孔しておくと、停止条件は最後に積の環帯を切る段階で
 導入できる。
 
-$P(x)=1+\sum_{j=1}^3(x_j^3-3a_j^2 x_j)$ とする。
-$a_j$ は十分小さい一般の複素数とし、$M_P=P^{-1}(0)$ とする。
+第\ref{sec:mixedcut}節の摂動を $P=P_a$ と書く。ここでは
+$a_j=\delta'c_j$ とし、$\delta'>0$ を十分小さく取る。
+$\sum_j\pm c_j^3$ の八つの虚部は相異なるとする。$M_P=P^{-1}(0)$ と置く。
 臨界点は $(\pm a_1,\pm a_2,\pm a_3)$ の八点で、どれも非退化である。
-臨界値は $1-2\sum_j(\pm a_j^3)$ で、偏角が相異なるように選ぶ。
+臨界値は $1-2\sum_j(\pm a_j^3)$ で、その偏角は相異なる。
 零からの八本の線分で得る消滅球面を、負の実軸を切れ目として
 反時計回りに並べる。中央ファイバーを $a_j$ の変形に沿って
 $M=F^{-1}(0)$ と同一視して得る列を $\mathbf V$ と書く。
+従って $\mathbf V=(V_8,\ldots,V_1)$ である。
 ファイバーもそのコンパクトな切断の完備化も同じ記号で表す。
 
 \begin{proposition}\label{prop:annulus}
@@ -24,12 +28,13 @@ Morita ホモトピー押し出しがある。
  \W^\pi(X)\simeq\operatorname{hocolim}
  \left(
  \operatorname{FS}^{\pi}(\mathbf V)\xleftarrow{\ \mathrm{cup}\ }
- \W^\pi(M)\xrightarrow{\ \boxtimes D\ }\W^\pi(M\times P_{\mathrm{an}})
+ \W^\pi(M)\xrightarrow{\ J_A\ }\W^\pi(M\times P_{\mathrm{an}})
  \right).
 \]
-$P_{\mathrm{an}}$ は外端に一点の停止点を持つ環帯、$D$ はその linking arc、
-$\operatorname{FS}^{\pi}(\mathbf V)$ は \cite[Corollary 1.17, 脚注5]{GPS}
-のハンドル表示を用いた圏の三角化・冪等完備化である。
+$P_{\mathrm{an}}$ は外端に一点の停止点を持つ環帯、$J_A$ はその襟の挿入である。
+$\operatorname{FS}^{\pi}(\mathbf V)$ は $\Cat(D(V))$ を表し、
+\cite[Corollary 1.17, 脚注5]{GPS} のハンドル表示による。
+ここで $\mathbf V$ の添字は付着角の増加順を記録する。
 両挿入で同じ $M$ の標識を用いる。挿入の一斉シフトは標的の同値に吸収する。
 \end{proposition}
 
@@ -61,7 +66,7 @@ $D_0$ を十分大きく取り、$B_P\le D_0$ を内部に含むように、
  \pi=P/R,\qquad \phi=r^2-L^2
 \]
 とする。式 \eqref{eq:fs-radius} よりこれは
-\cite[Definition 1.4]{fsGP} の Stein Lefschetz ファイブレーションである。
+\cite[Definition 1.4]{GiPa} の Stein Lefschetz ファイブレーションである。
 $\phi$ の中央ファイバーへの制限は Morse である。
 実際 $a_j=0$ では臨界点の非零座標はすべて同じ三乗を持ち、
 その添字集合を $S$ として $x_j^3=-1/|S|$ である。
@@ -78,7 +83,7 @@ $d^c f=-df\circ J$ の規約をこの証明で用いる。
 $g(\phi)>0$ は増加凸で、水平境界で発散し、
 $\omega_g=dd^c g(\phi)$ の接続が完備であるように取る。
 例えば $g'>0$ で、零の近くで $g=-\log(-\phi)+\mathrm{const}$ とすれば
-\cite[Lemma 6.5, 式 (6.10)]{fsGP} の評価が使える。
+\cite[Lemma 6.5, 式 (6.10)]{GiPa} の評価が使える。
 内部では大きな固定半径まで $g$ を傾き一のアフィン函数にできる。
 同補題の境界評価は水平境界の近くのみを使い、内部では $g''\ge0$ で
 $\omega_g$ の正定値性が保たれる。
@@ -126,8 +131,8 @@ Stein 領域の変形が得られた。
 \emph{外側の臨界ハンドル。}
 $\{0\le A\le K\}$ は八本の指数三ハンドルの elementary Weinstein
 コボルディズムであることを示す。
-$w\ge0$ でのポテンシャルは \cite[式 (6.2)--(6.4)]{fsGP} と一致する。
-念のため $w<0$ も含めて臨界点を点検する。
+$w\ge0$ でのポテンシャルは \cite[式 (6.2)--(6.4)]{GiPa} と一致する。
+$w<0$ も含めて臨界点を調べる。
 ファイバー方向の臨界点は水平境界から離れた固定コンパクト部分にある。
 $w<0$ で $A\ge0$ ならその部分で $H(w)\ge-O(\varepsilon)$ であるから
 $|H'|$ は零から離れる。$dP(Y)=P$ の持ち上げによりここには臨界点がない。
@@ -143,21 +148,15 @@ $\theta=\arg\pi$ とする。$w\ge0$ では Liouville 場を $\varepsilon$ 倍�
 $Y_\theta$ は $\log|\pi|$ の勾配で、正則部では動径の水平持ち上げの
 正の倍である。従って各臨界点からの安定円板は $w=0$ に至るまで
 対応する thimble にパラメータ付きで滑らかに収束する。
-実際、局所安定多様体定理を適用した後、残りのコンパクトな部分では
-流れが $w$ のレベルを横断し、有限時間の滑らかな依存性が使える。
-線分の角が相異なるので、他の臨界点に当たらない。
-
-$w=0$ に達した部分はさらに $A=0$ に至る。
-そのコンパクト近傍で $A=0$ の外側の根は $w=O(\varepsilon)$ であり、
-$-C\varepsilon\le w\le0$ で $H(w)-w$ は各階の微分を含めて
-$\varepsilon$ の任意の冪より小さい。
-$dd^c A=\varepsilon\omega_g+H''\,dw\wedge d\theta$ だから、
-$\varepsilon Z_A$ も各階で上の表示と任意冪の精度で一致する。
-$dw(Y_\theta)>0$ から逆流の所要時間は $O(\varepsilon)$、
-$d\theta(Y_\theta)=0$ から角の変化は $O(\varepsilon^2)$ であり、
-これらは安定球面上の微分についても成り立つ。
+実際、臨界点の近くでは局所安定多様体定理を、残りでは流れの横断性と
+角の相異を使う。$w=0$ から $A=0$ の外側の根までの延長は
+命題\ref{prop:mixedcut}の証明の $w=\varepsilon b$ の計算を
+$u=P$ に適用すればよい。ここでは $H$ が同じで、球面のコンパクト近傍上で
+$dw(Y_\theta)>0$、$d\theta(Y_\theta)=0$ である。
+従って逆流の時間は $O(\varepsilon)$、角の変化は $O(\varepsilon^2)$ であり、
+全階の微分で同じ評価を得る。
 かくして八つの安定円板はすべて下端に横断的に達し、臨界点を結ぶ軌道はない。
-\cite[Lemma 6.6]{fsGP} により、パラメータ付きの付着 Legendrian 球面で
+\cite[Lemma 6.6]{GiPa} により、パラメータ付きの付着 Legendrian 球面で
 このコボルディズムをハンドル取付けに置き換えられる。
 
 \emph{穿孔された内側の領域と付着球面の同時変形。}
@@ -199,7 +198,7 @@ $\theta-\theta_j$ は $\varepsilon$ 倍の滑らかな函数であり、
 この定数の選択は $s$ の区間全体に滑らかに延長する。
 下端の接触形式が変わるときは Gray 同位で接触構造を固定し、
 正の共形因子をシンプレクタイゼーションの襟でのグラフに吸収してから
-補題6.6を適用する。
+\cite[Lemma 6.6]{GiPa} を適用する。
 近い Legendrian は一ジェット近傍で函数のグラフとして同位にでき、
 パラメータ付けも安定円板から連続に取れる。
 これらの議論は各 $j$ で互いに素な角の区間で行える。
@@ -213,13 +212,16 @@ $\mu=\min g(\phi|_{M_P})>0$ とし、
 を取ると、$B_0$ はその内部に含まれる。
 二つのポテンシャルは各々の Liouville 流で非減少で、
 和の臨界点は全て $B_0$ の内部にある。従って角を丸めた積と $B_0$ の間は
-臨界点のない襟である。付着球面の近くでは流れで角は一定で、
-外側の積の面までの時間は $O(\varepsilon)$ である。
-実際 $H'$ は一に近く $d\log|z|/dt=H'/H''$ は正の下界を持つ。
-接触形式がその面で
-$\varepsilon\,d^cg(\phi|_{M_P})+\mathrm{const}\cdot d\theta$
-となり、付着球面は $L_j(0)$ の通常の順序付き Legendrian 持ち上げと
-同位である。これは \cite[Definition 6.3]{fsGP} と同じ比較である。
+臨界点のない襟である。
+外側の積の面は $\log|z|=w_b$、$H(w_b)=-\varepsilon\mu/2$、
+$w_b=-\varepsilon\mu/2+O(\varepsilon^\infty)<0$ である。
+ここでも命題\ref{prop:mixedcut}の証明と同様、$p=H'(\log|z|)$ で
+底の場は $p\partial_p$ で、球面の近くからこの面までの流れは
+角を保ち、時間は $O(\varepsilon^\infty)$ となる。
+この面での接触形式は
+$\varepsilon\,d^cg(\phi|_{M_P})+H'(w_b)\,d\theta$ なので、
+付着球面は $L_j(0)$ の通常の順序付き Legendrian 持ち上げと
+同位である \cite[Definition 6.3]{GiPa}。
 
 \emph{最後に環帯を切る。}
 これで $M_P$ と Liouville 環帯の積に、外端上で八本のハンドルを
@@ -246,13 +248,10 @@ $H'(\log|z|)\,d\arg z$ の係数を動径変数とすれば、外端の係数が
 $\varepsilon\lambda_{M_P}+p\,dt$ であり、反対側からの座標変換は
 $(x,t,p)\mapsto(x,-t,-p)$ と取れる。ここにファイバー方向の
 モノドロミーはなく、ハンドル近くの Gray 同位の台も帯から離せる。
-$\C$ の負の実軸側に停止点を置く円板と、外端に停止点を持つ環帯、
-およびこれらと $M_P$ の積と臨界ハンドル付加はすべて
-Weinstein 変形類を持つ。全体の残存停止集合は空で、共通の超曲面の近傍は
-$M_P\times T^*[0,1]$ の形であり、両側の凸化も Weinstein 変形類を持つ。
-従って \cite[Example 12.22, Theorem 1.28]{GPS} の二領域の降下が使える。共通の襟の安定化を通る挿入は
-それぞれ cup と環帯の実際の襟の挿入である。
-後者と外端の弧との外積の比較は補題\ref{lem:collar-choice}で行う。
+円板と環帯の Weinstein 変形、停止の消失と降下の仮定は
+命題\ref{prop:mixedcut}の最後の議論で遷移を恒等に取った場合である。
+従って \cite[Example 12.22, Theorem 1.28]{GPS} の降下が使え、
+共通の襟の安定化を通る挿入がそれぞれ $\mathrm{cup}$ と $J_A$ になる。
 
 最後に、$\pi=sz$ の族では三形式は正則ファイバーの留数形式と
 $d z/z$ の外積として $s=0$ へ延びる。実際、$dP\wedge\eta_P=
@@ -260,48 +259,8 @@ dx_1\wedge dx_2\wedge dx_3$ と局所的に書けば
 $\Omega_P=(dz/z)\wedge\eta_P$ で、$\eta_P$ の選択の差は消える。
 $M_P$ は $M$ と同じく単連結で、環帯の次数は一周の巻数で決まる。
 上の環帯の同一視は外端の向きを保ち、$dz/z$ はその向き付けた接線上で
-巻数零なので、穿孔側には補題\ref{lem:fc-puncture}の次数が入る。
+巻数零である。従って環帯の次数は第\ref{sec:anncat}節と同じ規約になる。
 指数三ハンドルの付加では次数一、二の相対コホモロジーが消えるので、
 二乗標準束の自明化の延長に新たな選択は生じない。
 従って降下は指定した整数次数で成立する。
 \end{proof}
-
-\subsection{順序付き対象に残る条件}
-\begin{corollary}\label{cor:fs-mark}
-命題\ref{prop:annulus}の球面を第\ref{sec:cup}節の星の中心で外部辺の次から時計回りに読む順に取る。
-増強付き同値 $\W^\pi(M)\simeq\Perf(\mathcal T)$ がこの列を、
-ある充満例外列の $i_*$ による像に、個別のシフトを除き送れば、
-主張\ref{conj:hms}が成り立つ。ここで充満例外列の強さは要らない。
-さらに対象列のこの条件は、次の二種の隣接対の置き換えで保たれる。
-$A,B$ は隣接する順に取った二対象、$Q=\operatorname{RHom}(A,B)$ は完全な係数複体とする。
-\[
- (A,B)\longmapsto
- \begin{cases}
-  (\operatorname{cofib}(A\otimes Q\to B),\,A),\\
-  (B,\,\operatorname{fib}(A\to B\otimes Q^\vee)).
- \end{cases}
-\]
-写像は評価と余評価である。
-\end{corollary}
-\begin{proof}
-前半は命題\ref{prop:annulus}、命題\ref{prop:cup}、
-後述の命題\ref{prop:star}（外部の自己同値の吸収は定理\ref{thm:closed-bridge}の証明を参照）、
-補題\ref{lem:fc-puncture}および命題\ref{prop:fg-glue}から従う。
-後半について、シフトは例外列に組み込む。
-命題\ref{prop:cup}の証明から、例外対の順方向の射複体を $i_*$ は保つ。
-従って二つの操作は例外対の左変異と右変異をそのまま $i_*$ で送ったものである。
-実際、例外対 $(E,G)$ に第一の操作を施して $(G',E)$ を得たとする。
-評価の三角から $\operatorname{RHom}(E,G')=0$ であり、さらに
-\[
- \operatorname{RHom}(G',G')\simeq\operatorname{RHom}(G,G')
- \simeq\operatorname{RHom}(G,G)\simeq\C
-\]
-を得る。生成部分圏は不変なので他の項との半直交性と充満性も保たれる。
-第二の操作も双対的である。
-\end{proof}
-
-従って、停止点に対する読み順を照合した上で、対象対応が分かる列から
-この二操作で所要の列を得るならば、変異の語ごとに cup を計算し直す必要はない。
-幾何的な Hurwitz 移動を用いる際は、正負の Dehn ツイストの規約を含め、
-この二操作に合う向きかを確認する必要がある。
-有向代数の一致だけからファイバー全体の増強付き同値は結論しない。

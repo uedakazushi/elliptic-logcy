@@ -1,0 +1,51 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\section{三族の全同値と中心上の比較}\label{sec:synthesis}
+
+\begin{proof}[定理\ref{th:mhms}の証明のまとめ]
+(i) には定理\ref{thm:closed-bridge}を用いる。
+通常三次型の対を定める滑らかさと横断性は係数空間の空でない開条件であり、
+系\ref{cor:threecats}の証明と補題\ref{lem:transport}によって
+Fermat 代表から任意の対へ同値を運べる。
+(ii) は命題\ref{prop:weakmark}の標識を命題\ref{prop:simult}に適用して
+第\ref{sec:mixb}節で得た同値である。
+従って (i), (ii) は式\eqref{eq:two-spans}の二つの押し出しであり、
+両方で必要なのは同じ源からの二関手の比較である。
+(iii) は定理\ref{th:elliptic-hms}による。
+この場合は系\ref{cor:full-linear}により底の座標を規格化した上で
+中心上の線形性まで指定できる。
+\end{proof}
+
+ここでの移送は経路の選択を含む。特に (i) の同値が巻数付き環の計算で
+選んだ基底を保つことや、(i), (ii) の同値が共通被覆上の一つの
+同変同値に由来することは結論に含めない。
+
+\begin{corollary}[中心の一般点で共通する性質]\label{cor:all-ranks}
+三族のいずれについても、全同値を仮定せずに
+\[
+ \sum_j\operatorname{rank}_{R_X}\HH^j(\Cat(X))\,t^j
+     =(1+t)(1+2t+2t^2+t^3)
+\]
+が成り立つ。従って系\ref{cor:variation}の仮定を満たす
+$\mathcal Z$ が $\Perf(\mathcal Z)\simeq\Cat(X)$ を与えるなら、
+一般ファイバーの $j$ 不変量は非定数である。
+また三族ともホモロジー的切断を持たない。
+\end{corollary}
+\begin{proof}
+混合型は定理\ref{th:genericrank}による。
+$X_3,X_2$ では補題\ref{lem:split}で $uv$ を逆にすると、
+両指数が正の項だけで局所化を計算できる。
+その範囲で $u,v$ は係数に恒等的に作用し指数だけを移すため、
+各次数の階数は $B_{\{H,S\}}$ の Betti 数である。
+この二次元トーラス束の Chern 数は $d=H\cdot E$ として $(d,md)$、
+すなわち $(3,9)$ または $(4,8)$ である。整数基底変換で $(d,0)$ とすれば、
+楕円曲線上の非自明な円束と円の積となり、
+Gysin 列から表示式を得る。これは定理\ref{thm:ring}および
+定理\ref{th:generic-rank}とも一致する。
+式\eqref{eq:co}により一次の一般階数は三なので系\ref{cor:variation}が使える。
+最後に中心の次元は二であり、系\ref{cor:rank-duality}で一般点に残る
+対象の零次と一次の自己射の階数は等しい。
+\end{proof}
+
+従って変動の有無だけでは三族の区別はできない。
+定理\ref{th:main}では中心そのものと、中心の一般点へ移ると失われる
+二次の捩れの台がこの区別を与えた。

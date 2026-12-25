@@ -1,26 +1,20 @@
-% !TeX root = ../fermat.tex
-\section{Hesse 族の商と圏の貼り合わせ}\label{sec:glue}
+% !TeX root = ../elliptic-logcy-mirror.tex
+\section{通常三次型の貼合せと粗空間}\label{sec:glue}
 
-平面三次曲線の族のパラメータを二変数の積に置き換えると、
-ミラー候補 $\mathcal Y$ が一回のブローアップから得られる。
-この表示で現れる二つの関手を明示し、三次曲面の Milnor ファイバーとの関係を調べる。
+通常三次型と混合型では、第\ref{sec:mixedcut}節の
+$i:\mathcal C\hookrightarrow\mathcal T$ と標識 (M) を共通に使う。
+二つの貼合せの違いは、環帯を一周したときの作用にある。
+混合型の $\rho_*$ は命題\ref{prop:simult}で $(-)\otimes\mathcal N$ に移り、
+零切断の法束は $\mathcal N^\vee$ であった。
+通常三次型では環帯が積になるので、法束は自明である。
+そこでまず、命題\ref{prop:twistbl}の構成で零切断を取り替えたときの
+商と二つの関手を記述する。
 
 \subsection{パラメータの分解と押し出し}
-次の曲面とその商を考える。
-\[
- T=\{a^3+b^3+c^3+mabc=0\}\subset\mathbb P^2_{[a:b:c]}\times\A^1_m,
- \qquad \mathcal T=[T/Q],\qquad \mathcal C=[(T\cap\{m=0\})/Q].
-\]
-ここで $Q=\mu_3^3/\mu_{3,\mathrm{diag}}$ は射影座標に対角的に作用し、
-$m$ の重みは $h$ と同じく三つの指標の積の逆である。
+$T$ 上の $m$ と $Y$ 上の $h$ はともに $Q$ の指標 $\chi$ を持ち、
+$Y$ 上の $z$ は不変である。
 $m$ は商スタック上では直線束の切断で、その零点因子は $\mathcal C$ である。
 不変函数 $m^3$ の商スタック上の零点因子は $3\mathcal C$ になる。
-$T$ は滑らかである。実際、特異点があれば $m$ による微分から $abc=0$ となり、
-例えば $a=0$ なら $b,c$ による微分から $b=c=0$ となる。
-さらに $\mathcal C$ の粗空間は $[a^3:b^3:c^3]$ で写した直線である。
-三座標がすべて非零なら安定化群は自明で、一座標が零となる三軌道では
-$\mu_3$ が曲線の局所座標に忠実に作用する。
-従って $\mathcal C$ は三点の位数が $3$ の軌道体直線 $\mathbb P^1_{3,3,3}$ である。
 
 \begin{proposition}\label{prop:fg-glue}
 $i:\mathcal C\hookrightarrow\mathcal T$ を上の包含、
@@ -44,10 +38,11 @@ $Q$ は $z$ を固定し $h$ に指定の指標で作用するので、商を取
  \operatorname{Bl}_{\mathcal C\times\{0\}}(\mathcal T\times\A^1_z)
  \setminus\widetilde{\mathcal T\times\{0\}} .
 \]
-滑らかな Deligne--Mumford スタックの滑らかな因子の中に、
-全体で余次元二の滑らかな中心がある。従って Gammage--Le
-\cite[改訂版 Theorem 4.13, 式 (4.4)]{GL} が適用できる。
-各空間は滑らかなので有界連接複体は完全である。
+命題\ref{prop:twistbl}の証明で、吹き上げる前の空間を
+$\mathcal T\times\A^1_z$ に取る。中心の余次元は二であり、
+中心も零切断も滑らかなので、同じ半直交分解と局所化により
+式 \eqref{eq:fg-span} の押し出しを得る
+\cite[改訂版 Theorem 4.13, 式 (4.4)]{GL}。
 このチャートでは例外因子の射影方向の直線束は不変な座標 $Z$ で自明化される。
 また引き戻した $z$ は非零因子なので、$k$ の基底変換は Tor 独立である。
 従って右端からの関手と $k_*$ の合成は、$Li^*$ に左端からの関手を
@@ -56,32 +51,19 @@ $Q$ は $z$ を固定し $h$ に指定の指標で作用するので、商を取
 
 \subsection{粗空間に現れる三次曲線束}
 \begin{proposition}\label{prop:fg-pencil}
-$s=m^3$ と置くと、$\mathcal T$ の粗空間は
+$\mathcal T$ の粗空間について、
+$s=m^3$ とすると方程式は
 \begin{equation}\label{eq:fg-pencil}
  (A+B+C)^3+sABC=0\quad\text{in }\mathbb P^2_{[A:B:C]}\times\A^1_s
 \end{equation}
-である。その最小解消は Keating \cite[§3.2.2]{fgKeating} の
-$Y_{3,3,3}\setminus D$ である。ここで $D$ は座標三角形の狭義変換である。
+で、その最小解消は $U=Y_0\setminus D_0$ である
+\cite[§3.2.2]{Ke}。
 \end{proposition}
 \begin{proof}
-$[A:B:C]=[a^3:b^3:c^3]$ と $s=m^3$ による射は有限で、
-$ABC\ne0$ では $a,b,c$ の立方根を選ぶと $m$ が一意に決まり、
-選択の違いを $Q$ が推移的に移す。
-式 \eqref{eq:fg-pencil} の左辺は $s$ について原始的な一次式なので既約である。
-特異点では $ABC=0$ であり、従って $A+B+C=0$ となる。
-例えば $A=0$ なら $BC\ne0$ より $s=0$ も必要である。
-三点の各々で $t=A+B+C$ と $r=ABC$ は射影座標を自明化した後の局所座標で、
-方程式は $t^3+sr=0$ である。よって特異点は $A_2$ 型で、曲面は正規である。
-有限双有理性から粗空間の表示が従う。
-
-この曲面は有理写像 $s=-(A+B+C)^3/(ABC)$ のグラフの閉包から
-$s=\infty$ を除いたものである。各基点でイデアル $(t^3,r)$ を主化するには、
-$r=0$ の狭義変換に沿って三回順次点を吹けばよい。
-実際 $j$ 回目のチャート $r=t^jr_j$ では $s=-t^{3-j}/r_j$ である。
-最初の二本の例外曲線の狭義変換は自己交点 $-2$ の鎖となって特異点に縮み、
-最後の一本は切断になる。無限遠のファイバーは座標三角形の狭義変換である。
-これが三つの共線な基点でそれぞれ三回吹く上記の構成に一致する。
+補題\ref{lem:mckay}の証明の冒頭で三乗座標による有限双有理射と
+三つの $A_2$ 点の解消を求めた。
 \end{proof}
+ここから二変数の底に移ると次の違いが生じる。
 
 \begin{remark}\label{rem:fg-normal}
 粗空間を取る操作とパラメータの置換の順序には注意を要する。
@@ -102,7 +84,7 @@ $a^ib^jc^\ell h^d$ は $i\equiv j\equiv\ell\equiv d\bmod 3$ を満たす。
 \begin{proposition}[階数二の模型のコンパクト化]\label{prop:dky}
 $\mathcal Y\to\A^2_{u,v}$ は固有である。上の同次座標 $R=habc$ が
 零でない部分はトーラスであり、$(X_0,y_1)=(-u,v)$ のもとで
-\cite[§6.1]{fmDKY} のトーラス上の写像を延長する。
+\cite[§6.1]{dky} のトーラス上の写像を延長する。
 \end{proposition}
 \begin{proof}
 $Y$ は有限な底被覆の上で射影的であり、有限群による商スタックを取っても
@@ -118,26 +100,16 @@ $[A:B:C:R]=[-X_1:-X_2:-X_3:1]$ であり、これが逆写像を与える。
 $R=0,\ A+B+C=0$ となり、その直線と
 三つの座標直線との交点に沿った安定化群が補題\ref{lem:twist}に現れる。
 
-\subsection{残る関手の比較}
+\subsection{ファイバーの同値から補集合の同値へ}
 $F^{-1}(0)$ は変数の定数倍で単純楕円特異点 $a^3+b^3+c^3=0$ の
 Milnor ファイバー $T_{3,3,3}$ になる。
-Keating \cite[式 (1.6), Theorem 6.3, §7.1]{fgKeating} は
+Keating \cite[式 (1.6), Theorem 6.3, §7.1]{Ke} は
 特異点の有向深谷圏と軌道体直線の関係を述べ、
-ファイバーの導来 wrapped 深谷圏を命題\ref{prop:fg-pencil}の解消の
-有界連接導来圏に同定している。ここで用いられるファイバー上の
-Lefschetz ファイブレーションと $\A^3$ 上の $F$ は区別を要する。
-式 \eqref{eq:fg-span} による HMS には、まず $F$ の cup 関手
-\[
- \W^\pi(F^{-1}(0))\longrightarrow\W^\pi(\A^3,F)
-\]
-を $Li^*$ と対応させる増強付き同値が必要である。
-解消から商スタックへの McKay 対応を用いる場合も、
-消滅サイクルの像と射の比較が残る。
-さらに補集合を切り分け、穿孔の側の関手を整数次数付きで $k_*$ に
-同定する必要がある。Gammage--Jeffs
-\cite[Proposition 3.3.1, Corollary 3.3.4, Remark 8]{fgGJ} は
-トーラス中の超曲面についてこの種の押し出しを与える。
-本例での周囲空間は $\A^3$ であり、第\ref{sec:punctured-stein}節で
-穿孔後のハンドル表示から分解と次数を調べる。
-これら二つの関手を含めて押し出し図式が一致すれば、
-命題\ref{prop:fg-glue}により $\W^\pi(X)\simeq\Perf(\mathcal Y)$ が従う。
+ファイバーの導来 wrapped 深谷圏を $U$ の有界連接導来圏に
+同定している。ここで用いられるファイバー上の補助 Lefschetz 束と
+$\A^3$ 上の $F$ は区別を要する。
+第\ref{sec:mark}節では前者を用いて $M=F^{-1}(0)$ の八球面を同時に標識した。
+命題\ref{prop:simult}の挿入に関する部分を後者の摂動に適用すれば
+$\W^\pi(M)$ から円板側への関手は $Li^*$ に対応する。
+次節では穿孔した側の変形を調べ、同じファイバー同値の下で
+残る関手が $k_*$ に対応することを示す。

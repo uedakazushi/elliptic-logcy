@@ -1,0 +1,57 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+第\ref{sec:intro}節の通常三次型の代表 $X=\A^3\setminus V(F)$、
+$F=1+\sum x_i^3$ と $\Omega=d^3x/F$ に戻る。
+$H$ は無限遠、$S$ は三次曲面、$E=H\cap S$ である。
+ミラーは式\eqref{eq:characters}の $\mathcal Y=\mathcal Y_3$ とし、
+$u=h^3,\ v=z$ と書く。本部の比較は両側の無限遠の扇形領域に限る。
+大域的な SYZ ファイブレーションの存在は主張しない。
+
+第\ref{sec:slag}節では Collins--Li \cite{slCL} の計量で、
+$E$ の任意の原始方向から局所的な特殊 Lagrange トーラス束を得る
+（定理\ref{thm:sl-local}）。閉ファイバーの周期が張る格子の全周期格子内の
+指数は九である（命題\ref{prop:sl-periods}）。この計量に関する主張は
+主張\ref{conj:hms}に依存しない。パンツの被覆群が位相に及ぼす作用は
+大域化を制約する（系\ref{cor:sl-phase}）。
+
+第\ref{sec:end}節では各原始方向を固定し、この局所族を貼る。
+二つの法束の Chern 数 $3,9$ は、ミラー側で三角形への退化のモノドロミーを
+$s=uv^3$ で引き戻した二つの整数に一致する。これを用いて、
+両側の端の扇形領域に、滑らかな束として双対な特殊 Lagrange トーラス束を作る
+（定理\ref{thm:end}）。$X$ 側のファイバーはどの原始形式でも完全にならない
+（系\ref{cor:nonexact}）。
+滑らかな双対性と整アフィン構造の比較には差がある。
+Hitchin \cite{faHitchin} の二組の周期を計算すると、各方向で
+底の整アフィン構造を定数倍を除き一致させられるが、同一の底写像での交換は
+不可能である（定理\ref{thm:aff}）。特にこの三次元の例では、
+曲面における Collins--Jacob--Lin \cite[§5.2]{fmDual} のような同時交換を目指すなら、
+ミラーの計量だけを変える方針には限界がある。
+証明の鍵は、楕円曲線の周期比の第一 Fourier 係数が消えないため、
+体積を指定した Kähler 方程式と Lagrange 条件から一つの作用座標の形が
+決まることにある（命題\ref{prop:rigid}）。
+
+この障害を踏まえ、トーラスを角度に依存するグラフへ動かす
+（定理\ref{thm:moved}）。Collins--Li の実 Monge--Ampère 方程式の
+Legendre 双対を出発点に、Zharkov \cite[§4.1]{faZh} の部分 Legendre 変換の
+考え方を適用する。ここでは周期比を係数とする線形楕円方程式になり、
+端上の厳密な Ricci 平坦計量と特殊 Lagrange 束が得られる。
+同一の底写像で一方向を厳密に合わせると、逆方向の周期の差は減衰し、
+底の周期計量の相対誤差は、任意に固定した $0<\delta_1<1/3$ に対し
+対応する減衰評価のもとで $O(r_H^{-1+\delta_1})$ となる（系\ref{cor:periodmetric}）。
+
+さらに定理\ref{thm:exp-dual}では Collins--Li の補正を断面上で平均し、
+平均以外の成分に一様な Poincaré 不等式を使う。ミラーの境界値を自由にして
+重み付き双対評価で方程式を解き直すと、底の計量と逆方向の周期の誤差は
+$O(e^{-c\sqrt{r_H}})$ まで改善する。この精度でも平均が満たす方程式には
+消せない項が残る。定理\ref{thm:forced-mean}では第一余弦成分を消去して
+その大きさの指数を決定する。命題\ref{prop:canonical-test}では
+整アフィン変換の自由を除き、厳密な交換を二つの恒等式に帰着する。
+系\ref{cor:family}は指数漸近だけではその交換が保証されないことを示す。
+定理\ref{thm:necessary-variance}ではさらに、平均方程式の誤差が
+厳密な交換のもとで $X$ 側の Legendre 変換の Hessian の振動を
+二次式で検出することを示す。
+
+\input{sections/fermat-slag}
+\input{sections/fermat-end}
+\input{sections/fermat-affine}
+\input{sections/fermat-moved}
+\input{sections/fermat-precision}

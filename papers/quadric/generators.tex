@@ -1,4 +1,4 @@
-% !TeX root = ../quadric.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{七成分に双対な八つの直線束と全圏の判定}\label{sec:generators}
 
 三曲線の部分圏は $pq$ が零に作用するため全圏を生成できない。
@@ -6,25 +6,25 @@
 楕円型の全 wrapped HMS の問題をその自己射 dg 代数の実現に帰着する。
 幾何的ミラーの存在は仮定しない。
 
-$\pi:Y_*\to\A^2$ を定理\ref{th:resolution}の射とし、記号を
+$\pi:Y_{\mathrm q}\to\A^2$ を定理\ref{th:resolution}の射とし、記号を
 \[
  \mathcal I=(C_0,F_1,E_1,F_2,E_2,L_+,L_-),\qquad
  P_B=\mathcal O_B(-1)\quad(B\in\mathcal I)
 \]
-とする。右辺は $Y_*$ への押し出しである。特に $P_{E_2}=P_m$ である。
+とする。右辺は $Y_{\mathrm q}$ への押し出しである。特に $P_{E_2}=P_m$ である。
 
 \begin{theorem}\label{th:bundles}
-制限次数による写像 $\operatorname{Pic}(Y_*)\to\Z^{\mathcal I}$ は同型である。
+制限次数による写像 $\operatorname{Pic}(Y_{\mathrm q})\to\Z^{\mathcal I}$ は同型である。
 $B\in\mathcal I$ に対し
 \begin{equation}\label{eq:multidegrees}
  \deg_C H_B=\delta_{BC}\quad(C\in\mathcal I),\qquad
- N_B=\mathcal O_{Y_*}(-H_B),\qquad N_\emptyset=\mathcal O_{Y_*}
+ N_B=\mathcal O_{Y_{\mathrm q}}(-H_B),\qquad N_\emptyset=\mathcal O_{Y_{\mathrm q}}
 \end{equation}
 とすると、八つの直線束の和
 \[
  \mathcal G=N_\emptyset\oplus\bigoplus_{B\in\mathcal I} N_B
 \]
-は $\operatorname{Perf}(Y_*)$ を分裂生成する。さらに
+は $\operatorname{Perf}(Y_{\mathrm q})$ を分裂生成する。さらに
 \begin{equation}\label{eq:bundle-probes}
  \operatorname{RHom}(N_B,P_C)\simeq
  \begin{cases}
@@ -39,7 +39,7 @@ $B\in\mathcal I$ に対し
 
 無限遠の切断を $O$、アファイン座標 $(x,y)$ で
 $(0,0),(p,p^2q),(p,-p^2q)$ となる切断を順に $T,S_+,S_-$ と書く。
-これらは $Y_*$ 上で全て正則である。
+これらは $Y_{\mathrm q}$ 上で全て正則である。
 $T$ は \eqref{eq:bl1u} の $u=-p,V=Y=0$ で、
 次の横断 $A_1$ のブローアップの $u$ チャートで $V/u=Y/u=0$ になる。
 従って中央で $F_1$ の滑らかな点に当たる。
@@ -48,7 +48,7 @@ $L_\pm$ の三重点と異なる点に当たる。$O$ は $C_0$ に当たる。
 各切断は中央で重複度一の成分と横断し、他の成分とは交わらない。
 
 $p=0$ 上で $F_1,E_1,F_2$ が掃く因子を順に $D_1,D_2,D_3$ とする。
-$Y_*$ は滑らかなのでこれらは Cartier 因子である。
+$Y_{\mathrm q}$ は滑らかなのでこれらは Cartier 因子である。
 $\mathcal I$ の順に次数を書けば
 \[
  \begin{array}{c|rrrrrrr}
@@ -137,7 +137,7 @@ $\mathcal O_Z(-H_B)\to\mathcal O_Z$ の錐 $\mathcal O_{D_B'}$ を含む。
 従って選んだ因子の和の全ての整数冪が得られる。
 この和は各成分に正次数を持つので豊富である。
 
-最後に $K\in D_{\mathrm{qc}}(Y_*)$ が $\mathcal G$ の右直交にあるとする。
+最後に $K\in D_{\mathrm{qc}}(Y_{\mathrm q})$ が $\mathcal G$ の右直交にあるとする。
 底はアファインなので $\mathbf R\pi_*(K\otimes N_B^\vee)=0$ が全ての添字で成り立つ。
 $\pi$ は平坦だから、任意の幾何点への導来基底変換で
 $K|_Z^{\mathbf L}$ は $\mathcal G|_Z$ の右直交に入る。
@@ -155,8 +155,8 @@ $\kappa(\mathfrak p)/(A/\mathfrak p)$ は、各々が真の閉部分集合に支
 有限生成部分加群の直極限である。素イデアルによる濾過と帰納法から
 これらは局所化部分圏に属し、従って $A/\mathfrak p$ も属する。
 すると $A$ も属するので、導来テンソルの直和との可換性から結論を得る。
-以上より $\mathcal G$ は $D_{\mathrm{qc}}(Y_*)$ のコンパクト生成元であり、
-その厚い閉包はコンパクト対象全体、すなわち $\operatorname{Perf}(Y_*)$ である
+以上より $\mathcal G$ は $D_{\mathrm{qc}}(Y_{\mathrm q})$ のコンパクト生成元であり、
+その厚い閉包はコンパクト対象全体、すなわち $\operatorname{Perf}(Y_{\mathrm q})$ である
 \cite[Theorems 3.4, 3.8 とその直後の例]{keldg}。
 \end{proof}
 
@@ -166,12 +166,12 @@ $\kappa(\mathfrak p)/(A/\mathfrak p)$ は、各々が真の閉部分集合に支
 楕円型の $\mathcal C=\operatorname{Perf}(\cW(X))$ に対し、次の三条件は同値である。
 \begin{enumerate}
 \item $\mathcal C$ は滑らかな準射影多様体による幾何的ミラーを持つ。
-\item $\operatorname{Perf}(Y_*)$ から $\mathcal C$ への
+\item $\operatorname{Perf}(Y_{\mathrm q})$ から $\mathcal C$ への
 $\C$ 線形充満忠実な dg 準関手が存在する。
 \item $\mathcal C$ に対象 $D$ があり、
 \[
  \operatorname{RHom}_{\mathcal C}(D,D)
- \simeq \operatorname{RHom}_{Y_*}(\mathcal G,\mathcal G)
+ \simeq \operatorname{RHom}_{Y_{\mathrm q}}(\mathcal G,\mathcal G)
 \]
 が $\C$ 線形の dg 代数の擬同型の列で成り立つ。
 \end{enumerate}
@@ -184,9 +184,9 @@ $\C$ 線形充満忠実な dg 準関手が存在する。
 定理\ref{th:bundles}と導来森田理論 \cite[§§3.6--3.8]{keldg} から第二条件と第三条件は同値である。
 従って充満忠実な準関手 $\Phi$ の像が全圏であることを示せばよい。
 
-$R_A=\HH^0(\mathcal C)$、$R_B=\HH^0(\operatorname{Perf}(Y_*))$ と書く。
+$R_A=\HH^0(\mathcal C)$、$R_B=\HH^0(\operatorname{Perf}(Y_{\mathrm q}))$ と書く。
 両者はともに二変数多項式環である。後者は
-$\Gamma(Y_*,\mathcal O_{Y_*})$ に等しく、$\pi$ の一般ファイバーの幾何的連結性と
+$\Gamma(Y_{\mathrm q},\mathcal O_{Y_{\mathrm q}})$ に等しく、$\pi$ の一般ファイバーの幾何的連結性と
 底の正規性から底の座標環である。
 充満部分圏への制限による環準同型を $\rho:R_A\to R_B$ と置く。
 
@@ -195,17 +195,17 @@ $\Gamma(Y_*,\mathcal O_{Y_*})$ に等しく、$\pi$ の一般ファイバーの�
  M_{X'}:P\longmapsto\operatorname{RHom}_{\mathcal C}(\Phi P,X')
 \]
 を取る。$\mathcal G$ がコンパクト生成元なので、導来森田同値により
-$K\in D_{\mathrm{qc}}(Y_*)$ が存在し、
-$M_{X'}(P)\simeq\operatorname{RHom}_{Y_*}(P,K)$ である。
+$K\in D_{\mathrm{qc}}(Y_{\mathrm q})$ が存在し、
+$M_{X'}(P)\simeq\operatorname{RHom}_{Y_{\mathrm q}}(P,K)$ である。
 ここで $P$ は任意の完全複体である。
-左辺の全コホモロジーは \cite[Corollary 5.8]{pom} により $R_A$ 上有限である。
+左辺の全コホモロジーは \cite[Corollary 5.8]{P} により $R_A$ 上有限である。
 その上の $r\in R_A$ の作用は $\Phi P$ 上の成分との前合成であり、
 右辺では $\rho(r)$ の $P$ での作用との前合成に当たる。
 これは $R_B$ の通常のスカラー作用の制限である。
 従って同じ有限個の元で $R_B$ 上も生成される。
 $\rho$ の有限性も全射性も使っていない。
 
-射影埋め込み $i:Y_*\hookrightarrow\PP^n_{R_B}$ を取り、
+射影埋め込み $i:Y_{\mathrm q}\hookrightarrow\PP^n_{R_B}$ を取り、
 $P=i^*\mathcal O(j)$、$0\le j\le n$ とする。すると
 $\mathbf R\Gamma(\PP^n_{R_B},(i_*K)(-j))$ は全て有界で有限生成の
 コホモロジーを持つ。これより $i_*K$ は有界連接である。
@@ -218,11 +218,11 @@ $\mathbf R\Gamma(\PP^n_{R_B},(i_*K)(-j))$ は全て有界で有限生成の
 零点が対角であることによる Koszul 分解である。
 第一因子の $i_*K$ を掛けて第二因子へ押し出せば、各項は上記の導来切断と
 局所自由層とのテンソル積になり、有界連接である。
-閉埋め込みなので $K$ 自身が有界連接であり、$Y_*$ が滑らかなので完全である。
+閉埋め込みなので $K$ 自身が有界連接であり、$Y_{\mathrm q}$ が滑らかなので完全である。
 ゆえに像の包含は右随伴を持つ。
 
 最後に右直交も左直交であることを確認する。
-\cite[Corollary 5.46]{pom} により全圏の $R_A$ 線形 dg 模型を取る。
+\cite[Corollary 5.46]{P} により全圏の $R_A$ 線形 dg 模型を取る。
 $U,V\in\mathcal C$ が $\operatorname{RHom}(U,V)=0$ を満たすとする。
 $R_A$ の閉点 $s$ で $V_s=V\otimes_{R_A}^{\mathbf L}\kappa(s)$ を
 二変数の Koszul 複体で取ると、$\operatorname{RHom}(U,V_s)=0$ である。
@@ -234,19 +234,19 @@ $\operatorname{RHom}(V,U)\otimes_{R_A}^{\mathbf L}\kappa(s)=0$ を意味する�
 $\operatorname{RHom}(V,U)=0$ である。
 従って右許容部分圏とその右直交は直和分解を与える。
 両者がともに非零ならば射影から $R_A$ に非自明な冪等元が生じる
-（\cite[Lemma 5.13]{pom} も参照）。$R_A$ は整域なので像が全圏である。
+（\cite[Lemma 5.13]{P} も参照）。$R_A$ は整域なので像が全圏である。
 \end{proof}
 
 \subsection{二つの頂点で既に現れる非形式性}
 
 \begin{proposition}\label{prop:bundle-nonformal}
-$\operatorname{RHom}_{Y_*}(\mathcal G,\mathcal G)$ は $\C$ 線形の
+$\operatorname{RHom}_{Y_{\mathrm q}}(\mathcal G,\mathcal G)$ は $\C$ 線形の
 dg 代数として形式的でない。既に
-$\mathcal O_{Y_*}\oplus\mathcal O_{Y_*}(-O)$ の導来自己射が形式的でない。
+$\mathcal O_{Y_{\mathrm q}}\oplus\mathcal O_{Y_{\mathrm q}}(-O)$ の導来自己射が形式的でない。
 \end{proposition}
 
 \begin{proof}
-まず二つの直線束を $L_0=\mathcal O_{Y_*}$、$L_1=\mathcal O_{Y_*}(-O)$ とする。
+まず二つの直線束を $L_0=\mathcal O_{Y_{\mathrm q}}$、$L_1=\mathcal O_{Y_{\mathrm q}}(-O)$ とする。
 底の判別式の非消滅開集合 $U=\operatorname{Spec}R_B[f^{-1}]$ を取り、
 $Y_U=\pi^{-1}U$ とする。$Y_U$ は滑らかな楕円曲線の族で、
 定理\ref{th:bundles}の生成の証明を整ファイバーだけに適用すれば、
@@ -314,7 +314,7 @@ $\Lambda_0$ とテンソルすると微分は零である。
 \subsection{八つの直線束からの射による認識}
 
 \begin{proposition}\label{prop:recognition}
-$E\in\operatorname{Perf}(Y_*)$ と $C\in\mathcal I\cup\{\emptyset\}$ が
+$E\in\operatorname{Perf}(Y_{\mathrm q})$ と $C\in\mathcal I\cup\{\emptyset\}$ が
 \begin{equation}\label{eq:one-test}
  \operatorname{RHom}(N_B,E)\simeq
  \begin{cases}\C[0]&B=C,\\0&B\ne C\end{cases}
@@ -326,7 +326,7 @@ $E\in\operatorname{Perf}(Y_*)$ と $C\in\mathcal I\cup\{\emptyset\}$ が
 \item $C=C_0,F_1,E_1,F_2$ ならば、$p=0$ 上のいずれかのファイバーの
 該当成分上の $\mathcal O(-1)$ である。非零な試験空間の中心指標が原点なら $E\simeq P_C$ である。
 \item $C=\emptyset$ ならば $E\simeq\omega_{Z_0}[1]$ である。
-ここで $Z_0=\pi^{-1}(0,0)_{\mathrm{red}}$ とし、双対化層を $Y_*$ に押し出す。
+ここで $Z_0=\pi^{-1}(0,0)_{\mathrm{red}}$ とし、双対化層を $Y_{\mathrm q}$ に押し出す。
 \end{enumerate}
 逆に列挙した全ての対象が対応する試験を満たす。
 \end{proposition}

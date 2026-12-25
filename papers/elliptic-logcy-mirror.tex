@@ -1,8 +1,8 @@
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[margin=25mm]{geometry}
-\usepackage{graphicx,booktabs}
+\usepackage[margin=24mm]{geometry}
+\usepackage{graphicx,booktabs,etoolbox}
 \usepackage[unicode,pdfusetitle,colorlinks=true,
  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \numberwithin{equation}{section}
@@ -11,6 +11,12 @@
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
 \newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{claim}[theorem]{主張}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
@@ -25,31 +31,71 @@
 \DeclareMathOperator{\Res}{Res}
 \DeclareMathOperator{\tors}{tors}
 \setlength{\emergencystretch}{2em}
-\title{楕円境界を持つ三次元多様体の wrapped 深谷圏\\
-\large 三次 Veronese 錐と Hesse 族の捻れた貼合せ}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cW}{\W}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\thick}{thick}
+\DeclareMathOperator{\HW}{HW}
+\DeclareMathOperator{\id}{id}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
+\setcounter{tocdepth}{1}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{0.53em}{}{}
+\makeatother
+\title{楕円境界を持つアフィン三次元多様体の\\ホモロジー的ミラー対称性}
 \author{}
-\date{2026年12月25日\quad v0.7}
+\date{2026年12月26日\quad v0.10（草稿）}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-単元射の一般ファイバーが楕円曲線を除いた三次曲面または四次 del Pezzo 曲面となる
-三族を調べる。二つの錐を境界に持つ三次三様体では、境界の交叉から得られる
-随伴次数環の積を巻数と三重被覆で復元し、次数零のシンプレクティック
-コホモロジー環を三次 Veronese 環と同定する。他の二族では中心はともに
-多項式環であるが、次数二の Hochschild コホモロジーの捩れの台から両者を区別できる。
-この区別は整数次数付き圏から係数拡大で得る二周期圏にも残る。
-この三族で各々一つの森田同値類が得られる。さらに $-\chi_c(U)=8n>0$ に対し、単元の三乗根または平方根を添加する
-分類稿の被覆の中心は $AB=H^n$ の座標環となる。
-混合型を三乗根の回転を持つ環帯と八つの臨界ハンドルに分解し、
-補助 Lefschetz 束で八つの消滅球面を同時に同定することで、全 wrapped 圏と
-二変数の積で基底変換した Hesse 族の有限商の完全圏との同値の証明案を与える。
-またこの比較と独立に、両側の中心上の全捩れが次数三の錐頂点に
-六次元だけあることを示す。さらに全次数の一般階数により、Hesse 族を定数族で置き換えた商を排除する。三次ホモロジーの整数交叉形式と錐頂点上の
-Grothendieck 群の Euler 形式は、いずれも根基の階数が二で、
-非退化部分の交代基本因子は $1,3,3$ となる。
+単元射の一般ファイバーが三次曲面または次数四の del Pezzo 曲面から
+楕円曲線を除いたものとなる三族を調べる。
+通常三次型と $\mathrm{SL}_2$ 楕円型の wrapped 深谷圏はともに中心が
+二変数多項式環であるが、二次 Hochschild コホモロジーの捩れの台は
+それぞれ一直線と二直線である。混合型の中心は三次 Veronese 環となる。
+三族の区別は二周期化の後にも残る。一方、中心上の一般階数は
+三族で一致し、種数一の族をミラーに取るときに変動を要求する。
+
+三族それぞれについて、対数体積形式による整数次数を保つ
+全 wrapped ホモロジー的ミラー対称性の証明案を与える。
+二つの三次型では、同じ Milnor 曲面の八つの消滅球面を同時に標識し、
+穿孔の周りのモノドロミーを変えて貼り合わせる。
+ミラーは Hesse 族を積写像で引き戻した空間に異なる群作用を入れた商である。
+$\mathrm{SL}_2$ 楕円型では、余芯の高次積から四点付き種数一曲線を復元し、
+二つの特異模型を経てクレパント解消上の完全圏と比較する。
+最後に通常三次型の Fermat 代表で、圏同値とは独立に無限遠の特殊 Lagrange
+トーラス束と双対束を構成し、整アフィン構造を比較する。
 \end{abstract}
 
+\medskip
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+定理\ref{th:mhms}の対象 & 全同値の証明案 & 全同値に依存しない計算\\
+\midrule
+通常三次型 & 定理\ref{thm:closed-bridge}と族内移送 & 巻数付き環（定理\ref{thm:ring}）\\
+混合型 & 第\ref{sec:mixedcut}--\ref{sec:mark}節 & 捩れと交代形式（第\ref{sec:sixtors}節）\\
+$\mathrm{SL}_2$ 楕円型 & 定理\ref{th:elliptic-hms}・系\ref{cor:full-linear} & 一般階数と巻数（定理\ref{th:generic-rank}）\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+三族の区別は定理\ref{th:main}、全同値のまとめと一般階数の比較は
+第\ref{sec:synthesis}節にある。二つの三次型の証明を比較する際には、
+式\eqref{eq:two-spans}の二つの関手と命題\ref{prop:weakmark}の標識が要点となる。
+
+\clearpage
+\tableofcontents
+\clearpage
+\part{三族の区別と共通の被覆}\label{part:centres}
 \section{問題と主結果}
 複素数体上で次の三族を考える。まず $m=3,2$ に対し、それぞれ
 $M=\PP^3$ および滑らかな二次三様体 $M=Q^3\subset\PP^4$ を取る。
@@ -93,19 +139,54 @@ $X_*,X_3,X_2$ の任意の二族から取った圏は
 二周期化の後の、同じ係数環上の森田同値についても成り立つ。
 \end{theorem}
 
-混合型については、さらに次の全圏の同値を考える。
-$Q=\mu_3^3/\mu_{3,\mathrm{diag}}$、$\chi(\lambda)=(\lambda_1\lambda_2\lambda_3)^{-1}$
-とし、$Q$ を $\PP^2$ に対角的に作用させる。
-
-\begin{theorem}[混合型の全 wrapped HMS、証明案]\label{th:mhms}
-式\eqref{eq:mixed}の全ての滑らかな混合型に対して
+\subsection{三つのミラー}
+二つの三次型には共通の三様体
 \[
- \Cat(X_*)\simeq\Perf(\mathcal Y_*),\qquad
- \mathcal Y_*=
- \left[\{a^3+b^3+c^3+hzabc=0\}\subset\PP^2\times\A^2_{h,z}\ \big/\ Q\right]
+ Y=\{a^3+b^3+c^3+hzabc=0\}\subset\PP^2_{[a:b:c]}\times\A^2_{h,z},
+ \qquad Q=\mu_3^3/\mu_{3,\mathrm{diag}}
 \]
-という整数次数付きの増強された同値がある。$h,z$ はともに指標 $\chi^{-1}$ を持つ。
+を用いる。$Q$ を射影座標に対角的に作用させ、
+$\chi(\lambda)=(\lambda_1\lambda_2\lambda_3)^{-1}$ と置く。
+商スタックを区別するのは、積 $hz$ の指標 $\chi$ をどう分けるかである。
+\begin{equation}\label{eq:characters}
+\begin{array}{c|cc|l}
+ [Y/Q]& h&z& \text{底の不変式環}\\ \hline
+ \mathcal Y_3&\chi &1 &\C[h^3,z]\\
+ \mathcal Y_*&\chi^{-1}&\chi^{-1}&\C[h^3,h^2z,hz^2,z^3]
+\end{array}
+\end{equation}
+一方、$X_2$ に対しては $\A^2_{p,q}$ 上の曲線
+\[
+ y^2=x(x-p)^2+(pqx)^2
+\]
+の平面三次曲線としての射影閉包を取り、定理\ref{th:resolution}で構成する
+射影的クレパント解消を $Y_{\mathrm q}$ と書く。
+
+\begin{theorem}[三族の全 wrapped HMS、証明案]\label{th:mhms}
+上の滑らかさと横断性の仮定の下で、次の整数次数付き $\C$ 線形の
+増強された森田同値がある。
+\[
+ \begin{array}{ccl}
+ \textnormal{(i)}&\Cat(X_3)\simeq\Perf(\mathcal Y_3)&\text{通常三次型},\\
+ \textnormal{(ii)}&\Cat(X_*)\simeq\Perf(\mathcal Y_*)&\text{混合型},\\
+ \textnormal{(iii)}&\Cat(X_2)\simeq\Perf(Y_{\mathrm q})&\mathrm{SL}_2\ \text{楕円型}.
+ \end{array}
+\]
 \end{theorem}
+
+\paragraph{証明の構成と適用範囲}
+分類稿 \cite[系1.2]{Class} の仮定で $-\chi_c=8$ の場合に三族が尽きる。
+各族内の移送と族間の区別は第\ref{part:centres}部で完結する。
+$-\chi_c=8n>0$ に対する定理\ref{th:covercenter}は分類に使う巡回被覆の
+中心を求めるもので、全同値の対象を任意の $n$ に広げるものではない。
+
+第\ref{part:cubics}部では、(i) と (ii) に必要な曲面の標識を一度に扱う。
+(i) の Fermat 代表では Doran--Kostiuk--You \cite[§6.1]{dky} の
+階数二の模型との関係を調べ、巻数付きの環を独立に照合する。
+(ii) では捩れと整数交代形式を比較する。
+第\ref{part:quadric}部の (iii) では、一般点での同定を特異ファイバーへ延ばすことが
+中心的な問題になる。定理\ref{th:mhms}の三項の結論を第\ref{sec:synthesis}節でまとめる。
+第\ref{part:metric}部は Fermat 代表の端での幾何を扱い、全同値の証明に使わない。
 
 \subsection{局所ミラーとの比較}
 
@@ -191,16 +272,15 @@ $u\Res(d^3X\wedge du/(W-1))$ となる。$u$ は非自明な巻数を持つ。
 Ganatra--Pomerleano \cite[第3節、定理4.31、系5.20]{GP} の乗法的スペクトル系列は
 $X_3,X_2$ では第一頁で退化する。退化後にも加群の拡大が残り得るため、
 巻数を併用して面の制限写像を持ち上げる。
-Fermat の場合は関連草稿 \cite[第2節]{Fermat} で積を含む計算がある。
-二次三様体については \cite[第2、7節]{Quadric} に二周期化の被約中心と
-次数一の計算がある。本稿では二例を同じ加群の議論で扱い、中心の上の
+二例を同じ加群の議論で扱い、通常三次型ではさらに
+第\ref{sec:sh}節で積まで決定する。中心上の
 捩れの台を二周期化の冪零根基からも取り出す。
 
 混合型については Pomerleano \cite[定理1.2]{P} が与える次数零の随伴次数環から、
 積の変形を二つの係数に絞る。有限被覆への持ち上げでその非消滅が決まる。
 被覆を用いた wrapped 深谷圏の記述には、パンツに対する
 Lekili--Polishchuk \cite[第5.3節]{LP} の先例がある。
-第5節で一つの三次三様体の開部分に作用する二つの巡回群を使って、
+第\ref{sec:orbit}節で一つの三次三様体の開部分に作用する二つの巡回群を使って、
 同一の被覆から二種類の圏を得る方法を述べる。
 第\ref{sec:allcovers}節では任意の $n>0$ に対して巡回被覆の中心を求める。
 本稿の区別には個々の族についてのホモロジー的ミラー対称性を仮定しない。
@@ -219,11 +299,11 @@ Hacking--Keating \cite[命題5.2]{HKsym} は $(-2)$ 曲線上の
 腕の番号と線束の次数を本稿の同値で計算し、指定した扇の順序で
 軌道体曲線からの順像を得る。挿入と回転を同じ同値で追うためである。
 
-定理\ref{th:mhms}の入力は Fermat 補集合の HMS より手前の、Milnor 曲面における
-順序付き八球面の同時の対応である。\cite[第8--13節]{Marked} にはその証明案と
-通常の Fermat 型での適用がある。本稿ではこの標識を (M) と呼び、
-第\ref{sec:mixb}節までに (M) から全同値を導き、第\ref{sec:mark}節で
-(M) を示す。Fermat 型の全同値も同草稿の命題13.2も仮定しない。
+定理\ref{th:mhms} (i), (ii) の共通の入力は、Milnor 曲面における
+順序付き八球面の同時の対応 (M) である。
+第\ref{sec:mixb}節までに (M) から (ii) を導き、第\ref{sec:mark}節で
+(M) を示す。(i) の証明で用いるのもこの標識であり、二つの全同値の
+一方を他方に仮定する必要はない。
 第\ref{sec:mixedcut}節では Giroux--Pardon \cite[第6節]{GiPa} の
 ハンドル表示を用いて三重被覆の作用を保つ摂動と切断を与える。
 第\ref{sec:anncat}節では Ganatra--Pardon--Shende \cite{GPS} の降下と
@@ -248,7 +328,7 @@ Picard--Lefschetz 公式と斉次模型の比較を用い、同じ標識で一�
 さらに円板全体の外周に \cite[定理1.3]{Sy} を適用し、
 八捻りの積を経ない導出も与える。
 第\ref{sec:mixb}節では Gammage--Le \cite[定理4.13]{GL} の
-爆発と開部分の公式を非自明な法束に適用する。通常の Fermat 型の
+爆発と開部分の公式を非自明な法束に適用する。通常三次型の Fermat 代表での
 $h,z$ の指標は $\chi,1$ であり、混合型では双方が変わる。
 系\ref{cor:eightcoc}は付加した八余芯の像を双対例外列から計算し、
 この八対象による商を環帯の停止解除と比較する。
@@ -345,6 +425,65 @@ $\pi$ の固有性より共通模型上で $X$ の逆像はちょうど $W$ で�
 有限時間流が存在する。$\lambda_s(V_s)$ は端で零なので強完全同型を得る。
 同じ体積形式の自明化を補間に沿って運べば次数も保たれる。
 \end{remark}
+
+\subsection{正の対の移送}
+対数体積形式を非零定数倍しても、次数の自明化のホモトピー類は変わらない。
+以下の移送は経路上の対数体積形式に関して取る。
+
+\begin{lemma}\label{lem:transport}
+滑らかな射影族に相対単純正規交叉境界があり、各層が底に沈め込みで、
+各対が正の対であるとする。経路上で共通の重みの相対豊富な境界と
+連続な対数体積形式が取れるとき、完備化の間に次数を保つ強完全
+シンプレクティック同型が存在し、通常のホモロジー上では対の位相的平行移送を誘導する。
+閉路の場合は基点で同じ正の計量を使える。
+\end{lemma}
+\begin{proof}
+ホモロジー上の作用も同時に定めるため、完備化の同型を構成する。
+区分的に滑らかな経路を取る。偏極の正の Hermite 計量を選び、
+境界切断 $s$ に対して $\phi=-\log\|s\|^2$ と置く。ファイバー方向で
+$\lambda=-d^c\phi$ とし $d\lambda$ が正となる符号を取る。
+局所的に $\phi=-\sum m_i\log|z_i|^2+$ 滑らかな項となり、
+境界に近づくと少なくとも一つの放射方向の微分が消えない。
+コンパクト性により同一の大きな正則値で全ファイバーを切れる。
+外側は勾配流で首となり、各部分レベルへの包含はホモトピー同値である。
+この部分レベルの族の位相的移送は、相対境界を保つ局所自明化による
+開部分の移送とホモロジー上で一致する。これは包含による局所系の同型から従う。
+
+部分レベルを滑らかに自明化して接触型境界の外に円筒を付ける。
+境界付近の自明化を Liouville collar を使って選べば円筒上で
+$\lambda_t=e^\rho\alpha_t$ と書ける。
+$\iota_{V_t}d\lambda_t=-\dot\lambda_t$ の解は円筒の十分先で平行移動不変であり、
+コンパクトな接触境界上の係数は有界なので有限時間流が存在する。
+流れで引き戻した $\lambda_t$ の微分は $\lambda_t(V_t)$ の外微分の引き戻しで、
+この函数は円筒の先で零である。従って同型は強完全で自明化と同じホモロジー写像を与える。
+経路上で複素構造および体積形式による自明化を連続に運べるので次数も保つ。
+正の計量は対数を補間でき、閉路の両端の選択を一致させられる。
+\end{proof}
+
+\subsection{中心と二周期化}
+整数次数付き圏の\emph{二周期化}とは $K=\C[\tau,\tau^{-1}]$、$|\tau|=2$
+に沿って係数拡大してから完全包を取ることとする。比較は $K$ 線形の森田同値で行う。
+全ての次数付け不能な Lagrangian を加えた圏については主張しない。
+
+\begin{proposition}\label{prop:fold}
+正の対の補空間に対し
+$\HH^0_K(\Cat(X)_{\mathrm{per}})_{\mathrm{red}}\simeq \SH^0(X)_{\mathrm{red}}$
+が成り立つ。右辺は整数次数付きで計算する。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:co}によりコンパクト生成元の自己射 dg 代数 $B$ は滑らかで、
+$\SH^*(X)\simeq\HH^*(B)$ である。
+$B_K=B\otimes_\C K$ と置く。相対包絡代数は $B^e\otimes_\C K$ であり、
+対角加群が完全なので、対角の導来自己射を取る操作は $K$ への係数拡大と可換である。
+実際、第一変数が自由加群のときの同型を有限個の錐と直和因子に延ばせばよく、
+係数拡大の写像は合成を保つ。従って
+$\HH^0_K(B_K)=\bigoplus_{i\in\Z}\HH^{2i}(B)\tau^{-i}$ である。
+一方 \cite[Theorem 1.1, (4.97)]{GP} のスペクトル系列で、各極は一位なので
+接触指数による総次数の補正は零である。指数ベクトルが零の項は $X$ のコホモロジー、
+他の項は各開層の法円束の積のコホモロジーで、総次数は
+$0$ から $2\dim_\C X$ に入る。従って上の直和に負の $i$ は現れず、
+正の $i$ の和は冪零イデアルである。被約化すればよい。
+\end{proof}
 
 \section{混合型の中心}\label{sec:cone}
 \eqref{eq:mixed} の射影閉包は座標 $[x:t:w]$ で
@@ -478,13 +617,11 @@ $X_3$ の $H,S$ の第二 Betti 数は $1,7$、$X_2$ では $2,6$ なので
 命題\ref{prop:cone}の錐は頂点の接空間が四次元で、滑らかな平面と区別できる。
 
 $K=\C[\tau,\tau^{-1}]$ とし、二周期化の $K$ 相対 Hochschild コホモロジーの
-次数零部分を $T$ とする。コンパクト生成元の自己射代数の対角両側加群は
-滑らかさにより完全である。その導来自己射を取る操作は、有限個の自由加群の
-錐と直和因子に帰着して $K$ への係数拡大と可換である。よって積を含めて
+次数零部分を $T$ とする。命題\ref{prop:fold}の証明により積を含めて
 \[
  T=\bigoplus_{i\ge0}\SH^{2i}(X)\tau^{-i}
 \]
-を得る。\eqref{eq:page} により負次数はなく上にも有界である。
+を得る。
 次数零は三例とも被約なので、$i>0$ の和が冪零根基 $J$ であり $T/J=R_X$。
 二成分の場合、第一頁で四次を超える項がなく、命題\ref{prop:tors}から
 $J^2=\SH^4(X)\tau^{-2}$ である。従って $J/J^2$ が $T/J$ 加群として
@@ -531,92 +668,33 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 一周の関手だけを使って混合型の全圏を求める。
 
 \input{sections/cover-center}
+
+\clearpage
+\part{二つの三次型と Hesse 族}\label{part:cubics}
 \input{sections/mixed-hms}
 \input{sections/marking}
-\begin{thebibliography}{99}
-\bibitem{HKLV} B.~Haghighat, A.~Klemm, G.~Lockhart and C.~Vafa, \emph{Strings of minimal 6d SCFTs},
-\href{https://arxiv.org/abs/1412.3152}{arXiv:1412.3152}.
-\bibitem{DVX} M.~Del Zotto, C.~Vafa and D.~Xie, \emph{Geometric engineering, mirror symmetry and 6d $(1,0)\to$ 4d, $N=2$},
-\href{https://arxiv.org/abs/1504.08348}{arXiv:1504.08348}.
-\bibitem{MSW} D.~R.~Morrison, S.~Sch\"afer-Nameki and B.~Willett, \emph{Higher-form symmetries in 5d},
-\href{https://arxiv.org/abs/2005.12296}{arXiv:2005.12296}.
-\bibitem{LU} Y.~Lekili and K.~Ueda, \emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
-\href{https://arxiv.org/abs/1806.04345}{arXiv:1806.04345}.
-\bibitem{LUBP} Y.~Lekili and K.~Ueda, \emph{Rabinowitz Fukaya categories as cluster categories},
-\href{https://arxiv.org/abs/2406.15915v2}{arXiv:2406.15915v2}.
-\bibitem{Ga} B.~Gammage, \emph{Mirror symmetry for Berglund--H\"ubsch Milnor fibers},
-\href{https://arxiv.org/abs/2010.15570v3}{arXiv:2010.15570v3}.
-\bibitem{GS} B.~Gammage and V.~Shende, \emph{Mirror symmetry for very affine hypersurfaces},
-\href{https://arxiv.org/abs/1707.02959}{arXiv:1707.02959}.
-\bibitem{GJ} B.~Gammage and M.~Jeffs, \emph{Homological mirror symmetry for functors between Fukaya categories of very affine hypersurfaces},
-\href{https://arxiv.org/abs/2210.03227}{arXiv:2210.03227}.
-\bibitem{Var} U.~Varolgunes, \emph{Homological mirror symmetry for affine log Calabi--Yau surfaces},
-\href{https://arxiv.org/abs/2608.13779}{arXiv:2608.13779}.
-\bibitem{HKsym} P.~Hacking and A.~Keating, \emph{Symplectomorphisms of some Weinstein $4$-manifolds},
-\href{https://arxiv.org/abs/2112.06797}{arXiv:2112.06797}.
-\bibitem{Rota} F.~Rota, \emph{The stability manifold of local orbifold elliptic quotients},
-\href{https://arxiv.org/abs/1906.03733}{arXiv:1906.03733}.
-\bibitem{Bud} N.~Budur, \emph{Loops and mirrors},
-\href{https://arxiv.org/abs/2611.14110}{arXiv:2611.14110}.
-\bibitem{Sak} K.~Sakamoto, \emph{The Seifert matrices of Milnor fiberings defined by holomorphic functions},
-J. Math. Soc. Japan \textbf{26} (1974),
-\href{https://doi.org/10.2969/jmsj/02640714}{doi:10.2969/jmsj/02640714}.
-\bibitem{GP} S.~Ganatra and D.~Pomerleano,
-\emph{Symplectic cohomology rings of affine varieties in the topological limit},
-\href{https://arxiv.org/abs/1811.03609}{arXiv:1811.03609}.
-\bibitem{P} D.~Pomerleano,
-\emph{Intrinsic mirror symmetry and categorical crepant resolutions},
-\href{https://arxiv.org/abs/2103.01200}{arXiv:2103.01200}.
-\bibitem{GPS} S.~Ganatra, J.~Pardon and V.~Shende,
-\emph{Sectorial descent for wrapped Fukaya categories},
-\href{https://arxiv.org/abs/1809.03427}{arXiv:1809.03427}.
-\bibitem{LP} Y.~Lekili and A.~Polishchuk,
-\emph{Homological mirror symmetry for higher dimensional pairs of pants},
-\href{https://arxiv.org/abs/1811.04264}{arXiv:1811.04264}.
-\bibitem{Sy} Z.~Sylvan,
-\emph{Orlov and Viterbo functors in partially wrapped Fukaya categories},
-\href{https://arxiv.org/abs/1908.02317}{arXiv:1908.02317}.
-\bibitem{Christ} M.~Christ,
-\emph{Relative Calabi--Yau structures and perverse schobers on surfaces},
-\href{https://arxiv.org/abs/2311.16597}{arXiv:2311.16597}.
-\bibitem{GiPa} E.~Giroux and J.~Pardon,
-\emph{Existence of Lefschetz fibrations on Stein and Weinstein domains},
-\href{https://arxiv.org/abs/1411.6176}{arXiv:1411.6176}.
-\bibitem{VK} O.~van Koert, \emph{Lecture notes on stabilization of contact open books},
-\href{https://arxiv.org/abs/1012.4359}{arXiv:1012.4359}.
-\bibitem{SePL} P.~Seidel, \emph{A long exact sequence for symplectic Floer cohomology},
-\href{https://arxiv.org/abs/math/0105186}{arXiv:math/0105186}.
-\bibitem{SeGr} P.~Seidel, \emph{Graded Lagrangian submanifolds},
-\href{https://arxiv.org/abs/math/9903049}{arXiv:math/9903049}.
-\bibitem{SeBook} P.~Seidel, \emph{Fukaya categories and Picard--Lefschetz theory},
-European Mathematical Society, 2008.
-\bibitem{GL} B.~Gammage and I.~Le, \emph{Mirror symmetry for truncated cluster varieties},
-\href{https://sigma-journal.com/2022/055/sigma22-055.pdf}{SIGMA 18 (2022), 055}.
-\bibitem{Khan} A.~A.~Khan, \emph{Algebraic K-theory of quasi-smooth blow-ups and cdh descent},
-\href{https://arxiv.org/abs/1810.12858}{arXiv:1810.12858}.
-\bibitem{NS} C.~Negron and T.~Schedler,
-\emph{The Hochschild cohomology ring of a global quotient orbifold},
-\href{https://arxiv.org/abs/1809.08715}{arXiv:1809.08715}.
-\bibitem{Ke} A.~Keating,
-\emph{Homological mirror symmetry for hypersurface cusp singularities},
-\href{https://arxiv.org/abs/1510.08911v2}{arXiv:1510.08911v2}.
-\bibitem{KeT} A.~Keating, \emph{Lagrangian tori in four-dimensional Milnor fibres},
-\href{https://arxiv.org/abs/1405.0744v2}{arXiv:1405.0744v2}.
-\bibitem{HK} P.~Hacking and A.~Keating,
-\emph{Homological mirror symmetry for log Calabi--Yau surfaces},
-\href{https://arxiv.org/abs/2005.05010}{arXiv:2005.05010}.
-\bibitem{BKR} T.~Bridgeland, A.~King and M.~Reid,
-\emph{Mukai implies McKay: the McKay correspondence as an equivalence of derived categories},
-\href{https://arxiv.org/abs/math/9908027}{arXiv:math/9908027}.
-\bibitem{Marked} 『Fermat 三次曲面の補集合と Hesse 族』草稿 v0.6、
-\href{https://github.com/uedakazushi/elliptic-logcy/tree/main/papers/sections}{第3、8--13節}、
-特に \href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/sections/fermat-order.tex}{命題13.2}。
-\bibitem{Fermat} 『Fermat 三次曲面の補集合と Hesse 族』草稿 v0.6、
-\href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/sections/fermat-sh.tex}{二成分の境界とシンプレクティックコホモロジー}。
-\bibitem{Quadric} 『楕円境界を持つ三次元二次曲面のホモロジー的ミラー対称性』草稿、
-\href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/quadric/geometry.tex}{正の境界、移送と圏の中心}、
-\href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/quadric/generic.tex}{巻き数と一般ファイバーの変動}。
-\bibitem{Class} 『楕円境界を持つアフィン log Calabi--Yau 三次元多様体』、分類稿 v0.2、
-\href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/elliptic-logcy.tex}{第2、5、7節}。
-\end{thebibliography}
+\input{sections/fermat-intro}
+\input{sections/fermat-sh}
+\input{sections/fermat-hh}
+\input{sections/fermat-bridge}
+\input{sections/mixed-invariants}
+
+\clearpage
+\addtocontents{toc}{\protect\newpage}
+\part{二次三様体の楕円型と三族の比較}\label{part:quadric}
+\input{sections/quadric-intro}
+\input{sections/synthesis}
+
+\clearpage
+\part{Fermat 代表の無限遠とトーラス束の双対性}\label{part:metric}
+\input{sections/fermat-metric}
+
+\clearpage
+\begingroup
+\small
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\bibliographystyle{plain}
+\bibliography{mirror}
+\endgroup
 \end{document}

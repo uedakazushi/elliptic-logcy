@@ -1,4 +1,4 @@
-"""Arithmetic checks for a3-logcy-mirror.tex. Python 3 and SymPy only."""
+"""Arithmetic checks for the Fermat model in elliptic-logcy-mirror.tex. Python 3 and SymPy only."""
 from itertools import combinations, product
 from sympy import Matrix, ZZ, eye, zeros, kronecker_product as tensor, symbols, cancel
 from sympy.matrices.normalforms import hermite_normal_form as hnf, smith_normal_decomp
@@ -50,7 +50,7 @@ def mono(i, *terms):
         a[basis(i).index(tuple(int(x) for x in w))] += c
     return a
 
-# (A-side basis, B-side image), coefficients include the scalar in (3.4).
+# (A-side basis, B-side image), coefficients include the scalar in (13.4), label eq:dict.
 pairs = [[(mono(0,(1,"")),mono(0,(1,"")))],
          [(mono(1,(1,"1"),(-3,"0")),mono(1,(-3*h,"0"),(3*z,"1")))],
          [],[],[]]

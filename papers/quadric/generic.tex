@@ -1,4 +1,4 @@
-% !TeX root = ../quadric.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{巻き数と一般ファイバーの変動}\label{sec:generic}
 楕円型の $X$ と $R=\C[p,q]$ を定理\ref{th:invisible}の通りとし、
 $B=\operatorname{Spec}R$、$K=\C(p,q)$ と置く。以下で階数は $R$ 上の階数をいう。
@@ -7,20 +7,19 @@ $\SH^*$ のコホモロジー次数、偏極から来るフィルトレーショ
 この節では $p,q$ のフィルトレーション次数はともに一、巻き数は $-2,1$ である。
 
 \begin{theorem}\label{th:generic-rank}
-$\mathcal C\simeq\operatorname{Perf}(Y)$ となる滑らかな準射影多様体 $Y$ が存在すると仮定する。
-$Y\to B$ の一般ファイバーの $j$ 不変量は非定数である。さらに
+ミラーの存在を仮定せずに
 \[
  \sum_i\operatorname{rank}_R\SH^i(X)\,u^i
- =1+3u+4u^2+3u^3+u^4.
+ =1+3u+4u^2+3u^3+u^4
 \]
-さらに、ミラーの存在を仮定せず、$\SH^1(X)$ は自由 $R$ 加群で、
-巻き数 $0,-1,-1$ の斉次基底を持つ。
-全次数の階数公式からも系\ref{cor:actual-rank}で仮定を外す。
+が成り立つ。$\SH^1(X)$ は自由 $R$ 加群で、巻き数 $0,-1,-1$ の斉次基底を持つ。
+さらに、$\mathcal C\simeq\operatorname{Perf}(Y)$ となる滑らかな準射影多様体 $Y$ が
+存在すれば、$Y\to B$ の一般ファイバーの $j$ 不変量は非定数である。
 \end{theorem}
 
 \subsection{法円束の寄与}
 \begin{proof}
-$H+S$ を偏極として \cite[§3.1, (3.7), Theorem 4.31, (4.97)]{gp} の
+$H+S$ を偏極として \cite[§3.1, (3.7), Theorem 4.31, (4.97)]{GP} の
 スペクトル系列を使う。二重層 $E$ の法円束の積 $P$ は $E$ 上の二次元トーラス束で、
 二つの Chern 数は $4,8$ である。構造群の整数基底変換で $(4,0)$ にできるため、
 $P$ は非自明な円束と円の積である。Gysin 列から
@@ -33,9 +32,21 @@ $\le n$ の $\SH^i(X)$ の次元は $b_i(P)n^2/2+O(n)$ 以下である。
 一方、$R$ 上一次独立な $r$ 個の元に総次数 $n-c$ 以下の単項式を掛ければ、
 $c$ を各元のフィルトレーション次数以上に取って $rn^2/2+O(n)$ 個の一次独立な元を得る。
 従って $\operatorname{rank}_R\SH^i\le b_i(P)$ である。
-ここまでは幾何的ミラーを仮定しない。
 
-一方、閉開同型 \cite[Theorem 5.5]{pom} と Hochschild--Kostant--Rosenberg 同型により
+さらに補題\ref{lem:split}によれば、$pq$ を可逆にした後には
+\[
+ \SH^*(X)[(pq)^{-1}]\simeq
+ H^*(P;\C)\otimes_\C\C[p^{\pm1},q^{\pm1}]
+\]
+が加群として成り立つ。実際、両指数が正の部分では $p,q$ の作用は
+係数を変えずに指数を移し、どの項も $pq$ を掛ければこの部分に入る。
+従って上の階数の上界は各次数で達成され、混合型の計算
+（定理\ref{th:genericrank}）とも一致する。
+この段階では幾何的ミラーを仮定していない。系\ref{cor:actual-rank}でも
+別の方法でこの階数を得る。
+
+次に上の $Y$ の存在を仮定する。
+閉開同型 \cite[Theorem 5.5]{P} と Hochschild--Kostant--Rosenberg 同型により
 \begin{equation}\label{eq:generic-hkr}
  \SH^i(X)\simeq
  \bigoplus_{r+s=i} H^s(Y,\textstyle\bigwedge^r T_Y)
@@ -61,7 +72,8 @@ $T_Y$ の制限 $V$ は完全列
 $\det V\simeq\mathcal O_C$ なので $\bigwedge^2 V\simeq V^\vee$ であり、
 Riemann--Roch と Serre 双対性により全次数で上界の等号を得る。
 
-最後に $E_1$ の総次数一を調べる。$H\setminus E$ と $S\setminus E$ は
+最後に $Y$ の存在の仮定を外し、$E_1$ の総次数一を調べる。
+$H\setminus E$ と $S\setminus E$ は
 有理一次コホモロジーが零である。実際、各曲面は有理的で $E$ の類は非零である。
 それぞれの法線束の第一 Chern 類は曲面上で $[E]$ の有理数倍なので、
 開層に制限すると有理係数で零である。従ってその上の法円束の一次コホモロジーは
@@ -73,7 +85,7 @@ $H^1(P)=\C\kappa|_P\oplus H^1(E)$ である。
  E_1^{\mathrm{tot}=1}
  =\C[\bar p,\bar q]\kappa\ \oplus \bar p\bar q\,\C[\bar p,\bar q]\otimes H^1(E;\C).
 \]
-次数零の全項は \cite[Theorem 1.2]{pom} により生き残る。よって総次数一への
+次数零の全項は \cite[Theorem 1.2]{P} により生き残る。よって総次数一への
 微分はない。出る微分も巻き数から直接消える。実際、$\kappa$ は
 フィルトレーション次数零で、$\bar p\bar q\,H^1(E)$ は次数二かつ巻き数 $-1$ である。
 微分はフィルトレーション次数を真に下げ、巻き数を保つ。
@@ -86,13 +98,13 @@ $H^1(P)=\C\kappa|_P\oplus H^1(E)$ である。
 
 \subsection{巻き数を測る導分}
 \begin{proposition}\label{prop:generic-euler}
-定理\ref{th:generic-rank}の仮定の下で、
+定理\ref{th:generic-rank}の滑らかな準射影ミラー $Y$ が存在すると仮定する。
 $\delta=-2p\partial_p+q\partial_q$ は $Y$ 上の代数的ベクトル場 $\xi$ に持ち上がる。
 $H^1(Y,\mathcal O_Y)$ は階数一の自由 $R$ 加群であり、生成元 $e$ に対し
 $\mathcal L_\xi e=-e$ である。
 \end{proposition}
 \begin{proof}
-指数三の余芯で生成する模型 \cite[Theorem 1.13]{gps} を使う。
+指数三の余芯で生成する模型 \cite[Theorem 1.13]{GPS} を使う。
 各余芯は可縮なので、共通の基点から各余芯への道を固定すると各 Hamilton 弦に
 整数の巻き数を付けられる。両端を余芯内の道と固定した道で閉じて測ればよい。
 多角形の境界を見ると全ての演算と継続写像がこの次数を保つ。

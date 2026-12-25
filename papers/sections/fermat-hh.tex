@@ -1,4 +1,4 @@
-% !TeX root = ../fermat.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{商スタックの Hochschild 環}\label{sec:hh}
 
 ここでは $\mathcal Y$ の側だけからカップ積を計算する。$B=\Spec D$、
@@ -12,7 +12,7 @@ $1\bmod 3$ とする。従って $h$ の重みは $-1$、$z$ は不変で $D^Q=R
 別に $\Gm$ の作用 $(h,z)\mapsto(r^{-1}h,rz)$ を使う。
 
 \subsection{Hesse 束の微分}
-一変数の Hesse 族 $T$（第\ref{sec:glue}節の $m$ を $t$ と書く）は、
+一変数の Hesse 族 $T$（第\ref{sec:mixedcut}節の $m$ を $t$ と書く）は、
 $\Delta=0$ の三点で三直線の三角形となる。実際、特異点で座標は全て非零で、
 三つの偏微分を掛ければ $\Delta=0$ となる。逆は $t=-3$ に帰着し、
 $a^3+b^3+c^3-3abc$ の因数分解を使う。
@@ -104,7 +104,7 @@ $dP=zMV,\ dZ=hMV,\ dV=dM=0$ を入れたもののコホモロジーで読む。
 \begin{proof}
 $K_Y$ は自明で、$H^i(Y,\mathcal F)=0$（$i>1$、$\mathcal F$ は準連接層）
 だから Todd 類は一である。Calaque--Van den Bergh
-\cite[Corollary 1.5]{fmCV} により、通常の多重ベクトル場のコホモロジーの
+\cite[Corollary 1.5]{cvdb} により、通常の多重ベクトル場のコホモロジーの
 積を使える。全次数は外次数と層コホモロジー次数の和で、両者の交換に
 Koszul 符号を入れる。
 
@@ -171,14 +171,14 @@ $\Gm$ の重みはそれぞれ一、零である。$u$ は零で作用し、
 $\bigoplus_g\operatorname{Ext}^*(\OO_{\mathrm{diag}},\OO_{\mathrm{graph}(g)})^Q$
 であり、積はグラフを平行移動して合成する。従って恒等成分は通常の
 不変部分環で、成分の添字は乗法的である
-\cite[§4.1, §7]{fmNS}。
+\cite[§4.1, §7]{NS}。
 
 $L$ の非自明元は固定点を持たない。他の六元は二つの固有値が等しく、
 各々の固定点集合は $h=0$、一つの射影座標が零で残り二つの三乗の和が零となる
 三本のアフィン直線である。$Q$ はその三本に推移的に作用する。
 グラフと対角の局所 Ext は余次元二の法束の行列式と、固定直線の
 多重ベクトル場の積で、次数は二だけ上がる
-\cite[式 (7.1), Theorem 7.2]{fmNS}。これは固定方向と法方向に分けた
+\cite[式 (7.1), Theorem 7.2]{NS}。これは固定方向と法方向に分けた
 対角の Koszul 分解からも従う。法行列式は不変な三次ベクトルと $dz$ との
 縮約で自明化され、重み一である。これを $d_i$、$\partial_z$ との積を $e_i$ とする。
 

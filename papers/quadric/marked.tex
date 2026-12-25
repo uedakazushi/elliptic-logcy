@@ -1,10 +1,10 @@
-% !TeX root = ../quadric.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{四点付き曲線による高次積の復元}\label{sec:marked}
 \subsection{四つの錐と中心の主開集合上のミラー}
 
 $R^\circ=R[p^{-1}]$、$B^\circ=\operatorname{Spec}R^\circ$ とし、
 $\mathcal C^\circ$ は中心を $p$ で局所化して冪等完備化した圏とする。
-多様体 $Y_*$ の同じ開集合への制限を $Y_*^\circ$ と書く。
+多様体 $Y_{\mathrm q}$ の同じ開集合への制限を $Y_{\mathrm q}^\circ$ と書く。
 $\langle-\rangle$ はシフト、錐、有限直和、直和因子で閉じた充満部分圏を表す。
 以下の同値は dg 森田同値の意味である。
 
@@ -18,11 +18,11 @@ $\langle-\rangle$ はシフト、錐、有限直和、直和因子で閉じた�
 \[
  \langle M,N_1,N_2,N_3,N_4\rangle_{\mathcal C}
  \simeq
- \langle M,N_1,N_2,N_3,N_4\rangle_{\operatorname{Perf}(Y_*)}
+ \langle M,N_1,N_2,N_3,N_4\rangle_{\operatorname{Perf}(Y_{\mathrm q})}
 \]
 がある。特に
 \[
-             \mathcal C^\circ \simeq \operatorname{Perf}(Y_*^\circ)
+             \mathcal C^\circ \simeq \operatorname{Perf}(Y_{\mathrm q}^\circ)
 \]
 が $R^\circ$ 線形に成り立つ。ここには $q=0$ の二成分のファイバーと、
 $pq^2=4$ の節点ファイバーも含まれる。
@@ -32,11 +32,11 @@ $pq^2=4$ の節点ファイバーも含まれる。
 全空間の滑らかさは $B^\circ$ 上だけで使い、五対象への結論は
 係数が多項式であることから底全体で得る。
 
-\begin{lemma}\label{lem:star}
+\begin{lemma}\label{lem:q-star}
 両側で $N_i\to M$ の零次の生成元 $a_i$ を取り、
 $P_i=\operatorname{Cone}(a_i)$ と置く。
 $(M,P_1,P_2,P_3,P_4)$ のコホモロジー代数は
-Lekili--Polishchuk \cite[Lemma 2.1.1]{lp} の $E_{1,4}\otimes_\C R$ である。
+Lekili--Polishchuk \cite[Lemma 2.1.1]{lp-moduli} の $E_{1,4}\otimes_\C R$ である。
 五対象の生成する圏は局所化後には両側で全圏になる。
 \end{lemma}
 \begin{proof}
@@ -74,7 +74,7 @@ $M^\vee$ で捻ると構造層と四つの切断の構造層を得る。
 各射のコホモロジーは自由なので、定理\ref{th:bounded}の入力数についての
 帰納法を頂点ごとに適用し、$R$ 線形で各単位に関して厳密単位的な
 極小 $A_\infty$ 模型を取れる。ここで基礎体は $\C$ とする。
-\cite[Proposition 1.1.5, Theorems 1.4.2, 2.2.8, 2.2.11]{lp} により、
+\cite[Proposition 1.1.5, Theorems 1.4.2, 2.2.8, 2.2.11]{lp-moduli} により、
 この代数のゲージ同値類は
 \[
                       U_4(R)=\A^5(R)
@@ -85,7 +85,7 @@ $M^\vee$ で捻ると構造層と四つの切断の構造層を得る。
 $A_i$ の単元倍と $B_i$ の逆数倍は頂点でのスカラーによる共役なので
 類を変えない。$e$ の変更だけが残り、$e$ を $\lambda e$ に替えると
 $n$ 入力の演算は $\lambda^{n-2}$ 倍となる
-\cite[Lemma 2.1.2]{lp}。
+\cite[Lemma 2.1.2]{lp-moduli}。
 
 具体的には各側に、四つの互いに素な滑らかな標点 $Q_i$ と双対化層の
 大域切断の基底 $\omega$ を備えた平坦射影種数一曲線族 $D\to\operatorname{Spec}R$
@@ -119,7 +119,7 @@ $D_{\mathrm{qc}}$ の生成性で剰余体自身が完全と分かる。
 
 \paragraph{同値と中心}
 以下で使う全圏の自己同値は、その中心への作用に関して半線形なものとして使える。
-実際、\cite[Lemma 5.45 の証明と Corollary 5.46]{pom} の議論では、
+実際、\cite[Lemma 5.45 の証明と Corollary 5.46]{P} の議論では、
 $\operatorname{Perf}(R)$ の作用を Hochschild コチェインへの
 $E_2$ 準同型で与える。全圏の負次数の Hochschild コホモロジーが
 消えるため、この写像は連結被覆、すなわち離散環 $\HH^0(\mathcal C)$
@@ -132,7 +132,7 @@ $E_2$ 準同型で与える。全圏の負次数の Hochschild コホモロジ�
 各 $x_j$ の符号反転は $p,q$ を点ごとに固定する。
 実際、偏極と両因子を保つので、法束と丸めを不変に取れる。
 フィルトレーション一次の二初項は、低エネルギーの対数 PSS 同型
-\cite[(3.55)--(3.59), Lemmas 3.16--3.17, Theorem 4.30]{gp}
+\cite[(3.55)--(3.59), Lemmas 3.16--3.17, Theorem 4.30]{GP}
 を通して各開層の法円束の $H^0$ に属する。
 この同定が符号反転と可換であることは、正則な補助データを反転で
 押し出し、漸近軌道、相対評価条件、線形化の行列式線を同時に移せば分かる。
@@ -150,7 +150,7 @@ $N_i$ に置換 $(12),(34)$ を誘導する。生成元 $a_i$ は単元倍にし
 錐 $P_i$ にも同じ置換が生じる。
 一般点で $e$ が定数体 $\C(p,q)$ の非零元倍に移ることは
 $\omega$ の規格化の変更で吸収される。
-\cite[(2.1.1), Lemma 2.1.2, Theorem 2.2.8]{lp} の対応は
+\cite[(2.1.1), Lemma 2.1.2, Theorem 2.2.8]{lp-moduli} の対応は
 点の番号変更に関して自然であるから、微分を忘れた曲線には所要の自己同型がある。
 
 \paragraph{斉次性}
@@ -165,7 +165,7 @@ $A_i$ の倍率は共役で除ける。残る $B_i$ の倍率は
 $B_i A_i=e$ より $\lambda^{-1}$ である。
 従って係数に $\sigma_\lambda$ を施した極小模型の類は、元の模型で
 $B_i$ を $\lambda^{-1} B_i$ に取り直した類である。
-\cite[Lemma 2.1.2]{lp} から重み $d$ の座標に $\lambda^{-d}$ が掛かる。
+\cite[Lemma 2.1.2]{lp-moduli} から重み $d$ の座標に $\lambda^{-d}$ が掛かる。
 \end{proof}
 
 \begin{corollary}\label{cor:actual-rank}
@@ -213,7 +213,7 @@ $x(x-b)^2$ となる。従って
 \[
            y^2=x(x-b)^2+(kx/2)^2 .
 \]
-\cite[(1.1.3)--(1.1.5), (1.1.9)]{lp} の規格化で
+\cite[(1.1.3)--(1.1.5), (1.1.9)]{lp-moduli} の規格化で
 $(A,B,C)=(h_{12},h_{13},h_{14})$ は
 \[
  A=k/2-y/x,\qquad B=-\frac{y+kx/2}{x-b},\qquad
@@ -242,7 +242,7 @@ $U_4$ の五座標は
 解消側では $M$ の一次自己射を相対 Serre 双対により $dx/(2y)$ に合わせる。
 この微分は底全体で相対双対化層を生成する。実際、三次曲線の随伴公式で
 得る原始的な留数形式がこの表示を持ち、解消はクレパントである。
-補題\ref{lem:star}から一般点での標点は順に
+補題\ref{lem:q-star}から一般点での標点は順に
 $O,T,(p,p^2q),(p,-p^2q)$ である。同じ計算と単射性で結論を得る。
 \end{proof}
 
@@ -306,7 +306,7 @@ $p'=Lp,\ q'=Kq/(2L)$ とすれば $b=p',\ k=2p'q'$ である。
 従って式\eqref{eq:lp-five}は両側で一致する。
 五対象の極小模型は $R$ 上ゲージ同値であり、
 $A_i$ の錐を戻せば式\eqref{eq:five}の行を保つ同値を得る。
-最後に補題\ref{lem:star}で局所化後の生成性を使う。
+最後に補題\ref{lem:q-star}で局所化後の生成性を使う。
 \end{proof}
 
 この議論では $p=0$ 上でも五対象の高次積を全て同定した。

@@ -1,4 +1,4 @@
-% !TeX root = ../quadric.tex
+% !TeX root = ../elliptic-logcy-mirror.tex
 \section{五つの余芯の右直交圏と McKay 対応}\label{sec:mckay}
 
 三球面は全圏のどの部分を生成するか。式\eqref{eq:actual-disks}の八つから
@@ -59,7 +59,7 @@ $\xi_1=b\xi_2\xi_3,\ \xi_2^2=u,\ \xi_3^2=v$ の三式で任意の $b,u,v$ を許
 各非自明指標の単項式は平方を除けば $\xi_i$ または $\xi_j\xi_k$ だから、
 一次単項式の二つが零になることはない。従って四チャートで全体を覆う。
 定理\ref{th:bidegree}の証明の表にある遷移と一致し、$Z'=Z[(1-d)^{-1}]$ を $1-d\ne0$ の
-開部分の意味で使えば、そこは $Y_*$ の開部分で、底の二函数は
+開部分の意味で使えば、そこは $Y_{\mathrm q}$ の開部分で、底の二函数は
 式\eqref{eq:mckay-base}の通りである。
 
 \paragraph{例外集合}
@@ -71,7 +71,7 @@ $\mathcal E$ は $Z'$ に含まれ、中心チャートでは $rsw=0$ である�
 各座標面を遠端まで延ばすと三つの曲面になる。
 $w=0$ は定理\ref{th:formal}の $rs=p l^2$ の曲面、
 $r=0,s=0$ はそれぞれ命題\ref{prop:axes}の $xw=\pm 2q$ の曲面である。
-特に $\mathcal E$ は $Y_*$ でも閉じている。各曲面は底上射影的である。
+特に $\mathcal E$ は $Y_{\mathrm q}$ でも閉じている。各曲面は底上射影的である。
 式\eqref{eq:limits}の記号で、その被約ファイバーは次の通りである。
 \[
  \begin{array}{c|c}
@@ -115,7 +115,7 @@ $\mathbf R\Gamma(Z',F|_{Z'})=0$ と同値である。
 \paragraph{導来 McKay 対応}
 開集合 $\{1-d\ne0\}\subset\A^3$ で $G_2\subset\mathrm{SL}_3(\C)$ は体積形式を保つ。
 この開集合の $G_2$-Hilbert スキームは $Z'$ なので
-Bridgeland--King--Reid \cite[Theorem 1.2]{bkr} の普遍族による同値を使う。
+Bridgeland--King--Reid \cite[Theorem 1.2]{BKR} の普遍族による同値を使う。
 その変換は普遍族へ引き戻してアファイン空間側へ導来直像を取るものだから、
 得られる $B'$ 加群の複体の各指標部分は
 \[
@@ -181,7 +181,7 @@ $\xi_i$ は残る二頂点を往復するので、上の混合積の消滅がち
 従って正の各段には三角形を二方向にたどった先の射影加群が一つずつ現れ、
 微分の成分は全て矢である。もとの単純加群への射を取れば微分は零で、
 全ての正の三の倍数で自己拡大は二次元となる。
-一方、$\mathcal K$ の各対象は滑らかな $Y_*$ 上の完全複体に対応するので、
+一方、$\mathcal K$ の各対象は滑らかな $Y_{\mathrm q}$ 上の完全複体に対応するので、
 十分高い次数では自己射が消える。
 
 \paragraph{二角形を用いない非消滅の証明}
@@ -284,7 +284,7 @@ $Y'$ の試験の全次元も一なので $c=0$ となり、五本の寄与を�
 
 \subsection{コンパクト化の収縮と三つのフロップ}
 $\mathfrak B^\dagger$ を $\mathfrak B$ の二直線 $\Sigma_0,\Sigma_1$ だけを吹いたものとし、
-$g:Y_*\to\mathfrak B^\dagger$ を定理\ref{th:bidegree}から得られる射とする。
+$g:Y_{\mathrm q}\to\mathfrak B^\dagger$ を定理\ref{th:bidegree}から得られる射とする。
 定理\ref{th:elliptic-hms}、系\ref{cor:marked-spheres}の同値を $\Phi$ と書く。
 
 \begin{corollary}\label{cor:hv-null}
@@ -292,7 +292,7 @@ $g:Y_*\to\mathfrak B^\dagger$ を定理\ref{th:bidegree}から得られる射と
 \[
  \begin{aligned}
  \Phi(\mathcal K)&=\ker(\mathbf R g_*\colon
-       \operatorname{Perf}(Y_*)\longrightarrow D^b\operatorname{Coh}(\mathfrak B^\dagger)),\\
+       \operatorname{Perf}(Y_{\mathrm q})\longrightarrow D^b\operatorname{Coh}(\mathfrak B^\dagger)),\\
  \Phi(\mathcal K_0)&=\{F\in\ker\mathbf R g_*\mid
                       \operatorname{Supp}F\subseteq L_+\cup E_2\cup L_-\}
  \end{aligned}
