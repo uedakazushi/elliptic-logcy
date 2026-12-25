@@ -1,0 +1,400 @@
+% !TeX root = ../quadric.tex
+\section{七成分に双対な八つの直線束と全圏の判定}\label{sec:generators}
+
+三曲線の部分圏は $pq$ が零に作用するため全圏を生成できない。
+ここでは一般ファイバーにも達する対象を代数側で構成し、
+楕円型の全 wrapped HMS の問題をその自己射 dg 代数の実現に帰着する。
+幾何的ミラーの存在は仮定しない。
+
+$\pi:Y_*\to\A^2$ を定理\ref{th:resolution}の射とし、記号を
+\[
+ \mathcal I=(C_0,F_1,E_1,F_2,E_2,L_+,L_-),\qquad
+ P_B=\mathcal O_B(-1)\quad(B\in\mathcal I)
+\]
+とする。右辺は $Y_*$ への押し出しである。特に $P_{E_2}=P_m$ である。
+
+\begin{theorem}\label{th:bundles}
+制限次数による写像 $\operatorname{Pic}(Y_*)\to\Z^{\mathcal I}$ は同型である。
+$B\in\mathcal I$ に対し
+\begin{equation}\label{eq:multidegrees}
+ \deg_C H_B=\delta_{BC}\quad(C\in\mathcal I),\qquad
+ N_B=\mathcal O_{Y_*}(-H_B),\qquad N_\emptyset=\mathcal O_{Y_*}
+\end{equation}
+とすると、八つの直線束の和
+\[
+ \mathcal G=N_\emptyset\oplus\bigoplus_{B\in\mathcal I} N_B
+\]
+は $\operatorname{Perf}(Y_*)$ を分裂生成する。さらに
+\begin{equation}\label{eq:bundle-probes}
+ \operatorname{RHom}(N_B,P_C)\simeq
+ \begin{cases}
+ \C[0]&B=C,\\
+ 0&B\ne C
+ \end{cases}
+ \qquad (B\in\mathcal I\cup\{\emptyset\},\ C\in\mathcal I).
+\end{equation}
+\end{theorem}
+
+\subsection{次数格子の双対基底}
+
+無限遠の切断を $O$、アファイン座標 $(x,y)$ で
+$(0,0),(p,p^2q),(p,-p^2q)$ となる切断を順に $T,S_+,S_-$ と書く。
+これらは $Y_*$ 上で全て正則である。
+$T$ は \eqref{eq:bl1u} の $u=-p,V=Y=0$ で、
+次の横断 $A_1$ のブローアップの $u$ チャートで $V/u=Y/u=0$ になる。
+従って中央で $F_1$ の滑らかな点に当たる。
+$S_\pm$ は \eqref{eq:bl3q} で $v=p,\ R=0,\ S=\pm1$ であり、中央で
+$L_\pm$ の三重点と異なる点に当たる。$O$ は $C_0$ に当たる。
+各切断は中央で重複度一の成分と横断し、他の成分とは交わらない。
+
+$p=0$ 上で $F_1,E_1,F_2$ が掃く因子を順に $D_1,D_2,D_3$ とする。
+$Y_*$ は滑らかなのでこれらは Cartier 因子である。
+$\mathcal I$ の順に次数を書けば
+\[
+ \begin{array}{c|rrrrrrr}
+  & C_0 & F_1 & E_1 & F_2 & E_2 & L_+ & L_-\\ \hline
+ D_1 & 0&-2&1&0&0&0&0\\
+ D_2 & 1&1&-2&1&0&0&0\\
+ D_3 & 0&0&1&-2&1&0&0
+ \end{array}
+\]
+となる。実際、横断楕円曲面の $I_1^*$ ファイバーの交叉行列を用い、
+最初の四成分がそのまま特殊化することと \eqref{eq:limits} を使う。
+三因子は $L_\pm$ に交わらない。
+特に $D_3$ は命題\ref{prop:axes}の $w$ 軸の遠端で $a=0$ である。
+従って \eqref{eq:multidegrees} を与える因子は具体的に
+\begin{align*}
+ H_{C_0}&=O,& H_{F_1}&=T,& H_{L_\pm}&=S_\pm,\\
+ H_{E_1}&=D_1+2T,&
+ H_{F_2}&=D_2-O-T+2H_{E_1},&
+ H_{E_2}&=D_3-H_{E_1}+2H_{F_2}
+\end{align*}
+と取れる。
+
+全ての次数が零の直線束を考える。一般ファイバー上でも次数零で、
+定理\ref{th:unique-model}の証明から、そこでは $k(S_+-O)$ の形になる。
+この因子を引けば一般ファイバー上で自明なので、垂直因子の線形結合で表せる。
+$p=0$ 上の一般の $I_1^*$ の五つの非単位成分での垂直因子の次数は、
+$D_5$ の根格子に入る。実際、他の底の素因子上の項は寄与せず、
+単位成分は主因子 $\operatorname{div}(p)$ を用いて消せる。
+一方、$S_+-O$ は命題\ref{prop:weights}で見た位数四の基本重みを与える。
+元の五次数は \eqref{eq:limits} により零なので、$4$ が $k$ を割る。
+従って元の直線束自体が垂直因子で表せる。
+各軸では非単位成分の Cartan 行列が非退化なので、
+次数零の垂直因子は全ファイバーの倍数になる。
+他の素因子の一般点上ではファイバーが幾何的に整である。
+ゆえに底からの引き戻ししか残らず、底は階乗的なので直線束は自明である。
+これで次数の同型を示した。\eqref{eq:bundle-probes} は
+$\operatorname{R\Gamma}(C,\mathcal O_C(-1+\deg_C H_B))$ の計算で従う。
+ここで $H_\emptyset=0$ とする。
+
+\subsection{非被約ファイバーでの生成}
+
+\begin{proof}[定理\ref{th:bundles}の生成性の証明]
+幾何ファイバーを $Z$ とする。まず、各既約成分に対して、その上で正次数となる
+ある $\mathcal O_Z(H_B)$ が零次元の有効 Cartier 因子を切ることを示す。
+$Z$ は完全交叉の曲線で $\omega_Z\simeq\mathcal O_Z$ である。
+整ファイバーでは $O$ を使えばよい。
+$q=0,\ p\ne0$ の $I_2$ では $O,S_+$ を使う。
+$p=0,\ q\ne0$ の $I_1^*$ および中央ファイバーでは
+重複度一の各成分に $O,T,S_\pm$ のいずれかが一度当たる。
+いずれの場合も切断の交点の近傍で $\pi$ は滑らかである。
+
+残る二種のファイバーで重複度二の成分の被約和を $D$ とする。
+これはそれぞれ $E_1+F_2$ と $E_1+F_2+E_2$ であり、
+$Z_{\mathrm{red}}$ も $D$ も連結な有理曲線の木である。
+中央の三重点では三本の軸の函数は値の一致だけを条件に貼り合わされるので、
+通常の節点を持つ木と同様、正規化列から $\chi(\mathcal O_{Z_{\mathrm{red}}})=1$ となる。
+$Z$ の冪零イデアルを $\mathcal J$ とすると
+\[
+ \mathcal J=\operatorname{Ann}_{\mathcal O_Z}(\mathcal I_{D/Z})
+ =\mathcal H om_Z(\mathcal O_D,\mathcal O_Z)\simeq\omega_D .
+\]
+最初の等式は通常の交点では局所式 $x^a y^b=0$ ($a,b\in\{1,2\}$) から従う。
+中央の三重点では \eqref{eq:triple} の環を
+$\C[[r,s,w]]/(rs,w(s-r))$ と書くと
+$\mathcal J=(wr)=\operatorname{Ann}(r,s)$ である。
+最後の同型は閉埋め込みに対する双対性と $\omega_Z\simeq\mathcal O_Z$ による。
+
+$B$ を $D$ の一成分、$M=\mathcal O_Z(H_B)$ とする。
+$Z_{\mathrm{red}}$ での多重次数は \eqref{eq:multidegrees} の通りであり、
+$I_1^*$ では \eqref{eq:limits} によっても確認できる。
+$D$ 上で $M^{-1}$ は一成分で次数 $-1$、他で次数零なので
+切断を持たず、Euler 標数も零である。従って双対性から
+$H^*(Z,\mathcal J\otimes M)=0$ である。
+$M$ の切断を $Z_{\mathrm{red}}$ に制限する写像は同型となり、
+さらに $B$ への制限も同型である。実際、$B$ 上の切断は木の各枝で
+次数零の直線束の切断に一意に延びる。
+$B$ の全ての結合点で非零な $\mathcal O_{\PP^1}(1)$ の切断を選べば、
+得られる切断はどの成分でも恒等的には消えない。
+$Z$ は埋め込み点を持たないので、これは所要の Cartier 因子を切る。
+
+選んだ切断の零因子を $D_B'$ とする。
+$\mathcal G|_Z$ の生成する厚い部分圏は
+$\mathcal O_Z(-H_B)\to\mathcal O_Z$ の錐 $\mathcal O_{D_B'}$ を含む。
+有限スキーム上の直線束は自明なので、この三角を捻れば、
+部分圏に既に属する任意の直線束を $\pm H_B$ で捻ったものも同じ部分圏に入る。
+従って選んだ因子の和の全ての整数冪が得られる。
+この和は各成分に正次数を持つので豊富である。
+
+最後に $K\in D_{\mathrm{qc}}(Y_*)$ が $\mathcal G$ の右直交にあるとする。
+底はアファインなので $\mathbf R\pi_*(K\otimes N_B^\vee)=0$ が全ての添字で成り立つ。
+$\pi$ は平坦だから、任意の幾何点への導来基底変換で
+$K|_Z^{\mathbf L}$ は $\mathcal G|_Z$ の右直交に入る。
+ここで基底変換は有限アファイン被覆の \v{C}ech 複体を使っても従う。
+従ってファイバー上で豊富な直線束の全冪に右直交する。
+豊富な直線束の正冪の切断を可逆にしたアファイン開集合では、
+これらの捻りの導来大域切断の直極限でその上の導来切断を計算できるので、
+$K|_Z^{\mathbf L}=0$ である。
+
+全ての剰余体への導来制限が零ならば $K=0$ である。
+実際、アファイン開集合の座標環を $A$ とすると、その全剰余体が生成する
+局所化部分圏は全ての $A/\mathfrak p$ を含む。
+これは閉集合に関する Noether 帰納法で示せる。
+$\kappa(\mathfrak p)/(A/\mathfrak p)$ は、各々が真の閉部分集合に支えを持つ
+有限生成部分加群の直極限である。素イデアルによる濾過と帰納法から
+これらは局所化部分圏に属し、従って $A/\mathfrak p$ も属する。
+すると $A$ も属するので、導来テンソルの直和との可換性から結論を得る。
+以上より $\mathcal G$ は $D_{\mathrm{qc}}(Y_*)$ のコンパクト生成元であり、
+その厚い閉包はコンパクト対象全体、すなわち $\operatorname{Perf}(Y_*)$ である
+\cite[Theorems 3.4, 3.8 とその直後の例]{keldg}。
+\end{proof}
+
+\subsection{充満忠実性からの全射性}
+
+\begin{theorem}\label{th:criterion}
+楕円型の $\mathcal C=\operatorname{Perf}(\cW(X))$ に対し、次の三条件は同値である。
+\begin{enumerate}
+\item $\mathcal C$ は滑らかな準射影多様体による幾何的ミラーを持つ。
+\item $\operatorname{Perf}(Y_*)$ から $\mathcal C$ への
+$\C$ 線形充満忠実な dg 準関手が存在する。
+\item $\mathcal C$ に対象 $D$ があり、
+\[
+ \operatorname{RHom}_{\mathcal C}(D,D)
+ \simeq \operatorname{RHom}_{Y_*}(\mathcal G,\mathcal G)
+\]
+が $\C$ 線形の dg 代数の擬同型の列で成り立つ。
+\end{enumerate}
+第二条件のどの関手も同値であり、第三条件のどの $D$ も分裂生成元である。
+中心上の線形性をあらかじめ課す必要はない。
+\end{theorem}
+
+\begin{proof}
+系\ref{cor:only-category}から第一条件は第二条件を導く。
+定理\ref{th:bundles}と導来森田理論 \cite[§§3.6--3.8]{keldg} から第二条件と第三条件は同値である。
+従って充満忠実な準関手 $\Phi$ の像が全圏であることを示せばよい。
+
+$R_A=\HH^0(\mathcal C)$、$R_B=\HH^0(\operatorname{Perf}(Y_*))$ と書く。
+両者はともに二変数多項式環である。後者は
+$\Gamma(Y_*,\mathcal O_{Y_*})$ に等しく、$\pi$ の一般ファイバーの幾何的連結性と
+底の正規性から底の座標環である。
+充満部分圏への制限による環準同型を $\rho:R_A\to R_B$ と置く。
+
+任意の $X'\in\mathcal C$ に対して右加群
+\[
+ M_{X'}:P\longmapsto\operatorname{RHom}_{\mathcal C}(\Phi P,X')
+\]
+を取る。$\mathcal G$ がコンパクト生成元なので、導来森田同値により
+$K\in D_{\mathrm{qc}}(Y_*)$ が存在し、
+$M_{X'}(P)\simeq\operatorname{RHom}_{Y_*}(P,K)$ である。
+ここで $P$ は任意の完全複体である。
+左辺の全コホモロジーは \cite[Corollary 5.8]{pom} により $R_A$ 上有限である。
+その上の $r\in R_A$ の作用は $\Phi P$ 上の成分との前合成であり、
+右辺では $\rho(r)$ の $P$ での作用との前合成に当たる。
+これは $R_B$ の通常のスカラー作用の制限である。
+従って同じ有限個の元で $R_B$ 上も生成される。
+$\rho$ の有限性も全射性も使っていない。
+
+射影埋め込み $i:Y_*\hookrightarrow\PP^n_{R_B}$ を取り、
+$P=i^*\mathcal O(j)$、$0\le j\le n$ とする。すると
+$\mathbf R\Gamma(\PP^n_{R_B},(i_*K)(-j))$ は全て有界で有限生成の
+コホモロジーを持つ。これより $i_*K$ は有界連接である。
+実際、相対射影空間の対角の Beilinson 分解の項を
+\[
+ \mathcal O(-j)\boxtimes\Omega^j_{\PP^n_{R_B}/R_B}(j)
+ \qquad(0\le j\le n)
+\]
+と取る。これは第一因子の普遍部分直線から第二因子の普遍商束への射の
+零点が対角であることによる Koszul 分解である。
+第一因子の $i_*K$ を掛けて第二因子へ押し出せば、各項は上記の導来切断と
+局所自由層とのテンソル積になり、有界連接である。
+閉埋め込みなので $K$ 自身が有界連接であり、$Y_*$ が滑らかなので完全である。
+ゆえに像の包含は右随伴を持つ。
+
+最後に右直交も左直交であることを確認する。
+\cite[Corollary 5.46]{pom} により全圏の $R_A$ 線形 dg 模型を取る。
+$U,V\in\mathcal C$ が $\operatorname{RHom}(U,V)=0$ を満たすとする。
+$R_A$ の閉点 $s$ で $V_s=V\otimes_{R_A}^{\mathbf L}\kappa(s)$ を
+二変数の Koszul 複体で取ると、$\operatorname{RHom}(U,V_s)=0$ である。
+$V_s$ は固有なので、補題\ref{lem:shared-duality}から
+$\operatorname{RHom}(V_s,U)=0$ も従う。
+Koszul 複体の自己双対性により、これは
+$\operatorname{RHom}(V,U)\otimes_{R_A}^{\mathbf L}\kappa(s)=0$ を意味する。
+全コホモロジーの有限生成性と全閉点での消滅より
+$\operatorname{RHom}(V,U)=0$ である。
+従って右許容部分圏とその右直交は直和分解を与える。
+両者がともに非零ならば射影から $R_A$ に非自明な冪等元が生じる
+（\cite[Lemma 5.13]{pom} も参照）。$R_A$ は整域なので像が全圏である。
+\end{proof}
+
+\subsection{二つの頂点で既に現れる非形式性}
+
+\begin{proposition}\label{prop:bundle-nonformal}
+$\operatorname{RHom}_{Y_*}(\mathcal G,\mathcal G)$ は $\C$ 線形の
+dg 代数として形式的でない。既に
+$\mathcal O_{Y_*}\oplus\mathcal O_{Y_*}(-O)$ の導来自己射が形式的でない。
+\end{proposition}
+
+\begin{proof}
+まず二つの直線束を $L_0=\mathcal O_{Y_*}$、$L_1=\mathcal O_{Y_*}(-O)$ とする。
+底の判別式の非消滅開集合 $U=\operatorname{Spec}R_B[f^{-1}]$ を取り、
+$Y_U=\pi^{-1}U$ とする。$Y_U$ は滑らかな楕円曲線の族で、
+定理\ref{th:bundles}の生成の証明を整ファイバーだけに適用すれば、
+$L_0\oplus L_1$ の制限が $\operatorname{Perf}(Y_U)$ を生成する。
+
+二対象の自己射代数を $A$ とし、可逆化する $f$ は $\pi$ からの
+厳密な中心元として取る。例えば相対アファイン被覆の \v{C}ech 模型を使えばよい。
+$Y_U$ への制限は $A[f^{-1}]$ を与える。
+$A$ が $\C$ 上形式的ならこの代数も形式的であることを説明する。
+右 $A$ 加群 $A[f^{-1}]$ は、$A$ の左 $f$ 倍を反復したホモトピー直極限である。
+その導来自己射代数は左乗法で $A[f^{-1}]$ に擬同型となる。
+実際、平坦な中心局所化の乗法
+$A[f^{-1}]\otimes_A^{\mathbf L} A[f^{-1}]\to A[f^{-1}]$
+は擬同型なので、加群の制限は充満忠実である。
+形式性の擬同型の列が誘導する導来同値は、自由加群とその次数零の自己射、
+従ってこのホモトピー直極限を保つ。
+コホモロジー代数側では $f$ の像はやはり中心元なので、
+同じ議論でその局所化が導来自己射代数となる。これで主張が従う。
+
+ところが $A[f^{-1}]$ のコホモロジー代数は
+\[
+ R_B[f^{-1}]\otimes_\C \Lambda,\qquad
+ \Lambda=\C\bigl(1\xrightarrow{a}0\xrightarrow{b}1\bigr)/
+             (\text{長さ三の全ての道}),\qquad |a|=0,\quad |b|=1
+\]
+である。ここで両端の $1$ は同じ頂点である。
+実際、$a$ は自然な包含であり、各ファイバーでその張る一次元の
+射空間に双対な一次の射 $b$ を取る。相対標準層は自明なので、
+相対 Serre 双対性とコホモロジーの基底変換から $b$ は底全体で選べる。
+両順序の積は自己射の一次の生成元であり、
+長さ三の積は対応する次数の相互射がないので消える。
+
+この零微分代数は $\C$ 上滑らかではない。
+実際、$\Lambda$ の二頂点の単純加群の直和を $\Lambda_0$ とし、
+その一つの右単純加群を $S$ とする。
+$U$ の閉点の剰余体を用いて $S$ を表示したテンソル積の右加群と見る。
+$\C$ 上有限次元なので、代数が滑らかなら $S$ は完全加群になる。
+これは対角の有限な両側加群表示に $S$ をテンソルすれば従う。
+このとき左加群 $R_B[f^{-1}]\otimes_\C\Lambda_0$ との導来テンソルは
+有界であるはずだが、基底変換によりこれは
+$S\otimes_\Lambda^{\mathbf L}\Lambda_0$ に等しい。
+
+最後の複体は非有界である。各頂点の射影加群は、対応する長さ零、一、二の道を
+基底に持つ。$S$ の次数付き射影分解では、長さ一の道と長さ二の道による
+乗法が交互に現れる。実際、長さ一の道の乗法の核は長さ二の道で、
+長さ二の道の乗法の核は正の長さの道で生成される。
+内部次数を合わせてこの分解を直和で全複体化すると、
+分解の長さによる濾過を持つ半自由分解を得る。
+$\Lambda_0$ とテンソルすると微分は零である。
+四段ごとに道の長さは計六、内部次数は三増えるので、
+分解次数 $4m$ の生成元は総次数 $3m-4m=-m$ に残る。
+これは有界性に矛盾する。
+一方、$Y_U$ は滑らかなので完全圏、従って生成元の自己射代数は滑らかである。
+ゆえに二対象の自己射は形式的でない。
+
+最後に、八対象の代数が形式的なら、自由加群の直和因子であるこの二対象の和は
+コホモロジー代数上の次数零の冪等元による射影加群に対応する。
+その導来自己射は零微分の角代数で計算できるため、二対象も形式的になってしまう。
+\end{proof}
+
+従って定理\ref{th:criterion}では、次数付き射空間と通常の積を揃えた後も、
+高次積を比較する必要がある。第\ref{sec:comparison}節では生成系を選び直してこれを行う。三対象の部分圏での形式性をそのまま
+非固有対象を含む生成系に延長することはできない。
+
+\subsection{八つの直線束からの射による認識}
+
+\begin{proposition}\label{prop:recognition}
+$E\in\operatorname{Perf}(Y_*)$ と $C\in\mathcal I\cup\{\emptyset\}$ が
+\begin{equation}\label{eq:one-test}
+ \operatorname{RHom}(N_B,E)\simeq
+ \begin{cases}\C[0]&B=C,\\0&B\ne C\end{cases}
+ \qquad(B\in\mathcal I\cup\{\emptyset\})
+\end{equation}
+を満たすとする。ここでは個々のベクトル空間の複体だけを比較する。
+\begin{enumerate}
+\item $C=L_+,E_2,L_-$ ならば $E\simeq P_C$ である。
+\item $C=C_0,F_1,E_1,F_2$ ならば、$p=0$ 上のいずれかのファイバーの
+該当成分上の $\mathcal O(-1)$ である。非零な試験空間の中心指標が原点なら $E\simeq P_C$ である。
+\item $C=\emptyset$ ならば $E\simeq\omega_{Z_0}[1]$ である。
+ここで $Z_0=\pi^{-1}(0,0)_{\mathrm{red}}$ とし、双対化層を $Y_*$ に押し出す。
+\end{enumerate}
+逆に列挙した全ての対象が対応する試験を満たす。
+\end{proposition}
+
+\begin{proof}
+唯一の一次元空間への中心の作用から一点 $s\in\A^2$ が定まる。
+$s$ を外す主開集合に制限すると、平坦基底変換で試験空間は全て零になる。
+定理\ref{th:bundles}の生成の証明は底の主開集合でも成立するので、
+$E$ は $s$ のファイバー上に集合論的に支えられる。
+各コホモロジー層 $F=\mathcal H^j(E)$ は高々一次元の固有台を持つ。
+従ってどの捻りについても超コホモロジーのスペクトル系列は第二頁で退化し、
+全ての $j$ と全ての $B$ にわたる $H^i(F(H_B))$ ($i=0,1$) の次元の和は一である。
+全ての試験が消える層は零なので、非零の層は一つである。
+これを $F$ と書けば
+\begin{equation}\label{eq:test-euler}
+ \chi(F(H_B))-\chi(F)=\deg_{[F]_1} H_B
+\end{equation}
+となる。$[F]_1$ は各曲線の一般点での長さを係数とするサイクルであり、
+等式は台の被約化のイデアルによる濾過と曲線上の次数公式から従う。
+
+右辺の七つの数の並びは、次のベクトルの非負整数結合である。
+$\mathbf e_B$ を各座標ベクトル、
+$\mathbf m=(1,1,2,2,2,1,1)$ をファイバー全体のベクトルとする。
+\[
+\begin{array}{c|l}
+ \text{ファイバー}&\text{被約既約成分のベクトル}\\ \hline
+ pq\ne0 & \mathbf m\\
+ q=0,\ p\ne0 & \mathbf e_{L_+}+\mathbf e_{L_-},\
+ \mathbf m-\mathbf e_{L_+}-\mathbf e_{L_-}\\
+ p=0,\ q\ne0 & \mathbf e_{C_0},\mathbf e_{F_1},\mathbf e_{E_1},
+ \mathbf e_{F_2},\ \mathbf e_{E_2}+\mathbf e_{L_\pm}\\
+ p=q=0 & \mathbf e_B\ (B\in\mathcal I).
+\end{array}
+\]
+これは \eqref{eq:limits} と平坦性による。
+$C\ne\emptyset$ ならば $F$ の大域コホモロジーは零で、特に零次元部分層がない。
+\eqref{eq:test-euler} は非負なので、唯一の非零項は $H^0(F(H_C))$ である。
+従って $E=F$ で、表から読める一つの被約曲線上に一般長さ一を持つ。
+その曲線のイデアルを掛けた像は零次元だから零である。
+よって $F$ は滑らかな有理曲線上の階数一無捩れ層であり、
+コホモロジーの消滅から $\mathcal O(-1)$ である。
+
+$C=\emptyset$ ならば $\chi(F)=\pm1$ であり、\eqref{eq:test-euler} の
+非負性から $\chi(F)=-1$ である。ゆえに $E=F[1]$ で、
+$H^0(F)=0$、$[F]_1$ は表で全ての座標が一のサイクルを与える。
+これは中央の被約和に限られる。実際、$p=0,\ q\ne0$ では
+二つの $L_\pm$ 座標を一にすると $E_2$ 座標が二以上になり、他の二行も不可能である。
+再び純性から $F$ は $Z_0$ 上の各成分で階数一の無捩れ層となる。
+
+$Z_0$ は被約 Cohen--Macaulay 曲線である。
+曲線上の双対性により $F'=\mathcal H om_{Z_0}(F,\omega_{Z_0})$ は
+各成分で階数一の無捩れ層で、$H^0(F')=\C,\ H^1(F')=0$、
+全ての $B\in\mathcal I$ について $H^*(F'(-H_B))=0$ となる。
+ここで無捩れ層は極大 Cohen--Macaulay であり、双対化層に関する
+高次局所 Ext は消え、二重双対は元の層である。
+$F'$ の非零切断はどの成分でも恒等的に零にならない。
+実際、$B$ 上で零ならば $B$ の滑らかな一般点 $x$ で消え、
+$\mathcal O_{Z_0}(x)\simeq\mathcal O_{Z_0}(H_B)$ だから矛盾する。
+この同型は有理曲線の木で多重次数が直線束を決めることによる。
+三重点でも独立な三軸なので枝ごとに定数倍を選んで貼り合わせを揃えられる。
+従って $\mathcal O_{Z_0}\to F'$ は単射で、余核は零次元、
+両辺の Euler 標数は一だから同型である。双対を戻して結論を得る。
+逆は各有理曲線上の次数計算と、$Z_0$ 上で
+$H^*(\mathcal O_{Z_0}(-H_B))=0$ ($B\in\mathcal I$) となることから従う。
+\end{proof}
+
+特に定理\ref{th:criterion}の代数の比較で八つの直和因子の冪等元を指定し、
+$N_B$ に対応する対象を $D_B$ とする。$K_0,K_m,K_1$ への
+$D_B$ からの射がそれぞれ $C=L_+,E_2,L_-$ の \eqref{eq:one-test} を満たせば、
+得られる全圏の同値は三つの球面を所期の三対象に対応させる。
+ここで三つの米田加群の高次演算の一致を別に課す必要はない。

@@ -1,0 +1,407 @@
+% !TeX root = ../quadric.tex
+\subsection{階数二の模型のコンパクト化と解消}\label{sec:bidegree}
+三次曲線表示では右辺から特異ファイバーの型を読み取れる。
+もう一つの表示では、四標点と三曲線の同時収縮が自然に現れる。
+ブローアップの変数 $u,v$ と区別するため、定理 B の二つの変数を
+ここでは $\lambda,\mu$ と書く。次の開三次元多様体とその閉包を取る。
+\[
+ \mathfrak T=\{p\lambda(1-\lambda)\mu(2q-\mu)=1\}
+ \subset\mathfrak B\subset
+ \PP^1_\lambda\times\PP^1_\mu\times\A^2_{p,q}.
+\]
+閉包は左辺から一を引き二重次数 $(2,2)$ に斉次化して得られる。
+実際、$\mathfrak T$ は $q$ を消去でき整であり、斉次化で無限遠に成分は生じない。
+
+\begin{theorem}\label{th:bidegree}
+底上の開同型
+\begin{equation}\label{eq:hv-open}
+ \begin{aligned}
+ \mathfrak T&\simeq W_{\mathrm{aff}}\cap\{px(x-p)\ne0\},\\
+ x&=p(1-\lambda^{-1}),& y&=-px(\mu-q),\\
+ \lambda&=p/(p-x),&\mu&=q-y/(px)
+ \end{aligned}
+\end{equation}
+は底上の同型
+\[
+             Y_*\ \simeq\ \operatorname{Bl}_{\operatorname{Sing}(\mathfrak B)_{\mathrm{red}}}
+                                    \mathfrak B
+\]
+に延びる。$\mathfrak B$ の点 $(\lambda,\mu,p,q)=(\infty,0,0,0)$ の上の
+被約ファイバーは $L_+\cup E_2\cup L_-$ である。
+一般ファイバーで $\mathfrak T$ に補う四点は
+$\infty,(0,0),(p,\pm p^2q)$ で、無限遠を零元とする巡回四捩れ部分群をなす。
+\end{theorem}
+
+\begin{proof}
+式\eqref{eq:hv-open}は $\lambda(1-\lambda)=-px/(p-x)^2$ を使って両方向に確認できる。
+四点はこの式で除いた点であり、$y=\pm pqx$ は $(p,\pm p^2q)$ で接し、
+第三の交点は二捩れ点 $(0,0)$ である。
+
+\paragraph{被約特異集合}
+$\lambda\ne0,1,\ \mu\ne\infty$ の開集合 $\mathfrak U$ は
+\begin{equation}\label{eq:hv-quotient}
+ \begin{gathered}
+ d=(1-\lambda)^{-1},\quad A=(1-d)(2q-\mu),\quad B=-(1-d)\mu,\quad C=p/(1-d),\\
+ d^2=ABC,\quad 1-d\ne0,\qquad
+ p=C(1-d),\quad q=(A-B)/(2(1-d))
+ \end{gathered}
+\end{equation}
+で書ける。逆写像は $\lambda=[d-1:d],\ \mu=-B/(1-d)$ である。
+特異集合は三本の座標軸で、その被約イデアルは $(d,AB,BC,CA)$ である。
+$\lambda$ 有限、$\mu=\infty$ の近くでは $t=1/(\mu-q)$ と置くと
+\[
+ t^2(1-pq^2\lambda(1-\lambda))=-p\lambda(1-\lambda).
+\]
+従ってここでの特異集合は二直線
+$\Sigma_i=\{p=t=0,\ \lambda=i\}$ ($i=0,1$) で、それぞれ横断 $A_1$ 型である。
+二つの無限遠が交わるところでは斉次化した式の $p$ 微分が消えない。
+以上の三軸は $\mathfrak B$ 内で閉じている。実際、各軸は
+$\lambda=\infty$ で $\{p=\mu=0\},\{p=2q-\mu=0\},\{q=\mu=0\}$ の
+いずれかである。これで全特異集合を尽くし、$\mathfrak B$ は正規である。
+
+\paragraph{二つの有理函数の延長}
+$\lambda=[p:p-x]$ は第一のブローアップ後に正則な射となる。
+実際、$e=x-p,\ x=eV$ のチャートで $\lambda=1-V$、
+$x-p=xU$ のチャートで $\lambda=[U-1:U]$ となる。
+無限遠の切断では $1/x$ が正則である。
+$\lambda$ 有限の場所では、上の $t^2$ の式で係数と右辺が同時に消えないため、
+正規性により $t$ または $1/t$ が局所的に正則である。
+$\lambda=\infty$ の近くでは $U$ が零に近く、\eqref{eq:bl2v} では
+$y/(px)=h/(1-U)$、\eqref{eq:bl2u} では $b/(a(1-U))$ である。
+後者で $U'=U+a(1-U)^2q^2$ とすると $b^2=aU'$ で、
+$[b:a]=[U':b]$ は横断 $A_1$ の解消で射に延びる。
+従って $\mu$ も延び、固有双有理射 $Y_*\to\mathfrak B$ を得る。
+
+\paragraph{三軸を同時に吹くチャート}
+式\eqref{eq:hv-quotient}の三軸の和を被約構造で吹く。
+$d$ のチャートでは $r=BC/d,\ s=CA/d,\ w=AB/d$ として
+\[
+         A=sw,\qquad B=rw,\qquad C=rs,\qquad d=rsw .
+\]
+$AB$ のチャートでは $(d/(AB),A,B)$ が座標で $C=AB(d/(AB))^2$、
+残り二つも同様である。いずれも $1-d$ を逆にする。
+この対称な局所解消は \cite[§3.1, Figure 1]{fine-panov} にも現れる。
+これらが $Y_*$ のチャートであることを底の函数とともに確かめる。
+
+\eqref{eq:bl3w} で $1-vw$ を逆にして
+\[
+ r=H-(1-vw)B,\qquad s=H+(1-vw)B
+\]
+と置く。ここで $B$ は式\eqref{eq:bl3w}の変数である。すると
+\[
+ v=rs,\quad p=rs(1-rsw),\qquad q=\frac{w(s-r)}{2(1-rsw)} .
+\]
+$L_+,L_-,E_2$ は順に $s,r,w$ 軸である。
+ここで $w$ は中心チャートの第三座標である。式\eqref{eq:hv-quotient}の $d$ は $U=vw$ に、$A,B,C$ は
+順に $sw,rw,rs$ に一致する。
+各軸の遠端のチャートを次の表で与える。
+\[
+\begin{array}{c|ccc}
+ \text{軸}&\text{遠端の座標}&\multicolumn{2}{c}{\text{横断方向}}\\ \hline
+ s &1/s &sr &sw\\
+ r &1/r &rs &rw\\
+ w &1/w &wr &ws
+\end{array}
+\]
+初めの二行は定理\ref{th:formal}の曲面 $D$ 上の
+$\mathcal O_D(-1)$ の表示から従う。例えば $[r:s:l]$ の $s$ 成分が
+非零のチャートで、曲面の座標は $l/s,v$、直線束の座標は $h+(1-vw)q$ である。
+これらは $l=1$ のチャートから見ると $1/s,sr,sw$ となる。
+
+最後の行を確かめる。\eqref{eq:bl2u} の横断特異点を解消する $a$ のチャートで
+$\ell=b/a$ とすれば
+\[
+ U=a\bigl(\ell^2-(1-U)^2q^2\bigr).
+\]
+$1-U$ を逆にして $R'=\ell-(1-U)q,\ S'=\ell+(1-U)q$ と置くと
+$U=aR'S'$、$q=(S'-R')/(2(1-U))$ なので $(a,R',S')$ が座標である。
+\eqref{eq:bl2v} との共通部分で $a=1/w,\ \ell=h=wH,\ U=vw$ となり、
+$R'=wr,\ S'=ws$ を得る。
+
+この表から三本の共通近傍をトーリック多様体に移せる。
+実際、中心チャートと三つの遠端チャートを、表の単項式で貼ったものを $Z$ とする。
+対応する扇は標準基底の生成する錐と、その各生成元 $e_i$ を
+$-e_i+e_j+e_k$ に置き換えた三つの錐、およびそれらの面からなる
+（$\{i,j,k\}=\{1,2,3\}$）。新しい二錐の共通部分は置き換えなかった
+共通の生成元の射線である。
+各チャートで $rsw$ は正則であり、例えば $w$ の遠端では $aR'S'$ である。
+以上の計算は $Z$ で $1-rsw$ を逆にした部分と $Y_*$ における
+三曲線の開近傍を同定する。遠端チャートのうち中心チャートに入らない部分は、
+最初の二つでは $D$ 上の $l=0$ の異なる二切断の上、最後では
+\eqref{eq:bl2u} の $a=0$ の上にあるので、互いに交わらない。
+中心と各遠端の共通部分の外で二つの遠端が交わらないことは、ブローアップ側でも
+例えば $AB,BC$ が同時に斉次座標として非零なら
+$(AB)(BC)=B d^2$ により $d$ の斉次座標も非零となることから従う。
+この開近傍から $\mathfrak U$ への射は上記のブローアップなので固有である。
+従って分離性から開近傍は $\mathfrak U$ の逆像の閉集合でもある。
+逆像は既約であり、これが逆像全体である。中心チャートで三軸の交点の
+逆像は $sw=rw=rs=0$ で、遠端で各直線を完備化すれば所要の三曲線を得る。
+
+\paragraph{二直線の上での持ち上げ}
+$\Sigma_i$ のイデアルの引き戻しが可逆であることを確認する。
+\eqref{eq:bl1u} で $u=e,\ v=eV,\ y=eY$ とすると
+\[
+ p=-e\lambda,\qquad Y^2=eV(1+eV\lambda^2q^2),\qquad
+ t=\lambda Y/(1+eV\lambda^2q^2).
+\]
+従って $\Sigma_0$ では $(\lambda)$、$\Sigma_1$ では
+$(e,V,Y)$ となり、後者は横断 $A_1$ の解消で可逆である。
+無限遠の切断の近くでは $\lambda=-p(1/x)/(1-p/x)$ と $t=-px/y$ により
+$\Sigma_0$ のイデアルは $(p)$ である。
+これでブローアップへの射を得た。
+
+標的は滑らかである。二直線の上では横断 $A_1$ の最小解消なのでクレパントであり、
+三軸の上では各軸の一般点で同じで、三軸の交点だけに落ちる因子はない。
+従って標的の標準束は二重次数 $(2,2)$ の随伴公式から自明である。
+$\mathfrak T$ 上の留数形式を比較すると
+\[
+ \frac{dp\wedge dq\wedge dx}{2y}
+       =-\frac{dp\wedge d\lambda\wedge d\mu}{2p\lambda(1-\lambda)\mu}.
+\]
+両辺はそれぞれのクレパント解消で標準束の大域的な枠となる。
+従って持ち上げた射の Jacobian は至る所単元であり、固有双有理な
+エタール射だから同型である。
+\end{proof}
+
+\begin{proposition}\label{prop:hv-flops}
+$\mathfrak U$ で三軸のうち一本だけを先に吹き、残る二本の狭義変換を吹く。
+$\Sigma_0,\Sigma_1$ では定理\ref{th:bidegree}と同じ操作をする。
+得られる三つの解消への双有理写像は、それぞれ次の一本の Atiyah フロップである。
+\[
+ \begin{array}{c|ccc}
+ \text{先に吹く軸} & A & B & C\\ \hline
+ \text{フロップする曲線} & L_- & L_+ & E_2
+ \end{array}
+\]
+\end{proposition}
+\begin{proof}
+単項式超曲面の逐次解消については \cite[§4, Resolution Procedure 4.4]{ps} も参照。
+ここでは三つの選択を区別するため、共通ブローアップを書き下す。
+$C$ 軸のイデアル $(d,A,B)$ を吹く。$B$ のチャートは
+$D=d/B,\ z=A/B$ により $D^2=zC$ で、残る特異直線を吹くと
+\[
+ (R=D/z,z,B),\quad C=R^2z,\qquad
+ (T=D/C,C,B),\quad z=T^2C
+\]
+の二チャートになる。$A$ のチャートも同様で、二つの特異直線は交わらない。
+$d$ のチャートでは $1=(A/d)(B/d)C$ なので既に覆われている。
+
+対称な解消で $E_2$ は $w$ 軸の閉包である。これを吹くと、中心と遠端の
+それぞれで $z=s/r$ が有限の二チャートを取り、上の第一のチャートに
+\[
+ (r,z,w)\longmapsto (r,z,rw),\qquad
+ (a=1/w,z,b=wr)\longmapsto (ab,z,b)
+\]
+と写せる。これは $(R,B)$ を吹いた二チャートそのものである。
+第二のチャートは $(T,C,B)=(1/r,rs,rw)$ で、対称な解消の遠端と一致する。
+$z^{-1}$ 有限の場合は $r,s$ を交換すればよい。
+従って共通の例外曲面 $\PP^1_w\times\PP^1_z$ の二つの射影が現れる。
+他の二軸でも三つの座標を入れ替えればよい。この計算は $d$ を保ち、
+各模型で $p,q$ は常に式\eqref{eq:hv-quotient}から引き戻す。
+三軸の交点の外ではいずれも同じ横断解消なので、比較は大域的である。
+\end{proof}
+
+\subsection{二次曲面の標準ミラーと解消の選択}\label{sec:canonical}
+二つの函数を足すと、射影二次曲面 $Q$ の Landau--Ginzburg 模型と比較できる。
+量子パラメータを $1$ に固定し、Pech--Rietsch
+\cite[Theorems 6.4, 9.1, §12]{pr-quad} の標準ミラーを
+$(p_0,p_1,p_2,p_3)=(1,a,b,c)$ で書くと
+\[
+ \delta=ab-c,\qquad V=\operatorname{Spec}\C[a,b,c,(c\delta)^{-1}],
+ \qquad W_{\mathrm{can}}=a+\frac ac+\frac{b^2}{\delta}.
+\]
+この模型の四臨界点と、トーラスのチャートから外れる一点は既知である
+\cite[§2.3, Proposition 2.3]{prw-quad}。以下で問うのは、三項のうち
+どの一項を第一の函数にし、残りをどの順に並べるか、さらにその選択がどの解消と両立するかである。
+
+命題\ref{prop:hv-flops}で $i$ 軸を先に吹いた解消を $Y_i$ と書く。
+$V$ の $ab\ne0$ で $\lambda=c/(ab)$ とし、次の三つの標識を取る。
+\begin{equation}\label{eq:pr-markings}
+ \begin{array}{c|ccc}
+  i & p & \mu & 2q-\mu\\ \hline
+  C & b^2/\delta & a & a/c\\
+  A & a & a/c & b^2/\delta\\
+  B & a & b^2/\delta & a/c
+ \end{array}
+\end{equation}
+\begin{theorem}\label{th:canonical-charts}
+各行は $V_{ab\ne0}\simeq\mathfrak T$ を与え、$P=p+2q$ とすると
+$(V,W_{\mathrm{can}})\hookrightarrow(Y_i,P)$ という開埋め込みに延びる。
+この開同型を固定すると、残る二つの $Y_j$ および $Y_*$ へは
+$V$ 全体からの射として延びない。
+\end{theorem}
+\begin{proof}
+三項の積は $1/(\lambda(1-\lambda))$ である。各行から $a$ と $a/c$ を読み、
+$c$ と $b=c/(a\lambda)$ を復元できるので開同型を得る。
+式\eqref{eq:hv-quotient}では $d=ab/\delta,\ 1-d=-c/\delta$ である。
+$C,A$ の二行で $(A,B,C)$ はそれぞれ
+\[
+ \left(-\frac a\delta,\frac{ca}\delta,-\frac{b^2}c\right),\qquad
+ \left(-\frac{cb^2}{\delta^2},\frac a\delta,-\frac{a\delta}c\right)
+\]
+となる。特にどちらも $V$ 全体から $\mathfrak U$ への射に延びる。
+
+$Y_C$ では $A=zB,\ C=R^2z,\ d=RzB$、
+$Y_A$ では $C=zB,\ A=R^2z,\ d=RzB$ のチャートを使う。
+どちらも $1-d$ を逆にしてある。写像と逆写像は
+\[
+\begin{array}{c|c|c}
+ & (R,z,B) & (a,b,c)\\ \hline
+ C & (-b,-1/c,ca/\delta) & (-B/(1-d),-R,-1/z)\\
+ A & (-bc/\delta^2,-\delta^2/c,a/\delta) & (zB(1-d),Rz,-z(1-d)^2)
+\end{array}
+\]
+である。逆写像で $\delta$ は順に $1/(z(1-d)),z(1-d)$ となるため、
+像は各チャートの $z\ne0$ 全体である。$B$ の行は $\mu$ と $2q-\mu$ を
+交換する対合 $(A,B,C,d)\mapsto(-B,-A,C,d)$ から従う。
+
+$\mathfrak B$ への合成は分離性により一意である。各行で三軸の被約イデアルの
+引き戻しは $a(a,b)$、選ばなかった軸を先に吹くイデアルの引き戻しは
+いずれも $(a,b^2)$ である。どれも $a=b=0$ で可逆でなく、
+対応するブローアップを経由することはできない。
+\end{proof}
+
+\begin{corollary}\label{cor:critical-trace}
+$Y_*,Y_A,Y_B,Y_C$ のいずれでも $P$ の臨界点は四つですべて Morse 型である。
+射影 $(p,q)$ は臨界スキームを
+\[
+                 \{p=q,\ p^4=4p\}\subset\A^2
+\]
+に同型に写す。$Y_*$ で臨界値零の点は三曲線の交点であり、
+各 $Y_i$ では式\eqref{eq:pr-markings}の延長による $(0,0,-1)$ の像である。
+\end{corollary}
+\begin{proof}
+$\mathfrak T$ で $s=\lambda/(1-\lambda)$ とすれば
+$P=p+\mu+(1+s)^2/(ps\mu)$ である。微分すると
+$s=1,\ p=\mu=q,\ p^3=4$ を得る。$s$ 方向の二階微分は非零で混合項は消え、
+$\log p,\log\mu$ 方向の Hessian は対角成分 $2p$、非対角成分 $p$ である。
+
+全解消に重み $(-2,1,1,0)$ の $(p,q,\mu,\lambda)$ への作用が持ち上がる。
+その方向の微分から臨界点では $p=q$ が必要である。$pq\ne0$ では
+開模型の外は四切断で、射影はそこで沈め込みである。
+原点上で $\lambda$ が有限なら $\mu=\infty$ であり、
+定理\ref{th:bidegree}の座標で $\widehat p=p(1-q^2t^2)$ とすれば
+$t^2=-\widehat p\lambda(1-\lambda)$ となる。解消も $q$ 方向に直積なので
+$q=0$ で $P$ の $q$ 微分は $2$ である。両方が無限遠なら
+$\alpha=1/\lambda,\ \beta=1/\mu$ として
+$p=\alpha^2\beta^2/((\alpha-1)(2q\beta-1))$ から同じことが従う。
+$\lambda=\infty,\ \mu$ 有限非零なら $A=B\ne0,\ C=d=0$ で
+$A,B,d$ が局所座標となり、$A$ 微分は $1$ である。
+
+残るのは三軸の交点の上である。$\epsilon_A=\epsilon_C=1,\ \epsilon_B=-1$ と置く。
+$P$ は $(A,B,C)$ に関して線形で係数は $d$ の函数、$d=0$ での係数は
+$\epsilon_A,\epsilon_B,\epsilon_C$ である。対称解消の中心チャートでは
+三本の座標軸上で $P$ の微分は二次部 $rs+w(s-r)$ の微分と一致し、
+原点だけが非退化臨界点となる。遠端では $(I,J,K)$ を $(A,B,C)$ の
+並べ替えとして $J=T^2IK,\ d=TIK$ であり、$I=K=0$ で一次部
+$\epsilon_I I+\epsilon_K K$ が残る。
+
+$I$ 軸を先に吹く場合もこの遠端と、$J=zK,\ I=R^2z,\ d=RzK$
+のチャートおよび $J,K$ を交換したもので覆われる。
+$K=R^2z=0$ で $K$ 微分が消えるには $z=z_0=-\epsilon_K/\epsilon_J$ を要し、
+従って $R=0$ である。ここでの二次部は
+$\epsilon_I z_0 R^2+\epsilon_J K(z-z_0)$ で非退化である。
+逆数のチャートでも同じ一点であり、上の逆写像から最後の主張も従う。
+\end{proof}
+
+従って四解消のいずれでも $\Gamma(\operatorname{Crit}(P),\mathcal O)=\C[p]/(p^4-4p)$
+となる。四点で $a=p$ なので \cite[Theorem 9.1]{pr-quad} の同定では
+$p$ が超平面類、$P$ が反標準類に当たる。この臨界スキームの一致から
+Fukaya--Seidel 圏の同値を結論することはしない。
+
+\paragraph{和の周期}
+$s=\lambda/(1-\lambda)$ と置くと $\mathfrak T$ はトーラス
+$(p,s,\mu)$ の $s=-1$ を除いた部分であり、和は Laurent 多項式
+\[
+                  P=p+2q=p+\mu+\frac{(1+s)^2}{ps\mu}
+\]
+に延びる。定数項 $\operatorname{CT}(P^k)$ を取ると $p,\mu$ の指数から
+三項を同数ずつ選ぶ必要がある。従って $3\nmid k$ なら零で、
+\[
+ \operatorname{CT}(P^{3m})=\frac{(3m)!}{(m!)^3}\binom{2m}{m}
+                          =\frac{(3m)!(2m)!}{(m!)^5}.
+\]
+これは \cite[§2, p.~18, The Fano Manifold $Q^3$]{ccgk} の
+三次元二次曲面の正則化量子周期の係数である。
+この一変数の計算では解消の選択を区別できない。
+
+\paragraph{二つの境界成分とトレース}
+和を取る前の二つの函数にも定数項の解釈がある。以下この項に限り $U,V$ は二つのテータ函数を表す。
+$(Q,H+S)$ と $\operatorname{div}_Q(\eta)=-H-S$ に対する
+Gross--Siebert の代数を $\mathcal A$ とし、直線の類に対応する変数を $z$ とする。
+$H,S,E$ は連結で両成分に沿って $\eta$ は単純極を持つので、
+錐複体は一つの第一象限とその面からなる。従って
+\[
+ \mathcal A=\bigoplus_{a,b\ge0}\C[z]\vartheta_{(a,b)},\qquad
+ U=\vartheta_{(1,0)},\quad V=\vartheta_{(0,1)}
+\]
+と書ける。添字の順は $H,S$ とし、$\epsilon$ を $\vartheta_{(0,0)}=1$ の係数とする
+（\cite[Theorem 1.15, Remark 1.26]{gs-intrinsic}）。
+
+\begin{proposition}\label{prop:theta-trace}
+$\mathcal A$ は $U,V$ を自由生成元とする $\C[z]$ 上の多項式環であり、
+\[
+ \epsilon(U^aV^b)=
+ \begin{cases}
+   \displaystyle\binom{2a}{a}^{\!2} z^a & (b=2a),\\
+   0 & (b\ne 2a).
+ \end{cases}
+\]
+従って $z=1$ で $U\mapsto p,\ V\mapsto 2q$ により $\mathcal A/(z-1)\simeq R=\C[p,q]$ とすると、
+$\epsilon$ は $2q=\mu+(1+s)^2/(ps\mu)$ を代入した後の $p,s,\mu$ に関する定数項に一致する。
+双線形形式 $(g,h)\mapsto\epsilon(gh)$ は $\C[z]$ 上でも $z=1$ でも核が零である。
+\end{proposition}
+\begin{proof}
+$Q$ の有効曲線類は直線の類の非負整数倍であり、直線と $H,S$ の交点数は $1,2$ である。
+従って \cite[Corollary 1.17, Lemma 1.18]{gs-intrinsic} より
+\[
+ \vartheta_i\vartheta_j
+ =\vartheta_{i+j}+
+   \sum_{d>0} c_{i,j,d}\,z^d\vartheta_{i+j-(d,2d)}
+ \qquad (i,j\in\Z_{\ge0}^2)
+\]
+となる。負の成分を持つ添字は除く。従って $U^aV^b$ から
+$\vartheta_{(a,b)}$ を引くと添字の和が真に小さい項だけが残り、
+単項式全体が $\C[z]$ 上の基底になる。同じ式から
+$\epsilon(U^aV^b)$ には $(a,b)=(d,2d)$ のときの $z^d$ しか現れない。
+
+$Q$ は滑らかな Fano 多様体で、$H+S$ は被約単純正規交叉反標準因子だから、
+Johnston の周期定理 \cite[Theorem 1.1, Lemma 5.1, Definition 5.2]{john-period} では
+コンパクト化を $(Q,H+S)$ 自身に取れる。曲線類の基底変換は恒等写像で、ポテンシャルは $U+V$ であり、
+$\sum_{k\ge0}\epsilon((U+V)^k)$ は $Q$ の正則化量子周期に形式的冪級数として等しい。
+従って直線の $d$ 倍の反標準次数が $3d$ であることと
+\cite[§2]{ccgk} より
+\[
+ \binom{3d}{d}\epsilon(U^dV^{2d})
+ =\epsilon((U+V)^{3d})=\frac{(3d)!(2d)!}{(d!)^5}\,z^d .
+\]
+これで公式を得る。一方、$p^a(\mu+(1+s)^2/(ps\mu))^b$ の定数項には
+第二項を $a$ 回、第一項も $a$ 回選ぶ必要がある。
+$b=2a$ のとき選び方と $(1+s)^{2a}$ の $s^a$ 係数から
+それぞれ $\binom{2a}{a}$ が出る。
+
+$z=1$ とし、$U,V$ の重みを $-2,1$ とする。多項式 $g\ne0$ を重み分解し、
+零でない成分を一つ選んで $U^aV^b h(UV^2)$ と書く。同じ重みの指数は $(1,2)$ の整数倍だけ異なるので
+$a,b\ge0$、$0\ne h\in\C[t]$ と取れる。$N\ge a,\ 2N\ge b$ として
+$U^{N-a}V^{2N-b}\overline h(UV^2)$ を $g$ に掛ける。ここで共役は係数に施す。
+トレースには選んだ成分だけが寄与し、その値は
+\[
+ \int_{[0,2\pi]^2} T^N|h(T)|^2\,\frac{d\alpha\,d\beta}{(2\pi)^2},
+ \qquad T=|1+e^{i\alpha}|^2|1+e^{i\beta}|^2
+\]
+である。実際、$T^d$ の平均は $\binom{2d}{d}^2$ である。
+$T$ の値域は $[0,16]$ だから積分は正である。
+$\C[z]$ 上で核に非零元があれば、係数に共通な $z-1$ の因子を全て除いても核に属し、
+$z=1$ で非零となるので矛盾する。
+\end{proof}
+
+この核の消滅から \cite[Theorem 3.2 の証明]{ab-hdtv} と同じ線形代数により、
+\cite[Remark 9.3]{gs-intrinsic} の積の一意性が本例の
+$\C[z]$ 上で従う。実際、テータ基底での二因子と三因子の積のトレースを
+それぞれ $B$ と $C$ と書けば、全ての $w$ に対する $B(gh,w)=C(g,h,w)$ が
+$gh$ を一意に定める。
+これらのトレースは \cite[Theorem 9.4]{gs-intrinsic} により対数 Gromov--Witten
+不変量で与えられる（任意の因子数 $\ge2$ については \cite[Theorem 1.3]{john-frob}）。
+$z=0$ ではトレースは原点での値となり、双線形形式は退化する。
+以上で選んだ生成元による環同型は、二つの原始入力の全混合モーメントを保つ。
+一般のテータ函数と Floer 理論の基底との対応は別の問題である。

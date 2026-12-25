@@ -1,0 +1,286 @@
+% !TeX root = ../quadric.tex
+\section{楕円型の実球面と自由群作用}\label{sec:elliptic}
+
+$G=\{\sum_{i=1}^4x_i^2=1\}$ とし、射影閉包を $Q\subset\PP^4$、
+斉次化変数を $h$、無限遠を $H=Q\cap\{h=0\}$ とする。
+$Q$ の二次切断 $S$ で $S$ と $E=S\cap H$ がともに滑らかなものの族を考える。
+パラメータ空間 $\mathcal B$ には $\mathcal O_Q(2)$ の切断のなすベクトル空間の
+該当する開集合を使う。$f$ を $h=1$ での切断の表示とし、
+\[
+ S^\circ=S\setminus E,\qquad X=G\setminus S^\circ,\qquad
+ \eta=\Omega/f,\qquad
+ \Omega=\operatorname{Res}_G
+ \frac{dx_1\wedge dx_2\wedge dx_3\wedge dx_4}{\sum x_i^2-1}
+\]
+と置く。$H+S$ は豊富な単純正規交叉反標準因子で、$\eta$ はその対数体積形式である。
+$\mathcal B$ は連結なので補題\ref{lem:transport}から、族全体で次数付き完全シンプレクティック型は一定である。
+基点を
+\begin{equation}\label{eq:real-sphere}
+ f_\alpha=\sum_{i=1}^4\alpha_i x_i^2,\qquad
+ 0<\alpha_1<\alpha_2<\alpha_3<\alpha_4,\qquad L=G(\R)\simeq S^3
+\end{equation}
+に取る。五つの固有値 $0,\alpha_1,\ldots,\alpha_4$ が相異なるので基点は $\mathcal B$ に属する。
+実構造に関して不変な計量で対数ポテンシャルを作れば、共役は反シンプレクティックで、
+$L\subset X$ は Lagrangian である。$H^1(L;\R)=H^1(L;\Z)=0$ より完全で次数付け可能であり、
+スピン構造も入れる。
+
+\begin{theorem}\label{th:elliptic-spheres}
+$H_3(X;\Z)$ は階数八の自由アーベル群である。
+$\mathcal B$ のループに沿って $L$ を移送して得られる埋め込み完全 Lagrangian 球面の基本類は
+$H_3(X;\Q)$ を張る。
+
+$\alpha_1,\alpha_2$ および $\alpha_2,\alpha_3$ の隣接する二組の半捻りの二乗に沿う
+恒等写像から連続に次数を持ち上げた移送を一つずつ選ぶ。これらは $H_3(X;\Z)$ 上にも、
+次数付き wrapped 深谷圏の自己同値の同型類の群にも階数二の自由群を生成する。
+移送の台がコンパクトであることは主張しない。
+\end{theorem}
+
+\subsection{二重の管と二つの既約表現}
+以下、係数を省いたホモロジーは整数係数とする。Thom 同型から、族に自然な完全列
+\begin{align}
+ 0&\longrightarrow H_1(E)\longrightarrow H_2(S^\circ)
+     \longrightarrow K_S^\perp\longrightarrow 0,\label{eq:tube-one}\\
+ 0&\longrightarrow H_2(S^\circ)\longrightarrow H_3(X)
+     \longrightarrow H_3(G)\longrightarrow 0\label{eq:tube-two}
+\end{align}
+が得られる。実際、$S$ は次数四の del Pezzo 曲面なので $H_3(S)=H_1(S)=0$、
+$H_2(S)$ は階数六で、$E\sim -K_S$ と $(-1)$ 曲線との交点数は一である。
+従って $H_2(S)\to H_0(E)$ は全射で、核は $K_S^\perp$、また $H_1(S^\circ)=0$ である。
+$G$ は $L$ に変形収縮し、$E$ は種数一であるから、二本目の完全列と階数が従う。
+この二つの管写像による有理係数の部分空間を
+\[
+ A=H_1(E;\Q)\ \subset\ B=H_2(S^\circ;\Q)\ \subset\ H_3(X;\Q)
+\]
+と記す。
+
+まず対角族で $A$ の作用を計算する。無限遠の二式
+$\sum x_i^2=\sum\alpha_i x_i^2=0$ において、$x_i^2$ のなす射影直線の座標を $t$ とし
+\[
+ x_i^2=(t+\alpha_i)/d_i,\qquad d_i=\prod_{k\ne i}(\alpha_i-\alpha_k)
+\]
+と斉次座標の共通倍を調整する。これが直線の媒介表示であることは
+$\sum_i\alpha_i^j/d_i=0$ ($0\le j\le2$) による。
+$y=(\prod_{i<j}(\alpha_i-\alpha_j))\prod_i x_i$ により
+\begin{equation}\label{eq:elliptic-curve}
+ E\longrightarrow E'_\alpha,\qquad y^2=\prod_i(t+\alpha_i)
+\end{equation}
+を得る。右辺は滑らかな完備模型を表す。これは偶数個の符号変更を全符号変更で割った
+$(\Z/2)^2$ による商である。二つの座標が同時に零になることはないので自由な作用であり、
+被覆の $H_1$ の像は商群からちょうど $2H_1(E'_\alpha)$ である。従って押し出しを二で割ると
+順序付きパラメータ上の整数局所系の同型を得る。
+
+隣接する分岐点を結ぶ二本の区間の逆像を $a,b$ とすると、
+共有する端点の上で平方根座標により一度横断するので、向きを選べば $a\cdot b=1$ である。
+分岐点の半捻りは対応する円に沿う Dehn 捻りに持ち上がる。実際、二点を含む小円板の逆像は
+円環であり、衝突の局所模型 $uv=\epsilon$ で二点の差の二乗が $\epsilon$ の局所座標を与える。
+$\epsilon$ の一周は両端を固定した円環の一捻りである。よって二つの純組紐の作用は、
+向きの取り方による逆行列を許して
+\[
+ U=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+ V=\begin{pmatrix}1&0\\-2&1\end{pmatrix}
+\]
+である。$U$ の非零冪は $|x|<|y|$ を $|x|>|y|$ に、$V$ の非零冪はその逆に送る。
+従って ping-pong により自由群をなし、共通の不変直線も持たない。特に $A$ は既約である。
+
+次に $B/A$ の作用は負定値整数格子を保つので有限であり、$\mathcal B$ 全体では既約である。
+後者を示すため一時的に $E$ の滑らかさを外す。複素代数的閉集合を除く開埋め込みは、
+ループを各滑らかな層に横断的に摂動して基本群の全射を誘導するので、この拡大で
+$H_2(S)$ のモノドロミー像は変わらない。$Q$ の方程式を五変数の平方和に直し、
+基点の二次式は対角のままとする。五変数の偶数符号変更は連結群
+$\operatorname{SO}_5(\C)$ の道によりモノドロミーとして実現できる。
+固有値を衝突させずに並べ替え、行列式一の符号付き置換行列から恒等行列への道で戻すと、
+これらの符号変更を任意に置換する作用も得る。
+
+二変数の符号を変えると $S$ 上の固定集合は残る三座標の平面上の四点であり、
+四変数なら固定集合は滑らかな種数一の曲線である。従って固定点公式から
+$K_S^\perp$ 上の跡はそれぞれ $4-3=1$ と $0-3=-3$ である
+（$H_0,H_4$ と標準類を除いた）。恒等元での跡は五なので、符号部分群への制限は
+互いに異なる五つの座標指標の直和である。置換がこれらを推移的に動かすので既約性が従う。
+
+\subsection{球面の不完全楕円積分と二つの平行移動}
+基点近傍の正則函数の芽として周期を計算する。向きと留数の規約だけに依存する
+$C\ne0$ により
+\begin{equation}\label{eq:incomplete}
+ P(\alpha)=C^{-1}\int_L\eta
+   =\int_0^\infty \frac{dt}{\sqrt{\prod_{i=1}^4(t+\alpha_i)}} .
+\end{equation}
+実際、$\Omega|_L$ は標準体積要素の定数倍であり、
+$\int_0^\infty(f_\alpha+t)^{-2}dt=1/f_\alpha$ である。正の $b_i$ に対し
+$\R^4$ 上の Gaussian 積分を極座標で計算すると
+\[
+ \int_{S^3}\frac{d\mathrm{vol}}{(\sum_i b_i x_i^2)^2}
+      =\frac{2\pi^2}{\sqrt{\prod_i b_i}}
+\]
+なので、まず正の実パラメータで、次いで正則性から芽として等式を得る。
+左辺は閉じた正則形式のコンパクトサイクル上の積分である。対角族では $G$ は固定され、
+各サイクルは十分近いパラメータでも除去因子と交わらないから、局所的にそのまま使える。
+従って解析接続はホモロジー類の移送に一致する。
+
+四係数を一斉に $\alpha_i+s$ に変える。$s\ne-\alpha_i$ の間はこの族にとどまり、
+$\tau=t+s$ とすると、右辺の積分は\emph{固定した}曲線 $E'_\alpha$ 上で
+\[
+ \int_s^\infty\omega,\qquad \omega=\frac{d\tau}{y}
+\]
+になる。無限遠の端は $y/\tau^2\to1$ で固定し、下端を $0$ の上の正の平方根から動かす。
+$-\alpha_1$ だけを回る、実区間に沿った往復路付きのループを $\delta$ とする。
+$\delta$ は下端のシートを交換し、$P$ の変化は符号を除き
+$2\int_{-\alpha_1}^0\omega\ne0$ となる。二周の持ち上げは縮められるので
+$\delta^2$ による変化は零である。
+
+一方、$s$ を隣接二点 $-\alpha_1,-\alpha_2$ または $-\alpha_2,-\alpha_3$ を囲む
+小円板の周に沿って回し、同じ道で基点と往復するループを $T_a,T_b$ とする。
+二点を覆う円環の境界は芯と同じ類を符号を除いて表し、往復路は相殺する。
+ループの向きを選び、$p_a=\int_a\omega,\ p_b=\int_b\omega$ とすれば
+\begin{equation}\label{eq:period-translations}
+ T_a(P)=P+p_a,\qquad T_b(P)=P+p_b .
+\end{equation}
+この等式は近傍の各 $\alpha$ で同じ道を使えるので芽の等式である。
+両移送とも $p_a,p_b$ を固定する。先の純組紐 $U,V$ には負の実軸の区間の小近傍で
+分岐点を動かす道を選ぶと、積分路 $[0,\infty]$ の上で平方根は元に戻るので
+$P$ を固定し、閉周期の格子には既述の自由群として作用する。非零の正則一次形式の
+楕円周期は実一次独立なので、$p_a,p_b$ は整数一次独立である。
+また $P$ は\eqref{eq:period-translations}によりその有理数係数の一次結合ではない。
+
+\begin{proposition}\label{prop:elliptic-affine}
+四つの移送 $T_a,T_b,U,V$ が生成するホモロジー作用の群は
+$\Z^2\rtimes\langle U,V\rangle$ を商に持つ。ここで自由群は閉周期の格子に作用する。
+同じことが四つの移送の誘導する wrapped 深谷圏の自己同値群の部分群について成り立つ。
+特に $T_a^nL$ ($n\in\Z$) は互いに同型でない対象を与える。
+\end{proposition}
+
+ホモロジーについての主張は、$P,p_a,p_b$ がいずれも球面または球面の差の周期の芽であり、
+ホモロジーに自明に作用する語はその全ての芽を固定することから従う。
+実際、この三つの芽の格子における像は上で計算した半直積ちょうどである。
+特に $\Z^2$ はここでは商に現れており、二つの移送自体の可換性を仮定していない。
+
+\subsection{全中間ホモロジーの生成と圏での検出}
+$[L]$ の $\mathcal B$ 全体での軌道の有理線形包を $D$ とし、$W=D\cap B$ と書く。
+$G$ を固定しているので $\delta[L]-[L]\in W$ である。これが $A$ に属するなら、
+一斉平行移動で無限遠の曲線 $E$ は一定ゆえ
+\[
+ \delta^2[L]-[L]=2(\delta[L]-[L])
+\]
+となるが、\eqref{eq:incomplete}の一周と二周の計算に矛盾する。
+従って $W$ は既約性により $B/A$ に全射する。また $W\cap A=0$ なら
+$W$ のモノドロミー像は有限である。しかし $T_a[L]-[L]$ と $T_b[L]-[L]$ は $W$ に属し、
+周期の芽への写像の像に無限群の作用を与える。従って $W\cap A\ne0$ であり、
+$A$ の既約性から $W=B$ である。$[L]$ が $H_3(G)$ の生成元に写るので
+$D=H_3(X;\Q)$ を得る。
+
+最後に $X$ の有限型 Weinstein 表示を取り、指数三のハンドルの余芯を $C_j$ とする。
+対数ポテンシャルは増大する狭義多重劣調和函数で、十分高い所に臨界点がない。
+コンパクト部分で Morse 化し、Weinstein 構造を一般の位置にしてよい。
+余芯は次数とスピン構造を持つ完全 Lagrangian 円板で、端で円筒状に延長する。
+コンパクト領域 $M$ の双対ハンドル分解で相対鎖群 $C_3(M,\partial M)$ はこれらを
+生成元に持ち、双対ハンドルには指数三未満のものがない。従ってその類は
+$H_3(M,\partial M;\Q)=H_3^{\mathrm{BM}}(X;\Q)$ を張る。
+
+コンパクトな次数付き完全球面 $K$ に対し、$K$ を巻く側に取り、
+その近くで巻き付けを止めて横断的にすれば
+\[
+ \chi HW^*(K,C_j)=\chi HF^*(K,C_j)=\pm[K]\cdot[C_j]
+\]
+である。第一の等号はコンパクトな側の定数の巻き付けが共終なこと、第二は
+交点生成元の次数の偶奇と局所交叉符号の対応による。向きは次数付けの誘導するものとし、
+全体の符号は次元と順序の規約で固定する。従って自己同値が恒等関手に同型なら、
+移送球面と全ての余芯との交叉数を保つ。Poincaré--Lefschetz 双対性と生成性から
+$H_3(X;\Q)$ に自明に作用する。これで命題\ref{prop:elliptic-affine}の圏に関する主張と
+定理\ref{th:elliptic-spheres}が従う。特に\eqref{eq:period-translations}で
+$P+n p_a$ が互いに異なることは、同じ三球面の軌道内で無限個の対象を区別する。
+
+\subsection{二つの端点の独立性と算術的モノドロミー}\label{subsec:arithmetic}
+実は楕円曲線の二つの閉周期から階数十二の自由アーベル群が生じる。
+$\Lambda=H_3(X;\Z)$、$A_\Z=H_1(E;\Z)\subset\Lambda$ とし、
+$R=K_S^\perp\subset H_2(S;\Z)$、$R_\Q=R\otimes\Q$ と書く。
+$A_\Z$ は\eqref{eq:tube-one}と\eqref{eq:tube-two}より飽和している。包含により
+\begin{equation}\label{eq:elliptic-split}
+ (\Lambda/A_\Z)\otimes\Q
+   \ \xrightarrow{\ \sim\ }\ H_3(Q\setminus H;\Q)\oplus H_3(Q\setminus S;\Q)
+   \ \simeq\ \Q\oplus R_\Q
+\end{equation}
+を得る。実際、$H_3(Q)=0$ で $H_4(Q;\Q)$ の生成元は超平面切断だから、
+Thom 同型で第二因子は $H_2(S;\Q)/\Q[E]$ であり、直交射影で $R_\Q$ と同一視できる。
+$B$ から第二因子への写像は管の自然性により、$H_2(S^\circ;\Q)$ を $H_2(S;\Q)$ に
+送った後この商に写す写像である。従って核は $A$、像は第二因子全体である。
+第一因子への射の核は $B$ なので主張を得る。この分解は族で自然であり、
+整数係数での直和分解は使わない。
+
+\begin{theorem}\label{th:elliptic-arithmetic}
+$P_\Z\subset\operatorname{Aut}(\Lambda)$ を $A_\Z$ を保ち、
+そこで $\operatorname{SL}(A_\Z)$ の元として、\eqref{eq:elliptic-split}の商で
+$1\oplus g$ ($g\in\operatorname{O}(R)$) として作用する自己同型の群とする。
+$\mathcal B$ のホモロジー・モノドロミー像 $\Gamma$ は $P_\Z$ の有限指数部分群である。
+特に両方の作用が恒等である部分は
+\[
+ \Gamma\cap\operatorname{Hom}(\Lambda/A_\Z,A_\Z)
+\]
+であり、階数十二を持つ。ここで準同型 $N$ を $1+N$ として作用させる。
+次数付き移送の生成する wrapped 深谷圏の自己同値群の部分群は $\Gamma$ を商に持つ。
+\end{theorem}
+
+\begin{proof}
+$E$ の交点数と $S$ の交叉形式の不変性、$G$ の一定性から $\Gamma\subset P_\Z$ である。
+$\operatorname{O}(R)$ は有限で、$\operatorname{SL}(A_\Z)$ への射影の像は
+$U,V$ を含むので有限指数である。実際、法二で単位行列になる行列の第一列は
+奇数と偶数の互いに素な組であり、$U,V$ の冪で大きな絶対値を他方の絶対値以下にできる。
+偶奇により等号はない。従って第一列を $(\pm1,0)$ にでき、残りは $\pm U^j$ である。
+
+よって
+\[
+ \mathfrak n=\operatorname{span}_\Q
+   \{N:1+N\in\Gamma,\ N\in\operatorname{Hom}(\Lambda/A_\Z,A_\Z)\}
+   \ \subset\ \operatorname{Hom}_\Q(\Q\oplus R_\Q,A)
+\]
+が右辺全体であることを示せばよい。共役に関する不変性を用いる。
+$U,V$ を与える二元の適当な正冪は商に自明に作用するから、
+$\mathfrak n$ は左からの二つの非対角行列単位による積に閉じている。
+その積も用いると $\mathfrak n=A\otimes D'$ であり、
+$D'\subset(\Q\oplus R_\Q)^\vee$ は商のモノドロミーに関して不変である。
+この有限群の表現は非同型な二つの既約表現の直和であるから、
+$\mathfrak n$ の元の制限が二つの直和因子でそれぞれ非零になり得ることを示せばよい。
+
+$\ell=[L]$、$v=\delta\ell-\ell$ とし、$q$ を $v$ の周期を $C$ で割ったものとする。
+$q$ は\eqref{eq:incomplete}の下端 $0$ の二つの持ち上げを結ぶ積分
+$\int_{0_-}^{0_+}\omega$ であり、経路は $-\alpha_1$ を通る。
+$T_0=T_a$ では下端が動く。二つのシート上の軌跡は被覆変換で移り合い、
+$\omega$ はこの変換で符号を変える。従って
+\[
+ T_0(P)=P+p_a,\qquad T_0(q)=q-2p_a .
+\]
+実際、正のシートの軌跡の積分は $-p_a$ で、$q$ の変化は正のシートの積分から
+負のシートの積分を引いたものである。
+
+今度は上端だけを動かす。係数と変数を
+\[
+ \beta_i=\frac{\alpha_i}{1-s\alpha_i},\qquad
+ t=\frac{\tau}{1+s\tau},\qquad c(s)=\sqrt{\prod_i(1-s\alpha_i)}
+\]
+と取る。$s=0$ で $c(0)=1$ とし、$s$ を $1/\alpha_i$ を避けて動かす。
+変数変換により芽として
+\[
+ P(\beta)=c(s)\int_0^{-1/s}\omega,\qquad q(\beta)=c(s)q(\alpha).
+\]
+第一式の上端は $s=0$ で正の無限遠とし、経路は元の経路から連続に動かす。
+第二式では両端も経由する分岐点も変数変換後には固定されている。
+$1/\alpha_1,1/\alpha_2$ を結ぶ区間を囲むループに往復路を付ければ、
+$c(s)$ は元に戻り、上端の動きは先と同様に閉周期を一つ加える。
+向きを選んでこのループを $T_\infty$ と書くと
+\[
+ T_\infty(P)=P+p_a,\qquad T_\infty(q)=q .
+\]
+$T_0,T_\infty$ はともに $A$ に自明に作用する。後者については変数変換が
+$c(s)$ の選択により二重被覆の同型に持ち上がり、一周後に恒等写像になるからである。
+
+両者の商上の作用を消す共通の正冪 $m$ をとり、$N_j=T_j^m-1$ ($j=0,\infty$) と置く。
+$v$ は商の $R_\Q$ に写り、$N_0v$ の規格化した周期は $-2mp_a\ne0$ なので
+$R_\Q$ 側の非消滅を得る。$\Q$ 側には次の点が必要である。
+対角族の四座標の符号変更群に対し $\ell$ は四符号の積の指標で変換する。
+$\delta$ はこれと可換なので $v$ もそうである。五座標表示では四符号に最後の符号 $+1$
+を付け、全符号変更を用いて偶数符号変更に直せば、最後の座標指標がちょうどこの積になる。
+従って既に計算した五指標から、$R_\Q$ でこの指標の重複度は一である。
+$v$ の像は非零なので、ある $r\in\Q$ で $\ell-rv$ の像は第一因子だけに属する。
+ところが $N_\infty(\ell-rv)$ の規格化した周期は $mp_a\ne0$ である。
+これで $\mathfrak n$ は全空間であり、整数準同型群との交わりには有限指数分の
+平行移動が入る。圏については定理\ref{th:elliptic-spheres}の証明の余芯による検出を
+全ループに適用すればよい。
+\end{proof}

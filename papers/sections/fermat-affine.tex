@@ -1,0 +1,333 @@
+% !TeX root = ../fermat.tex
+\section{二つの整アフィン構造と同時交換の障害}\label{sec:aff}
+定理\ref{thm:end}の両側のファイバーを固定する。
+半平坦計量の定義域は $|\widehat s|$ が大きく $v\ne0$ であればよい。
+以下ではこの領域全体を使い、$\log|v|$ の符号を制限しない。
+
+\subsection{何を比較するか}
+Hitchin \cite{faHitchin}、Gross \cite[§1]{faGross} に従い、
+底の接ベクトルの持ち上げ $\widetilde V$ とファイバーの一次ホモロジーの
+平行な整数基底 $c_1,c_2,c_3$ に対して
+\[
+ dI_j(V)=\int_{c_j}\iota_{\widetilde V}\omega,\qquad
+ dC_j(V)=\int_{c_{j+1}\wedge c_{j+2}}\iota_{\widetilde V}\operatorname{Im}\Theta
+ \quad(j\bmod 3)
+\]
+と置く。$\Theta$ はファイバー上で実となり積分が一になるように
+定数倍した正則体積形式である。閉性とファイバーへの制限の消滅から
+持ち上げによらず閉一形式を得る。例えばサイクルを局所的に平行移動し
+形式をその族に沿って積分すればよい。両方が余標構になるのは
+特殊 Lagrange 変形の一次形式とその星による像が調和形式となり、
+族の接ベクトルを検出することによる。
+ここで整アフィンとは遷移の線形部分が整数可逆で、平行移動は実数でよいという意味である。
+作用座標 $I$ と複素体積形式から来る座標 $C$ は普遍被覆上で用いる。
+
+$X$ 側を添字 $\mathrm A$、$\mathcal Y$ 側を $\mathrm B$ で表す。
+$E$ の平坦座標 $(t,b)\bmod\mathbb Z^2$ は
+$\eta=\eta_0(dt+\tau_E db)$、$\lambda_E=\operatorname{Im}\tau_E>0$
+となる向きに取る。従って $\omega_E=3dt\wedge db$ である。
+
+\begin{theorem}\label{thm:aff}
+定理\ref{thm:end}の各原始方向について次が成立する。
+\begin{enumerate}
+\item 十分深い平衡領域 $\mathcal B\times S^1$ からミラーの端の底への
+二つの開埋め込み $f_1,f_2$ があり、式 \eqref{eq:sf} の計量に対し
+\[
+ f_1^*dC_{\mathrm B}=dI_{\mathrm A},\qquad
+ f_2^*dI_{\mathrm B}=\lambda_E^{-1}dC_{\mathrm A}
+\]
+である。第二式の定数はミラーの計量を $\lambda_E$ 倍すれば吸収できる。
+両写像とも円周の基本群に $-1$ を誘導する。
+\item ミラー側で同じ射影と体積形式を保つ。計量は、各ファイバーを
+Lagrange にし、三乗が $i\Theta_{\mathrm B}\wedge\overline{\Theta_{\mathrm B}}$
+の正の定数倍となる任意の Kähler 形式に替えてよい。
+このとき同じ底写像で二組を同時に交換することはできない。
+正確には、上記平衡領域からこの端への局所微分同相 $f$ と
+二つの定数行列 $P_1,P_2\in\mathrm{GL}(3,\mathbb R)$ で
+\[
+ f^*dC_{\mathrm B}=P_1\,dI_{\mathrm A},\qquad
+ f^*dI_{\mathrm B}=P_2\,dC_{\mathrm A}
+\]
+を普遍被覆で満たすものは存在しない。計量は像の上で定義されていればよい。
+\end{enumerate}
+\end{theorem}
+
+これは \cite[§5.2]{fmDual} の曲面の双対性との比較に際して、
+どのトーラス束を使うかが問題となる例である。第二部はトーラスの変形を許した
+SYZ 双対性や、主張\ref{conj:hms}を排除しない。
+
+\subsection{ミラー側の展開写像}
+次の座標を用いる。
+\[
+ x=\frac{\log|\widehat u|}{2\pi},\qquad y=\frac{\log|v|}{2\pi},
+ \qquad l=x+3y,\quad a=\alpha+3\beta,\quad
+ (\alpha,\beta)=\frac1{2\pi}(\arg\widehat u,\arg v).
+\]
+$\alpha,\beta$ は実数に持ち上げている。
+$\tau=\tau_1+i\tau_2$ は第\ref{sec:end}節の楕円曲線の周期比である。
+
+\begin{lemma}\label{lem:fourier}
+$a$ が一周すると $\tau$ は $-3$ だけ変化する。
+各十分大きい $l$ に対して $\tau_2$ は $a$ の非定数な周期一の実解析函数で、
+その平均は厳密に $3l$ である。
+\end{lemma}
+\begin{proof}
+$\delta=-1/s$ とし、$A+B+C=1$ のチャートを取ると
+$AB(1-A-B)=\delta$ である。$D=2AB-A+A^2$ と置けば
+$D^2=A^2(1-A)^2-4\delta A$ となる。
+$\xi=-4\delta/A,\ \upsilon=-4\delta D/A^2$ により
+\[
+ \upsilon^2=\xi^3+\xi^2+8\delta\xi+16\delta^2,\qquad
+ j=\frac{(1-24\delta)^3}{\delta^3(1-27\delta)}
+\]
+を得る。実際 $c_4=16(1-24\delta)$、
+判別式は $4096\delta^3(1-27\delta)$ である。
+消滅周期を第一周期としたため $Q_\tau=\exp(2\pi i\tau)$ は
+$\delta=0$ で零になる。これは直接にも、$Q_\tau$ が有界で一価であり、
+非零極限を持てば対数を取ってモノドロミーが消えることから分かる。
+標準展開 $j=Q_\tau^{-1}+744+O(Q_\tau)$ \cite[式 23.17.5]{faDLMF} と
+第\ref{sec:end}節の座標変換より
+\[
+ Q_\tau=\delta^3(1+45\delta+O(\delta^2)),\quad
+ \widehat\delta=-1/\widehat s=\delta+6\delta^2+O(\delta^3),\qquad
+ Q_\tau/\widehat\delta^3=1+27\widehat\delta+O(\widehat\delta^2).
+\]
+最後の単元の対数は定数項零で一次係数が非零である。
+従って絶対値の対数の円周平均と一次 Fourier 係数から主張を得る。
+\end{proof}
+
+$q$ を実数に持ち上げ、$P=p-3aq$ を用いる。
+ファイバーの基底は $(\alpha,\beta,P)$ の座標円周の順に取る。
+$\Theta_{\mathrm B}$ は
+\[
+ (d\alpha-i\,dx)\wedge(d\beta-i\,dy)\wedge(dp+\tau\,dq)
+\]
+であり、第三因子から $q\,d\tau$ を除いたことは外積を変えない。
+この基底について
+\begin{equation}\label{eq:affB}
+ C_{\mathrm B}=(-x,-y,3ql),\qquad
+ I_{\mathrm B}=(L,3L+4\pi^2y,-q),\qquad
+ L=6\pi^2l^2-\tfrac32q^2 .
+\end{equation}
+実際、$dp+\tau dq=dP+3q\,da+(\tau+3a)dq$ なので、
+複素体積形式の第三の変分周期は $3q\,dl+3l\,dq$ となる。
+また式 \eqref{eq:sf} は
+$4\pi^2(\tau_2 dl\wedge da+dy\wedge d\beta)+dp\wedge dq$
+であり、第一の作用微分は $12\pi^2l\,dl-3q\,dq$ となる。
+どちらも補題\ref{lem:fourier}を用いた。
+
+\subsection{二重管側の展開写像}
+$r=(r_H,r_S)$ とし、$U(r)=u(r_S,r_H)$ としてポテンシャルの順を直す。
+$d=(1,3)^{\mathsf t},\ D=3d$ とする。基底は二つの正の法円周と
+$t$ 円周の順に取り
+\[
+ I_{\mathrm A}=(J,T),\quad C_{\mathrm A}=(W,Z),\qquad J,W\in\mathbb R^2,\quad T,Z\in\mathbb R
+\]
+と書く。作用には系\ref{cor:nonexact}の原始形式を用いる。
+
+\begin{lemma}\label{lem:developA}
+原点を選ぶと、$b\mapsto b+1$ は次の変換を与える。
+\begin{equation}\label{eq:deckA}
+ (J,T)\longmapsto(J,T+D^{\mathsf t}J),\qquad
+ (W,Z)\longmapsto(W-D(Z+\lambda_E/2),Z+\lambda_E).
+\end{equation}
+$N=\lfloor\sqrt{r_H}\rfloor$ とし、$b$ が任意の固定した有界区間にあるとき、
+閉じた狭い扇形で一様に
+\begin{align}
+ J&=-\nabla U(r)+o(N^{4/3}),&
+ J_r&=-D^2 U(r)+o(N^{-2/3}),&J_b&=o(N^{1/3}),\label{eq:devJ}\\
+ T_r&=o(N^{1/3}),&
+ T_b&=D^{\mathsf t}J+o(N^{4/3}), \label{eq:devT}\\
+ W_r&=(2\pi)^{-1}\mathrm{id}+o(1),&
+ W_b&=o(N),\label{eq:devW}\\
+ Z_r&=o(N^{-1}),& Z_b&=\lambda_E+o(1),&
+ Z&=\lambda_E b+C_0+o(1) .\label{eq:devZ}
+\end{align}
+\end{lemma}
+\begin{proof}
+角を一周一に直す。$t,b$ の向きが正だから、正の法円周で積分一の接続形式は
+曲率 $-D_jdt\wedge db$ に取れる。例えば $d^c\ell_i$ の負を用いる。
+円筒上では $d\theta_j+D_j b\,dt$ に閉形式を加えたものとなり、
+$b$ を一周すると角の座標変換の巻数は $-D$ である。
+従って戻った $t$ 円周のホモロジー類には法円周の $D$ 倍が加わる。
+これで作用の変換と、二次元サイクルの逆転置による変換が決まる。
+
+$Z$ の一周の増分は $t$ を固定し二つの法円周を $b$ に沿って動かした
+三次元サイクル上の $\operatorname{Im}\Theta_{\mathrm A}$ の積分である。
+式 \eqref{eq:sl-tube} よりこれは $\lambda_E$ である。
+$(-3,1)$ と $W$ の内積の増分は零である。
+実際その二次元サイクルは $t$ 円周と法円周の和 $c_H+3c_S$ が張る。
+二つの枠を三乗で関係付け、角の差 $\theta_S-3\theta_H$ を固定すれば、
+一周の掃くサイクルはこの円周を $E$ 上で束ねたものとなる。
+グラフの偏差を零に縮めてもこの積分は変わらない。
+定半径の模型上では $F$ は定数であるから、このサイクル上で三形式は零である。
+従って $W$ の変換の定数項は $D$ に平行であり、$Z$ の原点を移せば
+式 \eqref{eq:deckA} となる。
+
+第\ref{sec:end}節の拡大座標で、中心を動かしたグラフの
+評価写像は固定した箱で恒等写像と $C^1$ で $o(1)$ しか違わない。
+従ってその写像で引き戻した形式にも式 \eqref{eq:sl-omega}、
+\eqref{eq:sl-vol} の一様極限が使える。$J$ は系\ref{cor:nonexact}の
+原始形式の評価を各法円周に適用すればよい。
+作用微分では $N^{4/3}$、複素体積の変分では $N^2$ を掛けて元に戻し、
+法円周一つにつき被覆次数 $N$ で割り、$r$ 微分一つにつきさらに $N$ で割る。
+極限の Kähler 形式の $t,b$ 項は
+$D^{\mathsf t}\nabla U(r/N^2)\,dt\wedge db$ である。
+規格化した体積形式の極限は、拡大座標の法偏差を $q_H,q_S$ と書くと
+\[
+ \frac{d\psi_H+i\,dq_H}{2\pi}\wedge
+ \frac{d\psi_S+i\,dq_S}{2\pi}\wedge(dt+\tau_E db)
+\]
+である。これらを各サイクルに代入すれば全微分の評価を得る。
+各中心では $N$ を固定した近傍で微分できるため、床函数の微分は必要ない。
+
+最後に $Z$ の値を評価する。$t$ を固定し二つの法円周上で
+定半径の模型からグラフへ偏差を線形に増やした鎖を使う。
+拡大座標で偏差は $C^1$ で $o(1)$、三形式の係数は $O(N^2)$、
+被覆次数は $N^2$ なので積分の差は $o(1)$ である。
+定半径の模型での微分は $\lambda_E db$ と指数的に小さい項の和である。
+正則定義函数の対数微分はユニタリ枠での対数微分に滑らかな一形式を
+加えたもので、二つの角を積分したとき境界での定数項は反復留数から得られる。
+残りは $O(e^{-\min r_i})$ である。半径方向に積分すると極限が存在し、
+同じ大きさで二方向を結ぶ道の長さは $O(r_H)$ なので極限は方向に依存しない。
+鎖の端での積分の比較は Stokes の公式から両原始函数の差を定数を除き与える。
+これで \eqref{eq:devZ} を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:aff}第一部の証明]
+第一の写像は
+\[
+ (x,y)=-J,\qquad l=x+3y,\qquad q=T/(3l)
+\]
+である。$l$ は $N^{4/3}$ に比較可能である。実際
+$d^{\mathsf t}\nabla U$ は楕円曲線方向の正の係数である。
+第二の写像は
+\[
+ q=-Z/\lambda_E,\quad
+ l=\sqrt{(W_1/\lambda_E+3q^2/2)/(6\pi^2)},\quad
+ y=(W_2-3W_1)/(4\pi^2\lambda_E),\quad x=l-3y
+\]
+である。式 \eqref{eq:devW} を半径方向に積分して
+$W=r/(2\pi)+o(r_H)$ を得るので、$l$ は $N$ に比較可能である。
+式 \eqref{eq:deckA} からいずれも $b$ の一周で $q$ が一だけ減って
+$x,y$ は変わらない。式 \eqref{eq:affB} が二つの等式を与える。
+
+大域単射性を確かめる。広い扇形で構成し、狭い扇形に制限する。
+第一の写像では $b$ 固定で $-J_r$ の対称部分が正定値なので、
+凸な広い扇形内で $r\mapsto-J$ は単射である。狭い扇形内の一点から
+$J$ を固定して $b$ を一だけ動かすと
+$dr/db=-J_r^{-1}J_b=o(N)$ であり、広い扇形の中に留まる。
+これは初期半径の半分から二倍の間で一様評価を使い、
+その範囲を出る前に一周できることから従う。
+この持ち上げに沿って $dq/db=-1+o(1)$ であり、終点では $r$ が元に戻る。
+従って $q\bmod1$ は各 $J$ について重複しない。
+
+第二の写像では $q$ を有界な基本区間に持ち上げて固定する。
+式 \eqref{eq:devZ} により十分広い固定区間で $b$ が $r$ の函数として
+一意に解け、$b_r=o(N^{-1})$ である。従ってこの断面での
+$W$ の微分は $(2\pi)^{-1}\mathrm{id}+o(1)$ である。
+再び凸性から $W$ が $r$ を決める。いずれも局所微分同相性と併せて
+開埋め込みを得る。
+\end{proof}
+
+\subsection{ファイバーを保つ計量の制約}
+以下の計算では楕円曲線の平行移動や底の回転に対する不変性を仮定しない。
+$a$ を固定して $\beta$ を動かす円周は、もとの基底の第二成分から
+第一成分の三倍を引いたサイクルである。
+
+\begin{proposition}\label{prop:rigid}
+定理\ref{thm:aff}第二部の計量に対し、連結な底領域上でこの円周の作用微分は
+\begin{equation}\label{eq:rigid}
+ dF_0=h\,dl+g\,dy,\qquad
+ g=(a_0l+b_0)^{-1}>0,\quad h=g' y+c g^2
+\end{equation}
+の形に限る。ここで $a_0,b_0,c$ は実定数で、$F_0=g y+c\int g^2\,dl$
+は一価である。逆にこの形のすべての作用微分が実現できる。
+\end{proposition}
+\begin{proof}
+正則型の余標構
+\[
+ \xi=(da-i\,dl,\ d\beta-i\,dy,\ dp+\tau dq)^{\mathsf t}
+\]
+を用いる。これらは閉じている必要はない。ファイバーへの制限が実基底なので、
+Lagrange 条件は Hermite 行列が実であることと同値である。従って
+\[
+ \omega'=\sum_{i,j}G_{ij}\operatorname{Re}\xi_i\wedge\operatorname{Im}\xi_j,\qquad
+ G=G^{\mathsf t}>0,\qquad \det G=C>0
+\]
+と書ける。最後の定数性は $\Theta_{\mathrm B}=\xi_1\wedge\xi_2\wedge\xi_3$
+と体積の仮定による。
+
+ファイバー上で $z_1=a,z_2=\beta,z_3=p$ とする。
+$a$ 一周で $p$ に定数 $3q$ が加わる格子を使う。
+閉性から $G$ の第一列、第二列、および第三列の $\tau_2$ 倍は
+それぞれ閉一形式の係数である。実際これは $l,y,-q$ 方向との縮約である。
+特に
+\[
+ \partial_aG_{23}=\partial_pG_{12}=\partial_\beta G_{13},
+ \qquad \partial_a(\tau_2G_{23})=\partial_\beta(\tau_2G_{13}).
+\]
+補題\ref{lem:fourier}により $\partial_a\tau_2$ は稠密な集合で非零であり、
+$G_{23}=0$ である。従って $G_{12},G_{22}$ は $p$ に、
+$G_{13},G_{33}$ は $\beta$ に依存しない。
+
+第二列をファイバー上で定数形式と $df$ の和に書く。
+$f$ は $a,\beta$ の周期函数である。第一、第二列の閉性と上の消滅から
+$\partial_\beta G=\operatorname{Hess}_{z} f$ であり、
+$\log\det G$ を微分すると
+$\operatorname{tr}(G^{-1}\operatorname{Hess}_{z} f)=0$ を得る。
+コンパクトなトーラス上の強最大値原理から $f$ は定数である。
+従って $h=G_{12}$ と $g=G_{22}$ は各ファイバー上で一定となる。
+
+$e=G_{11},\,m=G_{13},\,n=G_{33}$ とすると
+\begin{align*}
+ \omega'={}&dl\wedge(e\,da+h\,d\beta+m\,dp)+dy\wedge(h\,da+g\,d\beta)\\
+ &-\tau_2 dq\wedge(m\,da+n\,dp)+\tau_1m\,dl\wedge dq .
+\end{align*}
+閉性の $dy$ を含む成分と $da\wedge dq\wedge dp$ 成分を比べると
+\[
+ e_y=h_l,\qquad h_y=g_l,\qquad m_y=n_y=g_q=h_q=0,\qquad
+ \partial_a(\tau_2 n)=\partial_p(\tau_2 m).
+\]
+最後の式を $p$ で一周積分すると $\tau_2\int_0^1 n\,dp$ は $a$ によらない。
+従って $n$ はどのファイバーでも定数ではない。
+ここで $C=g((e-h^2/g)n-m^2)$ を $y$ で微分すれば
+\[
+ 0=C g_y/g+gn\big(h_l-\partial_y(h^2/g)\big).
+\]
+$n$ の変化から $g_y=0$ と $h_l=2h g_l/g$ が従う。
+よって $g=g(l),\ h=g' y+f_0(l)$ であり、
+$g g''=2(g')^2,\ f_0'=2f_0g'/g$ となる。これを積分すれば
+式 \eqref{eq:rigid} を得る。定数は局所的に一意なので連結領域で共通である。
+
+逆に、指定した $g,h$ に対して
+\[
+ \omega'=dF_0\wedge(d\beta+(h/g)\,da)
+           +(\tau_2/g)\,dl\wedge da+dp\wedge dq
+\]
+とする。$d(h/g)=-a_0 dF_0$ により閉じており、格子で不変である。
+対応する $G$ は $m=0,\ n=1/\tau_2,\ e=(\tau_2+h^2)/g$ を持つので
+正定値で行列式一である。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:aff}第二部の証明]
+同時交換があれば、第一の交換と式 \eqref{eq:affB} から
+$f^*l,f^*y$ は $I_{\mathrm A}$ のアフィン函数である。
+これらは一価なので式 \eqref{eq:deckA} により $T$ の係数は零である。
+特にある可逆行列 $M$ と定数ベクトル $w$ に対し
+$(f^*l,f^*y)^{\mathsf t}=MJ+w$ である。
+一方、命題\ref{prop:rigid}と第二の交換から $f^*F_0$ は
+$C_{\mathrm A}$ の非定数アフィン函数である。一価性と
+式 \eqref{eq:deckA} を使うと、$W$ の係数は $D$ に直交し、
+さらに $Z$ の係数は零である。従って
+$f^*F_0=c_1(W_2-3W_1)+c_2,\ c_1\ne0$ である。
+
+$b$ を固定して $r=R\nu$ とする。$\nabla U$ は次数 $2/3$ で、
+Hessian が正定値だから、$-M\nabla U(\nu)$ の第一成分は
+どの開扇形でも恒等的に零にはならない。$f^*l$ は正なので、
+この成分が正で $\nu_S-3\nu_H\ne0$ の方向を選べる。
+その上で $f^*l$ は $R^{2/3}$ に比較可能、$f^*y=O(R^{2/3})$ となる。
+式 \eqref{eq:rigid} によれば $f^*F_0=O(R^{2/3})$ である
+（$a_0\ne0$ なら有界）。しかし
+$W_2-3W_1=R(\nu_S-3\nu_H)/(2\pi)+o(R)$ であり矛盾する。
+\end{proof}

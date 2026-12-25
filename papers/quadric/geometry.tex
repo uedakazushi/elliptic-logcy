@@ -1,0 +1,150 @@
+% !TeX root = ../quadric.tex
+\section{正の境界、移送と圏の中心}\label{sec:geometry}
+以下では複素数体を用いる。滑らかな射影多様体 $Y$ の被約単純正規交叉因子
+$D=\bigcup D_i$ が反標準で、正の整数係数を持つある $\sum m_i D_i$ が豊富なとき
+$(Y,D)$ を正の対と呼ぶ。$X=Y\setminus D$ に標準アファイン Liouville 完備化を取り、
+対数体積形式が与える整数次数、背景類零を使う。形を非零定数倍しても
+自明化のホモトピー類は変わらない。以下で移送に次数の持ち上げが必要なときは
+経路上の対数体積形式を選ぶ。
+
+\begin{lemma}\label{lem:transport}
+滑らかな射影族に相対単純正規交叉境界があり、各層が底に沈め込みで、
+各対が正の対であるとする。経路上で共通の重みの相対豊富な境界と
+連続な対数体積形式が取れるとき、完備化の間に次数を保つ強完全
+シンプレクティック同型が存在し、通常のホモロジー上では対の位相的平行移送を誘導する。
+閉路の場合は基点で同じ正の計量を使える。
+\end{lemma}
+\begin{proof}
+ホモロジー上の作用も同時に定めるため、完備化の同型を構成する。
+区分的に滑らかな経路を取る。偏極の正の Hermite 計量を選び、
+境界切断 $s$ に対して $\phi=-\log\|s\|^2$ と置く。ファイバー方向で
+$\lambda=-d^c\phi$ とし $d\lambda$ が正となる符号を取る。
+局所的に $\phi=-\sum m_i\log|z_i|^2+$ 滑らかな項となり、
+境界に近づくと少なくとも一つの放射方向の微分が消えない。
+コンパクト性により同一の大きな正則値で全ファイバーを切れる。
+外側は勾配流で首となり、各部分レベルへの包含はホモトピー同値である。
+この部分レベルの族の位相的移送は、相対境界を保つ局所自明化による
+開部分の移送とホモロジー上で一致する。これは包含による局所系の同型から従う。
+
+部分レベルを滑らかに自明化して接触型境界の外に円筒を付ける。
+境界付近の自明化を Liouville collar を使って選べば円筒上で
+$\lambda_t=e^\rho\alpha_t$ と書ける。
+$\iota_{V_t}d\lambda_t=-\dot\lambda_t$ の解は円筒の十分先で平行移動不変であり、
+コンパクトな接触境界上の係数は有界なので有限時間流が存在する。
+流れで引き戻した $\lambda_t$ の微分は $\lambda_t(V_t)$ の外微分の引き戻しで、
+この函数は円筒の先で零である。従って同型は強完全で自明化と同じホモロジー写像を与える。
+経路上で複素構造および体積形式による自明化を連続に運べるので次数も保つ。
+正の計量は対数を補間でき、閉路の両端の選択を一致させられる。
+\end{proof}
+
+\subsection{中心と二周期化}
+正の対の補空間 $X$ に対し $\mathcal C(X)=\operatorname{Perf}(\cW(X))$ と書き、
+冪等完備な導来圏をその dg 強化とともに扱う。
+整数次数付き圏の\emph{二周期化}とは $S=\C[\beta,\beta^{-1}]$、$|\beta|=2$
+に沿って係数拡大してから完全包を取ることとする。比較は $S$ 線形の森田同値で行う。
+全ての次数付け不能な Lagrangian を加えた圏については主張しない。
+
+\begin{proposition}\label{prop:fold}
+正の対の補空間に対し
+$\HH^0_S(\mathcal C(X)_{\mathrm{per}})_{\mathrm{red}}\simeq \SH^0(X)_{\mathrm{red}}$
+が成り立つ。右辺は整数次数付きで計算する。
+\end{proposition}
+\begin{proof}
+\cite[Theorem 5.5, (5.13)]{pom} によりコンパクト生成元の自己射 dg 代数 $B$ は
+滑らかで、閉開写像は $\SH^*(X)\simeq\HH^*(B)$ である。
+$B_S=B\otimes_\C S$ と置く。相対包絡代数は $B^e\otimes_\C S$ であり、
+対角加群が完全なので、対角の導来自己射を取る操作は $S$ への係数拡大と可換である。
+実際、第一変数が自由加群のときの同型を有限個の錐と直和因子に延ばせばよく、
+係数拡大の写像は合成を保つ。従って
+$\HH^0_S(B_S)=\bigoplus_{i\in\Z}\HH^{2i}(B)\beta^{-i}$ である。
+一方 \cite[Theorem 1.1, (4.97)]{gp} のスペクトル系列で、各極は一位なので
+巻き数による総次数の補正は零である。零巻き数は $X$ のコホモロジー、
+他の項は各開層の法円束の積のコホモロジーで、総次数は
+$0$ から $2\dim_\C X$ に入る。従って上の直和に負の $i$ は現れず、
+正の $i$ の和は冪零イデアルである。被約化すればよい。
+\end{proof}
+
+\subsection{中心の局所化と固有対象の双対性}
+以下 $X$ は三次元とし、$\mathcal C=\mathcal C(X)$、$R=\HH^0(\mathcal C(X))$ と置く。
+\cite[Theorem 5.5, Corollaries 5.8, 5.46]{pom} により $\mathcal C(X)$ は
+コンパクト生成元を持つ滑らかな $3$-Calabi--Yau 圏で、$R$ 線形の
+dg 模型が取れ、二対象間の全コホモロジーは $R$ 上有限生成である。
+以下 $\operatorname{RHom}$ で射複体を表す。
+対象 $E$ が\emph{ホモロジー的切断}であるとは、中心の作用
+$R=\HH^0(\mathcal C)\to\operatorname{Hom}^0(E,E)$ が同型で、
+他の次数の自己射が消えることとする。幾何的な切断であることは要求しない。
+
+\begin{lemma}\label{lem:shared-localization}
+$f\in R$ とする。中心で局所化して冪等完備化した圏は滑らかな
+$3$-Calabi--Yau 圏で、Hochschild コホモロジー環は
+$\HH^*(\mathcal C(X))_f$ に等しい。射複体のコホモロジーは $R_f$ 上有限生成である。
+\end{lemma}
+\begin{proof}
+生成元の dg 代数を $B$ とし、$B_f=B\otimes_R R_f$ と置く。
+$B^e=B^{\mathrm{op}}\otimes_\C B$ から $B_f^e$ への移行は
+左右の $f$ を可逆にする平坦局所化である。
+対角加群 $B$ は $B_f$ に移り、完全加群の双対はこの局所化と可換である。
+従って滑らかさと Calabi--Yau 同型は保たれる。
+同様に対角加群から自分自身への導来射を取ると
+$\HH^*(B_f)=\HH^*(B)_f$ を得る。ここで左右の $f$ は対角上で一致する。
+特に次数零は $R_f$ である。
+完全加群の間の射は局所化と可換なので、全次数の射空間の有限生成性も
+有限個の錐と直和因子への移行により従う。
+\end{proof}
+
+\begin{lemma}\label{lem:shared-duality}
+$P,K\in\mathcal C(X)$ とし、$K$ は固有とする。すなわち、
+任意の対象から $K$ への全射空間は $\C$ 上有限次元である。このとき自然に
+\[
+ \operatorname{RHom}(P,K)^{\vee_\C}\simeq\operatorname{RHom}(K,P[3]).
+\]
+特に $D$ が $R$ 上完全で $\C$ 上有限次元の商環ならば、任意の $E$ について
+$K=E\otimes_R^{\mathbf L}D$ にこれを適用できる。
+\end{lemma}
+\begin{proof}
+生成元の dg 代数 $B$ 上の加群に移る。固有性は生成元からの射で判定できる。
+実際、$B$ の完全右加群 $P$ と $\C$ 上完全な右加群 $K$ に対して、
+対角の双対 $B^!=\operatorname{RHom}_{B^e}(B,B^e)$ を用いると
+\[
+ \operatorname{RHom}_B(P,K)^{\vee_\C}
+ \simeq P\otimes_B^{\mathbf L}K^{\vee_\C}
+ \simeq \operatorname{RHom}_B(K\otimes_B^{\mathbf L}B^!,P).
+\]
+第二の同型は対角の完全分解に対するテンソルと Hom の随伴であり、
+自由両側加群の項では $\operatorname{RHom}_\C(K,P)=P\otimes_\C K^{\vee_\C}$
+である。$B^!\simeq B[-3]$ を代入すればよい。
+最後の主張では、$D$ の完全性から
+$\operatorname{RHom}(P,K)\simeq\operatorname{RHom}(P,E)\otimes_R^{\mathbf L}D$
+であり、右辺は有界で各コホモロジーが $D$ 上有限生成である。
+\end{proof}
+
+\begin{corollary}\label{cor:rank-duality}
+$R$ が次元 $d$ の有限生成整域ならば、全ての $E,F\in\mathcal C$ に対して
+\[
+ \operatorname{rank}_R\operatorname{Hom}^j(E,F)
+       =\operatorname{rank}_R\operatorname{Hom}^{3-d-j}(F,E).
+\]
+特に $d\ne3$ のとき、自己射が次数零に集中する対象は中心の一般点で消える。
+従ってホモロジー的切断は存在せず、そのような対象の族で全圏を分裂生成することもできない。
+\end{corollary}
+\begin{proof}
+$M_{EF}=\operatorname{RHom}(E,F)$ と書く。
+$\operatorname{Spec}R$ の滑らかな閉点 $z$ の剰余体 $k$ は $R$ 上完全である。
+実際、その局所化は $z$ では正則パラメータの Koszul 複体で表され、他の点で零である。
+同じ分解から $\operatorname{RHom}_R(k,R)\simeq k[-d]$ を得る
+（一次元の行列式空間の基底を一つ選ぶ）。
+補題\ref{lem:shared-duality}を $P=E,\ K=F\otimes_R^{\mathbf L}k$ に適用すると
+\[
+ (M_{EF}\otimes_R^{\mathbf L}k)^{\vee_\C}
+ \simeq\operatorname{RHom}_R(k,M_{FE})[3]
+ \simeq(M_{FE}\otimes_R^{\mathbf L}k)[3-d].
+\]
+有限生成性と有界性により、両複体の全コホモロジーが局所自由な
+稠密開集合から $z$ を選べる。そこで次数 $-j$ を取れば階数公式を得る。
+
+$d\ne3$ で $\operatorname{Hom}^{3-d}(E,E)=0$ なら恒等射は一般点で零になる。
+一般点への局所化は完全関手であり、全圏を零にはしない。
+実際、生成元の dg 代数を分数体に局所化しても、
+補題\ref{lem:shared-localization}の対角加群の証明がそのまま適用でき、
+次数零の中心は分数体になる。従って結論を得る。
+\end{proof}

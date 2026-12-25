@@ -1,0 +1,202 @@
+% !TeX root = ../quadric.tex
+\section{一つの因子と七つの直線束による比較}\label{sec:comparison}
+
+定理\ref{th:oval}により、八つの余芯をそのまま八つの直線束に対応させることはできない。
+そこで一つの頂点を $p=0$ 上の因子に替える。
+ここからは $T$ を再び第\ref{sec:generators}節の切断とし、
+$H'=H_{E_1},\ F=H_{F_2}$ と略記する。
+次の表の右列では $\mathcal B_0$ 以外は因子 $D$ で直線束 $\mathcal O_{Y_*}(D)$ を表す。
+\begin{equation}\label{eq:match}
+\begin{array}{c|c|c|c}
+ \text{余芯}&\text{解消上の対象}&
+ \text{一般階数と次数}& \deg_{F_2}\\ \hline
+ A_+ &\mathcal B_0=\mathcal O_{D_3}[-1] &(0,0)&\text{---}\\
+ C_1^{++} & U=0 &(1,0)&0\\
+ C_1^{+-} & V=H'-T-O &(1,0)&0\\
+ C_1^{-+} & W'=F-H' &(1,0)&1\\
+ C_2^{-+} & X'=F-O &(1,1)&1\\
+ C_2^{--} & Y'=F-T &(1,1)&1\\
+ C_3^{-+} & Z_+=F-O-S_+ &(1,0)&1\\
+ C_3^{--} & Z_-=F-O-S_- &(1,0)&1
+\end{array}
+\end{equation}
+
+ここでは行ごとの比較を行う。全ての行を保った同値には
+定理\ref{th:cone-obstruction}の障害があり、そこで式\eqref{eq:new-choice}への
+変更も扱う。
+
+\begin{theorem}\label{th:match}
+\eqref{eq:match} の両列はそれぞれの圏を分裂生成する。
+次のデータは両列で一致する。
+\begin{enumerate}
+\item 二重の管上の評価と一般階数・次数の表を、それぞれの符号と共通の整数基底変換を
+許して比べたもの。
+\item 命題\ref{prop:disktest}の三対象に対する米田加群。
+\item 第一行の自己射代数とその Hochschild 中心への $R$ の作用、
+第一行と他の七行の間の両向きの次数付き射加群、および
+第一行を出て戻る二射の積。
+\item 補題\ref{lem:separate}の十組の直交性。
+\end{enumerate}
+第二、第三項には共通のシフトを各行に一つずつ選べる。
+第一行単独では $\C[q]$ 線形の森田同値が得られる。
+\end{theorem}
+
+\begin{proof}
+\par\medskip\noindent\textbf{因子の選択}\par
+\nopagebreak
+$D_0$ を $C_0$ が $p=0$ 上で掃く因子とする。
+$D_0,D_1,D_2,D_3$ はいずれも $q$ 直線上の滑らかな射影直線族である。
+実際、$D_0$ は $p=0$ の尖点三次曲線の正規化の定数族、
+$D_1,D_3$ は二つの横断 $A_1$ の例外二次曲線族である。
+$D_2$ は最初の被約例外直線族の狭義変換で、
+その後の中心はこの族と交わるときには切断で交わる。
+\eqref{eq:bl1u} の $V$ 側および \eqref{eq:bl2u} の $U'$ 側で
+それぞれ $E_1$ の端が保たれることからも分かる。
+随伴公式により各因子の法束は各射影直線上で次数 $-2$ である。
+特に \eqref{eq:multidegrees} により
+\[
+ D_0=H'-2O,\qquad D_1=H'-2T,\qquad
+ D_2=F+O+T-2H',\qquad D_3=H_{E_2}+H'-2F
+\]
+が Picard 群で成り立つ。
+
+$D_3$ は $E_2$ と遠端で横断し $L_\pm$ と交わらない。
+従って Cartier 分解で
+$\operatorname{RHom}(\mathcal O_{D_3},P_m)\simeq\C[-1]$ となり、
+表のシフトでちょうど次数零となる。直線束は $Z_\pm$ が対応する
+$L_\pm$ で次数 $-1$ となる以外、三曲線への次数は全て零である。
+これで命題\ref{prop:disktest}と同じ加群を得る。
+また中央ファイバーの重複度を使えば表の数値が得られ、
+$(1,0),(1,1)$ が整数基底であることから第一項も分かる。
+
+$D_3$ 上の構造層と法束の導来大域切断はそれぞれ $\C[q]$ と $\C[q][-1]$ である。
+Cartier 分解から $\mathcal B_0$ の自己射のコホモロジーは定理\ref{th:bounded}と同じ
+$\C[q,\varepsilon]/(\varepsilon^2)$ となる。形式性と $p$ の Hochschild 中心での
+消滅は同定理の証明の一変数上の議論で従う。
+実際、$p$ は $\mathcal O_{D_3}$ 上で消え、全圏では二函数の括弧は零である。
+直線束 $M$ に対しては
+\begin{align*}
+ \operatorname{RHom}(M,\mathcal B_0)&=
+ \mathbf R\Gamma(D_3,M^\vee|_{D_3})[-1],\\
+ \operatorname{RHom}(\mathcal B_0,M)&=
+ \mathbf R\Gamma(D_3,M|_{D_3}\otimes\omega_{D_3}).
+\end{align*}
+従って最後の列が零の二行だけで、両方向とも一次に $\C[q]$ が現れる。
+$q-a$ の錐が固有台を持つので定理\ref{th:half}の双対性の議論を
+そのまま使え、積も同じになる。
+
+\par\medskip\noindent\textbf{直交性}\par
+\nopagebreak
+四つの切断 $O,T,S_+,S_-$ は互いに素である。
+実際、特異ファイバーでの接触の可能性は
+\eqref{eq:bl1u}, \eqref{eq:bl3q} の表示で除かれる。
+どの異なる二切断 $P,Q'$ についても
+$\mathbf R\pi_*\mathcal O(P-Q')=0$ である。
+各ファイバーで $h^0(\mathcal O)=1$ であり、非被約の場合にも
+第\ref{sec:generators}節の $\mathcal J=\omega_D$ と $H^0(\omega_D)=0$ から分かる。
+双対性から $\mathcal O(P)$ は高次コホモロジーを持たず、
+標準切断は $Q'$ において非零なので主張が従う。
+
+次の簡単な操作を使う。直線束の $D_i$ の母線への次数が $+1$ なら
+$D_i$ を加え、$-1$ なら $D_i$ を引いても導来直像は変わらない。
+いずれも二つの束の差を測る商が母線ごとに $\mathcal O(-1)$ になるためである。
+表の中欄は順番に加える因子を添字で記し、上線は引くことを表す。
+\[
+\begin{array}{c|c|c}
+ \text{差}&\text{操作}&\text{結果}\\ \hline
+ U-V&1&O-T\\
+ U-W'&2,1&O-T\\
+ Z_\pm-U&\bar0,\bar2,\bar1&T-S_\pm\\
+ Z_\pm-V&\bar2,\bar0&O-S_\pm\\
+ Z_\pm-W'&\bar0&O-S_\pm\\
+ Z_+-Z_-&\text{なし}&S_--S_+\\
+ X'-Y'&\text{なし}&T-O
+\end{array}
+\]
+各段階の次数は \eqref{eq:multidegrees} から直ちに確認できる。
+逆方向も符号を逆転して同様である。
+
+\par\medskip\noindent\textbf{生成}\par
+\nopagebreak
+左列は定理\ref{th:eight-disks}による。右列については
+$X'-W'=H'-O=O+D_0,\ Y'-W'=H'-T=T+D_1$ に注目する。
+右辺の二つの有効因子は互いに素である。
+従って標準切断二つが与える短完全列
+\[
+ 0\longrightarrow\mathcal O(W')\longrightarrow
+ \mathcal O(X')\oplus\mathcal O(Y')\longrightarrow
+ \mathcal O(F+V)\longrightarrow0
+\]
+がある。さらに $\mathcal B_0$ と $\mathcal O_{Y_*}$ から
+$\mathcal O(-D_3)$ も得る。
+
+定理\ref{th:bundles}の証明に従い、各幾何ファイバー上で生成を示す。
+$p=0$ では $V$ と $F+V$ から $F$ による任意の捻りが可能になる。
+実際、同定理で得た $F$ の切断の零スキームが有限なので、
+その上への $V$ の制限は自明である。従って $X',Y',W',Z_\pm$ から
+$-O,-T,-H',-O-S_\pm$ が得られ、同じ操作で $O,T,H',S_\pm$ による
+任意の捻りが可能になる。中央ではさらに $-D_3$ から $-H_{E_2}$ が得られる。
+これで全成分を覆う。$p\ne0$ では $X'=T+D_0+D_1+D_2$ は $T$ に制限される。
+整ファイバーではこれだけで十分である。$I_2$ では $T$ が単位成分に当たり、
+$X'-Z_+=S_+$ が他方の成分を覆う。よって全てのファイバーで生成し、
+同定理の導来基底変換の議論で結論を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:line-table}
+$\mathcal U=\{U,V,W',Z_+,Z_-\},\ \mathcal V=\{X',Y'\}$ と書く。
+$P\in\mathcal U,\ Q'\in\mathcal V$ について
+\[
+ \operatorname{RHom}(P,Q')\simeq R,\qquad
+ \operatorname{RHom}(Q',P)\simeq R[-1].
+\]
+各直線束の自己射および $V,W'$ の両方向の射は、
+$R$ 加群の複体として $R\oplus R[-1]$ である。
+$V$ と $W'$ を往復する次数零の二射の積の像は $(p)$ である。
+\end{proposition}
+\begin{proof}
+直像を変えない操作を再び使う。負の次数の差の計算は次の通りである。
+\[
+\begin{array}{c|c|c@{\qquad}c|c|c}
+ U-X'&0,2,1&-T&U-Y'&1,2,0&-O\\
+ V-X'&2,0&-O&V-Y'&2,1&-T\\
+ W'-X'&0&-O&W'-Y'&1&-T
+\end{array}
+\]
+各切断の負の導来直像は $R[-1]$ である。
+実際、構造層の導来直像は相対双対性と連結性から $R\oplus R[-1]$ であり、
+切断への制限は零次で同型である。
+$Z_\pm-X'=-S_\pm$ であり、$Z_\pm-Y'=T-O-S_\pm$ は
+$T-O$ の導来直像の消滅と $S_\pm$ への制限から同じ結論を得る。
+逆方向は相対双対性による。
+
+最後に $W'-V=D_2$ である。
+$\mathbf R\pi_*\mathcal O_{D_2}=R/(p)$ への制限は零次で通常の剰余写像なので、
+$\mathcal O(-D_2)$ の直像は零次で $pR$、一次で $R$ となる。
+両者が自由だから複体は分裂する。双対を取れば正方向も従う。
+また正方向の零次は標準切断で生成される。
+実際、$\mathcal O_{D_2}(D_2)$ は母線上の次数が $-2$ である。
+従って零次の積の像は $pR$ である。
+\end{proof}
+
+\input{quadric/corner}
+\input{quadric/faces}
+\input{quadric/products}
+\input{quadric/half-square}
+
+\begin{corollary}\label{cor:matched-generator}
+定理\ref{th:criterion}の第三条件で $\mathcal G$ を $\mathcal G'$ に替えてよい。
+$\operatorname{RHom}(\mathcal G',\mathcal G')$ も形式的でない。
+\end{corollary}
+\begin{proof}
+生成性から前半が従う。$X'$ と $Z_+$ の直和は捻りを除き
+$\mathcal O\oplus\mathcal O(-S_+)$ である。
+命題\ref{prop:bundle-nonformal}の証明は、滑らかなファイバー上の次数一の切断を
+$S_+$ としてもそのまま成立する。
+\end{proof}
+
+\input{quadric/marked}
+\input{quadric/obstruction}
+\input{quadric/seven}
+\input{quadric/eighth}
+
+\input{quadric/mckay}

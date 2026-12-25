@@ -1,0 +1,242 @@
+% !TeX root = ../fermat.tex
+\subsection{ミラーのファイバーを変形したときの漸近的双対性}\label{sec:legendre}
+
+命題\ref{prop:rigid}では $y$ 一定を要求した。ここでは $y$ を一つの角
+$a$ に依存させる。部分 Legendre 変換と Gibbons--Hawking 構成の関係は
+Zharkov \cite[§4.1]{faZh} を参照されたい。この例では周期比の角度依存を
+係数に持つ線形方程式が得られる。角度平均だけを使って得られる解に補正を加える。
+
+\begin{theorem}\label{thm:moved}
+$E$ の原始方向と $0<\delta_1<1/3$ を固定する。
+Collins--Li 計量は第\ref{sec:slag}節の減衰評価で
+$\epsilon=(2-6\delta_1)/5$ を満たすものを用いる。$\mathcal Y$ の自由な部分の無限遠の開集合に
+$\Theta_{\mathrm B}$ と両立する Ricci 平坦 Kähler 形式 $\omega_*$
+と特殊 Lagrange 三次元トーラス束がある。底座標は $(l,\rho,q)$ であり、
+ある $s_0\in\mathbb R,\ \delta_*>0$ に対して
+\[
+ l\gg1,\qquad |\rho/l^{3/2}-s_0|<\delta_*,\qquad q\in\mathbb R/\mathbb Z
+\]
+を動く。トーラスは $y=y(l,a,\rho)$ のグラフである。
+定理\ref{thm:end}の $X$ 側の底を十分深い狭い平衡領域に制限すれば、
+この底への開埋め込み $f$ が存在し、その像に制限した束は元の束の滑らかな双対となる。
+変形後の展開写像を $I_*,C_*$ と書く。普遍被覆上で基底と原点を選ぶと
+\[
+ f^*C_*=I_{\mathrm A},\qquad
+ f^*I_*-C_{\mathrm A}
+   =\big(O_1(N^{-1+2\delta_1}),O_1(N^{-1+2\delta_1}),O_1(N^{-2+2\delta_1})\big).
+\]
+ここで $N=\lfloor\sqrt{r_H}\rfloor$、$O_1$ は $b$ の任意の固定有界区間で
+値および $N\partial_{r_H},N\partial_{r_S},\partial_b$ による一階微分を含む。
+\end{theorem}
+
+\begin{proof}
+\emph{平均の方程式。}
+Collins--Li \cite[式 (5)]{slCL} によれば
+$\det D^2 U\cdot d^{\mathsf t}\nabla U=c_U>0$ である。
+$\nabla U$ は正定値 Hessian を持つポテンシャルの勾配なので、
+凸な扇形の内部で単射であり、その像への逆は Legendre 双対 $U^*$ の勾配である。
+次の函数を取る。
+\[
+ K_0(l,y)=\frac1{2\pi}U^*(l-3y,y),\qquad
+ c_*=\frac1{3(2\pi)^2c_U}.
+\]
+すると $\det D^2 K_0=3c_*l$ である。
+$\rho=K_{0,y}$、$V_0(l,\rho)=K_0(l,y)-\rho y$ と置く。
+$(x,y)=\nabla U(r)$ のとき
+\[
+ V_{0,l}=r_H/(2\pi),\quad \rho=(r_S-3r_H)/(2\pi),\quad
+ -V_{0,\rho}=y,\quad V_{0,ll}+3c_*l V_{0,\rho\rho}=0 .
+\]
+最後の式は $V_{0,ll}=\det D^2 K_0/K_{0,yy}$ と
+$V_{0,\rho\rho}=-1/K_{0,yy}$ から従う。
+$V_0$ は $(l,\rho)\mapsto (L l,L^{3/2}\rho)$ に関して次数 $5/2$ である。
+従って $r_H=r_S$ の射線での $\rho/l^{3/2}$ を $s_0$ とすると、
+その値のまわりの固定幅の区間で定義され、
+$-V_{0,\rho\rho}$ は $l^{-1/2}$ に比較可能である。
+
+\emph{角度依存の復元。}
+次を満たす $a$ に関して周期一の実函数を構成する。
+\begin{equation}\label{eq:leg-pde}
+ \mathcal P V:=V_{ll}+V_{aa}+c_*\tau_2(l,a)V_{\rho\rho}=0,\qquad
+ V=V_0+v_1,\qquad
+ |\partial_l^i\partial_a^j\partial_\rho^k v_1|
+ \le C_{ijk}l^{-2-i-j-3k/2}.
+\end{equation}
+補題\ref{lem:fourier}より $-\mathcal P V_0=-c_*(\tau_2-3l)V_{0,\rho\rho}$
+は固定した各階の微分とともに指数減衰する。
+$s'=\rho/l^{3/2}$ とし、正の障壁
+$B=l^{-2}(1-M(s'-s_0)^2)$ を取る。
+$M$ を十分大きくしてから $|s'-s_0|<\delta$ を十分狭くすると
+$\tfrac12 l^{-2}\le B\le l^{-2}$ かつ $\mathcal P B\le-l^{-4}$ となる。
+実際、$l^4\mathcal P B$ の $s'=s_0$ での値は
+$6-2M((3s_0/2)^2+c_*\tau_2/l)$ で、$\tau_2/l\to3$ は一様である。
+
+この領域を滑らかな相対コンパクト領域で尽くし、
+$\mathcal P v_1=-\mathcal P V_0$ を境界値零で解く。
+各有界領域で係数は滑らかで一様楕円的であり、
+$a$ は円周座標である。特に $\tau_2$ が $\rho$ によらないので発散型でもあり、
+Dirichlet エネルギーの最小化と楕円正則性で解が得られる。
+最大値原理から $|v_1|\le C B$ で、$C$ は領域によらない。
+内点評価と対角列で無限領域上の解を得る。
+さらに幅を狭め $l$ の下限を上げた後、$l\sim L$ の各点で角を実数にほどき、
+$(l,a,\rho)=(L l',a_0+L a',L^{3/2}\rho')$ とする。
+$L^2\mathcal P$ の新座標での係数は $1,1,c_*\tau_2/L$ で、
+固定半径の箱上で一様楕円的かつ各階で一様有界である。
+右辺の指数減衰と内点 Schauder 評価で式 \eqref{eq:leg-pde} を得る。
+
+\emph{Kähler 形式とトーラス。}
+$V_{\rho\rho}<0$ なので $y=-V_\rho(l,a,\rho)$ を反転して
+$K=V+\rho y$ を $(l,a,y)$ の函数とする。角 $a$ を固定しても
+$\rho$ について単調なので、これは単一値である。
+次の形式を考える。
+\[
+ \omega_*=d(-K_a\,dl+K_l\,da+K_y\,d\beta)+\lambda_E\,dp\wedge dq .
+\]
+第一項は対数複素座標 $l+ia,y+i\beta$ での実ポテンシャルから来る。
+その Hermite 行列を実座標での面積形式に合わせて規格化すると、
+第二対角成分は $K_{yy}=-1/V_{\rho\rho}>0$、行列式は
+\[
+ (K_{ll}+K_{aa})K_{yy}-K_{ly}^2-K_{ay}^2
+   =-\frac{V_{ll}+V_{aa}}{V_{\rho\rho}}=c_*\tau_2 .
+\]
+第二項は第\ref{sec:end}節と同じく $(1,0)$ 形式 $dp+\tau dq$ を使い、
+行列式に $\lambda_E/\tau_2$ を掛ける。従って $\omega_*$ は正定値で、
+規格化体積に関する方程式を厳密に満たす。両項ともモノドロミーで不変である。
+
+$(l,\rho,q)$ を固定すると $K_y=\rho$ で、$K_l$ は角 $a$ だけの函数となる。
+よって $\omega_*$ はファイバー上で零である。また $dy$ は $da$ に比例し、
+$\Theta_{\mathrm B}$ の制限は $da\wedge d\beta\wedge dP$ なので特殊 Lagrange
+条件を満たす。ここで $P=p-3aq$ で、遷移は変形前と同じである。
+
+\emph{新しい周期。}
+上線を $a$ に関する一周平均とする。式 \eqref{eq:affB} と同じ
+$(\alpha,\beta,P)$ 基底に戻すと、
+\begin{equation}\label{eq:period-moved}
+ \begin{aligned}
+ C_*&=(-l+3\bar y,-\bar y,3ql),\qquad \bar y=-\overline V_\rho,\\
+ I_*&=(B_*,3B_*+\rho,-\lambda_E q),\qquad
+ B_*=\overline V_l-\tfrac32\lambda_E q^2 .
+ \end{aligned}
+\end{equation}
+実際、第一項の原始形式は角トーラス上で $V_l\,da+\rho\,d\beta$ となる。
+複素体積については $(a,\beta,P)$ 基底で計算すると、
+第二の変分周期では $-dy$ を $a$ で平均する。
+第三の変分周期において $dy$ の項は $\partial_\beta$ を含む二次元サイクルに
+寄与しないため、$3q\,dl+3l\,dq$ は変わらない。
+
+\emph{二重管での精密化。}
+式 \eqref{eq:devJ}--\eqref{eq:devZ} を以下の形に強める。
+$\varepsilon_N=N^{-2+2\delta_1}$ と置き、$J_0=-\nabla U(r)$ と書く。
+横断座標 $b$ の原点と展開写像の定数を選ぶと
+\begin{equation}\label{eq:sharpA}
+ \begin{aligned}
+ J&=J_0+O_1(N^{1/3}\varepsilon_N),&
+ T&=bD^{\mathsf t}J_0+O_1(N^{4/3}\varepsilon_N),\\
+ W&=r/(2\pi)-\tfrac12\lambda_E b^2 D+O_1(N\varepsilon_N),&
+ Z&=\lambda_E b+O_1(\varepsilon_N).
+ \end{aligned}
+\end{equation}
+まず二つの角の枠を三乗で揃える。
+$E$ 上で接続の $t$ 周期は整数を除き $D_j b$ に定数を加えたものだから、
+第一の法束でその定数が零となるように $b$ の原点を選び、
+必要なら $t$ 方向の枠の巻数を変える。第二の定数も同時に零となる。
+従って円筒上で接続形式を $\kappa_j=d\theta_j+D_j b\,dt$ に取れる。
+実際、差の閉形式は周期零であり完全である。
+角は一周一で、$b$ の一周による変換は $t$ にのみ依存する。
+この選択で第\ref{sec:end}節のグラフを作る。
+
+拡大座標では、模型の原始形式と体積形式は元の尺度で
+\[
+ -\sum_j U_j(\ell_H,\ell_S)\kappa_j,\qquad
+ (\kappa_H+i\,d\ell_H/(2\pi))\wedge
+ (\kappa_S+i\,d\ell_S/(2\pi))\wedge(dt+\tau_E db)
+\]
+である。実際 $\kappa_j$ は $-d^c\ell_j$ の境界での値で、
+$\kappa_j+i\,d\ell_j/(2\pi)$ は対数正則微分を $2\pi i$ で割ったものと
+底からの正則型一形式だけ違う（境界での係数について）。
+この違いは $dt+\tau_E db$ との外積で消える。
+第\ref{sec:slag}節の滑らかな係数の引き戻し評価から、
+$u$ のみを使った原始形式と規格化体積形式の上記表示の誤差は、
+固定した各階で指数的に小さい。
+第一の形式の外微分と第二の虚部は定半径、定 $b$ のトーラス上で零である。
+上の模型で直接積分すると $I_{\mathrm A}$ の主項が出る。
+体積形式では $dW=dr/(2\pi)-\lambda_E bD\,db$、
+$dZ=\lambda_E db$ であり、式 \eqref{eq:sharpA} の主項を得る。
+
+次に第\ref{sec:slag}節で $\epsilon=(2-6\delta_1)/5\in(0,2/5)$ を用いる。
+$N^{-4/3}N^{-5\epsilon/3}=\varepsilon_N$ であるから、
+$N^{-4/3}$ 倍の原始形式への $d^c\varphi_{\mathrm{rel}}$ の寄与は
+拡大座標の固定階数で $O(\varepsilon_N)$ となる。
+従ってグラフ方程式の零グラフにおける残差は、拡大した中心パラメータの
+一階微分まで $O(\varepsilon_N)$ である。
+ここでは極限の平坦形式との差全体を評価する必要はない。
+模型での零グラフは各中心で方程式を満たすからである。
+線形化の一様可逆性と高い固定階数での有界性により、
+解の偏差も中心の一階微分まで $O(\varepsilon_N)$ である。
+実際、解と零の間の平均線形化は極限の同型の小摂動であり、
+解の微分は方程式を微分して同じ評価を得る。
+
+原始形式をグラフで積分する際には、零グラフとの間を直線で結び
+外微分の積分で比較する。これにより原始形式の大きい定数項を避けられる。
+$N^{-4/3}$ 倍した外微分は一様有界なので、
+被覆上で元の尺度に戻した誤差は $O_1(N^{4/3}\varepsilon_N)$ である。
+法円周ではさらに $N$ で割る。
+体積形式についても各二次元サイクルの間の鎖上で比較し、
+$N^2$ を掛けて被覆次数 $N$ または $N^2$ で割る。
+定半径の模型の指数的な微分誤差は補題\ref{lem:developA}と同じく
+動径積分で定数を除き指数的に小さくなる。
+鎖の積分は $b$ の一周で基底の変換に従うので、
+これらの定数を取り除いても式 \eqref{eq:deckA} と整合する。
+これで \eqref{eq:sharpA} が従う。
+
+\emph{一つの写像による比較。}
+$l=-d^{\mathsf t}J,\ \bar y=-J_2,\ q=T/(3l)$ とする。
+式 \eqref{eq:leg-pde} より $\partial_\rho\bar y$ は正で
+$l^{-1/2}$ に比較可能である。従って $f_1$ の像を
+$(l,\bar y,q)$ 座標の像とみなせばよい。
+実際、$r$ の方向を十分狭めれば、斉次な模型での $\rho/l^{3/2}$ は
+$s_0$ の固定近傍の内部に余裕を持って入る。
+$J-J_0=o(l)$ と $\overline V_\rho-V_{0,\rho}=O(l^{-7/2})$ から
+十分深いところで同じ包含が保たれる。
+こうして開埋め込み $f$ と第一の等式を得る。$q$ は $b$ の一周で一だけ減る。
+従って $P$ の遷移から平行移動の行列は第一の束の逆転置である。
+
+最後に式 \eqref{eq:sharpA} より $q=-b+O_1(\varepsilon_N)$。
+$\bar y=-\overline V_\rho$ を解いた後の
+$(\overline V_l,\rho)$ は $(K_{0,l},K_{0,y})(l,\bar y)$ と
+それぞれ $O(l^{-3}),O(l^{-3})$ しか違わない。
+これは $(l/L,\rho/L^{3/2})$ で $V$ を $L^{5/2}$ で割ったとき、
+模型との平均の差が微分込みで $O(L^{-9/2})$、
+第二変数の二階微分が零から離れていることから従う。
+同じ評価は $N\partial_r,\partial_b$ にも成り立つ。
+実際 $L\sim N^{4/3}$ としたとき $(l/L,\bar y/L)$ のこれらの微分は有界である。
+一方 $D^2K_0=O(l^{1/2})$ であり、$(x,y)=-J_0$ を $-J$ に変えると、
+$(K_{0,l},K_{0,y})$ の変化は斉次性により $O_1(N\varepsilon_N)$ となる。
+従って
+\[
+ (\overline V_l,\rho)=
+ \frac1{2\pi}(r_H,r_S-3r_H)+O_1(N\varepsilon_N)
+\]
+であり、式 \eqref{eq:period-moved} と \eqref{eq:sharpA} の比較で結論を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:periodmetric}
+ファイバーの体積周期を一とした底の周期計量
+$g_{\mathrm{per}}=-\sum_j dI_j\otimes dC_j$ について、相対誤差は
+$|f^*g_{{\mathrm{per}},*}-g_{{\mathrm{per}},\mathrm A}|_{g_{{\mathrm{per}},\mathrm A}}
+=O(N^{-2+2\delta_1})=O(r_H^{-1+\delta_1})$ である。
+\end{corollary}
+\begin{proof}
+この対称性と正値性は、調和一形式とその星の対に対する積分から従う
+\cite[§1]{faGross}。実際、規格化した虚部の縮約は
+Kähler 形式の縮約の星の負の定数倍である。
+$(N\partial_r,\partial_b)$ で $N^{-4/3}g_{{\mathrm{per}},\mathrm A}$ は
+式 \eqref{eq:sharpA} により一様に正定値かつ有界である。
+対角ブロックの主項は $D^2 U(r/N^2)/(2\pi)$ と
+$\lambda_E D^{\mathsf t}\nabla U(r/N^2)$ となり、混合項は零に収束する。
+$dJ$ はこの基底で $O(N^{1/3})$、$dT$ は $O(N^{4/3})$ なので、
+定理\ref{thm:moved}の誤差を掛ければよい。
+\end{proof}
+
+二つの周期の完全な同時一致は変形した束に対しては未決定である。
+また $\omega_*$ は端の開集合上の解であり、完備延長を含まない。

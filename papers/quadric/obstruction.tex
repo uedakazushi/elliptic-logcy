@@ -1,0 +1,131 @@
+% !TeX root = ../quadric.tex
+\subsection{行を指定した同値への障害と余芯の選び直し}\label{sec:obstruction}
+
+定理\ref{th:graded-eight}と定理\ref{th:open-mirror}を同時に得ても、
+そのまま八対象の同値にはならない。この点を錐を一つ加えて検出する。
+余芯側で $Z_\tau=C_3^{-\tau}$ に加えて $\widetilde Z_\tau=C_3^{+\tau}$ と置く。
+ここで $\tau$ は第二の符号である。解消側では $Z_\tau$ は表の直線束とする。
+両側で $J=Y'$ とし、$N=U,V$ のいずれかを取る。
+$Z$ を上のいずれかの対象とし、零次の生成元
+\[
+   a_Z:Z\to M,\qquad b_Z:Z\to J,\qquad b_N:N\to J
+\]
+を選び、$P_Z=\operatorname{Cone}(a_Z)$ とする。次の写像の係数イデアルを
+$I(Z,N)$ と書く。
+\begin{equation}\label{eq:cone-invariant}
+ (b_N)_*:\operatorname{Hom}^1(P_Z,N)\longrightarrow
+                \operatorname{Hom}^1(P_Z,J).
+\end{equation}
+両辺はそれぞれ $\operatorname{Hom}^1(M,N)$ と $\operatorname{Hom}^0(Z,J)$ に
+自然に同型であり、自由階数一である。これは $Z,N$ の直交性と $M,J$ の
+直交性から従う。生成元の変更は単元倍なのでイデアルに影響しない。
+
+\begin{theorem}\label{th:cone-obstruction}
+次の表が成り立つ。
+\[
+\begin{array}{c|cc}
+ & Z_\tau & \widetilde Z_\tau\\ \hline
+ \text{余芯側} & (p)& R\\
+ \text{解消側} & R & \text{---}
+\end{array}
+\qquad\bigl(I(Z,N),\ N=U,V\bigr).
+\]
+従って式\eqref{eq:match}の全ての行を保つ $\C$ 線形 dg 同値は存在しない。
+一方、表の最後の二行の左側だけを
+\begin{equation}\label{eq:new-choice}
+             C_3^{++},\quad C_3^{+-}
+\end{equation}
+に替えると、この障害は消え、定理\ref{th:graded-eight}と
+定理\ref{th:open-mirror}はともに成立する。
+\end{theorem}
+
+\begin{proof}
+\paragraph{解消側}
+$P_Z=M|_{S_\tau}$ である。$J-V=T+D_1+D_2$、
+$J-U=O+D_0+D_1+D_2$ の標準切断は命題\ref{prop:line-table}の証明により
+零次の生成元である。それぞれの零因子は $S_\tau$ と交わらない。
+実際、四切断は互いに素で、$S_\tau$ は $p=0$ の上で
+\eqref{eq:bl3q}の $R=0,\ S=\pm1$ にあり、初めの三成分から離れている。
+従って $b_N$ は $P_Z$ の台の近くで同型である。
+
+\paragraph{余芯側の巻き数}
+$w$ で巻き数を表し、$a_N:N\to M$ も零次の生成元とする。
+定理\ref{th:one-polynomial}の回転数の計算によれば
+\[
+\begin{array}{c|rrrr}
+       & U&V&Z_\tau&\widetilde Z_\tau\\ \hline
+ w(a)&0&-1&-1&0\\
+ w(b)&0&-1&0&-1
+\end{array}
+\]
+となる。実際、後半二列で $h/x_3$ の半直線はそれぞれ負と正の実軸で、
+$M,J$ では負と正の虚軸である。負向きの回転を数えればよい。
+$\beta_N:M\to N[1]$ を一次の生成元とすると、$a_N$ との積が
+$M$ の一次の生成元なので $w(\beta_N)=-1-w(a_N)$ である。
+錐を作る際に $Z$ の重みを $w(a_Z)$ だけずらして $a_Z$ の重みを零にする。
+式\eqref{eq:cone-invariant}の係数が非零ならばその重みは
+\[
+ w(\beta_N)+w(b_N)-w(b_Z)+w(a_Z)
+   =\begin{cases}
+       -2& (Z=Z_\tau),\\
+       0 & (Z=\widetilde Z_\tau).
+     \end{cases}
+\]
+ここでは補題\ref{lem:marked-automorphisms}の巻き数の自己同値を
+三角に適用しても同じ計算を得る。従って $I(Z_\tau,N)\subset (p)$ である。
+この時点で元の対応は不可能である。全圏の同値は中心の同型を誘導するので、
+中心を固定しなくても式\eqref{eq:cone-invariant}の全射性は保存される。
+
+\paragraph{四項の関係から単元を得る}
+式\eqref{eq:four-traj}で $i=2,\sigma=-$ とし、$M,J,Z_\tau,\widetilde Z_\tau$
+の四項で零対象の濾過を取る。$M,J$ を一組、残る二つを他方の組とすると、
+各組の中では直交し、組をまたぐ射は一方向が零次、逆が一次で、ともに自由階数一である。
+濾過の順は巡回的に見て二組が交互に現れる。
+実際、そうでなければ定理\ref{th:one-polynomial}の証明の巡回操作により、
+前半と後半がそれぞれ同じ組になる。二項ずつの拡大は直和であり、
+全体が零なのでそれらはシフトを除いて同型である。
+しかし $N$ から射を取ると片方だけが零となり矛盾する。
+
+隣り合う二項の拡大を与える射は全て自由生成元である。
+そうでなければ、その係数の消える閉点へ圏を導来基底変換する。
+四対象間の全射加群は自由なので射は通常のテンソル積で計算できる。
+その二項を前半に取れば、前半の拡大は直和に分裂する。
+前半の一方の対象から全次数の射を取ると、前半には自己射二次元と
+他方への射一次元の計三次元がある。後半には同じ組への射がなく、
+全体でも高々一次元しかない。前半と後半がシフトを除いて同型であることに反する。
+
+従って拡大の矢が $C_3$ から $C_2$ へ向かう二辺を選ぶと、
+ある $\{Z,Z'\}=\{Z_\tau,\widetilde Z_\tau\}$ について
+\[
+       P_Z\simeq\operatorname{Cone}(b_{Z'}:Z'\to J)
+\]
+を得る。両辺とも $N$ からの射が零次の $R$ だけなので、シフトの差はない。
+右辺の表示で $J$ からの射による引き戻しを取れば、
+式\eqref{eq:cone-invariant}の始域と終域は
+$\operatorname{Hom}^1(J,N)$ と $\operatorname{Hom}^1(J,J)$ に同型に移る。
+前者は $Z',N$ の直交性、後者は $b_{Z'}$ の生成性による。
+この間の $(b_N)_*$ は定理\ref{th:two-products}の完全な対により同型である。
+従って巻き数の計算から $Z=\widetilde Z_\tau$ でなければならず、
+$I(\widetilde Z_\tau,N)=R$ を得る。
+
+\paragraph{残る係数の位数}
+今度は $Z=Z_\tau$ とその両符号を反転した $Z''=\widetilde Z_{-\tau}$ を取る。
+系\ref{cor:opposites}の両方向の射は重み $-1$ である。
+実際、命題\ref{prop:constant}の証明により両生成元の巻き数は等しく、
+合成 $p$ の巻き数は $-2$ である。
+その一方を $s:Z\to Z''$ とする。
+$a_{Z''}s$ と $b_{Z''}s$ はそれぞれ $a_Z,b_Z$ の倍数であり、
+逆方向との合成が $p$ なのでその係数は $p$ の約元である。
+巻き数から前者は単元、後者は $p$ の単元倍である。
+従って $M$ 上で恒等となるように規格化して錐の間の射 $P_Z\to P_{Z''}$ を取れる。
+この射で式\eqref{eq:cone-invariant}を引き戻すと、始域では同型、
+終域では $p$ の単元倍となる。よって $I(Z_\tau,N)=(p)$ である。
+
+最後に、余芯側だけで $x_3$ を反転すれば $M,J$ を交換して
+$Z_\tau$ を $\widetilde Z_\tau$ に移す。従って八対象の生成性は保たれる。
+零次代数の表示\eqref{eq:two-products}は $M,J$ の交換で不変であり、
+一次との対も同じなので定理\ref{th:graded-eight}が従う。
+五対象の証明では $M$ を固定したまま二つの $Z_\tau$ を取り替える。
+補題\ref{lem:star}の四項の関係は変わらず、$x_1,x_4$ の誘導する
+二置換と $M$ の一次の重みも変わらない。従って同じ証明が適用できる。
+\end{proof}

@@ -1,0 +1,231 @@
+% !TeX root = ../fermat.tex
+\section{商スタックの Hochschild 環}\label{sec:hh}
+
+ここでは $\mathcal Y$ の側だけからカップ積を計算する。$B=\Spec D$、
+$D=\C[h,z]$、$f:Y\to B$ を射影とし、
+\[
+ t=hz,\quad \Delta=1+t^3/27,\quad
+ L=\ker(\delta:Q\to\mu_3),\quad\delta([\lambda])=\lambda_1\lambda_2\lambda_3
+\]
+とおく。$L$ は位数三である。$Q/L$ による重みは引き戻しで測り、$\delta$ を
+$1\bmod 3$ とする。従って $h$ の重みは $-1$、$z$ は不変で $D^Q=R$ である。
+別に $\Gm$ の作用 $(h,z)\mapsto(r^{-1}h,rz)$ を使う。
+
+\subsection{Hesse 束の微分}
+一変数の Hesse 族 $T$（第\ref{sec:glue}節の $m$ を $t$ と書く）は、
+$\Delta=0$ の三点で三直線の三角形となる。実際、特異点で座標は全て非零で、
+三つの偏微分を掛ければ $\Delta=0$ となる。逆は $t=-3$ に帰着し、
+$a^3+b^3+c^3-3abc$ の因数分解を使う。
+節点で $abc\ne0$ であり、局所解析座標で $t-t_0=rs$ と書ける。
+$f$ はこの族の平坦な底変換である（$D$ は $\C[t]$ 上捩れなし）。
+$\Delta=0$ で $dt$ は消えないので $Y$ は滑らかである。
+相対特異点の被約集合を $\Sigma$ とする。各特異値上の三節点を $L$ が
+推移的に移す。実際 $L$ の非自明元の射影固定点は座標点だけである。
+
+相対双対化層の留数による生成元を $\epsilon$ とする。具体的には分子に
+$a\,db\wedge dc+b\,dc\wedge da+c\,da\wedge db$ をとり、三次式で割る。
+その重みは $1$ であり、$\epsilon\,dh\,dz$ は不変な標準束の生成元となる。
+平面的三次曲線の完全列または相対双対性から
+\[
+ f_*\OO_Y=D,\qquad R^1 f_*\OO_Y=D M,\qquad
+ \langle M,\epsilon\rangle=1 .
+\]
+$V=\epsilon^\vee$ とすると $V,M$ の重みはともに $-1$。
+底がアフィンなので以下では順像とその大域切断を同じ記号で表す。
+$P=\partial_h,\ Z=\partial_z,\ K=hP-zZ$ とする。$K$ は射影座標を固定して
+$Y$ に持ち上がるが、$P,Z$ 自身にはそのような持ち上げを仮定しない。
+
+\begin{lemma}\label{lem:ks}
+$J=\ker(f^*T_B\to\OO_\Sigma)$ とし、最後の写像を $dt$ との縮約とする。
+完全列
+\[
+ 0\to\OO_Y V\to T_Y\to J\to0,\qquad
+ 0\to f^*\Omega^1_B\to\Omega^1_Y\to\mathcal I_\Sigma\epsilon\to0
+\]
+の連結写像は、ある $c_*\in\C^*$ についてそれぞれ
+\begin{align}
+ f_*J=\{pP+qZ:zp+hq\in\Delta D\}&\longrightarrow D MV,
+ &pP+qZ&\longmapsto c_*\frac{zp+hq}{\Delta}MV,\label{eq:ks1}\\
+ \Delta D\epsilon&\longrightarrow D M\otimes\Omega_B^1,
+ &\Delta\epsilon&\longmapsto -c_* M\,dt \label{eq:ks2}
+\end{align}
+である。双対化の符号は Čech 微分の規約に合わせる。
+\end{lemma}
+\begin{proof}
+節点の局所式 $rs=t-t_0$ で垂直接ベクトルは
+$r\partial_r-s\partial_s$ の倍数、相対微分の双対化層への像は
+$(r,s)\epsilon$ である。これで完全性を得る。
+$\OO_\Sigma$ への底からの写像の核は $\Delta D$ である。
+
+まず一変数族で $\Delta\partial_t$ の連結像を見る。滑らかなファイバー $C_0$ で
+$\partial_t$ が持ち上がれば、三次式の変化 $abc$ は射影線形変換と式の
+スカラー倍から生じる。実際 Euler 列から
+$h^0(T_{\mathbb P^2}|_{C_0})=9$ で、この空間は射影ベクトル場八次元と
+楕円曲線自身の平行ベクトル場一次元の直和である。偏極を保つ自己同型が有限なので
+共通部分はない。ところが式のスカラー倍を線形変換に吸収して
+$a^3,b^3,c^3$ の係数を比較すると、対角成分は全て零となり、$abc$ を作れない。
+
+節点のあるファイバーでもこの連結像は非零である。一変数の第一完全列は
+右端が底上平坦なのでファイバーに制限できる。
+$\Delta\partial_t$ の制限は節点以外では零で、節点では
+$(r,s)/(rs)(r,s)$ 内の $\Delta'(t_0)rs$ である。
+持ち上げがあれば各辺の正規化上で両節点に消えるベクトル場を与える。
+実際、局所的に $A\partial_r+B'\partial_s$ の像は $sA+rB'$ であり、
+各枝上で $A=rA_1,\ B'=sB_1$ と書けて
+$A_1(0)+B_1(0)=\Delta'(t_0)$ となる。従って各節点で両枝上の一次係数の和は
+同じ非零定数である。一方、各辺は $\mathbb P^1$ なので、二端での一次係数は
+互いに逆符号である。三点の総和を取ると矛盾する。
+
+従って一変数での連結像の係数は零点を持たない多項式で、非零定数である。
+底変換の接写像と連結写像の自然性で \eqref{eq:ks1} を得る。
+滑らかな部分で双対完全列を取ると \eqref{eq:ks2} となり、
+標的が自由なので全域で成り立つ。
+\end{proof}
+
+\subsection{恒等成分の積と多項式上の基底}
+$Q$ の作用と可換な $\Gm$ については $V,M$ の重みは零である。
+有理函数体 $K_B=\C(h,z)$ 上の記号を用いる。以下の表では
+$\Xi$ は $V,M$ のいずれかを動き、全ての文字 $P,Z,V,M$ は全次数一である。
+
+\begin{proposition}\label{prop:hh}
+恒等成分 $\HH^*(Y)^Q$ は $R$ 上自由であり、次の行が各次数の基底を与える。
+記号の積は $K_B$ 上の外積代数に
+$dP=zMV,\ dZ=hMV,\ dV=dM=0$ を入れたもののコホモロジーで読む。
+\begin{equation}\label{eq:hhbasis}
+\begin{array}{c|l}
+ 0&1\\
+ 1&K,\ h^2\Xi\\
+ 2&h^2 Z\Xi,\ P\Xi\\
+ 3&PZ\Xi,\ hZVM\\
+ 4&h^2PZVM
+\end{array}
+\end{equation}
+\end{proposition}
+\begin{proof}
+$K_Y$ は自明で、$H^i(Y,\mathcal F)=0$（$i>1$、$\mathcal F$ は準連接層）
+だから Todd 類は一である。Calaque--Van den Bergh
+\cite[Corollary 1.5]{fmCV} により、通常の多重ベクトル場のコホモロジーの
+積を使える。全次数は外次数と層コホモロジー次数の和で、両者の交換に
+Koszul 符号を入れる。
+
+まず一般ファイバー上で表の記号を正当化する。
+$dt(B_0)=1$ となる底のベクトル $B_0$ を選ぶと、接束の制限は
+自明な直和因子 $\OO K$ と、$\OO B_0$ の $\OO V$ による非分裂拡大
+$\mathcal N$ の和である。これは補題\ref{lem:ks}による。
+$H^0(\mathcal N)$ は $V$ で生成され、$H^1(\mathcal N)$ は商への写像で
+$M B_0$ の張る空間に同型である。$\det\mathcal N$ は $V B_0$ で生成される。
+$MV=0$、$V$ と $MB_0$ の積は外積の自然性で符号を込めた $VMB_0$ であり、
+$M$ と $VB_0$ の積も同様である。
+これらと $\bigwedge(K)$ の積で全てが決まり、まさに上記微分代数の
+コホモロジーである。微分に現れる共通の非零係数 $c_*/\Delta$ は
+核と像に影響しない。ここで主張したのはコホモロジー環の記述である。
+
+次に全域での基底を求める。$L$ が各三節点に推移的なので
+$(f_*\OO_\Sigma)^L=D/(\Delta)$ である。$\Delta=0$ 上で $h,z$ は可逆だから
+$T_B\to D/(\Delta)$ は全射であり、
+\[
+ (R^1 f_*J)^L=M T_B,\qquad
+ (R^1 f_*\mathcal I_\Sigma)^L=DM.
+\]
+有限群の不変部分は完全である。\eqref{eq:ks1} の像は
+$(h,z)MV$ である。実際 $\Delta(0)=1$ で、
+$(zp+hq)/\Delta$ は原点で消え、逆にそのような任意の函数の $\Delta$ 倍は
+$zp+hq$ と書ける。余核 $\C MV$ の重みは $-2$ で不変部分はない。
+従って $Q$ 不変部分を取ると
+\[
+ H^0(T_Y)^Q=RK\oplus Rh^2 V,\qquad
+ H^1(T_Y)^Q=R MP\oplus R h^2 MZ .
+\]
+同様に $H^1(\OO_Y)^Q=Rh^2M$ である。
+
+体積形式との縮約で $\bigwedge^2T_Y$ を $\Omega^1_Y$ と同一視する。
+\eqref{eq:ks2} は単射なので大域一形式は底から来る。
+不変部分は $h^2dh,dz$ で生成され、表では符号を除き $h^2 ZV,PV$ に当たる。
+一次コホモロジーでは
+\[
+ 0\to\big(M\Omega_B^1/D M\,dt\big)^Q
+ \longrightarrow H^1(\Omega^1_Y)^Q\longrightarrow (DM\epsilon)^Q\to0 .
+\]
+左端は $K$ との縮約で $(M(h,z))^Q=R h^2 M$ に同型となる。
+これは $h,z$ が互いに素であることから従い、生成元は $hMdh$、すなわち
+符号を除き $h ZVM$ である。右端の生成元を
+$\tfrac13 c_1(\OO_Y(1))$ で持ち上げられる。実際、滑らかな各ファイバーで
+跡は一であり、両辺は全域で正則である。射影座標の比の対数微分で
+この類を表すと $K$ との縮約は零となる。左端への縮約が単射なので
+この性質で持ち上げは一意である。一般点では従って $PZM$ に対応する
+（向きの符号を整える）。最後に $\bigwedge^3T_Y=\OO_Y$ を使えば残り二項が出る。
+全て自由であり、一般点への制限は単射なので、一般点で述べた積の規則が全域で積を決める。
+\end{proof}
+
+\subsection{固定曲線と捩れ}
+\begin{lemma}\label{lem:twist}
+$\HH^*(\Perf(\mathcal Y))$ で恒等成分以外の和は二乗零である。
+次数二、三に各六個の $\C[z]$-基底 $d_i,e_i$ があり、
+$\Gm$ の重みはそれぞれ一、零である。$u$ は零で作用し、
+正次数の恒等成分からの作用は $K d_i=-z e_i$ とその $R$-線形な帰結だけである。
+\end{lemma}
+\begin{proof}
+商の対角核を $Y\times Y$ に引き戻すと、各 $g\in Q$ のグラフの
+構造層の直和となる。自己準同型の $Q\times Q$ 不変部分は、
+始点を対角に固定した
+$\bigoplus_g\operatorname{Ext}^*(\OO_{\mathrm{diag}},\OO_{\mathrm{graph}(g)})^Q$
+であり、積はグラフを平行移動して合成する。従って恒等成分は通常の
+不変部分環で、成分の添字は乗法的である
+\cite[§4.1, §7]{fmNS}。
+
+$L$ の非自明元は固定点を持たない。他の六元は二つの固有値が等しく、
+各々の固定点集合は $h=0$、一つの射影座標が零で残り二つの三乗の和が零となる
+三本のアフィン直線である。$Q$ はその三本に推移的に作用する。
+グラフと対角の局所 Ext は余次元二の法束の行列式と、固定直線の
+多重ベクトル場の積で、次数は二だけ上がる
+\cite[式 (7.1), Theorem 7.2]{fmNS}。これは固定方向と法方向に分けた
+対角の Koszul 分解からも従う。法行列式は不変な三次ベクトルと $dz$ との
+縮約で自明化され、重み一である。これを $d_i$、$\partial_z$ との積を $e_i$ とする。
+
+固定直線はアフィンなので、ここでは局所から大域へのスペクトル系列に
+高い層コホモロジーがなく、混合積も局所計算で決まる。
+$K$ の接成分は $-z\partial_z$、$h^2V$ は零、$h^2M$ は層コホモロジー次数一で
+局所的に消える。捩れ同士の積は全次数が四以上で $u$ に殺されるが、
+そのような非零元は命題\ref{prop:hh}と固定直線の次元から存在しない。
+ここでは一般の商スタックについて HKR が積を保つとは仮定していない。
+\end{proof}
+
+\subsection{環の比較}
+\begin{proof}[定理\ref{thm:ring}の証明]
+命題\ref{prop:sh}の自由な部分を命題\ref{prop:hh}へ写すために、
+まず $K_B$ 上で
+\begin{equation}\label{eq:dict}
+ x\longmapsto hP,\qquad y\longmapsto3z Z,\qquad
+ \alpha\longmapsto V/(hz),\qquad \beta\longmapsto M/(hz)
+\end{equation}
+と置く。これは外積代数の同型であり、二つの微分は体の非零元倍の差しかない。
+実際 $d(hP)=hz MV,\ d(3zZ)=3hz MV$ である。
+従ってコホモロジー環が対応する。全域へ戻るために
+$A$ の各基底元を $\gamma$、対応する $V,M$ を $\Xi$ と書くと、基底の像は
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ \ell&-3K&uv\gamma&h^2\Xi\\
+ u y\gamma&3h^2 Z\Xi&v x\gamma&P\Xi\\
+ xy\gamma&3PZ\Xi&uv x\alpha\beta&h ZVM\\
+ uv xy\alpha\beta&3h^2PZVM&1&1
+\end{array}
+\]
+となる。第三行右側には $hPVM=zZVM$ を使った。
+これは $d(PZ)$ が与える関係である。従って分母は全て消え、
+$R$ 上で基底同士が非零定数倍を除いて一致する。巻数も保存される。
+残る捩れについては任意の番号付けで $n_i\mapsto d_i,\ m_i\mapsto3e_i$
+とすれば $\ell n_i=v m_i$ も保存される。命題\ref{prop:sh}の切断を用いて
+二つの写像を合わせると所望の同型を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:dist}
+次数環だけから $\Spec R$ の直線 $u=0$ とその上の原点を復元できる。
+\end{corollary}
+\begin{proof}
+$T^j$ を次数 $j$ の $R$-捩れとする。$T^2$ の零化イデアルは $(u)$、
+$T^3/(\HH^1 T^2)$ の零化イデアルは $(u,v)$ である。
+同じ記述が $SH$ でも成立する。
+\end{proof}
+この検査は Hesse 族の判別式の定数を決定しない。例えば
+$hzabc$ の係数を非零定数倍しても底のスカラー変換で同型な族が得られる。
+また個々の $E_6$ 型の原始類と固定曲線の個々の成分の対応も、この証明では指定しない。

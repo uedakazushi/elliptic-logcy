@@ -1,0 +1,303 @@
+% !TeX root = ../quadric.tex
+\section{特異点での復元と全圏の同値}\label{sec:seven}
+\subsection{七対象への拡張}
+
+以下では式\eqref{eq:new-choice}の対応を使う。
+$M=X',\ J=Y'$ とし、$N_i$ は順に $V,U$ と選び直した二対象とする。
+$M,N_1,\ldots,N_4$ の完全包を $\mathcal P$、
+これに $J,W'$ を加えた完全包を $\mathcal B$ と書く。
+同じ記号を両側で使う。中心は定理\ref{th:open-mirror}で規格化する。
+
+\begin{theorem}\label{th:seven}
+式\eqref{eq:new-choice}の変更後には、最後の七行を保つ
+$R$ 線形 dg 森田同値 $\mathcal B_A\simeq\mathcal B_B$ が存在する。
+これは底全体での主張である。
+\end{theorem}
+
+$\mathcal P$ は特異な多様体の完全圏である。
+そこへの制限米田加群は $\mathcal B$ の対象を比較する手段になるが、
+それだけでは自己射の高い次数を正しく計算できない。
+そこで、制限と同時に $\mathcal P$ で割った dg 商を用いる。
+
+\paragraph{曲線族と双対性}
+$\mathcal P=\operatorname{Perf}(D)$ と同定し、
+$M=\mathcal O_D,\ N_i=\mathcal O_D(-Q_i)$ と書く。
+$\pi:D\to\operatorname{Spec}R$ は式\eqref{eq:marked-quadrics}で
+$k=2pq,\ b=p$ とした曲線族である。
+斉次化変数を $z$ として二式を $\PP^3_R$ で斉次化する。
+$z=0$ 上では $[A:B:C]$ が $[1:1:1],[1:0:0],[0:1:0],[0:0:1]$
+となる四つの被約点で、留数から順に $Q_1,\ldots,Q_4$ である。
+これが曲線族全体であることは \cite[Theorem 1.4.2 の証明]{lp} の
+斉次化から従う。実際、二式の完全交叉であり、残る三次式の斉次化も
+二式から従う。従って相対双対化層は自明である。一般ファイバーの整性と
+平坦性から $D$ は整で、系\ref{cor:star-singular}と完全交叉性から正規である。
+$p=0$ 上の各直線が掃く因子を、通る標点 $Q_i$ により $H_i$ とする。
+$H_i\simeq\PP^1_{\C[q]}$ である。
+
+$G^\vee=\mathbf R\mathcal Hom_D(G,\mathcal O_D)$ と書く。以下で使う相対双対性は
+\begin{equation}\label{eq:star-duality}
+ \operatorname{RHom}_R(\mathbf R\Gamma G,R)
+         \simeq\mathbf R\Gamma(G^\vee)[1]
+\end{equation}
+である。射影空間の双対性と二式の Koszul 分解による。
+有界上の連接複体にも適用する。実際、押し出しの右随伴についての双対性
+\cite[Tag 0E4H]{stacks-dual} を用いてよく、また各次数の計算では
+左辺は相対次元一と $R$ の大域次元二から十分低い切断で変わらず、
+右辺も低い部分を双対化すれば高い次数にしか寄与しない。
+有界連接複体上では Gorenstein 双対性で二重双対は元に戻る。
+
+\begin{lemma}\label{lem:mixed}
+制限米田関手
+\[
+ \Phi:\mathcal B\longrightarrow\mathcal D=D^b_{\mathrm{coh}}(D),\qquad
+ E\longmapsto F_E=\operatorname{RHom}_{\mathcal B}(-,E)|_{\mathcal P}
+\]
+は、どちらか一方の対象が $\mathcal P$ に属する全ての射複体を保つ。
+\end{lemma}
+\begin{proof}
+右加群を $D_{\mathrm{qc}}(D)$ で実現する。定理\ref{th:criterion}の証明の
+射影空間の対角分解は、押し出しの有界連接性までは $D$ の滑らかさを
+必要としない。全射の $R$ 上の有限性により $F_E$ は有界連接である。
+始域が $\mathcal P$ の場合は定義による。
+
+$P\in\mathcal P$ と閉点 $z_0$ に対して $P_{z_0}=P\otimes_R^{\mathbf L}k(z_0)$ とする。
+両側で $P_{z_0}$ は固有で、これを一方に置いた三次元双対性がある。
+$\mathcal B$ では周囲の滑らかな三次元 Calabi--Yau 圏の双対性、
+$\mathcal D$ では $P_{z_0}$ の完全性と式\eqref{eq:star-duality}による。
+後者では剰余体の $R$ 上の双対化から更に二次のずれが出る。
+従って $E$ から $P_{z_0}$ への非零な射は、逆向きの適切な次数の射と合成して
+$P_{z_0}$ の非零な自己射になる。これは $\Phi$ が保つので単射性を得る。
+逆向きの射の保存と双対性から次元も等しい。
+$P$ への射の比較写像を $k(z_0)$ と導来テンソルしたものが今の写像である。
+両射複体は $R$ 上有界連接である。右側では $P$ が完全で
+$F_E^\vee$ が有界連接であることを使う。全閉点での検査により主張が従う。
+\end{proof}
+
+\subsection{二つの制限米田加群}
+$T$ はここから切断の記号でなく、$T=\operatorname{Cone}(s:V\to W')$ を表す。
+$S=\mathcal O_{H_1}(-Q_1)$、$F=\mathcal O_D(Q_2-Q_1+H_2)$ と置く。
+後者は Weil 因子に対応する階数一反射的層を表す。
+
+\begin{proposition}\label{prop:restricted}
+両側で $F_T\simeq S[-1]$、$F_J\simeq F$ である。
+さらに $F$ は極大 Cohen--Macaulay 層である。
+\end{proposition}
+\begin{proof}
+\paragraph{四標点での試験}
+$R_0=R/(p)$ と書く。定理\ref{th:graded-eight}の代数で
+$s$ との合成を計算すれば
+\[
+ \mathbf R\Gamma F_T=\mathbf R\Gamma F_J=0,\qquad
+ \mathbf R\Gamma F_T(Q_i)=
+   \begin{cases}R_0[-1]& i=1,\\0&i\ne1,\end{cases}
+ \qquad \mathbf R\Gamma F_J(Q_i)=R.
+\]
+実際、$M$ から $V,W'$ への一次射の間で $s$ は同型である。
+$V$ からの射では零次で同型、一次で $p$ 倍であり、他の $N_i$ は
+$V,W'$ に直交する。$J$ に対しては $M$ との直交性と混合射の表を使う。
+これらの捻りの値は $Q_i$ への導来制限そのものである。
+切断の法束は底上自明なので一度基底を選んでおく。
+
+$F_T$ は $p$ で殺される。実際、$st=p$ なので $p\,1_T$ は
+$W'\to T$ との合成が零で、$\operatorname{Hom}^{-1}(V,T)=0$ より零である。
+$q=a$ に導来制限すると、その各コホモロジー層は $p=0$ の四直線上にあり、
+大域切断も一次コホモロジーも零である。これは全体の非輪状性が
+導来基底変換で保たれ、相対次元一のため超コホモロジーの
+スペクトル系列が退化することによる。特に零次元部分層はない。
+各標点の近くでは従ってこれらの層はその直線上局所自由であり、
+標点への制限でその階数を読める。実際、標点の局所方程式は
+直線上の局所変数で、これによる乗法は各層上単射だからである。
+よって次数一だけが残り、第一直線上で階数一となる。
+その直線のイデアルによる像は有限台なので零であり、
+非輪状性からこの層は $\mathcal O_{\PP^1}(-1)$ である。
+
+従って $F_T[1]$ は $\C[q]$ 上平坦な層である。
+ここで使うファイバーごとの平坦性判定は、基底上の局所自由分解で
+剰余体との導来テンソルが次数零に集中することを見る通常の判定である。
+$H_1$ のイデアルによる像は一般ファイバーで消え、平坦性から零である。
+$H_1$ 上では各ファイバーが直線束なので直線束であり、
+$\operatorname{Pic}(\PP^1_{\C[q]})=\Z$ より $F_T[1]=S$ を得る。
+
+\paragraph{階数一の層}
+$F_J$ を底の任意の幾何点へ導来制限する。各コホモロジー層は
+やはり非輪状で点状部分層を持たない。ファイバーは被約であり、
+どの成分にも標点がある。実際、$p=0$ では四直線であり、
+$p\ne0$ では補題\ref{lem:star}の解消側の表示から、四標点の和が豊富で
+各標点が非特殊な $Y_*^\circ$ の曲線族そのものである
+（各点の非特殊性は定理\ref{th:match}の証明による）。
+従って標点での試験により、次数零の層だけが残り、
+全成分で階数一の無捩れ層になる。これで $F_J$ は $R$ 平坦な層である。
+平坦性判定を補足すると、閉点の底の正則パラメータで順に割った導来制限から
+一段ずつ戻すことができる。各段で乗法の長完全列と中山の補題から
+次数零への集中とパラメータの非零因子性が従い、局所平坦性判定を使える。
+先の $q$ 一変数の場合も同じである。
+さらに底の二つの正則パラメータにファイバーの非零因子を加えられるので
+$F_J$ は極大 Cohen--Macaulay であり、正規な $D$ 上の階数一反射的層である。
+各標点の近くで局所自由であることも従う。
+
+\paragraph{一般点での直線束}
+解消側では一般ファイバーで $J-M=Q_1-Q_2$ である。
+余芯側では $p$ を可逆にすると $C_2^{++}\simeq J$ であるから、
+式\eqref{eq:four-traj}の $U,V,M,C_2^{++}$ の関係を制限する。
+四項は階数一で次数が順に $-1,-1,0,0$ である。
+従って $K_0$ の関係で前二項の符号は逆、後二項の符号も逆である。
+行列式を取れば $F_J$ は一般点で $\mathcal O(\pm(Q_2-Q_1))$ である。
+$Q_2-Q_1$ は二捩れなので両側で $\mathcal O(Q_2-Q_1)$ を得る。
+
+\paragraph{垂直因子}
+生成元 $b_i:N_i\to J$ を $F_J$ の有理切断 $s_i$ とみなす。
+$s_i$ は $Q_i$ で単純極を許し、その主部は標点上の基底になる。
+これは $\mathbf R\Gamma F_J=0$ から従う。
+一般点では $s_1,s_2$ の因子はそれぞれ $Q_2-Q_1,Q_1-Q_2$ である。
+$Q_i$ 以外の標点 $Q_j$ での $s_i$ の値は
+$\operatorname{Hom}^1(\mathcal O_{Q_j},N_i)\to
+\operatorname{Hom}^1(\mathcal O_{Q_j},F_J)$ で測れる。
+実際、Cartier 分解で両方に同じ法束を掛けた制限の間の写像となり、
+補題\ref{lem:mixed}で式\eqref{eq:cone-invariant}に一致する。
+ゆえに $s_1,s_2$ は $Q_3,Q_4$ 上の全点で生成元である。
+一般ファイバーで $\operatorname{div}(x)=2Q_2-2Q_1$ だから
+$s_2/s_1=c/x$ と書ける。$x(Q_3)=p$ より $c/p\in R^\times$ となる。
+
+$s_1$ の垂直零因子は $Q_1$ を含む成分上にはなく、
+$Q_3,Q_4$ を含む成分上にもない。$p\ne0$ ではこれで全成分を尽くす。
+$p=0$ 上の残る $H_2$ では $s_2$ が一般点で基底であり、
+$x=BC$ の位数は二である。実際、$H_2$ の一般点で $A$ は単元、
+$B=C=0$ なので $p=B(C-A),\ C(A-2pq)=AB$ より $B,C$ は各一位である。
+従って $s_2/s_1$ の位数は負一、$s_1$ の位数は一である。
+平坦性から閉点上の素因子はない。これで余次元一の全ての点で
+$\operatorname{div}(s_1)=Q_2-Q_1+H_2$ が確認され、反射性から結論を得る。
+\end{proof}
+
+\subsection{特異点圏による自己射の復元}
+$\mathcal S=\mathcal D/\mathcal P$ は特異点圏の dg 模型である。
+商では必ずしも冪等完備化を必要としない。
+
+\begin{lemma}\label{lem:quotient-reconstruction}
+$L$ を $\mathcal P$ の生成元とし、$G=L\oplus E$ が $\mathcal B$ を生成するとする。
+補題\ref{lem:mixed}の結論が成り立つとする。次の二条件を仮定する。
+\begin{enumerate}
+\item $E$ の自己射から $F_E$ の自己射への写像は非正次数で同型、一次で単射である。
+\item $\mathcal B/\mathcal P$ における $E$ の正次数の自己射は消える。
+\end{enumerate}
+$\overline{F_G}$ は $\mathcal S$ での像とする。このとき dg 代数として
+\begin{equation}\label{eq:dg-reconstruction}
+ \operatorname{End}_{\mathcal B}(G)
+ \simeq
+ \operatorname{End}_{\mathcal D}(F_G)
+ \mathop{\times}\limits^{h}_{\operatorname{End}_{\mathcal S}(\overline{F_G})}
+ \tau_{\le0}\operatorname{End}_{\mathcal S}(\overline{F_G})
+\end{equation}
+が成り立つ。$L,E$ の直和分解に対応する冪等元も保てる。
+\end{lemma}
+\begin{proof}
+ここで $\operatorname{End}$ は dg 自己射代数である。
+Drinfeld \cite[§§1.3, 3.3--3.6]{drinfeld} の商の公式を $R$ 上で使う。
+すなわち $I,J'$ について
+\begin{equation}\label{eq:dr-bar}
+ A_{I,J'}\longrightarrow\operatorname{RHom}_{\mathcal B}(I,J')
+  \longrightarrow\operatorname{RHom}_{\mathcal B/\mathcal P}(\bar I,\bar J')
+  \longrightarrow A_{I,J'}[1]
+\end{equation}
+の第一項は $\mathcal P$ を経由する右加群と左加群の導来テンソル積である。
+商の構成では射複体が $R$ 上ホモトピー平坦な分解を用いる。
+準関手はそのグラフによる準同値の置き換えを介して扱い、
+$\mathcal P$ の像の充満部分圏を同時に取る。
+具体的には $\Phi$ の値を表す半自由な右加群の模型を使い、
+源と標的の dg 圏の射を半自由分解に取り替えてから、
+商で各対象に追加する単位の収縮をその像の収縮へ送ればよい。
+このとき収縮を少なくとも一つ含む語が、元の射複体で割った後に
+第一項を一つずらしたバー複体になる。従って比較は合成を保つ商の写像であり、
+第一項に誘導される写像は加群の比較である。
+
+補題\ref{lem:mixed}により $\mathcal D$ で作る対応する三角への比較は
+第一項で擬同型である。特に
+\[
+                  A_{I,J'}\simeq
+       \mathbf R\Gamma(D,F_I^\vee\otimes^{\mathbf L} F_{J'})
+\]
+である。実際、$F_{J'}$ を変数とする両辺は直和と可換で、
+完全複体に対しては米田の補題で一致するので、生成性により一般にも成立する。
+従って $I=J'=G$ として、二つの商への写像の作る正方形は
+複体のホモトピー直積であり、dg 代数のホモトピー直積でもある。
+後者は、例えば一方の射を多項式微分形式 $R[t,dt]$ の道対象により全射に替えると、
+通常の引き戻しを複体で計算できることから分かる。
+
+$L$ は商で零であり、混合射は保存されるので、第一条件と長完全列により
+商の自己射の比較は非正次数で同型となる。特に零次での全射性には
+元の一次での単射性を使う。第二条件から
+$\operatorname{End}_{\mathcal B/\mathcal P}(\bar G)$ への非正切断の包含は擬同型である。
+この切断を比較写像で右下の非正切断に送ると再び擬同型となる。
+零次に閉元を取る切断は dg 部分代数であり、これで式\eqref{eq:dg-reconstruction}を得る。
+直和の各成分を対象とする小さい dg 圏で同じ操作を行ってから行列を取れば、
+冪等元も保たれる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:seven}の証明]
+$L=M\oplus\bigoplus_{i=1}^4N_i,\ E=T\oplus J$ とする。$T$ を加えることと $W'$ を加えることは同値である。
+まず $\mathcal B$ の射を計算する。
+\[
+\begin{array}{c|cc}
+ & T & J\\ \hline
+ T & R_0\oplus R_0[-2] &0\\
+ J &0&R\oplus R[-1]
+\end{array}
+\]
+ここではコホモロジーを書いた。$T,J$ の直交性は
+$\operatorname{Hom}^0(W',J)\to\operatorname{Hom}^0(V,J)$ が同型であることと
+その双対による。$W'$ から $T$ への射は零次の $R_0$、$V$ からは一次の $R_0$
+であり、三角から左上を得る。特に $T$ の二次は境界射
+$T\to V[1]$ と $V\to T[1]$ の生成元の合成で生成される。
+$J$ の一次も $V$ を経由する積で生成される。
+
+\paragraph{非正次数と一次}
+$F$ の自己準同型層は正規性と階数一反射性により $\mathcal O_D$、
+$S$ のそれは $\mathcal O_{H_1}$ である。従って両対角で非正次数の比較は同型である。
+一次で調べるのは $J$ のみで、$p$ の局所化後は同値であり、始域が自由なので単射である。
+$F$ から $S[-1]$ への非正次数の射はない。逆向きについては
+\[
+ A_{J,T}=\mathbf R\Gamma(F^\vee\otimes^{\mathbf L} S)[-1]
+\]
+を使う。$F$ は極大 Cohen--Macaulay なので $F^\vee$ は層で、
+$\mathcal O_D(Q_1-Q_2)\otimes\mathcal I_{H_2}$ である。
+$H_1$ 上で $\mathcal I_{H_2}$ の制限の無捩れ商は
+四直線の交点の切断 $\Sigma$ のイデアルである。
+実際、$\Sigma$ を含む $z=1$ のチャートでは
+$H_2$ は $B=C=0$、$H_1$ は $A=B=C$ であり、
+制限したイデアルの像は $B$ で生成される。他の点で像は単位イデアルで、核は $\Sigma$ に台を持つ。
+従って $F^\vee\otimes S$ は有限な切断に台を持つ核を除けば
+$\mathcal O_{H_1}(-\Sigma)$ であり、一次コホモロジーは零である。
+より低い Tor 項は最高次数には寄与しないので $A_{J,T}$ は一次以下である。
+さらに $p$ で殺される。
+式\eqref{eq:star-duality}と二重双対により
+\[
+ \operatorname{RHom}_D(S[-1],F)
+       \simeq\operatorname{RHom}_R(A_{J,T},R)[-1]
+\]
+には非正次数がない。実際、零次に寄与し得る
+$\operatorname{Hom}_R(H^1(A_{J,T}),R)$ も零である。
+これで補題\ref{lem:quotient-reconstruction}の第一条件を得た。
+
+\paragraph{商での正次数}
+$F_T^\vee=S$ である。これは $H_1$ の双対化層が
+$\mathcal O_{H_1}(-2)$ であることと、余次元一の閉埋め込みの双対性による。
+局所的にも Cohen--Macaulay 商の標準加群を $\mathcal Ext^1$ で取る計算である。
+従って $A_{T,J},A_{J,J}$ は一次以下であり、$A_{J,T}$ も上で確認した。
+残る $A_{T,T}$ は二次以下で、
+\[
+ H^2(A_{T,T})=H^1(H_1,\mathcal O_{H_1}(-2))=R_0 .
+\]
+これから $T$ の二次への写像は、上記の $V$ を経由する積により全射である。
+従って自由階数一の $R_0$ 加群の間の同型となる。
+同様に $H^1(A_{J,J})$ は $J$ の一次に全射する。
+式\eqref{eq:dr-bar}の長完全列から商の正次数は全て零である。
+特に $T$ の一次の消滅には二次の写像の単射性を使った。
+
+命題\ref{prop:restricted}により式\eqref{eq:dg-reconstruction}の右辺は両側で
+同じ対象から作る同じ dg 代数である。従って $L$ の各成分、$T,J$ を保つ
+同値が得られる。最後に $\operatorname{Hom}^1(T,V)=R_0$ が
+境界射で生成されることは $\operatorname{Hom}^0(W',V)\to\operatorname{Hom}^0(V,V)$
+が $p$ 倍で、一次では同型であることから従う。従ってその錐から戻す $W'$ も保たれる。
+\end{proof}
+
+これで七行の高次積が揃う。さらに $A_+$ と $\mathcal O_{D_3}[-1]$ を加えるため、
+今度は七対象への制限米田加群を比較し、再び商での自己射を計算する。

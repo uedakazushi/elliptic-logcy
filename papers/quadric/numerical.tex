@@ -1,0 +1,203 @@
+% !TeX root = ../quadric.tex
+\section{固有対象の数値格子と有理切断}\label{sec:numerical}
+楕円型の圏 $\mathcal C$ の冪等完備化を含めた整数格子を取り出す。
+$B\in\mathcal C$ が固有とは、全ての $P$ に対して
+$\operatorname{RHom}(B,P)$ が $\C$ 上完全であることとする。
+以下、$\operatorname{Hom}_{\Z}(K_0(\mathcal C),\Z)$ の部分群
+\[
+ V_\Z=\left\langle \lambda_B:P\longmapsto
+  \sum_i(-1)^i\dim_\C\operatorname{Hom}^i(B,P)\ :\ B\ \text{固有}\right\rangle
+\]
+を考える。$K_0$ そのものの階数や冪等完備化に関する予想は使わない。
+
+\begin{theorem}\label{th:numerical}
+移送球面 $L'$ に対し $\lambda_{L'}\mapsto [L']$ とすることで
+$\mathcal M$ 同変な同型 $V_\Z\simeq\Lambda$ が定まる。
+$V_\Z$ は上の整数値双対群の中で飽和している。
+二つの固有対象の間の Euler 数は常に零である。
+\end{theorem}
+
+\subsection{周期化で残る一つの余分な次元}
+\begin{lemma}\label{lem:hp-bound}
+$\dim_\Q(V_\Z\otimes\Q)\le8$ である。
+\end{lemma}
+\begin{proof}
+鎖にもコホモロジー次数を使い、周期変数を $|u|=2$ とする。
+負および周期的巡回ホモロジーの次数 $i$ 部分をそれぞれ
+$HN^i,HP^i$ と書く。
+混合複体は森田不変な加法的関手である
+\cite[§5.3, Theorem 5.2]{keldg}。従って完全対象 $P$ が定める
+$\operatorname{Perf}(\C)\to\mathcal C$ により $1$ を送って
+$\operatorname{ch}(P)\in HP^0(\mathcal C)$ が得られ、
+$\operatorname{RHom}(B,-):\mathcal C\to\operatorname{Perf}(\C)$
+がこれを $\lambda_B(P)\in HP^0(\C)=\C$ に送る。
+実際、合成は体上の有限複体のテンソル積なので、各シフトの符号を加えればよい。
+
+\cite[Lemma 5.28]{pom} により以下の同定がある。
+\[
+ HP^0(\mathcal C)\simeq H^3(X;\C)\oplus u H^1(X;\C),\qquad
+ HP^1(\mathcal C)\simeq u^2 H^0(X;\C).
+\]
+総次数は右辺で左辺より三大きく取る。$X$ は三次元アファインで、
+$b_0=b_1=1,\ b_2=0,\ b_3=8$ は前節までの Thom 列による。
+特に偶数側は九次元である。
+
+ここで同定の構成が重要である。定数軌道の $H^1(X;\C)$ は
+$HN^{-2}(\mathcal C)\to HP^{-2}(\mathcal C)$
+の像に入る。実際、\cite[arXiv 版 §4.4, Lemma 7, Corollary 6]{gan}
+で内部の Morse 複体は高次円周演算が零の部分複体に取れる。
+従って一次類は $u$ の負冪を使わず同変に持ち上がる。
+定数軌道の包含は \cite[Theorem 6.1]{zhao} により局所化した周期理論で同型である。
+整数次数には同論文の Remark 1.2 を使う。ここでは対数体積形式により $2c_1(X)=0$ である。
+ここから通常の周期理論への比較には上記の \cite[Lemma 5.28 の証明]{pom}
+を用いる。この比較で定数軌道の像を追えることを補足する。
+同変継続は \cite[arXiv 版 Proposition 5]{gan} による。
+有限傾きの円周複体を $C_\ell$ と書く。対数模型の有限段では
+\cite[Lemma 3.17, Theorem 4.30, (4.97)]{gp} の各局所項の総次数が非負である。
+実際、境界の極は一位で、次数は法円束の積の通常コホモロジーの次数である。
+従って $H^{<0}(C_\ell)=0$ である。
+
+この一様な下界だけで十分である。$C_\ell^-=C_\ell[[u]]$ の負次数の閉元は
+$u$ の最低次から順に境界を引いて消せる。各段で係数の次数が負であり、
+無限和は $u$ 進的に収束するからである。$m+1<2N$ なら
+$u^N$ の完全列から
+\[
+ H^m(C_\ell^-)\ \xrightarrow{\ \sim\ }\ H^m(C_\ell^-/u^N)
+\]
+を得る。これは同変継続に自然である。右辺は有限濾過なので各商での
+通常の継続極限を取り、完全列により帰納すれば、テレスコープの同じ切断の
+コホモロジーとなる。テレスコープ自体の通常コホモロジーも負次数で消えるので、
+切断を外せる。最後に $u$ を逆にする操作は直極限である。
+こうして比較は定数軌道の包含と可換であり、一般の Liouville 多様体での
+完備化と極限の交換は必要ない。
+最後に Weinstein の開閉同型の巡回版 \cite[arXiv 版 Corollary 1]{gan} は
+負から周期的への写像と可換で、次数を三だけずらす。これが所要の持ち上げを与える。
+
+任意の上記の固有対象の関手を適用すると $HN^{-2}(\C)=0$ である。
+従って $u$ 倍した一次元部分 $uH^1(X;\C)$ は全てのこの関手で消える。
+ゆえに Euler 汎関数は共通の八次元商を経由する。
+整数値行列の階数は $\Q$ と $\C$ で等しいので、有理数上でも主張を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{th:numerical}の証明]
+系\ref{cor:sphere-integral}により移送球面の類から $\Lambda$ の整数基底を選べる。
+具体的には $\epsilon_0-\epsilon_1,\epsilon_0+\epsilon_1,\epsilon_0-\epsilon_j$
+($2\le j\le5$) の持ち上げと、一つ目の持ち上げを $A_\Z$ の二つの基底方向に
+ずらした二元を使う。対応する八つの汎関数を余芯で評価した行列は
+$\Z$ 上右逆を持つ。実際、余芯は双対ハンドル分解により相対三次ホモロジーを
+整数係数で生成し、自由部分での交叉対は完全である。
+従って八元は独立で、整数値双対の中で飽和した直和因子を張る。
+補題\ref{lem:hp-bound}によりこれが全 $V_\Z$ である。余芯での評価が
+交叉数を与えるから、任意の移送球面の汎関数もその基本類に対応する。
+この対応は $\mathcal M$ 同変である。
+
+二つの移送球面の Euler 数は $G$ 内の交叉数で計算でき、零である。
+任意の固有対象 $B$ に対し $\lambda_B$ は上の八元の一次結合なので
+$\lambda_B(L')=0$ である。固有対象に対する三次元 Calabi--Yau 双対性で
+$\lambda_{L'}(B)=0$ も従う。もう一度八元で展開して結論を得る。
+\end{proof}
+
+\subsection{ファイバーの次元と次数一の類}
+\begin{theorem}\label{th:flat-section}
+定理\ref{th:fiber}の $Y$ が存在すれば、$\pi$ は平坦で、中央ファイバーは
+少なくとも七つの既約曲線成分を持つ。一般ファイバーは $\C(p,q)$ 上有理点を持つ。
+さらに滑らかなファイバーへの制限の階数と次数を $r,d$ とすると
+\[
+ \Z r+\Z d=A_\Z\subset V_\Z=\Lambda.
+\]
+$\pi$ に関する曲線の数値格子は $V_\Z/\Z r$ に同型であり、
+中央ファイバーの曲線で生成される。相対 Picard 数は七である。
+\end{theorem}
+\begin{proof}
+まず固有な素因子 $D$ と固有な既約曲線 $C$ があれば、
+$\mathcal O_D$ の二項分解と定理\ref{th:numerical}により
+\[
+ 0=\chi(\mathcal O_D,\mathcal O_C)
+   =\chi(\mathcal O_C)-\chi(\mathcal O_C(D))=-D\cdot C.
+\]
+滑らかな射影コンパクト化で $\pi$ を $\PP^2$ への射に延長する。
+これは境界で不定性を解消すればよい。一般の十分豊富な超平面切断 $T$ 上で
+$D|_T$ は非零有効で、その各曲線は一点へ縮約される。
+$T\to\PP^2$ は一般点上で有限かつ支配的であるから、直線の引き戻しは
+自己交叉が正で $D|_T$ と直交する。Hodge 指数定理により $(D|_T)^2<0$ となり矛盾する。
+従って曲面成分は存在しない。全ファイバーが純一次元で、
+全空間は Cohen--Macaulay、底は正則なので平坦である。成分数は定理\ref{th:fiber}による。
+
+滑らかな閉ファイバー $C$ とその点 $z$ について
+$\lambda_{\mathcal O_C}=d,\ \lambda_{\mathcal O_z}=-r$ である。
+これは三次元の双対性と曲線上の Riemann--Roch による。
+$r,d$ は平坦性から $C$ によらず、構造層と相対豊富束で評価すれば独立である。
+定理\ref{th:fiber}の末尾と同じ濾過から、このファイバーに台を持つ対象が作る
+部分群はちょうど $M=\Z r+\Z d$ である。
+閉点の極大イデアルの各生成元が対象上冪零に作用することが、この台条件と同値である。
+実際、コホモロジー層上の冪零性からは有限回の切断三角で対象上の冪零性が従う。
+従って中心に非自明に作用する自己同値でも、移動前後がともに滑らかな底の点を選べば
+$M$ を保存する。
+
+定理\ref{th:full-integral}の全平行移動で不変な二次元部分空間は $A_\Q$ に限る。
+実際、商に非零像を持つ元があればその平行移動との差だけで $A_\Q$ を張る。
+従って $M\subset A_\Z$ であり、$\mathrm{SL}_2(\Z)$ の二つの基本変換から
+恒等を引いた行列とその積で全行列単位が得られるので、$M=m A_\Z$ である。
+$r(\mathcal O_Y)=1$ から $m=1$ である。
+とくに $d$ は $V_\Z$ の原始元であり、定理\ref{th:numerical}の右逆により
+$d(P)=1$ となる $P\in K_0(Y)$ がある。$\det P$ は一般ファイバー上で次数一の直線束を与え、
+Riemann--Roch により基礎体上定義された次数一の有効因子が取れる。
+これが有理切断である。切断が全ての点で正則とは主張しない。
+
+任意の固有な既約曲線 $C$ に対し
+\[
+ \lambda_{\mathcal O_C}(P)=\deg_C(\det P)-r(P)\chi(\mathcal O_C).
+\]
+従って曲線類を $\lambda_{\mathcal O_C}\bmod\Z r$ に送ると、
+その間の整数関係は直線束で測った数値関係と一致する。
+全ての移送球面は中央に台を持つので濾過により中央の曲線だけで商を生成する。
+さらに $K_0(Y)\to V_\Z^\vee$ の全射性から、曲線の数値格子の双対の全てが
+行列式束との交叉数で実現される。
+\end{proof}
+
+\begin{corollary}\label{cor:betti}
+この $Y$ では $7\le b_2(Y)\le8$ である。
+滑らかな射影コンパクト化 $\overline Y$ 上には非零の正則二形式が存在しない。
+\end{corollary}
+\begin{proof}
+定理\ref{th:flat-section}により $H^2(Y;\Q)$ は独立な七つの因子類を含む。
+一方、混合複体の比較 \cite[Theorem 5.2]{keldg} と周期的巡回ホモロジーの
+de Rham 比較 \cite[Theorem 3.4]{weibel} により
+$\sum_i b_{2i}(Y)=9$、$\sum_i b_{2i+1}(Y)=1$ である。
+ゆえに $b_2(Y)\le8$ である。$Y$ 上の因子は閉包により $\overline Y$ へ延長できる。
+制限 $H^2(\overline Y;\C)\to H^2(Y;\C)$ の核は境界の因子類で張られる。
+実際、境界の特異点や交叉など余次元二以上を除いて Thom 同型を使えばよい。
+従って非零の正則二形式とその複素共役があれば Hodge 分解から上の七つに
+さらに二つの独立な類が加わり矛盾する。
+\end{proof}
+
+\subsection{余芯による同変な分裂}
+\begin{proposition}\label{prop:cocore-split}
+評価 $K_0(\mathcal C)\to V_\Z^\vee$ は $\mathcal M$ 同変な整数上の右逆
+$s:V_\Z^\vee\to K_0(\mathcal C)$ を持つ。その像は余芯の類で生成される。
+\end{proposition}
+\begin{proof}
+$X_0$ を $X$ の Weinstein 領域とする。Bosshard
+\cite[Theorem A, Corollary C, §1]{bos} の停止集合が空の場合と
+\cite[§4.3, Theorem 4.5, §5]{bosc} により
+\[
+ H_3(X_0,\partial X_0;\Z)\xleftarrow[\sim]{i}
+ \Omega(X)\xrightarrow{\Theta} K_0(D^b\cW(X))
+ \longrightarrow K_0(\mathcal C)
+\]
+を使える。ここで $\Omega(X)$ は幾何的な完全 Lagrangian のコボルディズム群、
+$i$ は相対基本類、$\Theta$ は対象の類を取る写像である。
+次数とスピン構造付きの規約を用いる。$\eta$ による次数付けは大域的な
+体積形式から来るため向きの局所系は自明で、一回のシフトで基本類と
+Grothendieck 類はともに反転する。スピン構造により符号付きの係数を使え、
+錐分解の関係は $\C$ に係数拡大しても成立する。最後の矢印は冪等完備化から来る。
+とくにここでその矢印の全射性は使わない。
+
+これらの写像は幾何的な代表で定義されているので次数付き移送と可換である。
+相対群は余芯で生成され、移送球面との Euler 数は符号規約を揃えれば
+相対交叉数である。よって $i^{-1}$ から始めた合成をさらに評価すると、
+定理\ref{th:numerical}の同定の下で Poincaré--Lefschetz の対
+（全体の符号を除く）が得られる。
+$H_2(X;\Z)=0$ によりこれは整数上の同型である。この同型の逆で定義域を
+$V_\Z^\vee$ に替えればよい。
+\end{proof}

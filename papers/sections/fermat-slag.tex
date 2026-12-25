@@ -1,0 +1,333 @@
+% !TeX root = ../fermat.tex
+\section{二重交叉の近くの特殊 Lagrange トーラスと整数周期}\label{sec:slag}
+
+ここでは $X$ 自身の完備 Ricci 平坦計量を考える。
+$F=1+x_1^3+x_2^3+x_3^3$ とし、$F=0$ の射影閉包を $S$、
+無限遠平面を $H$ とする。$D_1=S,\ D_2=H$ は次数 $(d_1,d_2)=(3,1)$ の
+滑らかな横断的超曲面で、$E=S\cap H$ は滑らかな平面三次曲線である。
+\[
+ X=\mathbb P^3\setminus(S\cup H),\qquad
+ \Omega=\frac{dx_1\wedge dx_2\wedge dx_3}{F},\qquad
+ \eta=\operatorname{Res}_{E}\operatorname{Res}_{S}\Omega
+\]
+と置く。$\Omega$ の因子は $-S-H$ であり、$\eta$ は $E$ の零点のない
+正則一形式である。留数を取る変数の対数微分を左に置く。
+
+$D_1+D_2$ は反標準因子で、各 $D_i$ は $\OO(1)$ の正の倍数だから
+Collins--Li \cite[Theorems 1.2, 5.1]{slCL} の構成が適用できる。
+得られる完備 Kähler 形式を $\omega$ とする。
+以下の節番号・式番号は引用文献の arXiv 版に従う。
+Collins--Jacob--Lin \cite[Theorems 1.1, 1.3]{slCJL} は滑らかな反標準因子の
+補集合を扱い、特に $S\setminus E$ と $H\setminus E$ の Tian--Yau 計量に対する
+特殊 Lagrange トーラスファイブレーションを与える。$X$ の二重交叉の近くでは
+二つの法円周が同時に縮む。そこで両方を有限被覆で引き延ばし、
+Zhang \cite[§4, 特に Proposition 4.6]{slZhang} の平坦トーラスの変形法を用いる。
+被覆次数が増大する場合に必要な一様性と降下を以下で確認する。
+
+\subsection{二つの対数半径が同程度の領域}
+
+$D_i$ の定義切断を $s_i$ とし、\cite[§4.1]{slCL} の規格化に従い
+$\OO(1)$ の計量 $h$ と $s_i$ の定数倍を選ぶ。
+$\OO(1)|_E$ 上の曲率形式 $\omega_E$ は平坦な Kähler 計量を定める。
+$\ell_i=-\log |s_i|_{h^{d_i}}$ と書く。
+$E$ 内の向き付けた単純閉測地線 $\gamma$ に対し、
+その上で両法方向の小円周を取った三次元トーラスを $T_\gamma$ と書く。
+向きは $S$ の正の法円周、$H$ の正の法円周、$\gamma$ の順とする。
+反復留数公式から
+\begin{equation}\label{eq:sl-tube}
+ Z_\gamma=\int_{T_\gamma}\Omega=(2\pi i)^2\int_\gamma\eta\ne0 .
+\end{equation}
+実際、各局所定義函数 $\xi_i$ の対数微分を用いると
+$\Omega=d\log\xi_1\wedge d\log\xi_2\wedge\widetilde\eta$ と書け、
+$\widetilde\eta|_E=\eta$ である。法半径を零に近づけると上式を得る。
+最後の非消滅は平坦トーラスの非定数閉測地線の周期が零でないことによる。
+
+\begin{theorem}[二重交叉近傍の局所族]\label{thm:sl-local}
+$\gamma$ を上記の測地線とする。ある $c>0$ が存在し、十分大きい整数 $N$ ごとに
+\[
+ \{p\in X:\ |\ell_i(p)-N^2|<cN\ (i=1,2)\}
+\]
+内のある開集合が、実三次元開球を底とする滑らかなトーラス束となる。
+各ファイバーは $T_\gamma$ と滑らかに同位な埋め込みトーラスで、
+$\omega$ と $\Omega$ に関して位相 $\arg Z_\gamma$ の特殊 Lagrange 部分多様体である。
+開集合は $\gamma$ の任意に指定した近傍内に取れる。特に各原始類
+$a\in H_1(E,\mathbb Z)$ について、対応するトーラスを
+$X^\circ=X\cap(\C^*)^3$ 内に無限個、互いに交わらないように取れる。
+\end{theorem}
+
+ここで位相 $\vartheta$ の条件は $\omega|_L=0$ と
+$e^{-i\vartheta}\Omega|_L$ が正の実体積形式であることをいう。
+この条件は $\omega$ の原始形式が $L$ 上で完全になることを含まない。
+
+\begin{proof}
+\emph{固定した大きさの被覆座標。}
+$\gamma$ のまわりで $E$ の細い円環 $U$ を取り、
+平坦な長さ座標を $(t,b)$ とする。$t$ は $\gamma$ の長さを周期とし、
+$b$ は符号付き法距離である。滑らかな管状近傍の射影を $r$ とし、
+$U$ 上の管状近傍で二つの直線束 $\OO(D_i)$ の滑らかなユニタリ枠を選ぶ。
+これは円環上の複素直線束が自明なので可能である。
+枠の中で切断 $s_i$ を表す複素函数を $w_i$ とすれば、
+$(r,w_1,w_2)$ は $U$ の閉部分円環上で、近傍を縮めれば滑らかな座標である。
+実際、零切断上で $(dw_1,dw_2)$ は法束の同型を与える。
+
+$T^2=(\mathbb R/2\pi\mathbb Z)^2$ とし、
+$q=(q_1,q_2)$ を零のまわりの固定した有界開球で動かす。
+次の写像 $\Phi_N$ はその像への $N^2$ 枚被覆である。
+\begin{equation}\label{eq:sl-chart}
+ r=(t,b),\qquad w_i=\exp(-N^2-Nq_i+iN\psi_i),\qquad
+ (\psi_1,\psi_2)\in T^2 .
+\end{equation}
+その群 $\Gamma_N=(\mathbb Z/N)^2$ は $\psi_i$ の $2\pi/N$ 平行移動で生成される。
+これは三乗写像に由来する被覆変換群 $G$ と別に導入した群である。
+
+\emph{計量と体積形式の極限。}
+固定座標のコンパクト部分で、必要な任意の固定階数の $C^k$ ノルムに関し
+\begin{align}
+ \omega_N:=N^{-4/3}\Phi_N^*\omega
+ &\longrightarrow
+  \omega_\infty=
+  \Big(\sum_i d_i u_i(e)\Big)\omega_E
+  -\frac{1}{2\pi}\sum_{i,j}u_{ij}(e)\,dq_i\wedge d\psi_j ,
+   \label{eq:sl-omega}\\
+ \Omega_N:=N^{-2}\Phi_N^*\Omega
+ &\longrightarrow
+ \Omega_\infty=(-dq_1+i\,d\psi_1)\wedge(-dq_2+i\,d\psi_2)\wedge\eta
+   \label{eq:sl-vol}
+\end{align}
+となる。ここで $e=(1,1)$、$u_i,u_{ij}$ は
+\cite[§§2.1, 4.1]{slCL} の次数 $5/3$ の一般化 Calabi ポテンシャル
+$u(\ell_1,\ell_2)$ の偏微分を表す。
+
+これを確かめる。$d^c=i(\bar\partial-\partial)/(2\pi)$ とする。
+正則枠の中での定義函数 $\xi_i$ は $w_i$ の滑らかな非消滅函数倍なので、
+$d\log\xi_i-d\log w_i$ は境界まで滑らかである。
+固定座標で $w_i$ の各階の導函数は $N$ の多項式倍の指数減衰を持つ。
+従って滑らかな形式の引き戻しはその $E$ への制限に収束し、
+\[
+ N^{-1}\Phi_N^*d\log\xi_i\longrightarrow -dq_i+i\,d\psi_i,\quad
+ N^{-1}\Phi_N^*d^c\ell_i\longrightarrow -d\psi_i/(2\pi),\quad
+ \Phi_N^*dd^c\ell_i\longrightarrow d_i\omega_E .
+\]
+二つ目の式は $d^c\log|\xi_i|=d\arg\xi_i/(2\pi)$ から従う。
+これで \eqref{eq:sl-vol} が従い、また局所正則座標の微分のうち法方向を
+$N^{-1}d\log\xi_i$ に替えた余枠が積の正則余枠に収束するので、
+引き戻した複素構造も積の複素構造に収束する。
+$\ell=N^2(e+q/N)$ と斉次性から
+\[
+ N^{-4/3}u_i(\ell)=u_i(e+q/N),\qquad
+ N^{2/3}u_{ij}(\ell)=u_{ij}(e+q/N).
+\]
+従って $dd^cu=\sum_i u_i dd^c\ell_i+\sum_{i,j}u_{ij}d\ell_i\wedge d^c\ell_j$
+について \eqref{eq:sl-omega} を得る。極限は正定値の平坦積である。
+実際、$D^2u(e)$ は正定値で $\sum d_i u_i(e)>0$ である
+\cite[§§2.5, 4.1]{slCL}。
+
+最後に厳密解への補正を扱う。$\ell_1/\ell_2\to1$ なので
+\cite[§4.6, 式 (35)]{slCL} の二つの切断函数はここで零であり、
+$\omega=dd^c(u+\varphi_{\mathrm{rel}})$ である。同論文の
+局所長さ $\rho$ と距離函数 $\widetilde\rho$ はこの領域でそれぞれ
+$N^{2/3}$ と $N^{5/3}$ に比較可能である。
+\cite[§4.1, 式 (25)--(27), §4.7, Theorem 5.1]{slCL} により
+任意の $0<\epsilon<2/5$ に対し
+\[
+ \|\varphi_{\mathrm{rel}}\|_{k+2,\alpha,\mathrm{loc}}
+      =O(\widetilde\rho^{-\epsilon}) .
+\]
+このノルムは二つの角をほどいた局所被覆上で
+$j$ 階共変微分に $\rho^j$ を掛ける。固定座標を十分小さい有限個の箱に分けると、
+各箱で角を実数値に持ち上げられる。上の模型計量の滑らかな収束により、
+各箱の模型計量での直径は $O(N^{2/3})$ で、$N^{-4/3}$ 倍した模型計量と
+その逆行列の各階導函数は一様有界である。従って局所評価から
+$\|\Phi_N^*\varphi_{\mathrm{rel}}\|_{C^{k+2}}=O(N^{-5\epsilon/3})$
+が従う。複素構造の収束も使うと、補正項は \eqref{eq:sl-omega} の極限を変えない。
+この議論では $X$ 上の縮んだ単射半径を下から評価する必要がない。
+
+\emph{特殊 Lagrange 方程式。}
+$T$ を座標 $(\psi_1,\psi_2,t)$ の固定トーラス、$y=(q_1,q_2,b)$ とし、
+固定領域を $T\times B$ に縮める。$B$ は原点を含む実三次元開球とする。
+$T\times\{y\}$ は極限構造に対する平行な特殊 Lagrange トーラスで、
+その位相を $\vartheta=\arg Z_\gamma$ とする。
+実際、\eqref{eq:sl-tube} と被覆次数により
+$\int_{T\times\{y\}}\Omega_N=Z_\gamma$ で、極限形式の制限は平行である。
+また $\omega_N$ は完全である。
+
+極限の積計量で定数法ベクトル $v$ を
+$(\iota_v\omega_\infty)|_T$ により平行一形式と同一視し、その逆を $J_0$ と書く。
+$T$ 上で調和一形式に直交する $C^{m+1,\alpha}$ 一形式 $\beta$
+（$m\ge2,\ 0<\alpha<1$）を使い、
+$P_{y,\beta}(a)=(a,y+J_0\beta(a))$ と置く。
+閉形式の組 $(\sigma,\nu)$ に対する写像
+\[
+ (y,\beta)\longmapsto
+ \big(P_{y,\beta}^*\sigma,\ P_{y,\beta}^*\nu\big),\qquad
+ (\sigma,\nu)=\big(\omega_N,\operatorname{Im}(e^{-i\vartheta}\Omega_N)\big)
+\]
+を考える。グラフと零切断は同位であり、両形式の零切断への制限は
+コホモロジーで零だから、値域を完全な $C^{m,\alpha}$ の二形式と三形式の
+閉部分空間に取れる。これらのコホモロジー条件を満たす
+$C^{m+3,\alpha}$ 閉形式対をパラメータにすれば、グラフへの引き戻しは
+$C^1$ 写像である。極限の形式対と $\beta=0$ での $\beta$ 微分は
+\[
+ \beta\longmapsto (d\beta,\ c_0\,d(*\beta)),\qquad c_0\ne0
+\]
+である。これは Cartan の公式と、特殊 Lagrange 平面上で
+$\iota_v\operatorname{Im}(e^{-i\vartheta}\Omega_\infty)$ の制限が
+$*(\iota_v\omega_\infty|_T)$ の非零定数倍になることから従う。
+後者は平面に沿う正規直交実座標とその複素構造による像を使って直接分かる。
+星は $T$ の極限計量による。
+
+この線形写像は同型である。核は調和形式との直交条件で消える。
+任意の完全二形式 $a_2$ は余完全一形式 $d^*\mathcal G a_2$ の外微分である。
+ここで $\mathcal G$ は平坦トーラスの Green 作用素である。
+この一形式は第二成分に寄与せず、残る任意の完全三形式は
+平均零の函数について Poisson 方程式を解いて $\beta$ に完全一形式を
+加えれば得られる。逆の有界性は楕円型 Schauder 評価による。
+
+従って陰函数定理により、$B$ を縮めて固定すれば、十分大きい $N$ について
+各 $y\in B$ で小さい解 $\beta_N(y)$ が一意に存在し、$y$ 微分とともに
+零に収束する。固定した $N$ については形式が滑らかなのでパラメータ依存も
+滑らかであり、解の空間変数に関する滑らかさは方程式を微分して得る
+楕円系の正則性から従う。実際その主表象は上の Hodge 作用素の単射な主表象の
+小摂動であり、随伴を合成した二階系に内点評価を適用できる。
+実部の正値性は極限から保たれる。
+$(a,y)\mapsto P_{y,\beta_N(y)}(a)$ は第一座標を保ち、
+第二座標の $y$ 微分が単位行列に一様に近いから、凸な $B$ 上で単射な局所微分同相である。
+
+\emph{降下。}
+$\Gamma_N$ は形式対を保ち、$T$ 上の平行移動として直交条件とノルムを保つ。
+小さい解の一意性から $\beta_N(y)$ は $\Gamma_N$ 不変である。
+従って各グラフは商で埋め込みトーラスとなり、上の微分同相は商にも降りる。
+$\beta_N(y)$ を零に縮める同位も降下し、得られたファイバーの類は
+$[T_\gamma]$ である。\eqref{eq:sl-chart} から対数半径の評価を得る。
+任意の原始類は、$E$ と三つの座標超平面の交点をすべて避ける
+単純閉測地線で表せる。実際、平行移動で除外すべき葉は有限本である。
+この場合は $U$ を縮めて全構成を $X^\circ$ 内で行える。
+最後に $N$ を例えば二倍ずつ増せば対数半径の領域は互いに素になる。
+\end{proof}
+
+\subsection{周期格子の指数}
+
+$G=\mu_3^3$、$\zeta=\exp(2\pi i/3)$ とし、$g_j$ を第 $j$ 座標だけに
+$\zeta$ を掛ける変換、$\tau=g_1g_2g_3$ とする。
+$Z(c)=\int_c\Omega$ を $H_3(X,\mathbb Z)$ 上の周期写像とし、
+$R_{\mathrm{Eis}}=\mathbb Z[\zeta]$ と置く。
+
+\begin{proposition}\label{prop:sl-periods}
+二重管写像 $T\colon H_1(E,\mathbb Z)\to H_3(X,\mathbb Z)$ は単射で、
+像は $\tau$ の不変部分に等しい。さらに
+\begin{equation}\label{eq:sl-periods}
+ \begin{split}
+ Z(H_3(X,\mathbb Z))&=P R_{\mathrm{Eis}},\\
+ Z(T H_1(E,\mathbb Z))&=3P R_{\mathrm{Eis}},\qquad
+ P=\frac{2\pi\sqrt3}{9}\Gamma(1/3)^3 .
+ \end{split}
+\end{equation}
+特に二つの\emph{周期の像}の指数は $9$ である。
+\end{proposition}
+
+\begin{proof}
+$S_{\mathrm{aff}}=S\setminus E=V(F)\subset\C^3$ と置く。
+対 $(\C^3,X)$ の完全列と Thom 同型から、正の法円周を取る写像
+$H_2(S_{\mathrm{aff}},\mathbb Z)\to H_3(X,\mathbb Z)$ は
+$G$ 同変な同型である。$\delta$ を Pham サイクル
+\[
+ \delta=(1-g_1)(1-g_2)(1-g_3)\Delta,\qquad
+ \Delta=\{x_j=-t_j^{1/3}:\ t_j\ge0,\ \textstyle\sum_j t_j=1\}
+\]
+とする。$\Delta$ は $(t_1,t_2)$ で向き付ける。
+各面は対応する $g_j$ で固定される。
+Pham の定理 \cite[Théorème 1]{slPham}
+（\cite[§4.1, Theorem 4.4]{slSertoz}、\cite[Proposition 2.1]{slLooijenga} も参照）
+によれば、$\delta$ の管を $1$ に対応させることで
+\[
+ H_3(X,\mathbb Z)\simeq
+ A=\mathbb Z[g_1,g_2,g_3]/(g_j^2+g_j+1\mid 1\le j\le3)
+\]
+を得る。逆の生成元 $g_j^{-1}$ を使う規約との差は群環の単元倍である。
+$g_j^*\Omega=\zeta\Omega$ より、周期は $g_j\mapsto\zeta$ で定まる
+$m\colon A\to R_{\mathrm{Eis}}$ の定数倍となる。
+$\Delta$ の内部で留数は
+\[
+ \frac{dx_1\wedge dx_2}{3x_3^2}
+   =\frac{dt_1\wedge dt_2}{27(t_1t_2t_3)^{2/3}} .
+\]
+従って単体上のベータ積分から定数は
+$2\pi i(1-\zeta)^3\Gamma(1/3)^3/27=P$ である。
+
+一方、対 $(S,S\setminus E)$ の完全列は
+\[
+ 0\longrightarrow H_1(E,\mathbb Z)
+ \longrightarrow H_2(S\setminus E,\mathbb Z)
+ \longrightarrow H_2(S,\mathbb Z)
+\]
+を与える。実際 $S$ は滑らかな三次曲面なので $H_3(S,\mathbb Z)=0$ で
+$H_2(S,\mathbb Z)$ は自由である。従って左の管写像の像は飽和している。
+この管に $S$ の法円周を加えたものが $T$ である。
+$\tau$ は $E$ を各点で固定し、法円周の向きを保つので、$T$ の像は
+$A^\tau$ に入る。
+
+$g_1=\zeta,\ g_2=Y,\ g_3=W$ と書き、
+$A$ を $R_{\mathrm{Eis}}$ 上の基底 $1,Y,W,YW$ で表す。
+分数体上で $Y,W$ の各々に $\zeta,\zeta^2$ を代入する四成分のうち、
+$\zeta YW=1$ となるのは $(\zeta,\zeta)$ のみである。従って
+\[
+ A^\tau=R_{\mathrm{Eis}}(Y-\zeta^2)(W-\zeta^2).
+\]
+実際、右辺の生成元は他の三成分で消え、$YW$ の係数が $1$ なので
+その分数体倍が $A$ に入れば係数は $R_{\mathrm{Eis}}$ に属する。
+従って不変部分の整数階数は二であり、先の飽和性から $T$ の像に等しい。
+$m$ による生成元の像は $(\zeta-\zeta^2)^2=-3$ で、主張を得る。
+\end{proof}
+
+この指数の格子論的内容は単純楕円型 $T_{333}$ の既知の計算にも現れる。
+Gauss--Hertling \cite[Theorem 3.1(a), Theorem 8.4 の証明、式 (120)--(122)]{slGH}
+では、固有値 $1$ 以外の部分の飽和格子で Milnor 格子を割ったとき、
+不変部分の基底は商の基底の各 $3$ 倍となる。ここではその指数を
+$\Omega$ の規格化と、定理\ref{thm:sl-local}の実際のトーラスの周期に結び付けた。
+特に各原始方向が与える周期は $3P R_{\mathrm{Eis}}$ の原始元をちょうど尽くす。
+これは全周期格子のすべての非零元に特殊 Lagrange 代表を与えるわけではない。
+
+\subsection{被覆変換と位相}
+
+Auroux \cite[§3.1]{slAuroux} は分岐二重被覆で、体積形式の位相と
+持ち上げた部分多様体の Lagrange 条件を別々に検討した。
+三乗写像では位相そのものが被覆変換で変わる。
+$\chi\colon G\to\mu_3$ を三座標の積とすると $g^*\Omega=\chi(g)\Omega$ である。
+
+\begin{corollary}\label{cor:sl-phase}
+$X$ の閉連結な特殊 Lagrange 部分多様体 $L$ の位相は
+$\arg(R_{\mathrm{Eis}}\setminus\{0\})$ に属し、$L$ の集合としての安定化群は
+$\ker\chi$ に含まれる。$X^\circ$ 内の $L$ が三次元 pants の閉連結な
+埋め込み部分多様体 $B$ の逆像の一連結成分であると仮定する。
+$B$ の三座標の巻数を $3$ で還元して得るモノドロミー群を $K\le G$ と置くと、
+$K\le\ker\chi$ であり、さらに
+\[
+ \frac{Z([L])}{P}\ \in\
+ \begin{cases}
+ R_{\mathrm{Eis}} & K=\{1\},\\
+ (\zeta-\zeta^2) R_{\mathrm{Eis}} & |K|=3,\ K\ne\langle\tau\rangle,\\
+ 3R_{\mathrm{Eis}} & \langle\tau\rangle\subseteq K .
+ \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+$Z([L])$ は非零で偏角が $L$ の位相だから、第一の結論は
+\eqref{eq:sl-periods} から従う。$gL=L$ のとき、$g$ の位数は奇数なので
+$L$ 上の向きを保つ。従って $Z([L])=\chi(g)Z([L])$ から $\chi(g)=1$ である。
+被覆の道の持ち上げにより $K$ は成分 $L$ の安定化群に等しい。
+よって $[L]\in A^K$ で、$\tau\in K$ なら先の計算が適用できる。
+$\ker\chi\simeq(\mathbb Z/3)^2$ の非対角な位数三の部分群は、
+座標の置換後に $\langle g_1g_2^{-1}\rangle$ となる。このとき
+$Y=\zeta$ の二成分だけに台を持つ元が不変であり、
+$A^K=(Y-\zeta^2)(R_{\mathrm{Eis}}+R_{\mathrm{Eis}}W)$ である。
+これは $Y,YW$ の係数を見れば整数上でも従う。$m$ で評価して結論を得る。
+\end{proof}
+
+特に、連結な底の上のコンパクトな特殊 Lagrange ファイバーの滑らかな束を
+$G$ 全体がファイバーを置換する形で保つことはできない。
+実際、底の道に沿った同位で周期は向きを除き一定だが、
+$\chi(g)\ne1$ は非零周期を符号倍に移さない。
+この議論は $G$ が $\omega$ を保つという仮定を使わない。
+また、構成した局所族の $X$ 全体への延長や、各ファイバーの
+pants への射影が埋め込みになることは主張しない。

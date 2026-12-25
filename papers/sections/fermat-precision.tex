@@ -1,0 +1,468 @@
+% !TeX root = ../fermat.tex
+\subsection{二重管上の振動の減衰}\label{sec:osc}
+
+ここからはミラーの境界値を指定せず、元の計量に合わせて解を選び直す。
+$\Phi=\varphi_{\mathrm{rel}}$ とし、$r$ を二つの対数半径にも用いる。
+$R=r_H$、$N=\lfloor\sqrt R\rfloor$ とする。以下では必要に応じて
+扇形の幅を狭め、下限を上げる。指数評価の正定数 $c$ は小さくしてよい。
+
+\begin{theorem}\label{thm:exp-dual}
+定理\ref{thm:moved}の仮定のもとで、同定理のミラーの計量と束を適切に選ぶと
+\[
+ f^*C_*=I_{\mathrm A},\qquad f^*I_*-C_{\mathrm A}=O_1(e^{-c\sqrt R}),\qquad
+ |f^*g_{\mathrm{per},*}-g_{\mathrm{per},\mathrm A}|_{g_{\mathrm{per},\mathrm A}}
+ =O(e^{-c\sqrt R})
+\]
+となる。特に同一の底写像で二方向とも任意の多項式次数まで一致する。
+\end{theorem}
+
+二つの単位法円周束のファイバー積を $P\to E$ とする。
+管状近傍のユニタリ枠は、各直線束を $E$ からの引き戻しと滑らかに
+等長同一視して選ぶ。例えば管状近傍の射影の各ファイバーで中心から平行移動すればよい。
+これにより各断面を同じ $P$ と同一視できる。
+$d\mu=dt\,db\,d\theta_H\,d\theta_S$ を全質量一の測度とし、
+$m(r)=\int_P\Phi\,d\mu$、$U_e=U+m$ と置く。
+
+\begin{lemma}\label{lem:exp-osc}
+第\ref{sec:slag}節の拡大座標で各固定階数の微分を含めて
+\[
+ \Phi-m=O(e^{-c\sqrt R}),\qquad
+ \det D^2 U_e\, d^{\mathsf t}\nabla U_e=c_U+O(e^{-c\sqrt R}).
+\]
+法円周二つだけについて平均すれば、$\Phi$ とその平均の差は $O(e^{-cR})$ である。
+$m$ 自身について使うのは
+$|\partial_r^j m|\le C_j R^{-j/2-5\epsilon/6}$ のみである。
+\end{lemma}
+\begin{proof}
+断面上の接続 $\kappa_j$ を式 \eqref{eq:sharpA} の証明のように選び、
+法束の直和の複素構造を $J_m$ と書く。型 $(1,0)$ の余枠は
+\[
+ \kappa_j+i\,dr_j/(2\pi)\quad(j=H,S),\qquad dt+\tau_E db
+\]
+である。実際、正則枠での対数微分との差は底の $(1,0)$ 形式である。
+実際の複素構造との差は拡大座標で $O(e^{-cR})$ であり、規格化した体積形式も
+同じ精度で対応する。これを確認するには、正則な定義函数とユニタリ枠での
+定義函数との比を零切断に制限する。対数微分の滑らかな部分をこの制限で
+置き換える誤差は、式 \eqref{eq:sl-chart} と同様に
+$e^{-\min r_j}$ の多項式倍である。底の正則座標の微分にも同じ評価が成り立つ。
+法方向の余枠を $N$ で割れば行列とその逆は一様有界なので複素構造の評価を得る。
+
+深い点 $r^0$ で $N$ を固定し、$x=(r-r^0)/N$ とする。
+$|x|<c_0N$ 全体が少し広い扇形に収まるように $c_0>0$ を取る。
+この領域で $r_H\asymp N^2$ である。第\ref{sec:slag}節の局所微分評価を
+各中心で使い、平均と微分を交換すると $m$ の評価を得る。
+$J_m$ での演算を $d_m^c$ と書き、
+\[
+ \omega_1=N^{-4/3}dd_m^c(U+\Phi),\qquad
+ \omega_0=N^{-4/3}dd_m^c U_e,\qquad w=N^{-4/3}(\Phi-m)
+\]
+と置く。二つの計量はともに
+$g_N=|dx|^2+g_E+N^{-2}\sum_j\kappa_j^2$ に一様に比較可能である。
+これは $U$ の斉次性と正値性、および拡大座標での補正の二階微分評価による。
+
+$\omega_1^3$ は実際の Calabi--Yau 方程式から模型の体積密度に指数精度で一致し、
+$\omega_0^3$ の密度は動径だけによる。よってある函数 $h$ について
+\[
+ dd_m^c w\wedge(\omega_1^2+\omega_1\wedge\omega_0+\omega_0^2)
+   =(h(x)+O(e^{-cN^2}))N^{-2}\,dx_1dx_2\,d\mu .
+\]
+向きは正の体積を用いた。$0\le\chi(x)\le1$ を台が内部にある切断函数とする。
+$\chi^2 w$ を掛けて積分すると、断面平均が零なので $h$ の項が消える。
+括弧内は閉形式であり、一様正値性と交差項への Cauchy の不等式から
+\[
+ \int\chi^2|dw|_{g_N}^2\,dx\,d\mu
+ \le C\int |d\chi|^2w^2\,dx\,d\mu+Ce^{-cN^2}.
+\]
+ここで領域の体積と $w$ の上界による多項式因子を吸収した。
+
+$P$ は連結かつコンパクトで、断面の逆計量は $N=1$ の逆計量以上である。
+従って固定断面の Poincaré 不等式が一様に使える。
+$E(t)=\int_{|x|<t}w^2\,dx\,d\mu$ とすると、幅一で切って
+\[
+ E(t)\le C(E(t+1)-E(t))+Ce^{-cN^2}.
+\]
+外端での多項式上界と $C/(1+C)<1$ から、$c_0N-O(1)$ 回反復して
+$E(1)\le Ce^{-cN}$ となる。局所被覆に上げる測度の変換は高々多項式である。
+任意の固定階数より十分高い一様微分評価との補間で最初の結論を得る。
+法角だけを平均する場合は $\omega_0$ をその平均ポテンシャルで作り直すと、
+$h$ は $E$ 上の点にも依存してよい。法トーラスの Poincaré 不等式では
+右辺に $N^{-2}$ が付くので、幅 $1/N$ で切って同じ縮小率で
+定数倍の $N^2$ 回反復できる。
+
+最後に $\omega_0^3$ を計算すると、模型の体積に対する比は
+$\det D^2U_e\,d^{\mathsf t}\nabla U_e$ の定数倍である。
+$\omega_1^3$ との差に最初の評価を適用し、$m$ の微分評価から極限を
+$U$ の値に合わせると第二の式を得る。
+\end{proof}
+
+$J_e=-\nabla U_e$ とすると、式 \eqref{eq:sharpA} の原点を用いて
+\begin{equation}\label{eq:exp-A}
+ \begin{aligned}
+ (J,T)&=(J_e,bD^{\mathsf t}J_e)+O_1(e^{-c\sqrt R}),\\
+ (W,Z)&=(r/(2\pi)-\tfrac12\lambda_E b^2D,\lambda_E b)+O_1(e^{-c\sqrt R}).
+ \end{aligned}
+\end{equation}
+実際、動径だけのポテンシャル $U_e$ に替えても模型の零グラフの残差は零である。
+実際の形式との差は補題\ref{lem:exp-osc}により中心微分を含めて指数的に小さい。
+式 \eqref{eq:sharpA} の一様な逆作用素と鎖積分による証明をそのまま適用すると、
+尺度を戻す多項式因子を吸収して \eqref{eq:exp-A} を得る。
+
+\subsection{無限遠での重み付き解と周期の比較}
+
+$D_0=\partial_l^2+3c_*l\partial_\rho^2$、$k=2\pi$ とする。
+以下で函数の指数評価には、特記しない限り固定した各階の微分を含める。
+
+\begin{lemma}\label{lem:dual-inverse}
+$s=\frac23\sqrt{3c_*}\,l^{3/2}$ とし、重み $\phi$ を
+$\kappa\sqrt{s}$（$\kappa>0$）または $kl-\sqrt l$ とする。
+$\mathcal P$ は \eqref{eq:leg-pde} の作用素とする。
+十分深い扇形で滑らかな周期函数 $g$ の各固定階の微分が
+$e^{-\phi}$ と任意の負冪との積で抑えられるなら、
+$\mathcal P u=g$ は内側の扇形で各固定階の微分が $e^{-\phi}$ の多項式倍で
+抑えられる解を持つ。境界値は指定しない。
+角に依存しない方程式 $D_0 u=g$ でも同様である。
+\end{lemma}
+\begin{proof}
+$A=(3c_*l)^{-1}$、$B=(\tau_2-3l)/(3l)$ とすると
+\[
+ H=A\mathcal P=\partial_s^2+\partial_\rho^2+(3s)^{-1}\partial_s
+                         +A\partial_a^2+B\partial_\rho^2,\qquad
+ L=s^{1/6}Hs^{-1/6}=L_0+B\partial_\rho^2+\frac5{36s^2},
+\]
+ただし $L_0=\partial_s^2+\partial_\rho^2+A\partial_a^2$ である。
+$L$ は $ds\,d\rho\,da$ に関して形式的に自己共役である。
+台が扇形の内部でコンパクトな周期函数 $v$ に対して
+\begin{equation}\label{eq:weighted-dual}
+ \|s^{-3/2}v\|_2\le C\|e^{-\phi}Le^\phi v\|_2
+\end{equation}
+を示す。まず $P_0=e^{-\phi}L_0e^\phi$ を考える。
+
+角に関する定数成分では $P_0=Q_+ Q_-$、
+$Q_\pm=\partial_s\pm i\partial_\rho+\phi'$ である。
+$\pm i\partial_\rho$ は自己共役で $\partial_s$ と可換だから
+\[
+ \|Q_\pm z\|_2^2
+ =\|\partial_s z\|_2^2+\|(\pm i\partial_\rho+\phi')z\|_2^2
+      +\int(-\phi'')|z|^2\ge c\|s^{-3/4}z\|_2^2 .
+\]
+両方の重みで最後の不等式が成り立つ。$Q_+$ に対して $z=Q_-v$、
+$Q_-$ に対して $z=s^{-3/4}v$ として使うと、
+交換子 $O(s^{-7/4})v$ を吸収して必要な評価を得る。
+
+非定数成分については $k^2 A-(\phi')^2\ge c s^{-1}$ である。
+実際 $dl/ds=\sqrt A$ なので第二の重みでも
+$A(k^2-(k-1/(2\sqrt l))^2)\asymp s^{-1}$ となる。
+正の函数 $h=h(s)$ に対する部分積分で
+\[
+ -\operatorname{Re}\langle P_0v,hv\rangle
+ =\int h\bigl(|v_s|^2+|v_\rho|^2+A|v_a|^2\bigr)
+  +\int\bigl(-h(\phi')^2+h'\phi'-h''/2\bigr)|v|^2 .
+\]
+$h=s^{-1}$ として角の Poincaré 不等式を用いると、$h'\phi'$ と $h''$ は
+$o(s^{-2})$ だから $\|s^{-1}v\|_2\le C\|P_0v\|_2$。
+以上を直交和にして $P_0$ に対する \eqref{eq:weighted-dual} を得た。
+
+同じ積分公式を全成分で $h=s^{-4}$ に適用すると
+$\|s^{-2}v_s\|_2\le C\|P_0v\|_2$ である。
+また $A$ は $\rho$ によらないので
+$\|\partial_\rho^2 z\|_2^2\le\operatorname{Re}\langle L_0z,\partial_\rho^2z\rangle$。
+$z=s^{-2}v$ とし、$L_0 z$ を $s^{-2}P_0v$ と一階以下の項に分けると
+$\|s^{-2}v_{\rho\rho}\|_2\le C\|P_0v\|_2$ となる。
+補題\ref{lem:fourier}より $B=o(s^{-2})$ であり、
+$B\partial_\rho^2$ は重みと可換である。この項と $5/(36s^2)$ を吸収して
+\eqref{eq:weighted-dual} を得る。
+
+$f=s^{1/6}Ag$ とする。$e^{-\phi}Le^\phi v\mapsto
+\langle v,e^\phi f\rangle$ を Hahn--Banach で延長し Riesz 表現を取ると
+\[
+ Lz=f,\qquad \|e^\phi z\|_2\le C\|s^{3/2}e^\phi f\|_2
+\]
+を分布の意味で得る。$u=s^{-1/6}z$ とする。
+$(l,a,\rho)$ において幅がそれぞれ $1,1,\sqrt l$ に比較可能な箱を固定幅に直すと、
+$\mathcal P$ は各階で係数が一様有界な一様楕円型で、重みの変動は有界である。
+測度の変換は多項式因子しか生じないので内点評価で結論を得る。
+$D_0$ には定数成分の証明だけを用いる。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:exp-dual}の証明]
+$U$ に対する $K_0,V_0$ と同じ二回の変換を $U_e$ に施して $K_e,V_e$ を作る。
+$r=R\nu$ の固定環で $U_e(R\nu)/R^{5/3}$ は $U(\nu)$ に $C^2$ 収束する。
+実際、補正の二階微分への寄与は $O(R^{-2/3-5\epsilon/6})$ である。
+従って厳密凸性と逆函数定理により、内側の固定幅の扇形で両変換が定義できる。
+斉次尺度における二階までの収束も保たれ、高階微分は高々多項式増大である。
+$R\asymp l^{3/2}$ なので補題\ref{lem:exp-osc}と
+\[
+ D_0 V_e=\frac{\det D^2K_e-3c_*l}{K_{e,yy}}
+\]
+から $D_0V_e=O(e^{-c l^{3/4}})$ となる。
+
+まず補題\ref{lem:dual-inverse}の第一の重みで $\kappa$ を十分小さく取り
+$D_0 V^\dagger=0$、$V^\dagger-V_e=O(e^{-c l^{3/4}})$ とする。
+次に $\mathcal P V^\dagger=c_*(\tau_2-3l)V^\dagger_{\rho\rho}$ に第二の重みを使い
+\begin{equation}\label{eq:exp-sol}
+ \mathcal P V=0,\qquad V-V^\dagger=O(e^{-kl+2\sqrt l})
+\end{equation}
+とする。実部を取ってよい。$-V_{\rho\rho}\asymp l^{-1/2}$ が保たれるので、
+定理\ref{thm:moved}の構成で厳密解と束を得る。
+式 \eqref{eq:period-moved} はこの場合にも成り立つ。
+
+$l=-d^{\mathsf t}J,\ -\bar V_\rho=-J_2,\ q=T/(3l)$ で $f$ を定める。
+$-J$ は $\nabla U_e$ に、$\bar V$ は $V_e$ に指数精度で一致する。
+逆写像の微分は高々多項式増大なので、式 \eqref{eq:exp-A} から
+\[
+ q=-b+O_1(e^{-c\sqrt R}),\qquad
+ (\bar V_l,\rho)=\frac1{2\pi}(r_H,r_S-3r_H)+O_1(e^{-c\sqrt R}).
+\]
+これで二つの周期の主張が従う。系\ref{cor:periodmetric}の評価では
+高々多項式因子しか生じないので、計量の結論も従う。
+\end{proof}
+
+\subsection{平均方程式の誤差の最適な指数}
+
+\begin{theorem}\label{thm:forced-mean}
+式 \eqref{eq:exp-sol} の解について $M=D_0\bar V$ と書く。このとき
+\[
+ M=O(e^{-4\pi l+3\sqrt l}),\qquad
+ \liminf_{L\to\infty} L^{5/2}
+   \sup_{\substack{L<l<2L\\ \rho/l^{3/2}\in I}}
+             e^{4\pi l}|M(l,\rho)|>0
+\]
+である。ここで $I$ は扇形の方向区間の内部に閉包を持つ任意の非空開区間である。
+下界は式 \eqref{eq:leg-pde} の多項式評価だけを満たす解にも成り立つ。
+特に平均を $V_0$ または $D_0$ の他の厳密解に指定することはできない。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:fourier}の展開と $\widehat\delta=-e^{-kl-ika}$ より
+\[
+ \sigma=\tau_2-3l=b_1 e^{-kl}\cos(ka)+O(e^{-2kl}),\qquad
+ b_1=27/(2\pi),\qquad \overline\sigma=0 .
+\]
+$\mathcal P V=0$ を平均すると
+$M=-c_*\overline{\sigma(V-\bar V)_{\rho\rho}}$ なので上界を得る。
+$w=\overline{\cos(ka)V_{\rho\rho}}$ と置くと
+\begin{align*}
+ e^{kl} M&=-c_*b_1 w+e^{-kl}E_1,\\
+ (D_0-k^2)w&=-\tfrac12 c_*b_1e^{-kl}\partial_\rho^4\bar V+e^{-kl}E_2.
+\end{align*}
+第二式は $\mathcal P V=0$ を $\rho$ で二回微分し、第一余弦成分を取ったものである。
+ここで $E_1$ とその二階までの通常微分は $o(l^{-7/2})$、
+さらに $l\partial_\rho^2 E_1=o(l^{-7/2})$、$E_2=o(l^{-7/2})$ である。
+実際、指数評価の場合は $\bar V$ の微分の多項式上界で十分である。
+多項式評価の場合にも $(V-\bar V)_{\rho\rho}=O(l^{-5})$、
+$\partial_\rho^4(V-\bar V)=O(l^{-8})$ が使える。
+第一式に $D_0-k^2$ を作用させて第二式を代入すると
+\begin{equation}\label{eq:forced}
+ (D_0-2k\partial_l)(e^{2kl} M)
+  =\tfrac12(c_*b_1)^2\partial_\rho^4\bar V+o(l^{-7/2}).
+\end{equation}
+
+$l=L\lambda,\ \rho=L^{3/2}z$ として両辺を $L^{7/2}$ 倍し、
+$1<\lambda<2,\ z/\lambda^{3/2}\in I$ 上の試験函数と対にする。
+$L^{-5/2}\bar V(L\lambda,L^{3/2}z)\to V_0(\lambda,z)$ なので、
+右辺は分布として $\frac12(c_*b_1)^2\partial_z^4 V_0$ に収束する。
+この極限はどの開扇形でも恒等的に零にならない。
+実際、$V_0=\lambda^{5/2}F(z/\lambda^{3/2})$ で $F$ が三次以下の多項式なら、
+$V_{0,zz}<0$ よりその次数 $j$ は二か三である。
+$D_0V_0=0$ の最高次の係数を見ると
+$\partial_\lambda^2\lambda^{5/2-3j/2}=0$ が必要になり矛盾する。
+極限との対が非零の試験函数を選ぶ。左辺の微分を試験函数に移すと
+絶対値は定数倍の $L^{5/2}\sup e^{2kl}|M|$ 以下なので下界を得る。
+\end{proof}
+
+ここで $4\pi$ は平均方程式についての指数である。
+比較対象となる実際の $X$ の周期にも補正があるため、
+この下界をそのまま二つの束の周期差に適用することはできない。
+
+\subsection{整アフィン変換を許した厳密な交換の判定}
+
+式 \eqref{eq:exp-sol} のように $V-V_e=O(e^{-c l^{3/4}})$ を満たす
+$\mathcal P V=0$ の解を考える。ここでは $p$ との混同を避け、
+\[
+ \xi=(l-3\bar y,\bar y)^{\mathsf t},\qquad
+ G(\xi)=(\bar V_l,3\bar V_l+\rho)^{\mathsf t},\qquad
+ \bar y=-\bar V_\rho
+\]
+と置く。$\xi$ は二変数の座標である。
+
+\begin{proposition}\label{prop:canonical-test}
+原点を \eqref{eq:exp-A}、\eqref{eq:period-moved} に固定する。
+十分深い平衡領域から上記のミラーの扇形への一つの底写像で、
+独立な二組の整数可逆行列および実平行移動を許して二つの周期が
+同時に交換できるための必要十分条件は、$\ell=-d^{\mathsf t}J$ として
+\begin{equation}\label{eq:canonical-test}
+ Z+\lambda_E T/(3\ell)=0,\qquad G(-J)=W+D Z^2/(2\lambda_E)
+\end{equation}
+である。従って与えた $X$ 側の束と交換可能な $\bar V$ は、
+共通の深い扇形上で加法定数を除いて高々一つである。
+\end{proposition}
+\begin{proof}
+$\lambda=\lambda_E$ とする。ミラーの展開写像は
+$(-\xi,D^{\mathsf t}\xi\, q)$ と $(G(\xi)-D\lambda q^2/2,-\lambda q)$ である。
+これらがそれぞれ $(J,T)$、$(W,Z)$ の整アフィン変換とする。
+$b$ の一周で $q$ が整数 $n$ だけ変わる。$\xi$ は一価なので
+式 \eqref{eq:deckA} から
+\[
+ \xi=-LJ-c,\qquad D^{\mathsf t}\xi\,q=v^{\mathsf t}J+mT+c_3,
+ \qquad nD^{\mathsf t}\xi=mD^{\mathsf t}J
+\]
+となる。$L\in\mathrm{GL}_2(\mathbb Z)$、$m=\pm1$ である。
+$J$ が開集合を動き、$d$ が原始的で、$D^{\mathsf t}J<0<D^{\mathsf t}\xi$
+だから $n=-m=\pm1$、$D^{\mathsf t}L=D^{\mathsf t}$、$D^{\mathsf t}c=0$、
+$l=\ell$ である。従って有界な $b$ では $q$ も有界である。
+$W$ は開いた方向区間で線形増大するから第二の整アフィン変換は
+\[
+ G(\xi)-D\lambda q^2/2=BW+aZ+e,\qquad q=nZ/\lambda+q_0
+\]
+となる。$B\in\mathrm{GL}_2(\mathbb Z)$ で、最後の式の係数は一周の差から決まる。
+第一式の一周の差を取れば $BD=D,\ a=-n q_0D$。
+また $q=nb+q_0+O(e^{-c'\sqrt R})$ を先の $q$ の式に戻すと
+$(v+q_0 D)^{\mathsf t}J+c_3=O(e^{-c'\sqrt R})$ であり、
+$\nabla U$ が開集合を動くことから $v=-q_0D,\ c_3=0$。
+これで \eqref{eq:canonical-test} の第一式を得た。
+
+$G(\xi)=\nabla U^*(\xi)/(2\pi)+o(1)$ である。実際、$V_e$ に戻す誤差は
+指数的に小さく、さらに $U_e$ の代わりに $U$ を使う誤差は
+$O(R^{1/3}|\nabla m(r')|)=o(1)$ である。ここで $m(r')$ は断面平均、
+$|r'|\asymp R$ である。$r=R\nu$ として最高次を比較すると
+$\nabla U^*(L\nabla U(\nu))=B\nu$ となる。閉包を少し広い扇形に取って
+この極限を考えればよい。$h=(-3,1)$ とすれば $BD=D$ より $hB=\pm h$、
+両扇形で $h\nu$ と $hB\nu$ はともに負なので $hB=h$ である。
+従って $L\nabla U(\nu)$ と $\nabla U(\nu)$ は $l$ も $\rho$ も同じである。
+固定した $l$ において $K_{0,yy}>0$ だから両者は等しく、$L=B=\mathrm{id}$。
+残る平行移動 $-c$ が $G$ に与える寄与は
+$-R^{1/3}D^2U^*(\nabla U(\nu))c/(2\pi)+o(1)$ であり、有界性から $c=0$。
+そこで $q=nZ/\lambda+q_0$ を代入すると $G(-J)-W-DZ^2/(2\lambda)$ は
+定数である。式 \eqref{eq:exp-A} からこの定数は零である。
+
+逆に \eqref{eq:canonical-test} が成り立てば定理\ref{thm:exp-dual}の
+$f$ で厳密に交換できる。最後に $G$ から $\rho=G_2-3G_1$ と
+$\bar V_l=G_1$ が分かり、座標を戻せば $\bar V_\rho$ も分かる。
+$-J$ の像は内側の深い扇形を含むので一意性も従う。
+\end{proof}
+
+\begin{corollary}\label{cor:family}
+定理\ref{thm:exp-dual}の指数評価を同時に満たすミラーの解の一径数族があり、
+そのうち厳密な同時交換を許すものは高々一つである。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:dual-inverse}の $s$ を使う。$\rho/s$ は負のコンパクト区間を動く。
+右半平面で平方根の実部を正に取り、$F(z)=\exp(-\sqrt z)$ として
+\[
+ h(s,\rho)=\int_{-1}^1 F(-\rho+i s t)(1-t^2)^{-5/6}\,dt
+\]
+と置く。実数値で、各固定階の微分とともに $O(e^{-c\sqrt s})$ である。
+$(1-t^2)^{1/6}F'(-\rho+i s t)$ の $t$ 微分を積分すると
+$h_{ss}+(3s)^{-1}h_s+h_{\rho\rho}=0$、すなわち $D_0h=0$ を得る。
+再び補題\ref{lem:dual-inverse}の第二の重みで
+$\mathcal P(h+u)=0,\ u=O(e^{-kl+2\sqrt l})$ とする。
+
+任意の内点方向 $\rho=-b_0s$ で $x=\sqrt s$ と置くと、
+$h$ は $e^{-x\sqrt{b_0+it}}$ の上記重みでの積分である。
+これは $x=0$ で正であり、正の実軸で $O(e^{-c x^{4/3}})$ にはなり得ない。
+実際、その評価を仮定し、$[0,2T]$ で原点での $m=\lceil C T\rceil$ 次の
+Taylor 多項式で近似する。$\sqrt{b_0+it}$ は有界なので、指数函数の剰余評価と
+$m!\ge(m/e)^m$ により、$C$ を十分大きくすれば誤差は $(8e)^{-m}$ 以下である。
+$[T,2T]$ の等間隔の $m+1$ 点から零での値を補間すると、
+Lagrange 係数の絶対値の和は $(2m)^m2^m/m!\le(4e)^m$ である。
+従って零での値が零となり矛盾する。
+ゆえに $h+\bar u$ はどの内側の扇形でも恒等的に零にならず、減衰するので非定数である。
+式 \eqref{eq:exp-sol} の $V$ に $\theta(h+u)$、$|\theta|\le1$ を加えれば、
+$V^\dagger$ を $V^\dagger+\theta h$ に替えて同じ構成ができる。
+命題\ref{prop:canonical-test}により結論を得る。
+\end{proof}
+
+\subsection{厳密な交換が要求する楕円曲線方向の振動}
+
+平均方程式の誤差を、元の三次元多様体の上で検出できる量に移す。
+$[\ ]_\theta$ を法角だけの平均、$\langle\ \rangle$ を $E$ の平均とする。
+$A=U+[\Phi]_\theta$ として、各 $z=(t,b)\in E$ で
+\[
+ \xi=\nabla_r A(r,z),\qquad
+ H(\xi,z)=\frac{\xi^{\mathsf t}r-A(r,z)}{2\pi},\qquad
+ H'=H-\langle H\rangle
+\]
+と置く。以下の Hessian は $\xi$ に関して取る。比較する領域では
+$R\asymp l^{3/2}$ である。$\mathcal K(l,\bar y)=\bar V(l,\rho)+\rho\bar y$、
+$\bar y=-\bar V_\rho$、$\xi=(l-3\bar y,\bar y)^{\mathsf t}$ とする。
+特に $\mathcal K$ は角度平均を取ってから逆変換したものである。
+
+\begin{theorem}\label{thm:necessary-variance}
+命題\ref{prop:canonical-test}の厳密な交換が可能とする。このとき
+\begin{equation}\label{eq:moment-obstruction}
+ \mathcal K_{\bar y\bar y}D_0\bar V
+    =-\langle\det D_\xi^2H'\rangle+O(e^{-c l^{3/2}}).
+\end{equation}
+従って任意の内側の方向区間 $I$ に対し
+\[
+ \liminf_{L\to\infty} L
+ \sup_{\substack{L<l<2L\\\rho/l^{3/2}\in I}}
+ e^{2\pi l}\|D_\xi^2H'(\xi,\cdot)\|_{L^2(E)}>0 .
+\]
+特に、法角平均を Legendre 変換した後の Hessian が楕円曲線上で
+$O(e^{-(2\pi+\delta)l})$ の精度で一定となる開扇形があれば、
+そこでの厳密な交換は不可能である（$\delta>0$）。
+\end{theorem}
+\begin{proof}
+模型の複素構造 $J_m$ を用いる。補題\ref{lem:exp-osc}の法角だけの評価により
+$dd_m^c A$ は実際の Kähler 形式に $O(e^{-cR})$ の精度で一致する。
+$\xi$ を固定して底で微分する演算を $d_E$ と書く。Legendre 変換から
+\[
+ d_m^c A=-\xi^{\mathsf t}\kappa-2\pi d_E^c H,\qquad
+ dd_m^c A=-\sum_j d\xi_j\wedge(\kappa_j+2\pi d_E^c H_{\xi_j})
+        +D^{\mathsf t}\xi\,dt\wedge db-2\pi d_Ed_E^c H .
+\]
+実際、固定 $r$ での $A$ の水平微分は固定 $\xi$ での $-2\pi H$ の
+水平微分である。$d_Ed_E^c H=h\,dt\wedge db$ と置くと、
+三乗と模型の体積の比較は
+\[
+ \det D_r^2 A\,(D^{\mathsf t}\xi-2\pi h)=3c_U+O(e^{-cR})
+\]
+となる。定数は $A=U$ で固定できる。
+$D_\xi^2 H=(D_r^2A)^{-1}/(2\pi)$ であり、固定 $\xi$ で $\langle h\rangle=0$
+だから
+\begin{equation}\label{eq:average-det}
+ \langle\det D_\xi^2H\rangle=3c_*l+O(e^{-cR}).
+\end{equation}
+
+次にこの $H$ を実際の周期に結び付ける。
+模型では $\xi,b$ 一定のトーラスは特殊 Lagrange である。
+実際、上の二形式は制限すると零になり、$dr$ は $dt$ に比例するので
+模型の体積形式の虚部も消える。中心を
+$r^0=2\pi\int_0^1 H_\xi(\xi,t,b)\,dt$ と取るとグラフの平均は零である。
+$\xi$ からこの中心への微分は正定値で、逆行列も多項式有界である。
+補題\ref{lem:exp-osc}からグラフは拡大座標で定数グラフに収束する。
+従って式 \eqref{eq:exp-A} と同じ陰函数定理の比較をこのグラフから行うと、
+対応する実際のグラフとの差は一階の中心微分を含め $O(e^{-cR})$ である。
+ここで残差には法角を平均した際の誤差と複素構造・体積の誤差しか入らない。
+
+模型上で法円周の作用を積分すると $-\xi$ になる。
+複素体積の周期は定半径 $r^0$ のときと同じである。
+実際、二つの法円周の間の比較鎖では $dt=db=0$ となり、
+一つの法円周と $t$ 円周の比較鎖の寄与は
+$\int_0^1(r-r^0)\,dt$ の成分の定数倍である。
+従って定数を \eqref{eq:exp-A} に合わせると
+\[
+ -J=\xi+O(e^{-cR}),\qquad Z=\lambda_E b+O(e^{-cR}),\qquad
+ W+\tfrac12\lambda_E b^2 D
+       =\int_0^1 H_\xi(\xi,t,b)\,dt+O(e^{-cR}).
+\]
+これらは一階微分も含む。命題\ref{prop:canonical-test}から右辺の積分は
+同じ精度で $G(\xi)$ に一致する。特に $b$ についても平均すれば、
+$\nabla_\xi(\mathcal K(d^{\mathsf t}\xi,\xi_2))=G(\xi)$ なので
+$\mathcal K$ を $\xi$ の函数と見た Hessian は
+$D_\xi^2\langle H\rangle$ に $O(e^{-cR})$ の精度で一致する。
+
+二次の行列式を展開して平均すると一次の交差項は消える。
+$(l,\bar y)$ と $\xi$ の変換は行列式一なので、式 \eqref{eq:average-det} と
+$\mathcal K_{\bar y\bar y}D_0\bar V=\det D^2_{l,\bar y}\mathcal K-3c_*l$
+から式 \eqref{eq:moment-obstruction} を得る。
+定理\ref{thm:forced-mean}の下界の証明には
+$V-V_e=O(e^{-c l^{3/4}})$ だけでも十分である。
+$\mathcal K_{\bar y\bar y}\asymp l^{1/2}$ と
+$2|\det B|\le |B|^2$（二次行列の Frobenius ノルム）を使えば主張が従う。
+\end{proof}
+
+この条件は $X$ 上の計量の補正を含む。
+補題\ref{lem:exp-osc}から得られる振動の上界 $O(e^{-c l^{3/4}})$ は
+定理\ref{thm:necessary-variance}の必要下界と矛盾しない。
+実際の Collins--Li 計量での厳密な同時交換とミラーの完備延長は未解決である。

@@ -1,0 +1,294 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{claim}[theorem]{主張}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\setlength{\emergencystretch}{2em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\W}{\mathcal W}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\thick}{thick}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\HW}{HW}
+\DeclareMathOperator{\id}{id}
+\title{Fermat 三次曲面の補集合と Hesse 族\\
+\large wrapped ミラー対称性と特殊 Lagrange トーラス}
+\author{}
+\date{2026年12月25日\quad v0.6}
+\begin{document}
+\maketitle
+\begin{abstract}
+アフィン三次曲面 $1+x_1^3+x_2^3+x_3^3=0$ の補集合を、
+三次元のパンツの被覆に三つの座標面を戻して得られる空間として調べる。
+Hesse 族のパラメータを二変数の積に置き換えた商スタックを
+ミラー候補とし、シンプレクティックコホモロジーと Hochschild コホモロジーが
+巻数を保つ次数環として同型になることを示す。次数二と三の捩れと
+その間の積が、底の直線とその上の一点を復元する。
+さらに Collins--Li 計量のもとで、境界の楕円曲線の各原始方向に対し
+特殊 Lagrange 三次元トーラスの束を無限遠の扇形領域に構成する。
+その双対トーラス束を、商スタックの端の半平坦計量に対する特殊 Lagrange 束として実現する。
+各方向での整アフィン構造の一致を与える二つの底写像を求める。
+これに対し、同じ写像による二方向の同時交換は、
+ミラーのファイバーと規格化体積を固定して計量を動かしても不可能である。
+そこでミラーのトーラスを変形し、端上の Ricci 平坦計量を構成する。
+このとき同じ底写像で一方向の周期は厳密に一致し、逆方向の周期とその一階微分の差は
+$O(e^{-c\sqrt{r_H}})$ になる。周期比の第一 Fourier 成分により、
+ミラーの角度平均の方程式には最適指数 $4\pi$ の誤差が生じる。
+圏論側では、穿孔された底のハンドル表示と旗の圏を使い、
+三項の射の次数から消滅球面の巡回順を決定する。一臨界点の挿入の右随伴から
+球面を回収し、補助束の十二の余芯で八球面を識別する。
+さらに例外濾過の十二の係数がそれぞれ高々一次元で境界への制限が消える
+球面的対象を、シフトを除き九十個に分類する。
+全体を合わせて整数次数付き全 wrapped HMS の証明案を与える。大域 SYZ は扱わない。
+\end{abstract}
+
+\section{はじめに}
+\label{sec:intro}
+$F=1+x_1^3+x_2^3+x_3^3$ と置き、
+\[
+ X=\A^3\setminus V(F)=\mathbb P^3\setminus(H\cup S),\qquad
+ \Omega=\frac{dx_1\wedge dx_2\wedge dx_3}{F}
+\]
+を考える。$H$ は無限遠平面、$S$ は $V(F)$ の射影閉包である。
+滑らかな二成分は楕円曲線 $E$ で横断する。境界の深さは二なので、
+次数零のシンプレクティックコホモロジーのスペクトルは二次元である。
+三次元のミラーを得るために、その上にどの曲線を置けばよいか。
+本稿では $X$ をシンプレクティック側に置いてこの問題を考える。
+
+\subsection{被覆と整数次数}
+$P_3=\{1+U_1+U_2+U_3+T=0\}\subset(\C^*)^4$ を三次元のパンツと呼ぶ。
+$X^\circ=X\cap(\C^*)^3$ は $U_i=x_i^3,\ T=-F$ によって
+$P_3$ の被覆変換群 $G=\mu_3^3$ の連結な有限エタール被覆になる。
+$U_i=0$ を許した空間への延長は各座標面で分岐指数三を持つ。
+Sheridan \cite{fmSher} はパンツのはめ込み球面と被覆での自己準同型を調べた。
+Lekili--Polishchuk \cite[Theorem 5.3.3, (5.10)]{fmLP} は
+パンツから誘導された整数次数で、
+$\W^\pi(X^\circ)$ を
+$\C[b_1,b_2,b_3,b_4]/(b_1b_2b_3b_4)$ 上の
+双対群同変な有界有限生成導来圏に同定する。作用は四つのメリディアンから
+$G$ への写像の双対である。非常アフィンな超曲面の一般論については
+Gammage--Shende \cite{GS} も参照されたい。
+本稿の圏は複素数体上で増強を備え、$\W^\pi$ は停止条件を追加しない
+wrapped 深谷圏の三角化・冪等完備化を表す。
+
+\begin{proposition}\label{prop:grading}
+$P_3$ 上のどの整数次数構造の引き戻しも $X$ に延長しない。
+\end{proposition}
+\begin{proof}
+次数構造を標準束の二乗の滑らかな自明化のホモトピー類として表す。
+$P_3$ で $\nu=dU_1\wedge dU_2\wedge dU_3/(U_1U_2U_3 T)$ とすると
+$\pi^*\nu=-27\Omega/(x_1x_2x_3)$ である。
+$\nu^2$ に任意の非消滅函数を掛けても、
+座標面の一般点を回る正のメリディアン上での引き戻しの
+$\Omega^2$ に対する巻数は $-2+3k$（$k\in\mathbb Z$）である。
+これは零にならず、横断円板に延長できない。
+\end{proof}
+
+\subsection{先行する階数二の模型と主結果}
+この対そのものに対する重要な先行研究がある。
+Doran--Kostiuk--You \cite[§6.1, pp.~25--27]{fmDKY} は
+$\mathbb P^3$ の三次曲面に沿う法錐への退化を扱い、
+$(\mathbb P^3,\mathbb P^2+S)$ の階数二の Landau--Ginzburg 模型として
+\[
+ (\C^*)^3\longrightarrow\A^2,\qquad
+ (X_0,X_1,X_2)\longmapsto
+ \left(X_0,\ X_1+X_2+\frac{q_{1,1}}{X_0X_1X_2}\right)
+\]
+をファイバー方向にコンパクト化することを提案し、その相対周期を計算した。
+以下では $q_{1,1}=1$ とし、滑らかな商スタックによるコンパクト化を指定する。
+対象はその全空間での完全複体であって、二成分の和の特異圏をとる操作は行わない。
+トーラス上の模型と周期級数は同論文に帰属する。
+ここで比較するのはコンパクト化後の巻数付き環と、両側の無限遠にあるトーラス束である。
+
+次の滑らかな三次元多様体と商スタックを考える。
+\begin{align*}
+ Y&=\{a^3+b^3+c^3+hzabc=0\}\subset
+     \mathbb P^2_{[a:b:c]}\times\A^2_{h,z},\\
+ Q&=\mu_3^3/\mu_{3,\mathrm{diag}},\qquad \mathcal Y=[Y/Q].
+\end{align*}
+$Q$ は射影座標に対角的に、$h$ に三つの指標の積の逆で作用し、$z$ を固定する。
+$R=\C[u,v]$ を $u=h^3,\ v=z$ で作用させる。
+この二変数の出所は五つのパンツの端にある。$T$ で割ったチャートでは
+三つの座標面と無限遠のメリディアンの像は
+$e_1,e_2,e_3,-(e_1+e_2+e_3)$、残る $T=0$ の像は零である。
+双対の作用で四変数を $a,b,c,h$ と見れば、五変数の積 $abchz$ に
+座標面の三乗 $a^3,b^3,c^3$ を加える式が自然に現れる。
+これは構成の動機であり、円板計数の結論ではない。
+
+\begin{claim}[定理\ref{thm:closed-bridge}で証明案を与える]\label{conj:hms}
+$\Omega$ で次数を定めた $X$ に対し、$\W^\pi(X)\simeq\Perf(\mathcal Y)$
+という整数次数付き同値が存在する。
+\end{claim}
+
+\begin{theorem}\label{thm:ring}
+$SH^*(X;\C)$ と $\HH^*(\Perf(\mathcal Y))$ は巻数を保つ次数付き
+$R$-代数として同型である。左辺の $u,v$ は $H,S$ の一周に対応する
+第\ref{sec:sh}節の元であり、巻数は $-3,1$ である。右辺の巻数は
+$(h,z)\mapsto(r^{-1}h,rz)$ の引き戻しの重みである。
+各次数の加群は次の通りで、その他は零である。
+\[
+\begin{array}{c|ccccc}
+ j&0&1&2&3&4\\\hline
+ &R&R^3&R^4\oplus(R/uR)^6&R^3\oplus(R/uR)^6&R
+\end{array}
+\]
+積は命題\ref{prop:sh}と式 \eqref{eq:corner} で与えられ、
+捩れ部分への積から直線 $u=0$ と点 $u=v=0$ を復元できる。
+\end{theorem}
+
+Ganatra--Pomerleano \cite[Theorem 4.31, Corollary 5.20]{GP}
+はここで使うスペクトル系列と第一頁での退化を与える。
+Pomerleano \cite[Corollary 4.22]{Pom} は一般の対数 Calabi--Yau 対の
+次数零の随伴次数環を扱う。本例では $H^2(X)=0$ である一方、
+単独面の二次群は消えず、\cite[Theorem 5.17]{GP} の全射性は使えない。
+補題\ref{lem:split}では低い接触次数の積に巻数を適用して
+環全体の分裂を得る。もう一方では Hesse 束の節点での
+Kodaira--Spencer 写像を調べ、多重ベクトル場の積を底の全域で計算する。
+商スタックの一般論 \cite{fmNS} で局所の積から直ちに分かるのは
+随伴次数の情報なので、恒等成分と六つの固定曲線の寄与を分けて扱う。
+同型の構成には基底と切断の選択があり、BV 作用素や圏の同値までは含まない。
+
+\subsection{圏論と計量への二つの問い}
+Lekili--Ueda \cite[Conjecture 1.1]{fmLU} の可逆多項式のミラー予想と
+Gammage \cite[Theorem 1.8, Conjecture 4.21]{fmBH} の変形は、
+積に転置多項式を加える手がかりになる。後者の引用版の主張は二周期で
+一般には予想を仮定する。$X$ は $qF=1$ と書けるが、多項式 $qF$ は
+$\{q=F=0\}$ に沿って臨界的で、孤立特異点に対する定理の直接の範囲を外れる。
+一方、Jeffs \cite[Theorem 4]{fmJeffs} の滑らかな近傍ファイバーの構成に
+$qF$ を使えば十分小さい非零の $\varepsilon$ に対し $qF=\varepsilon$ から $p(qF-\varepsilon)$ への
+Landau--Ginzburg 模型が得られる。これはシンプレクティック側の別表示を与える。
+第\ref{sec:glue}節では Futaki--Ueda \cite[Theorems 1.1, 1.3, 1.4]{fmFU}
+の有向圏に現れる軌道体直線と、Keating \cite{fgKeating} の曲面を同じ
+押し出しの中に位置付ける。Gammage--Le \cite[Theorem 4.13]{GL} で
+代数側の押し出しは計算でき、シンプレクティック側では二関手を比較する必要がある。
+
+第\ref{sec:slag}節では Collins--Li \cite{slCL} の計量で、
+$E$ の任意の原始方向から局所的な特殊 Lagrange トーラス束を得る
+（定理\ref{thm:sl-local}）。閉ファイバーの周期が張る格子の全周期格子内の
+指数は九である（命題\ref{prop:sl-periods}）。この計量に関する主張は
+主張\ref{conj:hms}に依存しない。パンツの被覆群が位相に及ぼす作用は
+大域化を制約する（系\ref{cor:sl-phase}）。
+
+第\ref{sec:end}節では各原始方向を固定し、この局所族を貼る。
+二つの法束の Chern 数 $3,9$ は、ミラー側で三角形への退化のモノドロミーを
+$s=uv^3$ で引き戻した二つの整数に一致する。これを用いて、
+両側の端の扇形領域に、滑らかな束として双対な特殊 Lagrange トーラス束を作る
+（定理\ref{thm:end}）。$X$ 側のファイバーはどの原始形式でも完全にならない
+（系\ref{cor:nonexact}）。
+滑らかな双対性と整アフィン構造の比較には差がある。
+Hitchin \cite{faHitchin} の二組の周期を計算すると、各方向で
+底の整アフィン構造を定数倍を除き一致させられるが、同一の底写像での交換は
+不可能である（定理\ref{thm:aff}）。特にこの三次元の例では、
+曲面における Collins--Jacob--Lin \cite[§5.2]{fmDual} のような同時交換を目指すなら、
+ミラーの計量だけを変える方針には限界がある。
+証明の鍵は、楕円曲線の周期比の第一 Fourier 係数が消えないため、
+体積を指定した Kähler 方程式と Lagrange 条件から一つの作用座標の形が
+決まることにある（命題\ref{prop:rigid}）。
+
+この障害を踏まえ、トーラスを角度に依存するグラフへ動かす
+（定理\ref{thm:moved}）。Collins--Li の実 Monge--Ampère 方程式の
+Legendre 双対を出発点に、Zharkov \cite[§4.1]{faZh} の部分 Legendre 変換の
+考え方を適用する。ここでは周期比を係数とする線形楕円方程式になり、
+端上の厳密な Ricci 平坦計量と特殊 Lagrange 束が得られる。
+同一の底写像で一方向を厳密に合わせると、逆方向の周期の差は減衰し、
+底の周期計量の相対誤差は、任意に固定した $0<\delta_1<1/3$ に対し
+対応する減衰評価のもとで $O(r_H^{-1+\delta_1})$ となる（系\ref{cor:periodmetric}）。
+
+さらに定理\ref{thm:exp-dual}では Collins--Li の補正を断面上で平均し、
+平均以外の成分に一様な Poincaré 不等式を使う。ミラーの境界値を自由にして
+重み付き双対評価で方程式を解き直すと、底の計量と逆方向の周期の誤差は
+$O(e^{-c\sqrt{r_H}})$ まで改善する。この精度でも平均が満たす方程式には
+消せない項が残る。定理\ref{thm:forced-mean}では第一余弦成分を消去して
+その大きさの指数を決定する。命題\ref{prop:canonical-test}では
+整アフィン変換の自由を除き、厳密な交換を二つの恒等式に帰着する。
+系\ref{cor:family}は指数漸近だけではその交換が保証されないことを示す。
+定理\ref{thm:necessary-variance}ではさらに、平均方程式の誤差が
+厳密な交換のもとで $X$ 側の Legendre 変換の Hessian の振動を
+二次式で検出することを示す。
+
+第\ref{sec:arms}節以降では圏同値に戻る。
+Keating \cite[§7.2]{faLT} の八つの消滅サイクルの有向代数に対し、
+Bridgeland--King--Reid \cite{faBKR} の変換を双対と直線束で調整して
+八つの層を同時に比較する。二文献間の標識には非零積に由来する注意が要る。
+Christ \cite[Theorem 6.1]{fcChrist} の旗と
+Ganatra--Pardon--Shende \cite[Example 1.22]{GPS} の環帯の計算が
+関手比較の出発点になる。
+Giroux--Pardon \cite[§6.2]{fsGP} の変形を正則値を穿孔した底で行い、
+八つのハンドルを付けた後で底を切ると、環帯との積と Lefschetz セクターの
+貼合せが得られる（命題\ref{prop:annulus}）。
+これにより全 wrapped HMS の十分条件を、順序付き八球面が一つの同値で
+充満例外列の像に移ることに絞る（系\ref{cor:fs-mark}）。
+一臨界点について、Sylvan \cite[定理1.3]{Sy} は球関手とモノドロミーを、
+van Koert \cite[定理4.4]{foVK} は手術後の頁の捻りを与える。
+補題\ref{lem:recovery}では随伴の三角により、この情報から
+右随伴の値を回収する。複素二次元のファイバーと補助束の穿孔トーラスの双方で
+同じ星形の降下を使える（命題\ref{prop:star}）。
+補助束に対する Hacking--Keating \cite[定理4.1、4.7、§4.5]{HK}
+の比較のうち、ここでは穿孔トーラスの同値を入力とし、停止解除の核を
+随伴で求める。異なる基底での同値の整合性は、十二の余芯からの射と
+境界への制限の消滅により一つの例外列の中で八つの対象を識別して解決する
+（命題\ref{prop:fm-paths}）。Keating \cite[命題2.2]{fgKeating} の
+distinguished basis の巡回順は、軌道体直線の例外列の三項の次数に関する制約
+（補題\ref{lem:three-degree}）で決まる。Hurwitz 移動と停止円板の順序を
+合わせて定理\ref{thm:closed-bridge}を得る。幾何的な比較のうち
+再検証を要する点を注意\ref{rem:one-critical}に記す。
+
+この過程で、曲面 $Y_{3,3,3}$ における球面的対象について
+圏同値に依存しない分類も得られる（定理\ref{thm:ninety}）。
+Hacking--Keating \cite[予想1.4]{fpHKS} の述べる球面捻りの軌道の予想を、
+境界と交わらず、固定した例外濾過の各係数が高々一次元の場合に証明する。
+係数の台の大きさは二、五、八に限られ、それぞれ九、五十四、二十七個である。
+最後の二十七個の構成には中心成分を二重にした因子が現れる。
+吹き上げ点を動かすと三点を通る直線と三辺に接する二次曲線の存在が
+個数を決め、一般には九個、非自明な二捩れでは三十六個となる。
+系\ref{cor:wall}では任意の三本の腕の長さについて個数を与える。
+補助束側では各対象に具体的な matching sphere を与える（系\ref{cor:ninety}）。
+
+\input{sections/fermat-sh}
+\input{sections/fermat-hh}
+\input{sections/fermat-glue}
+\input{sections/fermat-slag}
+\input{sections/fermat-end}
+\input{sections/fermat-affine}
+\input{sections/fermat-moved}
+\input{sections/fermat-precision}
+\input{sections/fermat-arms}
+\input{sections/fermat-paths}
+\input{sections/fermat-cup}
+\input{sections/fermat-sector}
+\input{sections/fermat-single}
+\input{sections/fermat-marked}
+\input{sections/fermat-order}
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{fermat}
+\endgroup
+\end{document}

@@ -1,0 +1,342 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{quadric/preamble}
+\theoremstyle{plain}
+\newtheorem*{mainmirror}{定理 A}
+\newtheorem*{mainmarked}{定理 B}
+\title{楕円境界を持つ三次元二次曲面の\\ホモロジー的ミラー対称性}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな三次元射影二次曲面から、互いに横断する滑らかな超平面切断と二次切断を除く。
+境界の交線は楕円曲線で、補空間のシンプレクティックコホモロジーの次数零部分は
+二変数多項式環 $\C[p,q]$ である。wrapped 深谷圏の完全包を、この平面上の三次曲線族
+$y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と同定する。
+五つの余芯の高次積から四点付き種数一曲線を復元し、二つの特異な模型上で
+制限米田加群と dg 商を用いて同値を底全体に延ばす。
+十四個の実余芯の像を決定し、三つの Lagrangian 球面が生成する部分圏を
+三曲線の同時収縮によって記述する。さらに射影二次曲面の標準ミラーの
+座標が延びるフロップを決定し、境界の貼り合わせから対の Torelli 定理を得る。
+\end{abstract}
+
+\section{Introduction}
+滑らかな三次元二次曲面 $Q\subset\PP^4$ に、超平面切断 $H$ と二次切断 $S$ を取る。
+$H,S$ は滑らかで互いに横断すると仮定する。すると
+\[
+             H+S\sim -K_Q,\qquad E=H\cap S,\qquad X=Q\setminus(H\cup S)
+\]
+において、境界の最深層 $E$ は楕円曲線である。
+$Q\setminus H$ を $\mathrm{SL}_2(\C)\simeq\{\sum_{i=1}^4 x_i^2=1\}$ と同一視すると、
+$X$ はこのアファイン二次曲面上でさらに一つの二次式 $f$ を可逆にした空間である。
+
+$X$ のミラーを次数零のシンプレクティックコホモロジーからどこまで復元できるだろうか。
+境界の双対複体は一本の辺である。Ganatra--Pomerleano \cite{gp} のスペクトル系列と
+Pomerleano \cite[Theorems 1.1, 1.2, 5.5]{pom} の結果により、
+wrapped 深谷圏の冪等完備な完全包 $\mathcal C=\operatorname{Perf}\cW(X)$ に対して
+\[
+                R=\HH^0(\mathcal C)\simeq\SH^0(X)=\C[p,q]
+\]
+となる。実際、随伴次数環には二つの法円に対応する生成元の間に関係がない。
+$p,q$ はそれぞれ $H,S$ の法円を初項とし、$f$ の巻き数は $-2,1$ である。
+こうして得られる平面を底とすると、三次元のミラーを定めるには、
+なお一般ファイバーの曲線と、その退化の仕方を決める必要がある。
+
+\subsection{全圏の同値と三つの球面}
+$X$ には標準のアファイン Liouville 完備化を取り、係数は $\C$、背景類は零とする。
+アファイン二次曲面の留数形式を $f$ で割った対数体積形式 $\eta$ で整数次数を入れる。
+以下、$p,q$ はそれぞれ非零定数倍を許す。
+
+\begin{mainmirror}[定理\ref{th:elliptic-hms}、系\ref{cor:full-linear}、命題\ref{prop:fourteen}]
+$\A^2_{p,q}$ 上の三次曲線族
+\[
+                      y^2=x(x-p)^2+(pqx)^2
+\]
+の射影閉包の、定理\ref{th:resolution}で構成する射影的クレパント解消を $Y_*$ とする。
+底全体で整数次数付き $R$ 線形 dg 森田同値
+\[
+                 \Phi\colon\mathcal C\xrightarrow{\ \sim\ }\operatorname{Perf}(Y_*)
+\]
+が存在する。実基点 \eqref{eq:real-sphere} では式\eqref{eq:actual-disks}の
+八つの生成余芯を、垂直因子上の層 $\mathcal O_{D_3}[-1]$ と七本の直線束に移すように取れる。
+このとき残る六つの実余芯の像も決まる。
+\end{mainmirror}
+
+ここで底全体という条件が重要である。例えば $D_3$ 上の層は
+$p$ を可逆にした途端に消える。特異ファイバー上の対象を決める際には、
+通常の積を保つ八対象の対応であっても、高次積を保つ同値への持ち上げが存在しない場合がある
+（定理\ref{th:cone-obstruction}、命題\ref{prop:twist-required}）。
+
+\begin{mainmarked}[定理\ref{th:bidegree}、系\ref{cor:marked-spheres}、定理\ref{th:five-orthogonal}]
+$pu(1-u)v(2q-v)=1$ の $\PP^1_u\times\PP^1_v\times\A^2_{p,q}$ における
+閉包を $\mathfrak B$ とする。$Y_*$ は $\mathfrak B$ の被約特異集合のブローアップに同型で、
+$(u,v,p,q)=(\infty,0,0,0)$ の上の被約ファイバーは一点で交わる三曲線である。
+定理 A の同値は、三本の弧から作る完全 Lagrangian 三球面を
+\[
+       K_0\longmapsto\mathcal O_{L_+}(-1),\qquad
+       K_m\longmapsto\mathcal O_{E_2}(-1),\qquad
+       K_1\longmapsto\mathcal O_{L_-}(-1)
+\]
+と移す。三球面の生成する完全部分圏は、八余芯のうち三球面と交わらない五つの
+右直交圏で $p,q$ がともに冪零に作用する対象全体に等しい。
+\end{mainmarked}
+
+五余芯の右直交圏全体は、三軸の上だけを収縮する射の導来直像の核に対応する。
+原点の外にも、座標軸に沿って対象が残る。三曲線はそれぞれ単独でフロップでき、
+共通のブローアップの構造層を核にして往復すると、対応する三球面の
+逆球状捻りを得る（\cite[Theorem A]{adm}、系\ref{cor:hv-null}）。
+これは圏の自己同値についての主張である。
+
+\subsection{二つのポテンシャルを分ける意味}
+Hori--Vafa \cite[(7.83)--(7.85)]{hori-vafa} の完全交叉の模型では、
+$\PP^4$ の五変数の積を固定し、二次曲面のために二変数の和を固定する。
+残りの三変数を境界の次数 $1,2$ に従って分けると
+Doran--Kostiuk--You \cite[§5.1, pp.~19--20]{dky} の階数二の模型 $h_1$ を得る。
+同所で $Y=\PP^4,\ s=0$、二つの次数を $2,2$ とし、残す一項を $p$ とする。
+積を $1$ に規格化し、最初の二変数の符号を必要に応じ同時に替えれば、
+五変数は $u,1-u,p,v,2q-v$、二つのポテンシャルは $p,2q$ となる。
+Lee \cite[§3.1(B), Example 3.8 の直前]{lee-hybrid} の構成でも次数を $(2,1,2)$ とし、
+第一成分を $1$ に固定すれば解消前の $\mathfrak B$ を得る。
+同論文の予想 5.10、5.11 は Fano 対の連接層の圏の図式と
+ミラー側の Fukaya--Seidel 圏の図式を比べる。本稿は補空間側にシンプレクティック構造を置き、
+その全 wrapped 圏と特定の解消上の完全圏を比較する。
+
+一方、和 $P=p+2q$ を取ると射影二次曲面のミラーと比較できる。
+Rietsch \cite[Theorem 4.1]{rietsch} の等質空間のミラーと
+Gorbounov--Smirnov \cite[§3.3]{gs-quad} の部分コンパクト化は
+Pech--Rietsch \cite[Theorems 6.4, 9.1, §12]{pr-quad} により標準ミラーと同定される。
+量子パラメータを $1$ にした三次元の式は
+\[
+ W_{\mathrm{can}}=a+\frac ac+\frac{b^2}{ab-c},\qquad c(ab-c)\ne0 .
+\]
+四つの臨界点のうち一つがトーラスの外にあることは
+Pech--Rietsch--Williams \cite[§2.3, Proposition 2.3]{prw-quad} に明示されている。
+
+この一点をどこに加えるかを考える。$\mathfrak B$ は三曲線の収縮先で
+$d^2=ABC$ という局所方程式を持つ。三本の特異軸を同時に吹くと $Y_*$ となり、
+一本を先に吹くと、その選び方に従って三通りのフロップ $Y_A,Y_B,Y_C$ を得る。
+系\ref{cor:critical-trace}により、どの模型でも $P$ の臨界スキームは
+底の $p=q,\ p^4=4p$ に同型に写る。ところが
+\[
+           u=\frac{c}{ab},\qquad
+           (p,v,2q-v)=\left(\frac{b^2}{ab-c},a,\frac ac\right)
+\]
+を固定すると、標準ミラー全体が開集合として入るのは四つのうち $Y_C$ だけである。
+三項の割り当てを変えれば $Y_A,Y_B$ も同様に特徴付けられる
+（定理\ref{th:canonical-charts}）。$Y_*$ で臨界値零を持つ点は三曲線の交点である。
+この比較は定理 A を使わず、フロップと球面を対応させる段階で初めて圏同値が必要になる。
+
+二つの函数は曲線の数え上げからも現れる。Gross--Siebert \cite{gs-intrinsic} の
+代数で $H,S$ に対応する原始テータ函数を $U,V$、直線の類を $z$ とする。
+Johnston \cite[Theorem 1.1]{john-period} の周期定理と $Q$ の量子周期 \cite{ccgk} から
+\[
+   [\vartheta_0](U^aV^b)=
+   \begin{cases}
+     \binom{2a}{a}^{\!2}z^a & b=2a,\\
+     0 & b\ne 2a
+   \end{cases}
+\]
+を得る。$z=1$ でこれは $p,2q$ の混合単項式の Laurent 定数項に等しい。
+この公式から二点の形式の核が零となり、二点と三点のトレースだけで
+$\C[z]$ 上の積が一意に決まる（命題\ref{prop:theta-trace}）。
+この一意性の問題は \cite[Remark 9.3]{gs-intrinsic} に提起されている。
+Arg\"uz--Bousseau \cite[§1.3.1, Theorems 3.2, 3.3]{ab-hdtv} は
+トーリック境界内の超曲面を吹いて得る対に対し、トレース形式の非退化性を通じて
+同じ二点・三点からの復元を証明した。本例ではトーリック模型を使えないため、
+混合トレースを実区間に値を取る函数のモーメントで表して非退化性を示す。
+
+\subsection{既存の構成の適用範囲}
+アファイン log Calabi--Yau 曲面では Varolg\"une\c{s} \cite{var} が
+次数付きの完全シンプレクティック模型からミラーを構成している。
+三次元の本例では、境界の最深層が正次元であることが二つの形で効く。
+
+まず、代数トーラスからの優勢射 $(\C^\times)^3\to X$ がない。
+実際、そのような射があれば $\eta$ の引き戻しは $(\PP^1)^3$ 上で
+トーリック境界に沿う対数三形式に延びる。各境界因子の一般点で $Q$ の固有性を使って
+射を延長し、局所方程式の対数微分を引き戻せば極は高々一位である。
+従って引き戻しは標準対数三形式の非零定数倍で、コホモロジー類も非零である。
+ところが境界に三重交叉がないので Deligne \cite[§3.2]{del} の重みスペクトル系列から
+$W_5H^3(X)=H^3(X)$ であり、トーラスの三次は純重み六である。これは矛盾である。
+特に Keel--Yu \cite[Theorem 1.2]{ky} の開トーラスの仮定は満たされない。
+
+$X$ をより大きなトーラスに閉埋め込みすることもできない。
+実際、$Q$ の因子類を取ると $\mathcal O(X)^\times/\C^\times$ は $f$ で生成される。
+従って Gammage--Shende \cite[Theorem 1.0.1]{gammage-shende} の
+トーラス内の超曲面の定理は直接は使えない。また Gammage--Le
+\cite[Construction 4.7, Proposition 4.8]{gammage-le} の三次元の Weinstein 模型は
+三次元トーラスに $D^2\times S^1$ を境界に沿って付けるため Euler 数が零となる。
+本例では $\chi(X)=\chi(Q)-\chi(H)-\chi(S)+\chi(E)=-8$ である。
+これらは幾何的な仮定の違いであり、圏同値に対する障害を主張するものではない。
+
+第二に、ホモロジー的切断と傾斜生成元の存在が問題になる。
+Pomerleano \cite[Theorem 5.47, Question 5.57]{pom} が背景とする極大退化の仮定を外すと、
+本例ではいずれも存在しない。実際、中心が自己射環に同型に写り、他の次数の自己射が消える
+対象があれば、$R$ は滑らかなので \cite[Proposition 1.3, Corollary 1.4]{pom} により
+$\mathcal C\simeq\operatorname{Perf}(\A^2)$ となる。
+しかし式\eqref{eq:real-sphere}の完全三球面の自己射は $H^*(S^3;\C)$ である。
+アファイン平面上で自己射の有限次元な完全複体は固有台を持ち、非零なら
+Serre 双対性により次数二の自己射を持つ。従ってこのようなホモロジー的切断は存在しない。
+より強く、一般点で零にならない対象 $D$ には必ず一次の自己射がある。
+実際、固有対象に対する三次元の双対性を底の閉点で用いると、HMS に先立って
+\[
+ \operatorname{rank}_R\operatorname{Hom}^1(D,D)
+   =\operatorname{rank}_R\operatorname{Hom}^0(D,D)
+\]
+を得る（系\ref{cor:rank-duality}）。このため本稿では、一次の射を残し、
+一般ファイバー上の階数と次数の両方を扱う生成系を構成する。
+定理\ref{th:criterion}では、充満忠実性から生成を導くPomerleano の判定と
+本例の幾何的ミラーの一意性を、具体的な生成元の自己射 dg 代数による判定と結び付ける。
+
+\subsection{同値の構成}
+証明で最初に必要になるのは、補空間を変形させたときの整数ホモロジーである。
+二つの境界の貼り合わせから
+\[
+ 0\longrightarrow A_\Z\simeq H_1(E;\Z)\longrightarrow H_3(X;\Z)
+       \longrightarrow D_6\longrightarrow 0
+\]
+を得る。左の射は二重管である。定理\ref{th:full-integral}により
+移送の像は $\operatorname{Hom}(D_6,A_\Z)\rtimes
+(\mathrm{SL}_2(\Z)\times W(D_5))$ となる。これは自己同値群の部分群の商であり、
+中心に自明に作用する移送だけでも全平行移動が現れる。
+Keating--Smith \cite[Theorems 1.1, 1.3]{ks} は conifold の平滑化に関して
+コンパクト台の写像類と球状対象を調べている。ここで用いる移送は無限遠にも作用し得る。
+定理\ref{th:numerical}でこの格子を固有対象の Euler 汎関数の格子と同定する。
+Ganatra \cite{gan}、Zhao \cite{zhao} と \cite[Lemma 5.28]{pom} の巡回理論の比較により
+階数を抑え、Lazarev \cite{laz} と Bosshard \cite{bos,bosc} の写像から
+数値評価の同変な整数上の分裂を得る。冪等完備化後に幾何的対象が
+Grothendieck 群を生成することは仮定しない。
+
+\paragraph{八つの余芯と通常の積}
+Ganatra--Pardon--Shende \cite[Theorems 1.10, 1.13]{gps} の巻き付けの三角と
+生成定理、Lazarev \cite[§2]{laz} の交点ごとの関係を用い、
+十四個の実余芯から八個の生成系を選ぶ（定理\ref{th:eight-disks}）。
+有界な一つの自己射は $\C[q,\varepsilon]/(\varepsilon^2)$、$|\varepsilon|=2$ である。
+他の七つは無限遠の $E$ 上に円を定め、円の交叉数が射の交代階数を与える
+（系\ref{cor:generic-euler}）。Pomerleano \cite[Theorem 4.42]{pom} が一般に与えるのは射の有限生成性である。
+本例で必要なのは生成元の個数と次数である。面と角で余芯を同時に動かし、
+\cite[Lemma 4.36, (4.100)--(4.107)]{pom} の最低エネルギー項の計算を
+短い弦ごとに適用する。濾過と $f$ の巻き数を併用して二つの法方向の周数を分離し、
+双対性で関係を調べて式\eqref{eq:match}の八対象との射複体を照合する
+（定理\ref{th:corner}、\ref{th:all-complexes}）。
+
+二項積の比較は二つの三角形の係数に帰着する（定理\ref{th:two-products}）。
+鍵は $p$ が可逆な固有対象の数値類が $D_6$ の中で高々一方向しかないことである。
+余分な $q$ 因子があれば符号反転で二方向が生じる。四余芯の関係と
+二度の半回転をつなぐ三角形の計数を合わせると、
+二つの係数は単元と $p$ の定数倍になる（定理\ref{th:graded-eight}）。
+
+\paragraph{五対象から曲線を復元する}
+式\eqref{eq:five}の五対象から四つの錐を取ると、構造層と四点の点層の代数が現れる。
+Lekili--Polishchuk \cite[Theorems 1.4.2, 2.2.8, 2.2.11]{lp} のモジュライ定理により、
+その極小 $A_\infty$ 構造から、退化を許した四点付き種数一曲線と微分を得る。
+同著者の算術的ミラー対称性 \cite[Theorems A, B]{lp-ams} では、
+標点付き二次元トーラスの相対深谷圏と $n$-Tate 曲線、および特殊ファイバーを扱う。
+本稿で決定するのは、三次元の余芯から得た $\C[p,q]$ 上の族のモジュライ写像である。
+
+$p$ を可逆にすると五対象が全圏を生成し、対応する曲線族の全空間はそこで滑らかになる。
+符号反転から四標点が一般点で巡回四捩れ群をなすことが分かり、
+巻き数によって方程式に残る自由度は二つの一変数多項式に限られる。
+非零の根があれば、中央に台を持つ移送球面では検出できない垂直因子が現れ、
+数値格子の計算と矛盾する。これで底全体での五対象の高次積と
+$p\ne0$ での全圏が決まる（定理\ref{th:open-mirror}）。
+
+\paragraph{特異な模型から生成元を戻す}
+式\eqref{eq:match}のままでは、一つの錐からの射の合成像が両側で
+$(p)$ と $R$ に分かれる。そこで最後の二余芯を式\eqref{eq:new-choice}に替える。
+五対象の模型は特異直線の近くで $uv=qr^3$ である。この上で制限米田加群を
+因子上の層と階数一反射的層として認識し、七対象を個別に保つ同値を得る
+（定理\ref{th:seven}）。次に $E_2$ を縮約した一節点の模型上で第八対象を調べる。
+どちらの段階でも制限だけでは射が失われる。Drinfeld \cite[§1.3]{drinfeld} の
+dg 商の公式から、商と制限先の自己射代数をホモトピー直積で貼り合わせる
+補題\ref{lem:quotient-reconstruction}を導き、二度適用する。
+
+最後に相対球状捻りの二乗だけ異なる二候補が残る。球状性には
+Anno--Logvinenko \cite[Theorem 5.1]{al} の判定を使う。
+七行から外した $C_1^{--}$ を戻し、$C_1^{++}$ への射の錐を取る。
+この錐から第八対象への射の次数は二候補で二だけ違う。
+こうして必要な捻りが決まり、七行のうち一行を替えることで
+式\eqref{eq:actual-disks}の同値を得る。
+
+\subsection{移送と周期から何が復元できるか}
+滑らかな準射影ミラーの存在だけを仮定しても、定理 A の一般ファイバーを予測できる。
+固有対象の数値格子から平坦性と有理切断を導き（定理\ref{th:flat-section}）、
+巻き数を使って $t=pq^2$ の一変数の有理楕円曲面に降ろす。
+余芯を一般ファイバーに制限すると、残る別の型では $D_5$ の重み格子内で
+指数二の部分群が指数四の部分群に含まれるという矛盾が生じる（定理\ref{th:unique-model}）。
+こうして得る極値曲面 $X_{141}$ は Miranda--Persson \cite[Table 5.2, Theorem 5.4]{mp}
+の分類にあり、四捩れ点を持つ標準形も既知である \cite[§3.5]{ho-tate}。
+本稿では特定の wrapped 圏がこの曲面と二変数への戻し方を強制することを示す。
+解消間の比較には Kawamata \cite{kaw} と Chen \cite{chen} を用いる。
+
+他方、滑らかさと横断性を保つ $S$ の変形に沿って $\mathcal C$ は一定であり（補題\ref{lem:transport}）、
+対そのものを復元するには付加データが要る。Lutz \cite[Conjecture 1.1, Theorem 1.2]{lutz}
+は、平行移送が補空間の中間混合 Hodge 構造を保つとき両端の対が同型になると予想し、
+トーリック模型を持つ三次元の対の一群について非常に一般の点でこれを示した。
+本稿の族では、すべての点で、移送が $F^3$ の直線を保つだけで
+その移送を誘導する対の射影同型が存在する（系\ref{cor:transport-torelli}）。
+
+この復元の要点は二つの曲面の周期を一緒に取ることにある。
+滑らかな反標準曲線を持つ有理曲面の標識と制限写像については
+McMullen \cite[Corollary 4.4, Theorem 6.4]{mcmullen}、
+弱 del Pezzo 対の周期については Lee--Lin \cite[Theorem A.1, Lemma A.2]{lee-lin} を参照されたい。
+本例で各曲面の直交格子を別々に扱うと $D_5\oplus\Z(2\epsilon_0)$ しか得られず、
+$D_6$ における指数は二である。従って制限写像を延長する際に
+$\operatorname{Pic}^0(E)[2]$ の曖昧さがある。
+定理\ref{th:marked-period}では、$E$ 上の次数が一致する二つの因子の制限の差を
+三サイクルの周期から読み取ってこの曖昧さを除く。制限の差は
+II 型の K3 退化の貼り合わせにも現れる \cite[Construction 4.3]{alex-eng} が、
+ここでは二つの法束の次数の和が $8+4=12$ であり、半安定退化の二成分とは状況が異なる。
+
+\subsection{証明の依存関係と関連する計算}
+定理 A には第\ref{sec:geometry}--\ref{sec:numerical}節の移送と数値格子、
+第\ref{sec:resolution}節の解消を準備し、第\ref{sec:cocores}--\ref{sec:comparison}節で
+生成と二項積を比較する。第\ref{sec:marked}節で五対象の高次積を復元し、
+第\ref{sec:seven}節で七対象、次いで全圏に進む。
+この構成は幾何的ミラーの存在を仮定しない。
+
+\paragraph{三球面の直接計算}
+第\ref{sec:neck}節の二角形と閉開写像の比較は定理 A にも定理 B にも必要ない。
+この計算の目的は、全圏の同値を経由せずに三球面上の中心作用を記述することである。
+二対象では交点の巻き数の差が高次積を消す（定理\ref{th:pair}）。
+相対演算を閉開写像と比較する原理は Tonkonog \cite{ton} と
+Ganatra--Hanlon--Hicks--Pomerleano--Sheridan
+\cite[Proposition 6.11]{ghhps} に現れる。本稿の混合入力では原始形式の境界積分が残る。
+\cite[Lemma 4.14]{gppss} のエネルギー評価を有限長の円筒に適用してこの項を相殺する。
+定理\ref{th:three}では Ganatra \cite[公刊版 Corollary 1.13]{gan} と
+Davison \cite[Proposition 4.8]{davison} による巡回模型と単位の厳密化を用い、
+三組の形式性から三対象の形式性を導く。二対象への制限による検出
+（定理\ref{th:detect}）には Herscovich \cite[Theorem 4.3]{hers} の
+Koszul 双対性の比較と Keller \cite[Theorem 5.2]{keldg} の局所化を使う。
+三対象の中心の被約化は三本の形式軸の和で、全圏からの中心写像の核は $(pq)$ である。
+
+三曲線の配置は Bryan--Karp \cite{bryankarp} の closed topological vertex である。
+Klein 四元群の商の解消 \cite[§4]{bc-vertex} と
+Bridgeland--King--Reid \cite[Theorem 1.2]{bkr} による局所同値を用いる。
+構造層に対応する頂点を経由する射で割る操作は Donovan--Wemyss
+\cite[§§1.1, 2]{dw-contr} の縮約代数にも現れる。第\ref{sec:mckay}節で
+五余芯からの消滅条件とこの商を結び付ける。右直交圏は、対応する心の有界導来圏とは異なる。
+
+未査読の分類稿 \cite{sl,sl-intrinsic} は対象の選択、網羅性とモジュライの説明に使う。
+個々の方程式についての証明は分類の完成に依存しない。
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\input{quadric/geometry}
+\input{quadric/elliptic}
+\input{quadric/hidden}
+\input{quadric/lattice}
+\input{quadric/numerical}
+\input{quadric/generic}
+\input{quadric/models}
+\input{quadric/resolution}
+\input{quadric/bidegree}
+\input{quadric/pair}
+\input{quadric/neck}
+\input{quadric/pair-center}
+\input{quadric/third}
+\input{quadric/cocores}
+\input{quadric/bounded}
+\input{quadric/generators}
+\input{quadric/comparison}
+\bibliographystyle{alpha}
+\bibliography{quadric}
+\end{document}
