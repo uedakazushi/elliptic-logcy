@@ -1,6 +1,6 @@
 """Exact checks for the numerical formulas in both papers. Python 3.10+, SymPy."""
-from itertools import product
-from sympy import expand, symbols, series, zeros, Rational
+from itertools import permutations, product
+from sympy import expand, symbols, series, zeros, Rational, eye
 
 
 def chern(d, e):
@@ -136,6 +136,39 @@ def mixed():
     print("Mixed chart, six twisted sectors, scaling and weight test OK")
 
 
+def marked_fibre():
+    # Order: two central objects, then the near and far object of each arm.
+    # Directed Euler form on the stacky line and symmetric form after i_*.
+    upper = zeros(8)
+    for i in range(8):
+        upper[i, i] = 1
+    upper[0, 1] = 2
+    for i in range(2, 8, 2):
+        upper[0, i] = upper[1, i] = upper[i, i+1] = 1
+    gram = upper + upper.T
+    identity = eye(8)
+    monodromy = identity
+    for i in range(8):
+        monodromy = monodromy * (identity - identity[:, i] * gram[i, :])
+    # Serre = tensor by the restricted normal line, followed by [1].
+    assert monodromy == -upper.inv() * upper.T
+    assert monodromy**3 == identity and monodromy != monodromy.inv()
+    assert gram.rank() == 6 and (monodromy-identity).rank() == 6
+    assert monodromy.T * gram * monodromy == gram
+    # Local McKay: functions x,y have weights -1,1. Compare changes
+    # of cluster bases in the order 1, x, x^2 of characters.
+    charts = [(0, -1, -2), (0, -1, 1), (0, 2, 1)]
+    for j, (left, right) in enumerate(zip(charts, charts[1:]), 1):
+        changed, = [k for k in range(3) if left[k] != right[k]]
+        assert (left[changed] % 3) == (right[changed] % 3) == j
+        assert (1-j) % 3 == (0, 2)[j-1]  # dual and tensor by N^{-1}
+    # The forbidden defect picks precisely the three reverse orders.
+    for a, b, c in permutations(range(3)):
+        defect = 2 * (int(a > b) + int(b > c) - int(a > c))
+        assert defect == (0 if (b-a) % 3 == 1 else 2)
+    print("Marked fibre: arm characters, cyclic order, rank 6 and cubic rotation OK")
+
+
 if __name__ == '__main__':
     for d, e in [(3,3), (4,2)]:
         chern(d,e)
@@ -152,4 +185,5 @@ if __name__ == '__main__':
                     check_matrix(e,n,a,b)
     veronese()
     mixed()
+    marked_fibre()
     print("All checks passed.")
