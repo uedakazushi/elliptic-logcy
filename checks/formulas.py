@@ -1,6 +1,6 @@
 """Exact checks for the numerical formulas in both papers. Python 3.10+, SymPy."""
 from itertools import permutations, product
-from sympy import expand, symbols, series, zeros, Rational, eye, Matrix, ZZ, kronecker_product
+from sympy import discriminant, prod, expand, symbols, series, zeros, Rational, eye, Matrix, ZZ, kronecker_product
 from sympy.matrices.normalforms import smith_normal_form
 
 
@@ -280,6 +280,10 @@ def marked_fibre():
 
 
 if __name__ == '__main__':
+    # A diagonal pencil, fixed smooth infinity section and smooth fibre at t=0.
+    x, t = symbols("x t")
+    delta = discriminant(prod(x-a for a in range(1, 5)) * (x-5-t), x)
+    assert delta.as_poly(t).degree() == 8 and delta.subs(t, 0) != 0
     for d, e in [(3,3), (4,2)]:
         chern(d,e)
         for n in range(1, 61):
