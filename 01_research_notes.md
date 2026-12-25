@@ -1,6 +1,6 @@
 # 楕円境界と巡回被覆の研究ノート
 
-2026-12-25 / v0.2　[研究方針](00_research_plan.md) · [分類稿](papers/elliptic-logcy.tex) · [ミラー稿](papers/elliptic-logcy-mirror.tex)
+2026-12-25 / v0.3　[研究方針](00_research_plan.md) · [分類稿](papers/elliptic-logcy.tex) · [ミラー稿](papers/elliptic-logcy-mirror.tex)
 
 ## 1. 何を復元したか
 
@@ -32,7 +32,7 @@ $v^2=(L+\alpha)^2-4\beta F$ から $F=0,\ v=L+\alpha$ を除く模型を得る�
 
 ## 3. 混合型の全 wrapped HMS
 
-[ミラー稿定理1.2、第7–9節](papers/sections/mixed-hms.tex)の残る条件 (M) は曲面の一点に集中した。$M=\{1+\sum y_j^3=0\}$ の全 wrapped 圏と Hesse 曲面商の完全圏の間で、一つの同値が時計回りの八つの消滅球面を中心ファイバーの充満例外列の順像に送ること。単なる無標識同値、各球面ごとに違う同値、または有向代数の一致だけでは不足する。
+[ミラー稿定理1.2、第7–9節](papers/sections/mixed-hms.tex)の残る条件 (M) はMilnor 曲面上の対象対応に関する条件である。$M=\{1+\sum y_j^3=0\}$ の全 wrapped 圏と Hesse 曲面商の完全圏の間で、一つの同値が時計回りの八つの消滅球面を中心ファイバーの充満例外列の順像に送ること。単なる無標識同値、各球面ごとに違う同値、または有向代数の一致だけでは不足する。
 
 | 検査点 | 根拠と独立に確認すべき細部 |
 | --- | --- |
@@ -44,7 +44,9 @@ $v^2=(L+\alpha)^2-4\beta F$ から $F=0,\ v=L+\alpha$ を除く模型を得る�
 
 ### 標識 (M) の検証順
 
-[Fermat 草稿 v0.6](https://github.com/uedakazushi/a3-logcy-mirror/tree/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections) でまず fermat-marked.tex の補題12.2と fermat-paths.tex の八本の路を対照する。特に各余芯が外へ延びた先で余分な交点を作らないこと、積分次数、停止解除での像を検査する。次に補題12.1と第8節の McKay 対応で例外濾過の係数から球面を復元し、fermat-order.tex の命題13.2で時計回り列に直す。命題11.2と補題11.5の幾何的比較はこの検証にもミラー稿命題8.3にも必要。命題13.2を既に確立した公刊定理としては扱わない。
+[Fermat 草稿 v0.6](https://github.com/uedakazushi/a3-logcy-mirror/tree/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections) でまず fermat-marked.tex の補題12.2と fermat-paths.tex の八本の路を対照する。[ミラー稿第11節](papers/sections/marking.tex)の比較 (O) には、弧の端点から外へ出る余芯が一交点であること、底で離れた切断の寄与が零であること、外部の停止からの射が零であることが必要。途中の交点は未計算のままでよい。[Keating 命題2.2、図5・10](https://arxiv.org/pdf/1510.08911v2) で青と緑の路、上三路、終三路を照合した。二つの中央球面はそれぞれ終三項の最初の対と最後の対を使う。残る三つの係数は境界三角形で各辺の一次式が一点で消えるため強制される。局所 Morse 模型の交点の次数を先に指定する必要もない。次に補題12.1と第8節の McKay 対応で例外濾過の係数から球面を復元し、fermat-order.tex の命題13.2で時計回り列に直す。命題11.2と補題11.5の幾何的比較はこの検証にもミラー稿命題8.3にも必要。命題13.2を既に確立した公刊定理としては扱わない。
+
+**次数を別に点検する方法。** 命題8.2の二本の帯で、両円板と安定化の選択を固定して一方の帯だけに回転を入れる。恒等貼合せとの遷移の比は、安定化した回転を自己同値で共役したものになるはずである。恒等貼合せの遷移が積の零切断から恒等と分かれば、三乗は恒等で一様シフトも消える。貼合せを変える前後の安定化と次数を同時に固定する検証は未了。本文は Sylvan 定理1.3 の次数を使う。
 
 ### 共通被覆を使う別経路
 
@@ -71,7 +73,6 @@ $v^2=(L+\alpha)^2-4\beta F$ から $F=0,\ v=L+\alpha$ を除く模型を得る�
 - [Medrano Martín del Campo 命題2.1](https://doi.org/10.5802/aif.3481) は三重巡回三次曲面の直線と変曲接線の対応を与える。ここでの比較は二族の両端の特殊化を同時に使う。
 - [Ganatra–Pomerleano 定理4.31・系5.20](https://arxiv.org/pdf/1811.03609)、[Pomerleano 定理1.2・5.5](https://arxiv.org/pdf/2103.01200) はスペクトル系列、退化、次数零の随伴次数環、閉開写像に使用した。随伴次数環だけで積の補正が消えるとは限らない。
 - [Lekili–Polishchuk 第5.3節](https://arxiv.org/pdf/1811.04264) はパンツの被覆での先例である。混合型について必要な二作用の同時比較の直接の入力とはしていない。
-
 - [Sylvan 定理1.3、命題3.6](https://arxiv.org/pdf/1908.02317)、[GPS 定理1.28、注意8.14](https://arxiv.org/pdf/1809.03427) は停止付き圏、降下、挿入に用いる。外周を捻った環帯とその挿入を同時に得る議論はミラー稿第8節。
 - [Seidel 命題1.15](https://arxiv.org/pdf/math/0105186) と [斉次特異点の切断模型](https://arxiv.org/pdf/math/9903049)、[van Koert 定理4.4](https://arxiv.org/pdf/1012.4359) が二通りのモノドロミーの比較に必要。[Giroux–Pardon 補題6.6](https://arxiv.org/pdf/1411.6176) は elementary Weinstein コボルディズムの取替え。
 - [Gammage–Le 定理4.13](https://sigma-journal.com/2022/055/sigma22-055.pdf) の爆発公式に [Khan 定理C](https://arxiv.org/pdf/1810.12858) の双対を併用した。[Negron–Schedler 第7節](https://arxiv.org/pdf/1809.08715) は有限商の固定点成分。

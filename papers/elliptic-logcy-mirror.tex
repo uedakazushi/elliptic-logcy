@@ -28,7 +28,7 @@
 \title{楕円境界を持つ三次元多様体の wrapped 深谷圏\\
 \large 三次 Veronese 錐と Hesse 族の捻れた貼合せ}
 \author{}
-\date{2026年12月25日\quad v0.2}
+\date{2026年12月25日\quad v0.3}
 \begin{document}
 \maketitle
 
@@ -139,7 +139,13 @@ $h,z$ の指標は $\chi,1$ であり、混合型では双方が変わる。
 独立な検査として、定理\ref{th:torsmixed}は両側の Hochschild コホモロジーの
 中心上の全捩れを決定する。シンプレクティック側では境界面と巻数を使い、
 代数側では Negron--Schedler \cite{NS} の固定点の記述と Hesse 族の
-Kodaira--Spencer 写像を用いる。標識条件の独立な証明と新規性の確定は残されている。
+Kodaira--Spencer 写像を用いる。
+第\ref{sec:mark}節では Keating \cite[命題2.2]{Ke} の補助束に戻る。
+\cite[定理7.1]{KeT} は有向圏についての同値であり、ここで必要な
+全圏内での八球面の位置は別に指定する必要がある。
+\cite[定理4.1]{HK} の曲線の同値を用いた \cite[補題12.1]{Marked} の旗を入力に、
+三つの未知の係数を境界への制限から復元し、標識に必要な交点情報を減らす。
+標識条件の独立な証明と新規性の確定は残されている。
 
 \section{対数フィルトレーションと被覆}\label{sec:cover}
 滑らかな射影多様体 $M$ 上の被約単純正規交叉反標準因子 $D=\sum D_i$ に対し、
@@ -392,6 +398,7 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 
 \input{sections/cover-center}
 \input{sections/mixed-hms}
+\input{sections/marking}
 \begin{thebibliography}{99}
 \bibitem{GP} S.~Ganatra and D.~Pomerleano,
 \emph{Symplectic cohomology rings of affine varieties in the topological limit},
@@ -426,6 +433,17 @@ European Mathematical Society, 2008.
 \bibitem{NS} C.~Negron and T.~Schedler,
 \emph{The Hochschild cohomology ring of a global quotient orbifold},
 \href{https://arxiv.org/abs/1809.08715}{arXiv:1809.08715}.
+\bibitem{Ke} A.~Keating,
+\emph{Homological mirror symmetry for hypersurface cusp singularities},
+\href{https://arxiv.org/abs/1510.08911v2}{arXiv:1510.08911v2}.
+\bibitem{KeT} A.~Keating, \emph{Lagrangian tori in four-dimensional Milnor fibres},
+\href{https://arxiv.org/abs/1405.0744v2}{arXiv:1405.0744v2}.
+\bibitem{HK} P.~Hacking and A.~Keating,
+\emph{Homological mirror symmetry for log Calabi--Yau surfaces},
+\href{https://arxiv.org/abs/2005.05010}{arXiv:2005.05010}.
+\bibitem{BKR} T.~Bridgeland, A.~King and M.~Reid,
+\emph{Mukai implies McKay: the McKay correspondence as an equivalence of derived categories},
+\href{https://arxiv.org/abs/math/9908027}{arXiv:math/9908027}.
 \bibitem{Marked} 『Fermat 三次曲面の補集合と Hesse 族』草稿 v0.6、
 \href{https://github.com/uedakazushi/a3-logcy-mirror/tree/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections}{第3、8--13節}、
 特に \href{https://github.com/uedakazushi/a3-logcy-mirror/blob/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections/fermat-order.tex}{命題13.2}。
