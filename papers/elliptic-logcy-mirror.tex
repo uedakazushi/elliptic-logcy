@@ -39,6 +39,8 @@
 コホモロジー環を三次 Veronese 環と同定する。他の二族では中心はともに
 多項式環であるが、次数二の Hochschild コホモロジーの捩れの台から両者を区別できる。
 この区別は整数次数付き圏から係数拡大で得る二周期圏にも残る。
+この三族で各々一つの森田同値類が得られる。さらに $-\chi_c(U)=8n>0$ に対し、単元の三乗根または平方根を添加する
+分類稿の被覆の中心は $AB=H^n$ の座標環となる。
 \end{abstract}
 
 \section{問題と主結果}
@@ -97,8 +99,9 @@ Fermat の場合は関連草稿 \cite[第2節]{Fermat} で積を含む計算が�
 積の変形を二つの係数に絞る。有限被覆への持ち上げでその非消滅が決まる。
 被覆を用いた wrapped 深谷圏の記述には、パンツに対する
 Lekili--Polishchuk \cite[第5.3節]{LP} の先例がある。
-最後に一つの三次三様体の開部分に作用する二つの巡回群を使って、
+第5節で一つの三次三様体の開部分に作用する二つの巡回群を使って、
 同一の被覆から二種類の圏を得る方法を述べる。
+第\ref{sec:allcovers}節では任意の $n>0$ に対して巡回被覆の中心を求める。
 本稿の区別には個々の族についてのホモロジー的ミラー対称性を仮定しない。
 全圏のミラーの同定と、以下の計算の新規性の確定は今後に残る。
 
@@ -124,7 +127,9 @@ $P=\sum k_iD_i$ が豊富で $k_i$ が全て正の整数であるとする。
 ここで $w$ は増大フィルトレーションの重みである。全て単純極ゆえ $z_i$ の次数は零。
 積は添字の和に対応する面へ制限してのカップ積であり、空の面は零とする。
 軌道の $H_1(X,\Z)$ 類で分解できる。単元 $t$ で測った巻数は
-$\sum_i n_i\operatorname{ord}_{D_i}(t)$ である。法円周を正に読む規約で記す。
+$\sum_i n_i\operatorname{ord}_{D_i}(t)$ である。この数は法円周の正の一周に $+1$ を割り当てる接触指数で測る。
+\cite[式(3.3)直後]{GP} の法円周は時計回りなので、その向きで軌道をたどり
+通常の反時計回りを正として単元の巻数を測ると、ここでの表示と一斉に符号が反転する。
 次数零の随伴次数環は \cite[式(1.3)]{P} により第一頁の次数零部分に等しい。
 以下の例では各非空交叉は連結なので、これは双対複体の Stanley--Reisner 環である。
 
@@ -348,6 +353,7 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 定理\ref{th:main}はその際に両者の中心が満たすべき条件を与える。
 個々の同値から作用を同定する問題、ならびに混合型の全 wrapped HMS は未解決である。
 
+\input{sections/cover-center}
 \begin{thebibliography}{99}
 \bibitem{GP} S.~Ganatra and D.~Pomerleano,
 \emph{Symplectic cohomology rings of affine varieties in the topological limit},
@@ -362,9 +368,11 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 \emph{Homological mirror symmetry for higher dimensional pairs of pants},
 \href{https://arxiv.org/abs/1811.04264}{arXiv:1811.04264}.
 \bibitem{Fermat} 『Fermat 三次曲面の補集合と Hesse 族』草稿 v0.6、
-\href{https://github.com/uedakazushi/a3-logcy-mirror/blob/main/papers/sections/fermat-sh.tex}{二成分の境界とシンプレクティックコホモロジー}。
+\href{https://github.com/uedakazushi/a3-logcy-mirror/blob/07af7471cebd1dc9a00e731704e4b980aa84cfd8/papers/sections/fermat-sh.tex}{二成分の境界とシンプレクティックコホモロジー}。
 \bibitem{Quadric} 『三次元二次曲面の境界補空間のホモロジー的ミラー対称性』草稿、
-\href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/main/papers/sections/geometry.tex}{正の境界、移送と圏の中心}、
-\href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/main/papers/sections/generic.tex}{巻き数と一般ファイバーの変動}。
+\href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/13bf619a61948c17252e5d2b6ba95f8d766355b4/papers/sections/geometry.tex}{正の境界、移送と圏の中心}、
+\href{https://github.com/uedakazushi/sl2-logcy-mirror/blob/13bf619a61948c17252e5d2b6ba95f8d766355b4/papers/sections/generic.tex}{巻き数と一般ファイバーの変動}。
+\bibitem{Class} 『楕円境界を持つアフィン log Calabi--Yau 三次元多様体』、分類稿 v0.1、
+\href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/elliptic-logcy.tex}{第2、5節}。
 \end{thebibliography}
 \end{document}

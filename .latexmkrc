@@ -1,6 +1,4 @@
-# Run latexmk from the repository root.  Main documents live directly in papers/;
-# put fragments in papers/sections/.  No filename edit is needed after renaming
-# paper-template.tex to <repository-name>.tex.
+# Run from the repository root. Fragments are under papers/sections/.
 @default_files = ('papers/*.tex');
 
 # Resolve \input and bibliography paths from each main document's directory.

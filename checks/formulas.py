@@ -1,0 +1,119 @@
+"""Exact checks for the numerical formulas in both papers. Python 3.10+, SymPy."""
+from itertools import product
+from sympy import expand, symbols, series, zeros, Rational
+
+
+def chern(d, e):
+    # c(TZ) and the projective bundle relations z^(d+1)=n*b*z^d, b^2=0.
+    z, n, t, b = symbols('z n t b')
+    c = d - 2
+    inv = series((1 + e*z*t)**(-c), t, 0, 4).removeO()
+    total = expand((1+2*b*t)*(1+(z-n*b)*t)*(1+z*t)**d*inv).coeff(t, 3)
+    top = expand(total*(e*z)**c)
+    chi = expand(n*top.coeff(z, d+1) + top.coeff(z, d).coeff(b, 1))
+    assert expand(chi-2*(12-d)+8*e*n) == 0
+    print("d =", d, "chi(Z) =", chi)
+
+
+def numerical(d, e, n, a, b):
+    # The integer counts refer to exact congruences on the two affine charts.
+    r = int(a != 0) + int(b != 0)
+    k = (n - a - b)//e
+    dims = (3, 3, 1) if d == 3 else (4, 2)
+    dim = -1
+    for j, coeff in enumerate(dims, 1):
+        exps = [p for p in range(n*j+1) if (p-j*a) % e == 0]
+        assert exps[::-1] == [n*j-q for q in range(n*j+1) if (q-j*b) % e == 0]
+        assert len(exps) == 1+j*k+j*a//e+j*b//e
+        dim += len(exps)*coeff
+    assert dim == (4*n+6-3*r if d == 3 else 4*n+5-2*r)
+    chi_y = -8*n + sum(12-d*(e if s else 1) for s in (a, b))
+    rank = 4-chi_y
+    assert rank == (8*n-14+6*r if d == 3 else 8*n-12+4*r)
+    assert 0 <= rank <= 8*n and rank % 2 == 0
+    if n == 1:
+        print("d =", d, "ends =", (a, b), "iota =", rank, "dimension =", dim)
+    return rank
+
+
+def leg(e, a):
+    # Minimal paths of (multiplicity, coefficient) from H to the end.
+    if not a:
+        return [(0, 1), (1, 0)]
+    if (e, a) == (3, 1):
+        return [(0, 1), (1, 1), (2, 1), (3, 1)]
+    return [(0, 1), (1, 1), (e, a)]
+
+
+def check_matrix(e, n, a, b):
+    legs = [leg(e, s) for s in (a, b)]
+    for subdivision in range(4):
+        for chain in legs:
+            assert all(m*y-x*p == 1 for (p, y), (m, x) in zip(chain, chain[1:]))
+        k = (n-a-b)//e
+        diagonal = []
+        for path in legs:
+            side = []
+            for j in range(1, len(path)-1):
+                x, y = path[j-1][0]+path[j+1][0], path[j][0]
+                assert x % y == 0
+                side.append(x//y)
+            diagonal.append(side)
+        center = k+sum(path[1][1] for path in legs)
+        diag = diagonal[0][::-1]+[center]+diagonal[1]
+        size = len(diag)
+        mat = zeros(size)
+        for j in range(size):
+            mat[j,j] = diag[j]
+            if j:
+                mat[j,j-1] = mat[j-1,j] = -1
+        assert mat.det() == Rational(n, e)*legs[0][-1][0]*legs[1][-1][0]
+        assert abs(mat[:-1,1:].det()) == 1
+        side = legs[subdivision % 2]
+        j = len(side)//2
+        side.insert(j, tuple(x+y for x,y in zip(side[j-1],side[j])))
+
+
+def veronese():
+    # Check the weights as linear functions of k for all relevant exponents.
+    # A standard monomial involves a single vertex or two neighbors.
+    # A total exponent >= 6 has weight >= 6k, above all three targets.
+    basis = [p for p in product(range(6), repeat=4)
+             if sum(p) < 6 and not (p[0]*p[2] or p[1]*p[3] or p[0]*p[3])]
+    winding = (3, 1, -1, -3)
+    for w, limit, expected in [
+        (2, (4, -1), {(0,2,0,0)}), (-2, (4, -1), {(0,0,2,0)}),
+        (0, (6, -2), {(0,i,i,0) for i in range(3)})]:
+        out = set()
+        for p in basis:
+            if sum(x*y for x,y in zip(p,winding)) != w:
+                continue
+            slope = 3*(p[0]+p[3])+p[1]+p[2]-limit[0]
+            offset = -p[0]-p[3]-limit[1]
+            assert ((slope, offset) < (0,0)) == (slope*2+offset < 0)
+            if (slope, offset) < (0,0):
+                out.add(p)
+        assert out == expected
+    for ell in range(1, 24):
+        image = [(3-i)*(ell-j)+(2-i)*j for i in range(3) for j in range(ell)]
+        assert sorted(image+[0]) == list(range(3*ell+1))
+    print("Veronese relations: weight bounds and standard monomials OK")
+
+
+if __name__ == '__main__':
+    for d, e in [(3,3), (4,2)]:
+        chern(d,e)
+        for n in range(1, 61):
+            seen = set()
+            for a in range(e):
+                b = (n-a) % e
+                if b < a:
+                    continue
+                rank = numerical(d,e,n,a,b)
+                assert rank not in seen
+                seen.add(rank)
+                if n <= 12:
+                    check_matrix(e,n,a,b)
+    veronese()
+    print("All checks passed.")
+
