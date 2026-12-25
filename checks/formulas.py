@@ -1,6 +1,7 @@
 """Exact checks for the numerical formulas in both papers. Python 3.10+, SymPy."""
 from itertools import permutations, product
-from sympy import expand, symbols, series, zeros, Rational, eye
+from sympy import expand, symbols, series, zeros, Rational, eye, Matrix, ZZ
+from sympy.matrices.normalforms import smith_normal_form
 
 
 def chern(d, e):
@@ -193,6 +194,31 @@ def marked_fibre():
     assert monodromy**3 == identity and monodromy != monodromy.inv()
     assert gram.rank() == 6 and (monodromy-identity).rank() == 6
     assert monodromy.T * gram * monodromy == gram
+    # Ordered right mutations, with the fibre convention for the dual basis.
+    dual = identity.copy()
+    for j in range(8):
+        for l in range(j+1, 8):
+            dual[l, j] -= (dual[:, j].T * upper[:, l])[0]
+    assert dual.T * upper == identity
+    # Integral Euler form supported at h=z=0. Use both a unimodular
+    # congruence and Smith normal form (which alone forgets the pairing).
+    pairing = upper * (identity - monodromy.inv())**2
+    u, v, a, b, c, d, e, f = (identity[:, j] for j in range(8))
+    p, q, r = b-2*a, d-2*c, f-2*e
+    change = Matrix.hstack(u, a, c-a, q, e-a, r, v-u, 3*u+p+q+r)
+    assert abs(change.det()) == 1
+    assert gram * (monodromy-monodromy.inv()) == pairing
+    assert (identity-monodromy.inv()) * (monodromy.inv()-monodromy) == (identity-monodromy)**2
+    normal = zeros(8)
+    for j, entry in enumerate([1, 3, 3]):
+        normal[2*j, 2*j+1] = entry
+        normal[2*j+1, 2*j] = -entry
+    assert change.T * pairing * change == normal
+    assert smith_normal_form(pairing, domain=ZZ) == Matrix.diag(1,1,3,3,3,3,0,0)
+    # Degree differences on the three double curves of the boundary.
+    edges = Matrix([[3,1,0,0], [0,-1,1,0], [0,0,-1,3]])
+    assert smith_normal_form(edges, domain=ZZ) == Matrix.diag(1,1,3).row_join(zeros(3,1))
+    print("Dual basis, boundary torsion and integral alternating blocks 1,3,3 OK")
     # Local McKay: functions x,y have weights -1,1. Compare changes
     # of cluster bases in the order 1, x, x^2 of characters.
     charts = [(0, -1, -2), (0, -1, 1), (0, 2, 1)]
