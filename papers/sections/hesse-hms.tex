@@ -1,0 +1,304 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{一周で成分を巡回する環帯}\label{sec:cycleann}
+
+ここからは第\ref{sec:mixedcut}節で用いた $M,\rho,\eta,V_i,D(V)$ を使う。
+$n$ 個の特異ファイバーを $t$ 平面で順次通過すると、
+挿入の標識を次の扇形へ運ぶ必要がある。
+底を $u=t^n$ とすれば、一つの扇形に全てのハンドルを置ける。
+その代わり、一周の関手がファイバーの成分を巡回する。
+
+\begin{proposition}\label{prop:cyclecut}
+$n>0,\ d=3$ とし、$\widehat M=\coprod_{j=0}^{n-1}M_j$、$M_j=M$ と置く。
+一つの環帯上にファイバー $\widehat M$、正の平行移送
+\begin{equation}\label{eq:cycleR}
+ R(j,y)=
+ \begin{cases}
+ (j+1,y)&0\le j<n-1,\\
+ (0,\rho^{-a_0}y)&j=n-1
+ \end{cases}
+\end{equation}
+を持つ平坦束を取り、外端の一つの頁の芯全体を停止としたものを $A_R$ とする。
+次数には各成分で $\eta\wedge du/u$ を使う。次の森田押し出しを得る。
+\[
+ \Cat(U)\simeq \operatorname{hocolim}\left(
+ \bigoplus_{j=0}^{n-1}\Cat(D(V))
+ \xleftarrow{\ \oplus J_D\ } \Cat(\widehat M)
+ \xrightarrow{\ J_A\ } \Cat(A_R)\right).
+\]
+さらに $\mathcal D=\operatorname{Ind}\Cat(\widehat M)$ について、
+補題\ref{lem:annadj}の記法で
+$\operatorname{Ind}\Cat(A_R)\simeq\mathcal E_{R_*}$、
+$J_A\simeq ZR_*^{-1}[-1]$ とできる。
+\end{proposition}
+
+\begin{proof}
+\emph{代表と一周の向き。}
+式\eqref{eq:uspecial}で $t$ と三座標に定数を掛け直し、
+\[
+ f(X)+t^{-a_0}(1-t^n)=0,\quad t\ne0
+\]
+とする。$t=s^3,\ X=s^{-a_0}y$ と置くと
+\[
+ 1+f(y)=u=s^{3n},\qquad
+ (s,y)\sim(\zeta s,\zeta^{a_0}y).
+\]
+商を取る前の空間は $y$ により通常三次型の Fermat 代表の有限エタール被覆である。
+$d^3X\wedge dt/t$ を方程式で割った留数の引き戻しは
+$d^3y\wedge du/u$ を $1+f(y)-u$ で割った留数の $1/n$ 倍である。
+注意\ref{rem:potential}により $B=2\log(1+|y|^2)-\log|u|$ を使える。
+実際、商側と Fermat 側の対数ポテンシャルを被覆上の共通解消で
+比較し、不変な補間を取ればよい。
+
+正の実軸のまわりの扇形で $s_j=\exp(2\pi\sqrt{-1}j/(3n))$ とし、
+$s=s_j u^{1/(3n)}$ を代表とする。反時計回りの一周で枝は一つ進み、
+最後の枝でだけ $s$ に掛かった $\zeta$ を商の関係で戻す必要がある。
+このときの $y$ の変換が $\rho^{-a_0}$ である。以下で内側を平坦化し、
+外側を全ての枝で同じ標識にする。
+
+\emph{同じ順序の摂動。}
+命題\ref{prop:mixedcut}の $r_*,H,g,\phi,w,A,K$ を用いる。
+上限半径をここでは $R_0$ とする。まず $B$ から $A\le K$ への比較を
+有限被覆に引き戻す。$R_0,L_0$ を固定した後に次の摂動を行う。
+$1\le b\le3,\ b\equiv-a_0\bmod3$ とし、
+\[
+ D(s)=s^b L(s^3),\qquad \deg L<n,\qquad L(s_j^3)=s_j^{-b}
+ \quad(0\le j<n).
+\]
+補間点は互いに異なり、$D(0)=0,\ D(\zeta s)=\zeta^{-a_0}D(s)$ である。
+第\ref{sec:mixedcut}節の小係数 $a_i=\delta c_i$ を用いて
+\begin{equation}\label{eq:cyclemorse}
+ 1+f(y)-3D(s)\sum_{i=1}^3 a_i^2 y_i=s^{3n}
+\end{equation}
+とする。これは商に降りる。$H(w)\le K$ では $|s|$ は上下から正定数で抑えられる。
+従って $r=|y|\le L_0$ で $3ns^{3n-1}+3D'(s)\sum a_i^2 y_i$ は
+十分小さい $\delta$ に対して零から離れ、$y$ が局所座標になる。
+この議論は切断の内側でしか使わない。
+特に $D$ の無限遠での増大に仮定はない。
+ファイバー上で半径が臨界なら
+$\partial_y(f-3D(s)\sum a_i^2y_i)=\gamma\bar y$ から
+$|\gamma|r\ge\sqrt3 r^2-O(\delta^2)$、
+$|\gamma|r^2\le3(R_0+1)+O(\delta^2r)$ を得る。
+従って命題\ref{prop:mixedcut}と同じく $A$ の臨界点は水平境界から離れ、
+$\delta$ の後に $\varepsilon$ を小さく取れば全変形を通じて $A=K$ は正則である。
+
+$u$ の臨界点では $y_i^2=D(s)a_i^2$ なので、$u=1+O(\delta^3)$ である。
+各枝で $D_j(u)=D(s_j u^{1/(3n)})$ と置く。
+扇形の $r_*\le |u|\le2$ でこれを $(1-\lambda)D_j(u)+\lambda$、
+$0\le\lambda\le1$ に替えても、$u=1$ での値は一である。
+従ってその近くでは一に近い平方根が取れる。
+この補間した函数を $D_{j,\lambda}$ とすると、
+符号 $\epsilon_i=\pm1$ ごとに
+\[
+ u=1-2 D_{j,\lambda}(u)^{3/2}\sum_i\epsilon_i a_i^3
+\]
+の解が一つあり、臨界値は $1-2\sum_i\epsilon_i a_i^3+O(\delta^6)$ である。
+$y$ に関する Hessian が非退化で、同一の枝では八つの偏角の順序は変わらない。
+枝をまたぐ臨界値の一致は許す。全ての放射線分が入る扇形の逆像が
+$n$ 個に分かれ、相異なる枝で安定円板は交わらないからである。
+
+\emph{安定円板と内側の圧縮。}
+$0\le A\le K$ では命題\ref{prop:mixedcut}の安定円板の構成を
+各枝に適用する。必要な一様性を記す。$w<0$ では臨界点の候補となる
+有界な半径で $|H'|$ が零から離れる。$w\ge0$ では
+$\varepsilon Z_A=\varepsilon Z_g+Y_{\arg u}$ であり、
+$\log |u|$ の臨界点の近くに一つずつ指数三の零点が残る。
+外側の線分の単位ベクトルの水平持ち上げは大半径で
+$O((1+\delta^2 r)/r^2)$ である。実際、$D_{j,\lambda}'$ は有界で
+$y$ 勾配の長さは $r^2$ の正定数倍以上である。このため thimble は
+$g$ がアフィンな部分に収まる。$w=0$ から $A=0$ への逆流は
+$w=\varepsilon l$ と時間を $\varepsilon$ で拡大する同命題の計算で扱える。
+横断性 $dw(Y_{\arg u})>0$ はこれらのコンパクトな終端で保たれ、
+$H''(\varepsilon l)$ は零に平坦なので角の変化は全階で $O(\varepsilon^2)$ である。
+
+$A\le0$ では $z'=v^{3n}$ として
+\[
+ 1+f(y)-3D(\sigma v)\sum_i a_i^2y_i=\sigma^{3n}z',\qquad
+ \varepsilon g(\phi)+H(\log|z'|)\le0,\qquad
+ (v,y)\sim(\zeta v,\zeta^{a_0}y)
+\]
+を取り、$\sigma=r_*^{1/(3n)}$ から零まで動かす。始端は $s=\sigma v$
+で元の領域になり、終端では $D(0)=0$ なので積の有限商となる。
+全変形で $|z'|<1$、$H''>0$、ファイバーは正則であり、
+半径の上の評価と $H'$ の境界での評価はそのまま使える。
+切断された球面を $\sigma v$ に沿って運ぶ。
+この部分のパラメータは $|u|\le r_*$、$|b_i|\ll1$ 上の
+$1+f(y)-3\sum b_i y_i=u$ の可縮な正則領域にある。
+外側を $D_{j,\lambda}$ で動かし、内側の移送路をこの領域で
+終点 $(0,0)$ を保って動かせば、定数係数の $P_a$ の放射線分と
+零ファイバーで係数を戻す道になる。持ち上げの上の評価はこの族でも
+$O((1+r)/r^2)$ であり、各枝で同じ順序の $V_1,\ldots,V_8$ の完全同位を得る。
+
+実際の付着は $\arg z'=\theta_i+\varepsilon l$ の座標で比較する。
+ここで $\theta_i$ は各枝での第 $i$ 臨界値の偏角である。
+境界外側の根は $\log|z'|=-\varepsilon g+O(\varepsilon^\infty)$ であり、
+接触形式を $\varepsilon$ で割ると $d^cg|_{\mathrm{fiber}}+dl$ に滑らかに収束する。
+命題\ref{prop:mixedcut}のパラメータ付き Gray 同位と一ジェット近傍での同位、
+$w_b=-\varepsilon c_0/2$ での積への比較を、各枝の八つの互いに素な区間で行える。
+異なる枝の区間は全空間で互いに素である。従って同命題の襟のグラフで
+付着のパラメータ付けと下端形式を固定し、\cite[補題6.6]{GiPa} を適用できる。
+次数は $d^3y\wedge dz'/z'$ を動く方程式で割った不変な留数で追え、
+終端の平坦束で式\eqref{eq:cycleR}を得る。全ハンドルが指数三なので、
+その上への次数の延長も一意である。
+
+\emph{非連結な頁での降下。}
+扇形の外周の弧を切り、遷移を負の実軸に置く。
+切り出した側は $n$ 枚の $D(V)$ の非交和、重なりは
+$\widehat M$ と帯の積となる。命題\ref{prop:mixedcut}の切断で用いた
+扇形上の座標と安定化は全ての枝で同じである。
+頁の Weinstein 構造は $R$ 不変で、環帯の底の小変形も同じく降りる。
+従って \cite[定理1.28]{GPS} の適用で表示した押し出しが得られる。
+
+命題\ref{prop:anndiag}の証明で、三点停止円板と頁の積の三挿入は
+各成分の三挿入の直和である。二本の帯では成分を置換する自己同値も許して
+端を同一視し、内端の全成分で停止を解除する。
+こうして一本の矢 $UE\to E$ とその余錐を値とする外端右随伴を得る。
+$U$ の決定には外端の全成分を\emph{一つの停止}として用いる。
+実際、正の小移動から負の小移動まで外周を正に進めると、
+途中の底の角は元の角と異なるので、元のどの成分とも交わらない。
+終点では成分が巡回する。これは交換可能な停止であり、
+\cite[第2.4節冒頭、定義4.8とその直後、定理1.3]{Sy} のモノドロミーは
+非連結な頁全体の自己同値をとる。外面の形式は
+$\varepsilon\lambda_M+C\,d\theta$、$C>0$ と取れるから、
+固定したファイバー座標で Moser 補正は恒等であり、戻りはちょうど $R$ となる。
+共通の法枠は $du/u$ で一定の位相を持ち、各遷移が $\eta$ を保つ。
+従って補題\ref{lem:annadj}の $\operatorname{cofib}(LJ_A\to\id)[-2]$
+はシフトなしに $R_*$ となる。ここで $L$ は $J_A$ の左随伴である。
+\end{proof}
+
+\subsection{一般三次型の全 wrapped 圏}\label{sec:allhessehms}
+
+\begin{theorem}[一般三次型の全 wrapped HMS、証明案]\label{th:generalhessehms}
+分類稿 \cite[定理1.1]{Class} の範囲で $d=3$ とする。
+$n>0$ なら定義\ref{def:hesseall}の商スタックと、
+$n=0$ なら第\ref{sec:mixedcut}節の $\mathcal T$ 上の線束の零切断を除いた空間と、
+次の整数次数付き $\C$ 線形の増強された森田同値がある。
+\[
+ \Cat(U)\simeq
+ \begin{cases}
+ \Perf(\mathcal Y_{n,a_0}) & n>0,\\
+ \Perf(\operatorname{Tot}_{\mathcal T}(\mathcal N^{-1})\setminus 0) & n=0 .
+ \end{cases}
+\]
+ここで $\setminus 0$ は零切断全体の除去を表す。
+\end{theorem}
+
+\begin{proof}
+\emph{巡回置換を表す線束。}
+$n>0$ とする。$G=G_{n,a_0}$ とし、$G\to Q$ に沿って $T$ と
+$T_0=T\cap\{m=0\}$ に作用させる。
+\[
+ i':\mathcal C'=[T_0/G]\hookrightarrow\mathcal T'=[T/G],
+ \qquad p:\mathcal T'\to\mathcal T,\quad p_0:\mathcal C'\to\mathcal C .
+\]
+$\mathcal L$ を指標 $\lambda$ の線束とすると、
+$\mathcal L^n=p^*\mathcal N^{a_0}$ である。
+従って $\mathcal T'$ は $\mathcal N^{a_0}$ の $n$ 乗根の gerbe である。
+実際、$G$ は $Q\xrightarrow{\chi^{a_0}}\Gm$ と
+$\Gm\xrightarrow{(\cdot)^n}\Gm$ のファイバー積であり、
+$\mu$ は $\chi/\lambda$ で決まる。$\mathcal L_0=i'^*\mathcal L$ とする。
+
+$\ker(G\to Q)=\mu_n$ は $T$ 上自明に作用するので、次の同値を得る。
+\begin{equation}\label{eq:cyclicfourier}
+ \begin{aligned}
+ \bigoplus_{j=0}^{n-1}\Perf(\mathcal T)&\longrightarrow\Perf(\mathcal T'),
+ & (B_j)&\longmapsto\bigoplus_j \mathcal L^{-j}\otimes p^*B_j,\\
+ \bigoplus_{j=0}^{n-1}\Perf(\mathcal C)&\longrightarrow\Perf(\mathcal C'),
+ & (A_j)&\longmapsto\bigoplus_j \mathcal L_0^{-j}\otimes p_0^*A_j .
+ \end{aligned}
+\end{equation}
+実際、核の指標への射影子は複体上で定義され、
+異なる指標間の導来射は零である。指標 $-j$ の成分に
+$\mathcal L^j$ を掛けると核が自明に作用し、$Q$ 同変複体に降りる。
+この分解の下で $Li'^*$ は $Li^*$ の直和である。
+$\mathcal L^{-1}$ を掛けると第 $j$ 成分は第 $j+1$ 成分に移り、
+最後から最初へ移るときだけ $\mathcal N^{-a_0}$ を掛ける。
+
+\emph{両脚の同時比較。}
+命題\ref{prop:weakmark}と命題\ref{prop:simult}による同じ標識を全成分に用いる。
+式\eqref{eq:cycleR}の $R_*$ は、式\eqref{eq:cyclicfourier}で
+$(-)\otimes\mathcal L^{-1}$ に移る。最後の成分では
+$\rho_*\simeq(-)\otimes\mathcal N$ の逆を $a_0$ 回合成すればよい。
+一周の関手と挿入の同定だけを使うため、$\rho_*^3$ の自明化と
+$\mathcal N^3$ の自明化の同変な比較を要しない。特に $3\mid n$ でも同じである。
+
+$V'=\operatorname{Tot}_{\mathcal T'}(\mathcal L)$、射影を $\pi$、
+零切断を $k'$ とする。補題\ref{lem:line}の自由対象の証明を
+$\bigoplus_{l\ge0}\mathcal L^{-l}$ に適用する。これは任意の線束に対して
+成り立ち、基底が有限群商なので完全複体による生成も同じである。
+$Z$ が $k'_*$ に移った後、命題\ref{prop:cyclecut}の $J_A$ の
+余分な因子を標的で $\pi^*\mathcal L^{-1}[1]$ を掛けて吸収する。
+従って押し出しを取る図式は
+\begin{equation}\label{eq:allhessediag}
+ \Perf(\mathcal C')\xleftarrow{Li'^*}\Perf(\mathcal T')
+ \xrightarrow{k'_*}\Perf(V')
+\end{equation}
+である。帯の安定化の一様なシフトは各標的のシフトで吸収した。
+
+\emph{開部分への局所化。}
+$k'i'(\mathcal C')$ を中心に $V'$ を爆発し、零切断の狭義変換を除く。
+命題\ref{prop:twistbl}の証明がそのまま式\eqref{eq:allhessediag}に適用できる。
+具体的には、中心は被覆上の正則列 $(m,z)$ で定まり、
+\cite[定理C]{Khan} の二成分の間の構造射は爆発写像を $P$、
+例外因子の包含と射影を $e',q'$ とすると
+\[
+ LP^* k'_* B\longrightarrow e'_* Lq'^*Li'^* B .
+\]
+混合射の複体は $Li'^*Lk'^*$ のグラフによるので、
+これらを可逆にするのが同図式の森田押し出しである。
+左辺の台は例外因子と狭義変換の和であり、制限のファイバーは
+狭義変換からの $B\otimes p^*\mathcal N^{-1}$ の押し出しとなる。
+従ってその局所化はちょうど狭義変換を除く操作である。
+残るチャートの方程式は $m=hz$、$z$ の指標は $\lambda$ であるから
+$h$ の指標は $\chi/\lambda=\mu$ となる。これは $\mathcal Y_{n,a_0}$ である。
+以上は加群圏での同値の全コンパクト対象を取っており、
+指定した余芯の張る部分だけに制限していない。
+一般の $U$ へは定理\ref{th:quotcenter}の証明の同変移送を用いる。
+
+\emph{錐の補集合。}
+$n=0$ は定理\ref{th:allclassification}の移送で Fermat 錐に帰着する。
+$t=-f(X),\ t=s^3,\ X=sy$ とすると
+\[
+ U=(M\times\Gm)/\bigl((y,s)\sim(\zeta^{-1}y,\zeta s)\bigr).
+\]
+$d^3X/f(X)$ は $\eta\wedge ds/s$ の非零定数倍に引き戻される。
+実際、$ds$ を一度取ると現れる Euler 場と $d^3y$ の縮約は
+$df$ との外積が $3f\,d^3y$ となる。
+積のコンパクト化は $M$ の射影三次曲面と $\PP^1_s$ の積が使える。
+注意\ref{rem:potential}で不変な積のポテンシャル
+\[
+ \log(1+|y|^2)+2\log(1+|s|^2)-\log|s|^2
+\]
+を取る。第一因子は大球面での切断上で接触形式が標準のものの定数倍であり、
+$|y|^2$ への凸補間も同じ正則レベルを使える。
+第二因子は $\log|s|$ に関し狭義凸で、極小円を挟む環帯となる。
+各因子の切断の積と和の切断は命題\ref{prop:mixedcut}と同じく襟で比較できる。
+従って完備化は、$t$ の正の一周の平行移送が $\rho$ となる停止なしの環帯束である。
+命題\ref{prop:anndiag}、命題\ref{prop:simult}、補題\ref{lem:line}により、
+一つの停止を入れると $\operatorname{Tot}_{\mathcal T}(\mathcal N^{-1})$ の完全圏で、
+挿入は零切断の押し出しである。停止解除 \cite[定理1.20]{GPS} は
+この像の厚い生成で割るので、零切断を除いた空間の完全圏が得られる。
+\end{proof}
+
+\begin{corollary}\label{cor:hessecocycles}
+$n>0,\ d=3$ とする。命題\ref{prop:cyclecut}の第 $j$ 成分の第 $i$ 余芯を
+$K_{j,i}$ とする。$D_z=(z=0)\subset\mathcal Y_{n,a_0}$ の包含と
+$\mathcal C'$ への射影を $e^\circ,q^\circ$ と書く。
+定理\ref{th:generalhessehms}の同値で、個別のシフトを除き
+\[
+ K_{j,i}\longmapsto
+ e^\circ_*q^{\circ *}\bigl(\mathcal L_0^{-j}\otimes p_0^*E_i^!\bigr),
+ \qquad 0\le j<n,\quad 1\le i\le8
+\]
+となる。これらの厚い生成で割った商の冪等完備化は
+$\Perf(V'\setminus k'(\mathcal T'))$ に同値である。
+\end{corollary}
+\begin{proof}
+系\ref{cor:eightcoc}の旗の双対列の計算と式\eqref{eq:cyclicfourier}により、
+円板側で表示した $8n$ 対象が $\Perf(\mathcal C')$ を生成する。
+その脚は爆発の例外因子からの関手を開部分へ制限したものなので像の式を得る。
+$q^\circ$ は線束の射影だから引き戻しが $\Perf(D_z)$ を厚生成する。
+イデアルの冪で濾過すれば像の厚い生成は $D_z$ に台を持つ完全圏となる。
+$z\ne0$ は $z^{3n}$ を逆にして得られ、$h=m/z$ で結論が従う。
+A 側では環帯の外端の停止を解除する操作である。
+この議論では $z^{3n}$ が巻数付きの環の同型でどの元に対応するかは指定しない。
+\end{proof}

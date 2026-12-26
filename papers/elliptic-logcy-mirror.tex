@@ -51,26 +51,24 @@
 \makeatother
 \title{楕円境界を持つアフィン三次元多様体の\\ホモロジー的ミラー対称性}
 \author{}
-\date{2026年12月26日\quad v0.11（草稿）}
+\date{2026年12月26日\quad v0.12（草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
-単元射の一般ファイバーが三次曲面または次数四の del Pezzo 曲面から
-楕円曲線を除いたものとなる三族を調べる。
-通常三次型と $\mathrm{SL}_2$ 楕円型の wrapped 深谷圏はともに中心が
-二変数多項式環であるが、二次 Hochschild コホモロジーの捩れの台は
-それぞれ一直線と二直線である。混合型の中心は三次 Veronese 環となる。
-三族の区別は二周期化の後にも残る。一方、中心上の一般階数は
-三族で一致し、種数一の族をミラーに取るときに変動を要求する。
-さらに $-\chi_c=8n>0$ の全範囲で中心を巡回商曲面の座標環として決定する。
-$n$ を固定すると、一般ファイバーの反標準次数と二端の指数の非順序対が
-森田同値類を分類し、奇数なら三類、偶数なら四類となる。
+Picard 群が零、単元階数が一のアフィン厳密 log Calabi--Yau 三様体で、
+原始単元の一般ファイバーの二次交叉形式の根基が階数二、
+第二 Betti 数が八または七のものを考える。
+$n=-\chi_c/8$、反標準次数 $d$ と二端の指数の非順序対が、
+完備化のシンプレクティック同型類と全 wrapped 深谷圏の森田同値類を分類する。
+$n=0$ で一類、正の奇数ごとに三類、正の偶数ごとに四類となり、
+二周期化でも区別が残る。周期的巡回ホモロジーで $n$ を復元し、
+$n>0$ では中心を巡回商曲面の座標環として決め、二次の捩れの台を比較する。
 
-三族それぞれについて、対数体積形式による整数次数を保つ
-全 wrapped ホモロジー的ミラー対称性の証明案を与える。
-二つの三次型では、同じ Milnor 曲面の八つの消滅球面を同時に標識し、
-穿孔の周りのモノドロミーを変えて貼り合わせる。
-ミラーは Hesse 族を積写像で引き戻した空間に異なる群作用を入れた商である。
+全ての三次型と $n=1$ の $\mathrm{SL}_2$ 楕円型について、
+整数次数付き全 wrapped ホモロジー的ミラー対称性の証明案を与える。
+三次型で $n>0$ のとき、同じ Milnor 曲面の八つの消滅球面を各成分で標識し、
+一周で $n$ 成分を巡回する環帯を貼り合わせる。
+ミラーは Hesse 族を積写像で引き戻した空間の位数 $9n$ の群による商である。
 $\mathrm{SL}_2$ 楕円型では、余芯の高次積から四点付き種数一曲線を復元し、
 二つの特異模型を経てクレパント解消上の完全圏と比較する。
 最後に通常三次型の Fermat 代表で、圏同値とは独立に無限遠の特殊 Lagrange
@@ -91,6 +89,8 @@ $\mathrm{SL}_2$ 楕円型 & 定理\ref{th:elliptic-hms}・系\ref{cor:full-linea
 \end{tabular}
 \end{center}
 \noindent
+全体の分類は定理\ref{th:allclassification}、三次型の全同値は定理\ref{th:generalhessehms}による。
+表は $n=1$ の場合を抜き出した。
 三族の区別は定理\ref{th:main}、全同値のまとめと一般階数の比較は
 第\ref{sec:synthesis}節にある。二つの三次型の証明を比較する際には、
 式\eqref{eq:two-spans}の二つの関手と命題\ref{prop:weakmark}の標識が要点となる。
@@ -98,7 +98,7 @@ $\mathrm{SL}_2$ 楕円型 & 定理\ref{th:elliptic-hms}・系\ref{cor:full-linea
 \clearpage
 \tableofcontents
 \clearpage
-\part{三族の区別と共通の被覆}\label{part:centres}
+\part{全体の分類と共通の被覆}\label{part:centres}
 \section{問題と主結果}
 複素数体上で次の三族を考える。まず $m=3,2$ に対し、それぞれ
 $M=\PP^3$ および滑らかな二次三様体 $M=Q^3\subset\PP^4$ を取る。
@@ -183,12 +183,34 @@ $\chi(\lambda)=(\lambda_1\lambda_2\lambda_3)^{-1}$ と置く。
 一般の $-\chi_c=8n>0$ では、定理\ref{th:covercenter}で被覆、
 定理\ref{th:quotcenter}で商自身の中心を求める。中心から $n$ と $d$ を固定した
 系\ref{cor:fixeddegree}を得る。さらに一端だけに多重度がある場合の二次の捩れを
-比較すると、定理\ref{th:fixedn}では $n$ のみを固定して全圏を分類できる。具体的なミラーとの全同値を扱うのは $n=1$ である。
+比較すると、定理\ref{th:fixedn}では $n$ のみを固定して全圏を分類できる。
+定理\ref{th:allclassification}では $n=0$ も含め、$n$ 自体を圏から復元する。
+具体的には、分類稿 \cite[定理1.1]{Class} の範囲で次の三つが同値となる。
+\begin{itemize}
+\item $(n,d,\{a_0,a_\infty\})$ が同じである。
+\item 正の対からの完備化がシンプレクティック同型である。
+\item 全 wrapped 圏が整数次数付き森田同値である。ここは係数拡大による
+二周期化の後の相対森田同値に替えてもよい。
+\end{itemize}
+ここで $d=11-b_2(S_{\mathrm{gen}})$ は原始単元の一般ファイバー $S_{\mathrm{gen}}$ を
+楕円境界で完備化した曲面の反標準次数で、$d=3,4$ に応じ $e=3,2$ とする。
+$a_0,a_\infty$ は第\ref{sec:quotcenter}節の巡回被覆の指数であり、
+$0\le a_s<e,\ a_0+a_\infty\equiv n\bmod e$ を満たす。
 
 第\ref{part:cubics}部では、(i) と (ii) に必要な曲面の標識を一度に扱う。
 (i) の Fermat 代表では Doran--Kostiuk--You \cite[§6.1]{dky} の
 階数二の模型との関係を調べ、巻数付きの環を独立に照合する。
 (ii) では捩れと整数交代形式を比較する。
+一般の $d=3$ では、$n>0$ に対し
+$G_{n,a_0}=\{(g,\lambda,\mu)\in Q\times\Gm^2:
+\lambda\mu=\chi(g),\ \lambda^n=\chi(g)^{a_0}\}$
+を取り、$z,h$ に順に $\lambda,\mu$ を作用させる。
+定理\ref{th:generalhessehms}では $\Cat(U)\simeq\Perf([Y/G_{n,a_0}])$ を導き、
+$n=0$ の錐の補集合には零切断を除いた線束を与える。
+命題\ref{prop:cyclecut}で底を $u=t^n$ に替えると、
+停止は非連結になり、一周が成分を巡回する。その作用を線束の
+$n$ 乗根の gerbe 上のテンソル積で表すのが式\eqref{eq:cyclicfourier}である。
+$d=4,\ n>1$ の全同値は未解決である。
 第\ref{part:quadric}部の (iii) では、一般点での同定を特異ファイバーへ延ばすことが
 中心的な問題になる。定理\ref{th:mhms}の三項の結論を第\ref{sec:synthesis}節でまとめる。
 第\ref{part:metric}部は Fermat 代表の端での幾何を扱い、全同値の証明に使わない。
@@ -294,6 +316,9 @@ Lekili--Polishchuk \cite[第5.3節]{LP} の先例がある。
 二重次数の一部を取り出すと、二端の指数を記録する式\eqref{eq:quotmon}が得られる。
 補題\ref{lem:oneend}では \cite[系4.16]{GP} の局所計算を巡回被覆に持ち上げて、
 非自明指標が二次に現れないことを示す。これらの一般化の優先性は未確認である。
+さらに Pomerleano \cite[補題5.28]{P} の周期的巡回ホモロジーの計算を
+二周期化の後にも使えるようにし、Ritter \cite[第9節]{RitterTQFT} の制限を
+偶奇次数で用いて一般のシンプレクティック同型も扱う。
 本稿の区別には個々の族についてのホモロジー的ミラー対称性を仮定しない。
 なお Budur \cite[定理1.8]{Bud} のループコホモロジーの多重ベクトル場との比較は
 境界の零次元層と滑らかなループミラーを仮定する。ここでは最小層が曲線である。
@@ -676,13 +701,14 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 高次の整合性を運び、得られる二つの軌道圏を幾何的に同定する必要がある。
 定理\ref{th:main}はその際に両者の中心が満たすべき条件を与える。
 この同時同定は未解決である。第\ref{sec:mixedcut}節以降では商の底を直接切り、
-一周の関手だけを使って混合型の全圏を求める。
+一周の関手だけを使って混合型を含む三次型の全圏を求める。
 
 \input{sections/cover-center}
 \input{sections/quotient-center}
+\input{sections/all-classification}
 
 \clearpage
-\part{二つの三次型と Hesse 族}\label{part:cubics}
+\part{三次型の全 wrapped 圏と Hesse 族}\label{part:cubics}
 \input{sections/mixed-hms}
 \input{sections/marking}
 \input{sections/fermat-intro}
@@ -690,6 +716,8 @@ $F(y)+\alpha\ne0$、$\langle h\rangle$ による商は \eqref{eq:mixed} であ�
 \input{sections/fermat-hh}
 \input{sections/fermat-bridge}
 \input{sections/mixed-invariants}
+\input{sections/hesse-family}
+\input{sections/hesse-hms}
 
 \clearpage
 \addtocontents{toc}{\protect\newpage}

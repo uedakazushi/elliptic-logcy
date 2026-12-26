@@ -1,0 +1,161 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{一般の三次型に対する Hesse 族の商}\label{sec:hessefamily}
+
+第\ref{sec:quotcenter}節の記号で $d=e=3$、$n\ge1$ とし、
+$a_0,a_\infty\in\{0,1,2\}$ は $a_0+a_\infty\equiv n\bmod3$ を満たすとする。
+非零の指数の個数を $r$ とする。
+
+\begin{definition}[三次型のミラー候補]\label{def:hesseall}
+式\eqref{eq:characters}と同じ $Y,Q,\chi$ を用い、
+\begin{equation}\label{eq:hessegroup}
+ \begin{aligned}
+ G_{n,a_0}
+ &=\{(g,\lambda,\mu)\in Q\times\Gm^2:
+       \lambda\mu=\chi(g),\quad \lambda^n=\chi(g)^{a_0}\},\\
+ \mathcal Y_{n,a_0}&=[Y/G_{n,a_0}]
+ \end{aligned}
+\end{equation}
+と置く。$g$ は射影座標に作用し、$(z,h)$ は $(\lambda z,\mu h)$ に移る。
+\end{definition}
+
+第一条件は Hesse 族のパラメータ $hz$ の指標を指定し、第二条件は
+式\eqref{eq:quotmon}の格子を実現する。実際、$G=G_{n,a_0}$ は位数 $9n$ の
+可換群で、$Q$ への射影の核は $(1,\lambda,\lambda^{-1})$、$\lambda^n=1$ である。
+また $\mu^n=\chi(g)^{a_\infty}$ なので、両端を交換すると $h,z$ が入れ替わる。
+第\ref{sec:hh}節の留数 $\epsilon$ の指標は $\chi^{-1}$ だから
+$\epsilon\, dh\,dz$ は $G$ 不変である。
+
+$n=1$ のとき、端の交換を除き $(a_0,a_\infty)=(0,1),(2,2)$ となり、
+順に $\mathcal Y_3,\mathcal Y_*$ を得る。式\eqref{eq:uspecial}の三次型 $U$ と
+$\mathcal Y_{n,a_0}$ の全同値は後の定理\ref{th:generalhessehms}で扱う。
+以下の計算はこの同値を仮定しない。
+特に、三次の交叉形式の階数を商スタックの Hochschild 環から読み取れる。
+
+\begin{theorem}\label{th:hesseallhh}
+$H^j=\HH^j(\Perf(\mathcal Y_{n,a_0}))$、$R=H^0$ とする。中心は
+\[
+ R=\C[z,h]^G
+   =\bigoplus_{\substack{p,q\ge0,\ p-q=n\ell,\ \ell\in\Z\\
+                         q\equiv-a_0\ell\bmod3}}\C z^p h^q .
+\]
+従って $z^p h^q$ の巻数を $\ell$ とすると定理\ref{th:quotcenter}の中心に一致する。
+原点の像の極大イデアルを $\mathfrak m$ とし、
+\[
+ S=\bigoplus_{s:\,a_s=0}\C[w_s],\qquad w_0=z^n,\quad w_\infty=h^n
+\]
+と置く。各項には順に $h=0$、$z=0$ への制限で $R$ を作用させる。
+$T^j=\tors_R H^j$ とすると
+\begin{equation}\label{eq:hessetors}
+ T^2\simeq S^{\oplus6},\qquad
+ T^3\simeq S^{\oplus6}\oplus (R/\mathfrak m)^{\oplus(8n-14+6r)},\qquad
+ T^j=0\quad(j\ne2,3).
+\end{equation}
+特に $H^3$ の最大有限長部分加群の複素次元は、分類稿
+\cite[定理7.1]{Class}の $\iota(U)=\operatorname{rank}(H_c^3(U,\Q)\to H^3(U,\Q))$ に等しい。
+さらに
+\[
+ \dim_\C T^3/(H^1 T^2)=8n-2 .
+\]
+従って三次型の候補の間では、巻数を忘れた次数環から $n$ と
+順序を忘れた二端の指数を復元できる。
+\end{theorem}
+
+\begin{proof}
+\emph{中心と恒等成分。}
+補題\ref{lem:twist}と同様に対角と各グラフとの Ext の $G$ 不変部分を取る。
+非恒等元の固定集合の余次元は下で見るように二以上であり、
+中心には恒等成分 $\Gamma(Y,\OO_Y)^G$ だけが寄与する。
+$D=\C[h,z]$ とすると第\ref{sec:hh}節より $\Gamma(Y,\OO_Y)=D$ である。
+$z^p h^q$ が $G\to Q$ の核で不変となる条件は $p-q=n\ell$、
+そのとき $Q$ の指標は $\chi^{a_0\ell+q}$ である。これが中心の表示を与える。
+巻数は $(z,h)\mapsto(tz,t^{-1}h)$ の重みを $n$ で割ったものである。
+
+恒等成分 $\HH^*(Y)^G$ は $R$ 上捩れを持たない。
+この点は定理\ref{th:torsmixed}の代数側の証明で
+$\ker\chi$ を $L=\{(g,1,1):\chi(g)=1\}$ に読み替えて確認できる。
+実際、$L$ は底に自明に作用し、特異ファイバーの三節点を推移的に移す。
+従って補題\ref{lem:ks}の二つの連結写像を使うとき、
+$L$ 不変部分で現れる余核はそれぞれ
+\[
+ (D/(h,z))MV,\qquad
+ M(D\,dh\oplus D\,dz)/DM(z\,dh+h\,dz)
+\]
+である。ここで $M,V$ は第\ref{sec:hh}節の生成元で、指標はともに $\chi$。
+第一の余核の指標 $\chi^2$ は $G$ 上非自明で、第二の余核は
+$h\partial_h-z\partial_z$ との縮約により $M(h,z)$ に同型である。
+残りの項は自由な $D$ 加群の部分加群またはその不変部分であり、
+有限群の不変部分の完全性から主張を得る。
+
+\emph{固定集合への制限。}
+非恒等元 $\gamma\in G$ の被約固定集合を $F=Y^\gamma$ と書く。
+各成分で中心が $F$ への制限を通って作用することを先に確認する。
+これは固定楕円曲線の層コホモロジーを合わせる際に必要となる。
+対角を $\delta_Y$、グラフを $\Gamma_\gamma$ と書くと、
+対角の正則埋め込みと不変体積形式により
+\[
+ \operatorname{RHom}_{Y\times Y}(\OO_{\delta_Y},\OO_{\Gamma_\gamma})
+ \simeq R\Gamma(Y,L\delta_Y^*\OO_{\Gamma_\gamma})[-3].
+\]
+包含 $j:F\hookrightarrow Y$ による自然な制限
+\[
+ L\delta_Y^*\OO_{\Gamma_\gamma}
+ \longrightarrow j_* L\delta_F^*\OO_{\delta_F}
+\]
+は $G$ 同変な擬同型である。この射は $Lj^*$ と $j_*$ の随伴の下で
+$L\delta_F^*L(j\times j)^*\OO_{\Gamma_\gamma}\to L\delta_F^*\OO_{\delta_F}$
+に対応する。固定点の完備局所環で、有限位数の作用の
+固有座標を取る。これは余接空間の固有基底を持ち上げて各指標へ射影すればよい。
+対角の Koszul 分解をグラフへ制限すると、固有値 $\alpha$ の座標 $u$ に
+対応する微分は $(1-\alpha)u$ による乗法となる。
+非固定方向は正則列を分解し、固定方向には微分零の外積代数が残る。
+上の射はその生成元を $F$ の対角の対応する生成元に送るので主張が従う。
+従って通常の HKR 同型により、次数 $k$ の寄与は $R$ 加群として
+\[
+ \bigoplus_{3-i+j'=k} H^{j'}(F,\Omega_F^i)^G
+\]
+となる。特に底の原点上の固定集合からの寄与は $\mathfrak m$ で消える。
+
+\emph{固定楕円曲線。}
+$g=1$ で $\lambda\ne1$ の $n-1$ 元は $h=z=0$ 上の Fermat 曲線 $E$ を固定する。
+$H^0(E,\Omega_E^1)$ の指標は $\chi^{-1}$、$H^1(E,\OO_E)$ はその双対であり、
+不変部分に残るのは $H^0(E,\OO_E)$ と $H^1(E,\Omega_E^1)$ だけである。
+どちらも次数三に現れ、合計 $2(n-1)$ 次元を与える。
+$g\ne1$ で $\chi(g)=1$ なら射影固定点は座標点だけなので $F$ は空である。
+
+\emph{固定直線と孤立点。}
+$\chi(g)\ne1$ となる六元はそれぞれ射影座標の一つだけを非自明に回す。
+その座標が零となる $E$ 上の三点を $Q$ が推移的に移す。
+各 $g$ の $n$ 個の持ち上げのうち $\lambda=1$ の元があるのは
+$a_0=0$ のときで、このとき一つだけである。その固定集合は三点と
+$z$ 軸との積となる。各点の安定化群は $z$ 軸上にちょうど $\mu_n$ として
+作用する。実際 $\lambda^n=1$ であり、$G\to Q$ の核だけで全ての値を取る。
+従って不変な一形式と函数は $\C[w_0]\,dw_0$ と $\C[w_0]$ であり、
+それぞれ次数二と三に現れる。$\mu=1$ の場合は $a_\infty=0$ のときに限り、
+$h$ 軸で同じ計算を得る。これらの軸への $R$ の制限は $w_s$ 自身を含む。
+二条件は排反で、残る各 $g$ あたり $n-2+r$ 個の持ち上げでは
+$h=z=0$ 上の三点だけが固定される。各三点から次数三に一次元ずつを得る。
+従って原点での寄与は
+\[
+ 2(n-1)+6(n-2+r)=8n-14+6r
+\]
+である。各軸の自由加群には非零の有限長部分加群がないので、
+これで式\eqref{eq:hessetors}と有限長部分の主張が従う。
+
+\emph{積と数値の復元。}
+$H^1$ は恒等成分だけである。固定直線上では
+補題\ref{lem:twist}と同じくベクトル場の接成分との縮約が
+次数二から三への積を与える \cite[定理7.2]{NS}。
+実際、各固定直線のグラフ成分では局所から大域へのスペクトル系列は
+アフィン性により零行だけなので、積は局所 Ext に制限して決まる。
+特に $H^1(Y,\OO_Y)$ に由来する類は作用しない。
+大域ベクトル場の底への像は式\eqref{eq:ks1}の核 $D K$、
+$K=h\partial_h-z\partial_z$ であり、$K$ 自身が不変に持ち上がる。
+固定直線の各成分は底の軸へ同型に射影されるので、垂直場の接成分は零であり、
+不変ベクトル場の作用は $RK$ の制限で尽きる。
+従って各軸で $dw_s$ との積の像はちょうど $w_s\C[w_s]$ である。
+実際、$K(w_0)=-n w_0$、$K(w_\infty)=n w_\infty$ である。
+グラフの成分はこの積で変わらず、商の次元は
+$(8n-14+6r)+6(2-r)=8n-2$ となる。これで $n$ が決まり、
+$T^2$ の台の曲線成分数 $2-r$ と $a_0+a_\infty\equiv n\bmod3$ から
+非順序対が決まる。
+\end{proof}
