@@ -1,0 +1,269 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{特異点圏の巡回ごとの構成と固有な部分小解消の変形}
+\label{sec:selected-cycles}
+
+一つの節点の因子が分かれるときにも、個々の因子に対して
+完全圏を拡大する操作を定義できる。それらの間の充満忠実関手と
+可換変形への持ち上げを同じ集合で判定する。
+以下 $\mathcal P,\mathcal D,\mathcal S$ は定理\ref{th:node-transport}の記号とし、
+底 $Z$ と有限群 $G$ だけを与える。
+
+各節点で非同変な特異点圏の単純対象 $I$ と $I[1]$ の両方を
+安定化群に誘導する。得られる対象の直和因子と有限直和からなる加法圏は
+$H^0(\mathcal S)$ 全体であり、単純対象の同型類が有限個の半単純圏である。
+実際、忘却後には二つの単純対象の和になり、射 $f$ に対し
+$fgf=f$ の解を平均できる。従って定理\ref{th:stabilizer-lift}と同様に
+射の錐もこの加法圏に入り、誘導と忘却により全体を生成する。
+ここでは二つの向きを交換する作用も許す。
+
+単純対象におけるシフト $[1]$ の巡回のうち、長さが偶数のものの集合を
+$\mathfrak E$ とする。$L\subseteq\mathfrak E$ に対して
+$\mathcal S(L)$ を、$L$ の全単純対象の生成する直積因子とする。
+各巡回で単純対象を一つおきに選び、選んだものの充満 dg 部分圏を
+$\mathcal V_L$ として
+\[
+ \mathcal Q_L=\Perf(\tau_{\le0}\mathcal V_L),\qquad
+ b_L:\mathcal Q_L\longrightarrow\mathcal S,\qquad
+ \mathcal C_L=\mathcal D\times^h_{\mathcal S}\mathcal Q_L,\qquad
+ i_L(P)=(P,0,0)
+\]
+と置く。$b_L$ は射の切断の包含から来る。$\mathcal C_\varnothing\simeq\mathcal P$ である。
+$\mathcal C_L$ の滑らかさは定義に含めない。
+
+\begin{theorem}[巡回の選択と充満忠実関手]\label{th:selected-cycles}
+$\mathcal C_L$ は $\mathcal P$ の上の同値を除いて交互の選び方によらない。
+二つの底の同値 $\alpha:\mathcal P_2\to\mathcal P_1$ と $L_j\subseteq\mathfrak E_j$ に対し、
+\[
+ \begin{split}
+ &\text{充満忠実関手 }F:\mathcal C_{L_2}\to\mathcal C_{L_1}
+       \text{ で }Fi_{L_2}\simeq i_{L_1}\alpha\text{ となるものがある}\\
+ &\hspace{33mm}\Longleftrightarrow\quad
+         \alpha_{\mathrm{sg}}(\mathcal S_2(L_2))\subseteq\mathcal S_1(L_1).
+ \end{split}
+\]
+同値を取れる条件は等号である。ここで関手は dg 準関手とする。
+特に同変固有部分小解消が与えられれば、解消した点の全巡回は偶数長で、
+それらを $L$ に取ると $(\mathcal C_L,i_L)$ は
+$(\Perf([M/G]),\mathbf L\pi^*)$ に同値である。
+\end{theorem}
+\begin{proof}
+各巡回の選択を一つずらすには、その巡回の生成元を一斉にシフトする。
+定理\ref{th:stabilizer-lift}の非正切断による比較がそのまま使える。
+特に幾何的な場合は同定した商とその関手を式\eqref{eq:transport-gluing}に入れればよい。
+包含が成立すれば、両側で選択を合わせると商の間に充満忠実関手を得る。
+実際、$\alpha_{\mathrm{sg}}$ を通じて共通の行先で比較し、
+選んだ巡回以外とは全次数で直交することを使う。
+三つ組の射のファイバー表示から全圏での充満忠実性が従い、
+等号のときは同値になる。
+
+逆に、三つ組の第一成分は $i_L$ に沿った制限米田加群で復元される。
+その特異点圏での像の厚包は $\mathcal S(L)$ である。
+実際、$V\in\mathcal Q_L$ なら $b_L V\oplus b_L V[1]$ は冪等完備化前の
+商で表せる。これは補題\ref{lem:node-pullback}末尾の冪等元の錐による。
+従って第二成分が $V\oplus V[1]$ の三つ組があり、主張を得る。
+充満忠実性から第一成分が $\alpha$ の右加群への延長で対応するので、
+必要な包含が従う。同値なら逆も使える。
+\end{proof}
+
+\paragraph{完備化から右加群への関手}
+$L$ を固定し添字を省く。全節点を含む不変アファイン開集合
+$U=\Spec R$ を取り、全節点のイデアル $\mathfrak a$ に関する完備化を
+$\widehat R$ とする。$a:\Spec\widehat R\to Z$ はアファイン平坦である。
+$\widehat{\mathcal D}$ をこの完備化上の同変有界連接圏とし、
+その完全圏を $\widehat{\mathcal P}$ とする。特異点圏は共通だから
+\[
+    J:\mathcal C=\mathcal D\times^h_{\mathcal S}\mathcal Q
+        \longrightarrow\widehat{\mathcal C}
+          =\widehat{\mathcal D}\times^h_{\mathcal S}\mathcal Q,
+       \qquad (D,W,\eta)\longmapsto(a^*D,W,\eta)
+\]
+がある。$i,\widehat i$ は完全圏の包含、$q,\widehat q$ は第二射影とする。
+圏の間の関手の添字 $!$ は右加群の導来拡大、上添字 $*$ は制限を表す。
+
+両方の第二射影は各々の完全圏による商を冪等完備化したものを与える。
+実際、三つ組の射で第一成分を $\mathcal D$ での射から
+$\mathcal S$ での射に替える操作は、式\eqref{eq:dr-bar}により
+$\mathcal P$ を経由する導来テンソルからの射の錐を取ることである。
+混合射は第一成分だけで決まるので、この錐はちょうど
+$\mathcal Q$ での射になる。第二成分は直和因子を除いて全て得られる。
+完備化でも同じである。
+
+\begin{lemma}[完備化上の米田加群の制限]\label{lem:completed-yoneda}
+$X\mapsto J^*h_X$ は $\widehat{\mathcal C}$ から $\mathcal C$ の右加群の導来圏への
+充満忠実関手である。ここで $h_X$ は右米田加群である。
+\end{lemma}
+\begin{proof}
+$X=(N,V,\theta)$、$M=J^*h_X$ とする。$i^*M$ は $a_*N$ を表し、
+商の三角 $\widehat i_!N\to h_X\to\widehat q^*h_V\to$ の制限は
+\begin{equation}\label{eq:completion-triangle}
+              i_!a_*N\longrightarrow M\longrightarrow q^*h_V\longrightarrow
+\end{equation}
+である。実際、左端の自然な比較を $Y=(D,W,\eta)$ で評価すると
+\[
+  \mathbf R\Gamma(Z,D^\vee\otimes^{\mathbf L}a_*N)^G
+        \longrightarrow
+    \big((a^*D)^\vee\otimes_{\widehat R}^{\mathbf L}N\big)^G
+\]
+である。この表示は式\eqref{eq:bounded-q}の証明と同じく、混合射の比較と
+完全対象での米田の補題から直和保存で従う。射影公式と平坦性、
+局所的に各項有限自由な分解による双対の基底変換からこれは同型である。
+比較は随伴の余単位と整合する。
+
+$K=\operatorname{Cone}(J_!M\to h_X)$ とする。
+式\eqref{eq:completion-triangle}の第二射に随伴する $q_!M\to h_V$ は同型である。
+実際、$q_!i_!=0$ で、商に沿う制限は充満忠実である。
+$\widehat qJ=q$ だから $\widehat q_!K=0$ となり、
+商の三角により $K\simeq\widehat i_!\widehat i^*K$ である。
+さらに
+\[
+            \widehat i^*K\simeq
+     \operatorname{Cone}\big(\widehat R\otimes_R^{\mathbf L}\operatorname{Res} N
+                       \longrightarrow N\big),
+\]
+ここで $\operatorname{Res}$ は $R$ への制限である。
+実際、$a^*i^*\to\widehat i^*J_!$ は随伴から来る比較で、
+表現可能加群で第一成分の完備化を表すので、直和保存によって全加群で同型である。
+余単位との比較は $a^*a_*N\to N$ となり、$U$ 上で計算すれば上式を得る。
+
+この錐から任意の有界連接複体 $N'$ への射は全次数で零である。
+忘却して各コホモロジー加群 $N'$ で確かめればよい。
+$\widehat R/\mathfrak a^k\widehat R=R/\mathfrak a^k$ と平坦性により、
+この環との導来テンソルで乗法写像は同型となる。
+実際、$\widehat R$ 上での $N$ の導来還元は、$R/\mathfrak a^k$ の
+自由分解を平坦基底変換して計算でき、$R$ 上での導来還元と一致する。
+従って随伴により $N'/\mathfrak a^k N'$ への射は零である。
+$N'$ は有限生成で完備であり、全射系の導来逆極限は通常の逆極限だから主張を得る。
+有限群の不変部分を取っても同じである。
+これは $K$ から任意の $h_{X'}$ への射が消えることを意味し、
+$J_!$ の随伴から結論が従う。
+\end{proof}
+
+\begin{theorem}[各巡回の変形判定]\label{th:cycle-deformation}
+定理\ref{th:node-transport}で $\mathcal C,i$ を $\mathcal C_L,i_L$ に替える。
+このとき、特殊化を $i_L\alpha$ と指定した持ち上げの存在条件は
+\[
+                   \alpha_{\mathrm{sg}}^{-1}\mathcal S(L)\subseteq\mathcal S_T
+\]
+である。整合する形式系についても同じである。
+特に定理\ref{th:node-transport}の特殊ファイバーの部分小解消は
+固有であればよく、射影性を要しない。
+\end{theorem}
+\begin{proof}
+定理\ref{th:selected-cycles}によって $L$ を逆像で置き換え、
+$\alpha$ を恒等にしてよい。十分性は定理\ref{th:node-transport}の
+「十分性のための貼合せ」と「特殊化の生成」の証明を使う。
+そこでは三つ組の第一成分が $T$ の外で完全であることと、
+第二射影が上記の商を与えることだけを用いる。
+必要性では相対豊富束が使えず、$\mathcal Q$ の各生成元を三つ組にするための
+第一成分が $U$ 上で得られるとも限らない。以下でこの問題を解く。
+$L$ は空でないとしてよい。
+
+\paragraph{完備局所環での三つ組}
+選んだ全生成元の $\mathcal Q$ での直和を $V$ とする。
+$bV$ は $\widehat R$ 上の同変極大 Cohen--Macaulay 加群 $N$ で表せる
+（零成分を許す）。実際、各点で $I$ と、$I[1]$ を表す反対側の
+平面イデアルの誘導の有限直和 $D_0$ を取れば、その像の直和因子である。
+反対側がシフトを表すことは $I$ の二項生成の関係加群が
+反対側のイデアルとなることから従う。
+安定な自己射環への全射は双対の正次数の消滅と評価写像の錐から得られる。
+
+ここで直和因子を実際の加群にする点を確認する。
+射影子の代表を同変自己射 $f$ に取る。安定な自己射環への写像の核の元は
+忘却すると自由加群を経由するから像が $\mathfrak a D_0$ に入る。
+実際、各局所環でどの階数一の非自由な直和因子から局所環への射も全射ではない。
+従って $f^2-f$ の像は $\mathfrak a D_0$ に入り、$f$ を
+$3f^2-2f^3$ に替えるたび誤差の入るイデアルの冪は倍になる。
+完備性から極限は同変冪等元である。安定類は変わらない。
+実際、忘却後の核は有限加群の部分加群なので閉じており、
+同変な商での射の忘却は単射である。この冪等元の像を取る。
+
+$X=(N,V,\theta)\in\widehat{\mathcal C}$ とする。$bV$ の一次自己射は
+交互の選択から消え、$V$ の正次数の自己射は切断から消える。
+$N$ の自己射から特異点圏への比較は正次数で同型である。
+よって定理\ref{th:node-transport}と同じファイバー計算により
+$\Ext^2_{\widehat{\mathcal C}}(X,X)=0$ で、任意の対象から $X$ への射は
+上に有界である。後者には $\mathcal Q$ が選んだ生成元で厚生成されることも使う。
+
+\paragraph{持ち上げからの完備加群の回収}
+前補題により $M=J^*h_X$ に補題\ref{lem:module-lift}を適用できる。
+持ち上げが存在すれば $i$ への制限と定理\ref{th:outer-artin}の
+基底変換から $a_*N$ が持ち上がる。
+$U$ の冪零肥厚を $\Spec R_A$ とし、節点集合での完備化を $\widehat R_A$ とする。
+持ち上げをこの開集合に制限すると $A$ 平坦な同変 $R_A$ 加群 $N_A$ となる。
+実際、$A$ の有限長加群の濾過に従い導来テンソルを取ると、
+剰余体での値が零次だけなので全て零次だけである。
+
+$N_A$ は有限生成同変 $\widehat R_A$ 加群から来る。
+実際、前補題の乗法写像の錐の議論は任意の Noether 環の
+イデアル進完備化で成立し、両加群が完備環上有限生成なら、
+元の環への制限で全ての $\Ext$ が保たれる。従ってそのような加群の
+本質像は拡大で閉じる。$A$ の極大イデアルによる濾過で
+$N_A$ の各商は $N$ の有限直和だから結論を得る。
+ここで $\widehat R_A$ の特殊化は完備化の完全性で $\widehat R$ であり、
+得られた加群の特殊化も制限の充満忠実性で $N$ である。
+単に $N_A$ に完備環をテンソルするだけではこの結論は得られない。
+
+以上で各非零成分に補題\ref{lem:rigid-local-node}が使える。
+それらの節点の全てで局所自明となり、$\thick(bV)=\mathcal S(L)$ だから
+必要性が従う。形式系では各切断にこの判定を使い、
+十分性の構成を共通の $T$ で行えばよい。
+\end{proof}
+
+\begin{proposition}[選ばなかった巡回と滑らかさ]\label{prop:omitted-cycles}
+$\mathcal S(L)\ne\mathcal S$ なら $\mathcal C_L$ は dg 圏として滑らかでない。
+また定理\ref{th:selected-cycles}の包含が真なら、そこでの充満忠実関手は
+左随伴も右随伴も持たない。随伴は dg 準関手として考える。
+\end{proposition}
+\begin{proof}
+選ばなかった巡回の単純対象 $A_0$ を取り、$A_0\oplus A_0[1]$ を
+$\mathcal D$ の対象で表す。定理\ref{th:node-transport}の
+「特殊化の生成」と同じく、全節点を含む不変アファイン開集合で
+節点集合のイデアルを根基とする不変函数の十分高い冪の Koszul 複体を掛け、
+開埋め込みで直像する。得られた $D_0$ は有限点に台を持ち、
+特異点圏で非零で、像は選ばなかった巡回だけに属する。
+三つ組 $Y=(D,W,\eta)$ に
+$\operatorname{RHom}_{\mathcal D}(D,D_0)$ を対応させる右加群を考える。
+各次数の値は台から有限次元であり、十分高い次数では
+特異点圏での射に一致するから零である。
+実際、評価の錐で $D^\vee\otimes^{\mathbf L}D_0$ は上に有界で
+有限点に台を持ち、二つの巡回集合の間で射は消える。
+低い次数でも有界連接性から消える。
+
+従ってこの加群は擬完全であるが、完全ではない。
+完全なら冪等完備性により表現可能で、$i_L$ に制限すると
+$D_0$ は三つ組の第一成分になり、特異点圏での像に矛盾する。
+滑らかな圏では擬完全な加群は完全である
+\cite[補題2.8 (2)]{tv-moduli}。実際、対角の外積による有限な生成を
+この加群に作用させればよい。これで前半が従う。
+
+後半では底の同値で移送して $\alpha=\id$ とする。
+行先で新たに選ぶ巡回に非零の像を持ち、始域の選択に直交する
+第一成分 $D'$ の三つ組を取る。これはその巡回の生成元とシフトの和を
+第二成分にして得られる。右随伴があれば、この三つ組を移した対象も
+$i$ への制限により第一成分が $D'$ でなくてはならない。
+左随伴の場合も、完全対象 $P$ への射
+$\operatorname{RHom}_{\mathcal D}(D',P)$ から第一成分が復元される。
+実際、これは $P^\vee$ から $(D')^\vee$ への射であり、
+完全対象は双対で閉じ、Gorenstein 性により有界連接圏で二重双対は恒等である。
+どちらも始域での第一成分の条件に反する。
+\end{proof}
+
+例えば定理\ref{th:hesse-transport}の六因子の逆像を $L$ に選ぶと、
+全三節点の九因子を取った場合と、同定を固定した持ち上げ条件は等しい。
+一方、前者から後者へは外側で恒等の充満忠実関手があるが、
+同じく外側で恒等の逆向きの充満忠実関手は存在しない。さらに前者は外側の同定を保っては
+この底の同変固有部分小解消から得られない。
+よって可換変形に対する持ち上げの可否だけでは、
+外側に対する圏の同値類も幾何的実現可能性も復元できない。
+実際、後者は三角形の二辺に対応する因子を一つずつブローアップし、
+第二の中心には狭義変換を取れば実現する。最初の二節点は既に正則で、
+残りの節点では第二の中心が平面を与える。
+
+実は両圏は外側の同定を忘れても森田同値ではない。
+六因子の圏は命題\ref{prop:omitted-cycles}で滑らかでない。
+九因子の圏は上の滑らかな準射影三様体の有限商スタックの完全圏だから
+滑らかである。実際、積上の対角核は被覆上で群元のグラフの構造層の
+有限直和となり完全である。積の完全圏は両側の完全対象の外積で厚生成される。
+非同変には豊富束の外積を使い、同変には積群に誘導すればよい。
+各外積が表す両側加群は一方を双対に取った二つの米田加群の外積だから、
+対角両側加群も完全である。
