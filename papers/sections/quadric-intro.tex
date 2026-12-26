@@ -308,14 +308,16 @@ $M$ の第一の例外因子に沿う制限射が半周する最短弦に対応�
 他方、滑らかさと横断性を保つ $S$ の変形に沿って $\mathcal C$ は一定であり（補題\ref{lem:transport}）、
 対そのものを復元するには付加データが要る。Lutz \cite[Conjecture 1.1, Theorem 1.2]{lutz}
 は、平行移送が補空間の中間混合 Hodge 構造を保つとき両端の対が同型になると予想し、
-トーリック模型を持つ三次元の対の一群について非常に一般の点でこれを示した。
+トーリック模型の一次元中心が全て滑らかな有理曲線となる場合に、非常に一般の二点でこれを示した。
 この二次切断の族では、すべての点で、移送が $F^3$ の直線を保つだけで
 その移送を誘導する対の射影同型が存在する（系\ref{cor:transport-torelli}）。
 
 この復元の要点は二つの曲面の周期を一緒に取ることにある。
 滑らかな反標準曲線を持つ有理曲面の標識と制限写像については
 McMullen \cite[Corollary 4.4, Theorem 6.4]{mcmullen}、
-弱 del Pezzo 対の周期については Lee--Lin \cite[Theorem A.1, Lemma A.2]{lee-lin} を参照されたい。
+弱 del Pezzo 対の周期については Lee--Lin \cite[Theorem A.1, Lemma A.2]{lee-lin}、
+楕円曲線を固定した del Pezzo 曲面の標識付き制限周期については
+Bousseau--Bridgeland--Giovenzana \cite[命題8.5]{bbg-boomerangs} を参照されたい。
 本例で各曲面の直交格子を別々に扱うと $D_5\oplus\Z(2\epsilon_0)$ しか得られず、
 $D_6$ における指数は二である。従って制限写像を延長する際に
 $\operatorname{Pic}^0(E)[2]$ の曖昧さがある。
@@ -347,6 +349,16 @@ II 型の K3 退化の貼り合わせにも現れる \cite[Construction 4.3]{ale
 このとき無限遠への制限環を落とすと、同じ二つの周期に六個の開同型類が対応する。
 例\ref{ex:double-ambiguous}では位数四の点を用い、二つの周期と制限環の
 全てを指定しても特殊な点では復元できないことを示す。
+
+三次曲面対には Casalaina-Martin--Zhang \cite[定理0.1、補題1.12]{cmz-eckardt}
+による Eckardt 三次超曲面の反不変周期を用いた復元がある。
+本稿の四次型では、二次式の鉛筆の六点のうちどれを指定したかが問題になる。
+定理\ref{th:pencil-period}と系\ref{cor:pencil-specialization}では
+標準二重被覆の全整数混合 Hodge 構造が指定点の取り替えで変わらないことを示す。
+これは開部分の拡大類と固有格子の貼り合わせを含み、射影完全交叉の
+中間 Jacobian の計算だけからは従わない。
+これに対して定理\ref{th:trace-point}では、被覆写像のトレースから法二の全射を作り、
+無限遠の三重積が六点から一点を選ぶ仕組みを明らかにする。
 
 \subsection{証明の依存関係と関連する計算}
 定理\ref{th:elliptic-hms}のために第\ref{sec:geometry}節の局所化と双対性、
@@ -401,6 +413,7 @@ $\mathrm{SL}_2$ の開部分としての位置付けとモジュライについ�
 \input{quadric/lattice}
 \input{quadric/unmarked-period}
 \input{quadric/end-period}
+\input{quadric/pencil-period}
 \input{quadric/numerical}
 \input{quadric/generic}
 \input{quadric/models}

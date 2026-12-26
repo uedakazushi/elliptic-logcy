@@ -39,7 +39,7 @@
 \title{楕円境界を持つアフィン log Calabi--Yau 三次元多様体\\
 \large 単元射の次数三・四のファイバーと二つの端}
 \author{}
-\date{2026年12月26日\quad v0.5}
+\date{2026年12月26日\quad v0.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,7 +51,7 @@ Picard 群が零、単元階数が一のものを考える。原始単元の一�
 逆構成と抽象同型の判定を与える。$n=1$ には、アフィン三空間および
 $\mathrm{SL}_2$ の補集合のほか、滑らかな三次超曲面から
 二つの錐を除く族がある。最後の族は中間次元の交叉形式で識別できる。この族の開同型は二錐を指定した射影対に一意に延びる。
-無限遠の断面のホモトピー型が開部分の微分同相型を決める。
+無限遠の断面の整数コホモロジー環が開部分の微分同相型を決める。
 一方、正の $n$ では開部分は常に円と $8n$ 個の三球面のウェッジにホモトピー同値である。
 また正の $n$ では、係数の横断切片が構成した射影対の局所自明変形を
 形式普遍に与え、対数体積形式の局所周期が全変形方向を検出する。
@@ -94,6 +94,8 @@ $\A^3$ における補集合である。この場合の同型類は曲線の $j$
 第二ホモロジーから $n,d,\{a_0,a_\infty\}$ が決まることを示す。
 特に $n=1$ の通常の二族は開部分のホモトピー型も三次交叉形式も一致するが、
 無限遠の断面はホモトピー同値でさえない。
+さらに定理\ref{th:link-ring}では、被覆を取らずに断面の三重積の慣性指数と
+三次コホモロジーの捩れの位数だけで同じ判定を行う。
 
 \paragraph{交叉形式と変形の関係}
 表のパラメータ数に $\iota/2$ を加えると常に $8n-1$ になる。
@@ -170,11 +172,19 @@ Gonz\'alez-Aguilera--Liendo \cite[定理2.5の $T_3^3$]{GAL} にも
 位相については、Libgober--Tib\u ar \cite[命題3.1]{LT} が
 アフィン空間上の多項式の一般ファイバーの補集合を、円とそのファイバーの
 懸垂のウェッジで記述した。通常三次型では最高次式の滑らかさから
-無限遠で局所自明であり、これはその結果の適用例である。
+無限遠で局所自明であり、これはその結果の適用例である
+（Dimca--Némethi \cite[3.1]{DN} も参照）。
 第\ref{sec:end-topology}節では円環を切り、混合型も四次型も含めて
 この計算を行う。さらに無限遠の断面で、通常のホモトピー型で失われる
 二端の情報を取り出す。六重被覆では次数を Betti 数から、
 $n$ を整数ホモロジーの捩れから読む。
+無限遠のコホモロジーと重みについては Weber \cite[第2--4節]{Weber}、
+射影超曲面の境界環の二重化については Cohen--Suciu
+\cite[定理3.5、3.6]{CS} がある。通常三次型でも境界は可約であり、
+$H^3$ の重み四の部分は三次曲面の原始二次類から来て零ではない
+（境界の二面と交線の完全列および双対性による）。
+従ってこれらの二重化定理の仮定からは今回の三重積は得られない。
+ここでは単元の巻数を使い、各末端の原始格子の符号を別々に読む。
 
 通常の二族には、Ducat \cite[定理1.2]{Ducat} と
 Loginov--Moraga--Vasilkov \cite[補題3.3]{LMV} の
@@ -843,6 +853,13 @@ $j=0$ の平面三次曲線は Fermat 曲線に射影同型であり、スカラ
 \bibitem{LT} A.~Libgober and M.~Tib\u ar,
 \emph{Homotopy groups of complements and non-isolated singularities},
 \href{https://arxiv.org/abs/math/0202048}{arXiv:math/0202048}.
+\bibitem{DN} A.~Dimca and A.~Némethi, \emph{Hypersurface complements, Alexander modules and monodromy},
+\href{https://arxiv.org/abs/math/0201291}{arXiv:math/0201291}.
+\bibitem{Weber} A.~Weber, \emph{Purity of boundaries of open complex varieties},
+J. Singul. \textbf{4} (2012), 171--179,
+\href{https://doi.org/10.5427/jsing.2012.4j}{doi:10.5427/jsing.2012.4j}.
+\bibitem{CS} D.~C.~Cohen and A.~I.~Suciu, \emph{Boundary manifolds of projective hypersurfaces},
+\href{https://arxiv.org/abs/math/0502506}{arXiv:math/0502506}.
 \bibitem{HodgeII} P.~Deligne, \emph{Théorie de Hodge II},
 Publ. Math. IHÉS \textbf{40} (1971), 5--57,
 \href{https://doi.org/10.1007/BF02684692}{doi:10.1007/BF02684692}.

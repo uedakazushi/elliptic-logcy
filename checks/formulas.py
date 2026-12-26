@@ -170,7 +170,7 @@ def recover_by_finite_length():
 
 def end_and_period():
     # Classification 10.2. Test the formulas, not the topology.
-    links, covers = set(), set()
+    links, covers, rings = set(), set(), set()
     for n in range(61):
         for d, e in ((3, 3), (4, 2)):
             if n == 0 and d == 4:
@@ -194,7 +194,17 @@ def end_and_period():
                 assert link not in links and cover not in covers
                 links.add(link)
                 covers.add(cover)
-    assert len(links) == len(covers) == 210
+                # 10.3. Squares include the nonsaturated image at two multiple ends.
+                m0, m1 = (e//gcd(e,x) for x in (a,b))
+                inertia = tuple(sorted((9-d*m0, 9-d*m1)))
+                assert sum(inertia)+2 == defect(1)
+                det = Rational(n*m0*m1, e)
+                assert det.is_integer
+                tau = (gcd(m0,m1)*int(det))**2
+                assert (defect(1),tau) != (4,9)  # cone
+                assert (inertia,tau) not in rings
+                rings.add((inertia,tau))
+    assert len(links) == len(covers) == len(rings) == 210
 
     # Mirror 24.12-13. Representatives with b=0 in the glued lattice.
     n, *v = symbols('n v1:6')
@@ -225,7 +235,22 @@ def end_and_period():
     target = {unoriented(i) for i in range(6)}
     assert len(target)==6
     assert unoriented(0,2) == unoriented(1) and unoriented(2,2) not in target
-    print("210 link and double-cover tuples, Lorentzian form, transvections, root sum and special pair OK")
+    # 24.15 and 24.17. Local system and odd theta characteristics.
+    swap = Matrix([[0,1],[1,0]])
+    assert (-swap)**4 * swap**6 == eye(2)
+    assert smith_normal_form(swap-eye(2),domain=ZZ).applyfunc(abs) == Matrix.diag(1,0)
+    assert abs(Matrix([[1,2],[0,1]]).det()) == 1
+    def half(i, a):
+        return (sum(a)//2+a[i])%2
+    even = [a for a in product(range(2),repeat=6) if sum(a)%2 == 0]
+    for i in range(6):
+        assert all(half(i,a)==half(i,[1-t for t in a]) for a in even)
+        assert {a for a in even if sum(a)==2 and not half(i,a)} == {
+            a for a in even if sum(a)==2 and a[i]}
+        for a in product(range(4),repeat=6):
+            if sum(a)%2 == 0:
+                assert half(i,[t%2 for t in a]) == ((2*a[i]**2-sum(t*t for t in a))//2)%2
+    print("210 link, ring and double-cover tuples, isometries, roots, special pair, local system and six forms OK")
 
 
 def veronese():
