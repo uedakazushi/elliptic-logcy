@@ -69,6 +69,7 @@ def check(n, a):
         assert trivial == (rem == 0 and (q + a * winding) % 3 == 0)
 
     sectors = Counter()
+    by_winding = Counter()
     for g, lam, mu in group:
         assert (n * sum(g) + lam + mu) % m == 0  # Calabi--Yau form
         if len(set(g)) == 1:
@@ -102,6 +103,13 @@ def check(n, a):
         # Lowest nonnegative power multiplying dz (or dh) is n-1.
         assert [k for k in range(n) if all((k + 1) * w % m == 0 for w in weights)] == [n - 1]
         sectors["z_axis" if coord == 1 else "h_axis"] += 1
+        # Enumerate invariant forms and functions directly in z or h.
+        for form in (0, 1):
+            for power in range(6*n+1-form):
+                if all((power+form)*w % m == 0 for w in weights):
+                    ell, rem = divmod((1 if coord == 1 else -1)*(power+form), n)
+                    assert not rem
+                    by_winding[3-form, ell] += 1
 
     assert sectors["identity"] == 1 and sectors["empty"] == 2 * n
     assert sectors["elliptic_HH3"] == 2 * (n - 1)
@@ -109,6 +117,12 @@ def check(n, a):
     assert sectors["z_axis"] == 6 * (a == 0)
     assert sectors["h_axis"] == 6 * (b == 0)
     finite = sectors["point_HH3"] + sectors["elliptic_HH3"]
+    by_winding[3, 0] += finite
+    assert by_winding[3, 0] == 8*n-2 and by_winding[2, 0] == 0
+    for k in range(1, 7):
+        for j in (2, 3):
+            assert by_winding[j, k] == 6*(a == 0)
+            assert by_winding[j, -k] == 6*(b == 0)
     assert finite == 8 * n - 14 + 6 * r
     assert finite + sectors["z_axis"] + sectors["h_axis"] == 8 * n - 2
 

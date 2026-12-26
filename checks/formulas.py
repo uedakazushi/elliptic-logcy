@@ -93,6 +93,12 @@ def check_matrix(e, n, a, b):
                 mat[j,j-1] = mat[j-1,j] = -1
         assert mat.det() == Rational(n, e)*legs[0][-1][0]*legs[1][-1][0]
         assert abs(mat[:-1,1:].det()) == 1
+        # Transport the two circle directions through each intermediate face.
+        prev, cur = Matrix([1, 0]), Matrix([0, 1])
+        for normal in diag:
+            prev, cur = cur, normal*cur-prev
+            assert prev.row_join(cur).det() == 1
+        assert cur[1] == mat.det()
         side = legs[subdivision % 2]
         j = len(side)//2
         side.insert(j, tuple(x+y for x,y in zip(side[j-1],side[j])))
@@ -138,6 +144,28 @@ def quotient_centres():
                         assert len({weight*i % n for i in range(n)}) == n
         assert len(signatures) == (3 if n % 2 else 4)
     print("Quotient lattices, both Veronese examples and fixed-n counts OK (n=1..60)")
+
+
+def recover_by_finite_length():
+    seen, coincidences = {}, []
+    for n in range(1, 121):
+        if gcd(n, 6) == 1:
+            if any(sorted([1 % n, -3 % n]) == sorted([k, (-2*k) % n])
+                   for k in range(n) if gcd(k, n) == 1):
+                coincidences.append(n)
+        for d, e in ((3, 3), (4, 2)):
+            for a in range(e):
+                b = (n-a) % e
+                # Compute the two invariants from the endpoint multiplicities.
+                ma, mb = leg(e, a)[-1][0], leg(e, b)[-1][0]
+                order, rem = divmod(n*ma*mb, e)
+                assert not rem
+                dimension = 4+8*n-sum(12-d*m for m in (ma, mb))
+                r = (a != 0)+(b != 0)
+                pair = order, dimension
+                assert seen.setdefault(pair, (n, r)) == (n, r)
+    assert coincidences == [1, 5]
+    print("Link order and compact image recover n and r (1..120), shared centres at 1,5")
 
 
 def veronese():
@@ -347,6 +375,7 @@ def marked_fibre():
 if __name__ == '__main__':
     check_refinements()
     quotient_centres()
+    recover_by_finite_length()
     # A diagonal pencil, fixed smooth infinity section and smooth fibre at t=0.
     x, t = symbols("x t")
     delta = discriminant(prod(x-a for a in range(1, 5)) * (x-5-t), x)
