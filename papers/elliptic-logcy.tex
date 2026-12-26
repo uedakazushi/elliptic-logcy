@@ -39,7 +39,7 @@
 \title{楕円境界を持つアフィン log Calabi--Yau 三次元多様体\\
 \large 単元射の次数三・四のファイバーと二つの端}
 \author{}
-\date{2026年12月25日\quad v0.3}
+\date{2026年12月26日\quad v0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,6 +51,8 @@ Picard 群が零、単元階数が一のものを考える。原始単元の一�
 逆構成と抽象同型の判定を与える。$n=1$ には、アフィン三空間および
 $\mathrm{SL}_2$ の補集合のほか、滑らかな三次超曲面から
 二つの錐を除く族がある。最後の族は中間次元の交叉形式で識別できる。この族の開同型は二錐を指定した射影対に一意に延びる。
+正の $n$ では、係数の横断切片が構成した射影対の局所自明変形を
+形式普遍に与え、対数体積形式の局所周期が全変形方向を検出する。
 \end{abstract}
 
 \section{問題と結論}\label{sec:first}
@@ -84,6 +86,15 @@ d &\iota &\text{同型類のパラメータ数}\\ \hline
 から決まる。$n=0$ は $d=3$ のみで、滑らかな平面三次曲線のアフィン錐の
 $\A^3$ における補集合である。この場合の同型類は曲線の $j$ 不変量で決まる。
 \end{theorem}
+
+\paragraph{交叉形式と変形の関係}
+表のパラメータ数に $\iota/2$ を加えると常に $8n-1$ になる。
+定理\ref{th:log-period}でこの等式に変形論的な意味を与える。
+対数変形の非障害性には Felten--Petracci \cite[定理1.1とその後の例]{FP}
+の一般論がある。本稿では障害空間自体の消滅を確認し、特異ファイバーを許したまま
+係数変動の核が指定した座標変換で尽くされることを証明する。
+これは構成した SNC 対に関する主張で、開多様体の任意の変形や
+標識を忘れた大域 Torelli 性を主張するものではない。
 
 \newpage
 \begin{corollary}[最小正値]\label{cor:small}
@@ -722,6 +733,7 @@ $E$ の同型類は一パラメータであり、固定した $E$ 上で規格�
 \end{proof}
 
 \input{sections/topology}
+\input{sections/log-period}
 
 
 \section{最小正値と二つの錐}\label{sec:small}
@@ -810,6 +822,12 @@ $j=0$ の平面三次曲線は Fermat 曲線に射影同型であり、スカラ
 \input{sections/lines}
 
 \begin{thebibliography}{99}
+\bibitem{HodgeII} P.~Deligne, \emph{Théorie de Hodge II},
+Publ. Math. IHÉS \textbf{40} (1971), 5--57,
+\href{https://doi.org/10.1007/BF02684692}{doi:10.1007/BF02684692}.
+\bibitem{FP} S.~Felten and A.~Petracci,
+\emph{The logarithmic Bogomolov--Tian--Todorov theorem},
+\href{https://arxiv.org/abs/2010.13656v3}{arXiv:2010.13656v3}.
 \bibitem{Zhu} Y.~Zhu, \emph{On quasi-Albanese morphisms for log canonical Calabi--Yau pairs},
 \href{https://arxiv.org/abs/2511.14580v2}{arXiv:2511.14580v2}.
 \bibitem{MY} J.~Moraga and J.~I.~Ya\~nez, \emph{Calabi--Yau pairs of complexity two},
