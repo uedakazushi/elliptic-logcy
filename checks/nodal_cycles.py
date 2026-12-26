@@ -1,4 +1,4 @@
-"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--11."""
+"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--14."""
 from itertools import combinations, permutations, product
 import sympy as sp
 
@@ -170,9 +170,55 @@ def check_relative_comparisons():
           "vertex relabelings:", relabelings)
 
 
+
+def check_source_action():
+    """Clifford rotations, reflection on K_0 and simultaneous translations."""
+    z = sp.symbols("z0:4")
+    x, y, h, q = z[0]+sp.I*z[1], z[0]-sp.I*z[1], z[2]+sp.I*z[3], -z[2]+sp.I*z[3]
+    Y, Z = sp.Matrix([[-h,x],[-y,q]]), sp.Matrix([[-q,x],[-y,h]])
+    A = sp.I * sp.Matrix([[0, 0, 1, 0], [0, 0, 0, 1],
+                          [1, 0, 0, 0], [0, 1, 0, 0]])
+    D, L = sp.diag(Y, Z), sp.diag(Z, Y)
+    def odd(U,V):
+        return sp.zeros(4).row_join(U).col_join(V.row_join(sp.zeros(4)))
+    delta, W = odd(D,L), odd(A,-A)
+    assert (delta**2 + sum(t*t for t in z)*sp.eye(8)).expand().is_zero_matrix
+    for i,j in combinations(range(4),2):
+        M = delta.diff(z[i])*delta.diff(z[j])/2
+        assert M*W == W*M
+        assert (M*delta-delta*M-z[i]*delta.diff(z[j])+z[j]*delta.diff(z[i])).expand().is_zero_matrix
+    for r in range(2,13):
+        for i,j in product(range(r), repeat=2):
+            # Koszul fibre has the two weights j-1,j; the induced axis
+            # pair has class e_i+e_{i+1} from the multiplication by y.
+            e = 1 << j
+            if i in (j, (j-1) % r):
+                e ^= (1 << i) ^ (1 << ((i+1) % r))
+            pair = [i, (i+1) % r]
+            assert e == 1 << (pair[1-pair.index(j)] if j in pair else j)
+    # Finite models of the orbit calculation only. Avoid m divisible by p.
+    from itertools import combinations_with_replacement
+    from math import comb
+    for p in (5,7):
+        for m in range(1,5):
+            conf = list(combinations_with_replacement(range(p), m))
+            seen = {}
+            for t in conf:
+                orbit = min(tuple(sorted((x+a) % p for x in t)) for a in range(p))
+                avg = sum(t)*pow(m,-1,p) % p
+                coeffs = [1]
+                for x in t:
+                    coeffs = [(v+(avg-x)*u) % p for v,u in zip(coeffs+[0],[0]+coeffs)]
+                assert coeffs[1] == 0
+                assert seen.setdefault(tuple(coeffs[2:]),orbit) == orbit
+            assert len(set(seen.values())) == len(seen) == comb(p+m-1,m)//p
+    print("6 Clifford rotations, K0 reflections r=2..12 and configuration orbits p=5,7 m=1..4 OK")
+
+
 if __name__ == "__main__":
     check_reindexing()
     check_factorization()
     check_mixed_orbit()
     check_root_action()
     check_relative_comparisons()
+    check_source_action()
