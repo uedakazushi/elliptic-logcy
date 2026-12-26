@@ -1,4 +1,4 @@
-"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7, 8."""
+"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7, 8, 9."""
 from itertools import combinations, product
 import sympy as sp
 
@@ -47,6 +47,51 @@ def check_factorization():
     print("Transposition, both matrix products, parameter derivative and root test OK")
 
 
+def check_mixed_orbit():
+    """S3 at a single node. Compute the dimension of constant odd cycles."""
+    x, h, q, y, w = sp.symbols("x h q y w")
+    X = sp.Matrix([[x, h], [q, y]])
+    J = sp.Matrix([[0, 1], [-1, 0]])
+    Y, Z = X * J, X.T * J
+    D, L = sp.diag(Y, Z), sp.diag(Z, Y)
+    tau = sp.eye(4)[[2, 3, 0, 1], :]
+    # Coefficient equalities in Q[w]/(w^2+w+1).
+    def zero(A):
+        assert all(sp.rem(t.expand(), w*w+w+1, w) == 0 for t in A)
+    zero(D*L + X.det()*sp.eye(4))
+    zero(tau*D*tau - D.xreplace({q:h, h:q}))
+    zero(tau*L*tau - L.xreplace({q:h, h:q}))
+    delta = sp.zeros(8)
+    delta[:4, 4:], delta[4:, :4] = D, L
+    dims = []
+    for j in range(3):
+        weights = [j-1, j+1, 1-j, -1-j, j+1, j-1, -1-j, 1-j]
+        a = sp.diag(*(w**(i%3) for i in weights))
+        flip = sp.diag(tau, tau)
+        zero(a**3 - sp.eye(8))
+        zero(flip*a*flip - a**2)
+        zero(a*delta.xreplace({h:w**2*h, q:w*q}) - delta*a)
+        # Unknown odd matrix with matching weights, then impose transpose
+        # equivariance and anticommutation with each of four coefficients.
+        W = sp.zeros(8)
+        for u, v in product(range(8), repeat=2):
+            if u//4 != v//4 and (weights[u]-weights[v])%3 == 0:
+                W[u, v] = sp.Symbol(f"c{u}{v}")
+        eq = list(flip*W - W*flip)
+        for z in (x, h, q, y):
+            linear = delta.diff(z)
+            eq.extend(list(linear*W + W*linear))
+        variables = sorted(W.free_symbols, key=str)
+        mat, _ = sp.linear_eq_to_matrix(eq, variables)
+        dims.append(len(variables) - mat.rank())
+        if dims[-1]:
+            u = W.subs(dict(zip(variables, mat.nullspace()[0])))
+            assert u*u == (u*u)[0, 0]*sp.eye(8) and (u*u)[0, 0] != 0
+    assert dims == [1, 0, 0]
+    print("S3 equivariance, constant odd dimensions and invertible square OK:", dims)
+
+
 if __name__ == "__main__":
     check_reindexing()
     check_factorization()
+    check_mixed_orbit()
