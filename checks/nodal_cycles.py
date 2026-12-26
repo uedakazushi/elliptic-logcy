@@ -1,4 +1,4 @@
-"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7, 8, 9."""
+"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--10."""
 from itertools import combinations, product
 import sympy as sp
 
@@ -91,7 +91,44 @@ def check_mixed_orbit():
     print("S3 equivariance, constant odd dimensions and invertible square OK:", dims)
 
 
+def check_root_action():
+    """Verify the sign change and equivariance in Example 10.6."""
+    x, h, q, y, s, z = sp.symbols("x h q y s z", nonzero=True)
+    X = sp.Matrix([[x, h], [q, y]])
+    J = sp.Matrix([[0, 1], [-1, 0]])
+    tau = sp.eye(4)[[2, 3, 0, 1], :]
+    D = sp.diag(X*J, X.T*J) + sp.I*s*tau
+    L = sp.diag(X.T*J, X*J) - sp.I*s*tau
+    assert L == tau*D.subs(s, -s)*tau
+    A, C = D.diff(s), L.diff(s)
+    assert D.subs(s, -s)*C == -A*L
+    assert A*C == C*A == sp.eye(4)
+    act = sp.diag(1/z, 1, 1/z, 1)
+    assert act*tau == tau*act
+    for mat in D, L:
+        assert (act*mat.xreplace({x:z*x, y:y/z}) - mat*act).applyfunc(
+            sp.cancel) == sp.zeros(4)
+    for r in range(1, 11):
+        signs = list(product((-1, 1), repeat=r))
+        branches = {tuple(t[0]*a for a in t[1:]) for t in signs}
+        assert len(branches) == 2**(r-1)
+        # Components are the orbit of (1,...,1) under independent signs.
+        for t in signs:
+            assert tuple((t[0]*a)**2 for a in t) == (1,)*r
+    u, c, d = sp.symbols("u c d")
+    assert sp.rem((u+c*u**2)**2-u**2, u**3, u) == 0
+    assert sp.rem((u+c*u**2)-(u+d*u**2), u**3, u).expand() == c*u**2-d*u**2
+    assert ((u+c*u**2)+(u+d*u**2)).coeff(u, 1) == 2
+    # Maps to dual numbers forget the relative sign of the two factors.
+    pairs = list(product((-1, 1), repeat=2))
+    assert len({(a*a, b*b) for a, b in pairs}) == 1
+    assert len({a*b for a, b in pairs}) == 2
+    print("Syzygy sign, cyclic characters, branch signs (r=1,...,10), "
+          "cubic truncation and dual-number fibre product OK")
+
+
 if __name__ == "__main__":
     check_reindexing()
     check_factorization()
     check_mixed_orbit()
+    check_root_action()

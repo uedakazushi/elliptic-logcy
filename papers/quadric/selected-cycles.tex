@@ -298,3 +298,27 @@ $\C[t]/(t^3)$ では非零の $t^2$ が許される。
 平方根条件を課せばよい。独立稿 \cite[定理9.1、系9.5、例9.6]{nodal-cycles} は
 任意の選択での判定と形式系への移行、同じ節点で長さ一と二の巡回が
 異なる条件を与える対称群の例を扱う。
+
+\begin{corollary}[偶数長の巡回と持ち上げの一意性]\label{cor:even-lift-unique}
+定理\ref{th:cycle-deformation}の可換局所 Artin 変形を一つ固定する。
+$\mathcal P_A$ を固定し、行先の $A$ 線形森田同値と埋め込みの自然同値で
+持ち上げを比較する。$\alpha$ を指定すると、存在する場合の同値類は一つである。
+これは行先の特殊化での同定を保って比較しても成り立つ。
+さらに $\alpha$ も動かして特殊化の同定を忘れると、同値類の集合は
+\[
+ \big\{\alpha_{\mathrm{sg}}^{-1}\mathcal S(L)
+       \ \big|\ \alpha\in\operatorname{Aut}(\mathcal P),\
+       \alpha_{\mathrm{sg}}^{-1}\mathcal S(L)\subseteq\mathcal S_T\big\}
+\]
+に全単射する。特に同変固有部分小解消の場合、解消した節点の全巡回を
+$L$ に取ればよい。比較の関手の一意性は主張しない。
+\end{corollary}
+\begin{proof}
+定理\ref{th:selected-cycles}の交互選択は偶数長だけを使い、
+$\alpha_{\mathrm{sg}}$ による移送で長さは不変である。
+従って独立稿 \cite[定理10.1]{nodal-cycles} の長さ一の巡回にわたる積は空積で、
+定理\ref{th:cycle-deformation}の存在条件を満たせば一点である。
+二つの同定の逆像が同じなら定理\ref{th:selected-cycles}で特殊化した組が同値となり、
+この同値で標識を替えて一意性を適用できる。逆に、持ち上げの間に
+同値があれば特殊化して同じ定理を用い、二つの逆像が一致すると分かる。
+\end{proof}
