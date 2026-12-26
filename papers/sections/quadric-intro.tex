@@ -304,11 +304,26 @@ $\operatorname{Pic}^0(E)[2]$ の曖昧さがある。
 II 型の K3 退化の貼り合わせにも現れる \cite[Construction 4.3]{alex-eng} が、
 ここでは二つの法束の次数の和が $8+4=12$ であり、半安定退化の二成分とは状況が異なる。
 
+定理\ref{th:unmarked}では通常三次型の $E_6$ とこの $D_6$ を、
+形式を忘れた階数六の格子として比較する。局所周期が全係数方向を検出しても
+\cite[定理7.3]{Class}、平行移送の条件を外すと大域的には無限個の開同型類が
+同じ整数混合 Hodge 構造を持ち得る。生成列の同値判定は Guyot
+\cite[定理A、系B、C]{guyot-gen} による。$E_6$ の根を消さない巡回群値の
+準同型の存在限界は Kamiya--Takemura--Terao \cite[§6.1、定理7.2]{ktt-root}
+の Coxeter 数による判定に含まれる。ここでは像の生成を要求し、
+非巡回群と $D_6$ に一条件を加えた配置も含めて
+どの同型類が実現するかを決定し、最小の有限像では逆に対を復元する
+（定理\ref{th:minimal-period}）。最初の共通巡回群では同じ構造を持つ
+開同型類が一個と十八個になる（定理\ref{th:twelve-period}）。圏との比較は系\ref{cor:unmarked-cats}にまとめた。
+
 \subsection{証明の依存関係と関連する計算}
 定理\ref{th:elliptic-hms}のために第\ref{sec:geometry}節の局所化と双対性、
 第\ref{sec:resolution}節の解消を準備し、第\ref{sec:cocores}--\ref{sec:comparison}節で
 生成と二項積を比較する。第\ref{sec:marked}節で五対象の高次積を復元し、
 第\ref{sec:seven}節で七対象、次いで全圏に進む。
+七対象から全同値だけを得る別経路が定理\ref{th:node-extension}である。
+ここでは混合射を用いて dg 圏を貼り合わせ、節点の周期元を可逆化する
+関手を決定する。一般の被覆では外側の同値が入力として残る。
 この構成は幾何的ミラーの存在を仮定しない。
 命題\ref{prop:constant}と補題\ref{lem:no-extra}で捩れを使う証明を選べば、
 移送群の整数像と固有対象の数値格子の同定は全同値に不要である。
@@ -346,6 +361,7 @@ $\mathrm{SL}_2$ の開部分としての位置付けとモジュライについ�
 \input{quadric/elliptic}
 \input{quadric/hidden}
 \input{quadric/lattice}
+\input{quadric/unmarked-period}
 \input{quadric/numerical}
 \input{quadric/generic}
 \input{quadric/models}

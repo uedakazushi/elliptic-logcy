@@ -1,0 +1,395 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{節点における貼合せと外側の同値の延長}\label{sec:node-gluing}
+
+ここでは全圏の同値を得るために必要な標識を減らす。
+外側の圏とその商を別々に比較した後、両者を結ぶ関手を
+特異点圏での十分負の次数の射から決める。
+三角圏での直交する二つの核による貼合せについては
+Balmer--Favi \cite[定義2.1、定理3.5、4.3]{bfglue} を参照されたい。
+以下では一方の関手が商であることを前提とせず、
+混合射の保存から dg 圏の引き戻しを直接示す。
+
+\begin{lemma}[混合射による引き戻し]\label{lem:node-pullback}
+$F:\mathcal C\to\mathcal D$ を冪等完備な前三角 dg 圏の間の
+$\C$ 線形完全準関手とし、厚い充満部分圏
+$\mathcal P\subset\mathcal C$ を $\mathcal P'\subset\mathcal D$ に同値に移すとする。
+$X,Y$ の少なくとも一方が $\mathcal P$ に入るとき
+\[
+ \operatorname{RHom}_{\mathcal C}(X,Y)\longrightarrow
+ \operatorname{RHom}_{\mathcal D}(FX,FY)
+\]
+が擬同型ならば、$\mathcal Q=(\mathcal C/\mathcal P)^\natural$、
+$\mathcal S=(\mathcal D/\mathcal P')^\natural$ として
+\begin{equation}\label{eq:node-pullback}
+ \mathcal C\ \xrightarrow{\ \sim\ } \mathcal D\mathop{\times}\limits^h_{\mathcal S}\mathcal Q
+\end{equation}
+となる。右からの関手は商に誘導される $\bar F$ である。
+さらに $\mathcal C,\mathcal D$ の各射複体が下に有界ならば、
+$V,W\in\mathcal Q$ ごとに
+\begin{equation}\label{eq:negative-test}
+ \operatorname{Hom}^i_{\mathcal Q}(V,W)\longrightarrow
+ \operatorname{Hom}^i_{\mathcal S}(\bar F V,\bar F W)
+ \qquad(i\ll0)
+\end{equation}
+は同型である。
+\end{lemma}
+\begin{proof}
+商写像を $q_{\mathcal C},q_{\mathcal D}$ とする。
+式\eqref{eq:dr-bar}と同じく、部分圏を含む組の準同値で準関手を
+dg 関手に替えてから Drinfeld 商を取り、最後に完全包へ延ばす。
+これにより $q_{\mathcal D}F\simeq\bar F q_{\mathcal C}$ は
+準関手の自然同値として与えられる。引き戻しには
+\cite[第4節、補題4.2]{bbmilnor} の模型を用いる。
+すなわち対象は $(D,V,\alpha:\bar F V\xrightarrow{\sim}q_{\mathcal D}D)$ で、
+$\alpha$ には零次の閉代表を取る。これから $(D',V',\alpha')$ への射複体は
+\[
+\begin{gathered}
+ \operatorname{RHom}_{\mathcal D}(D,D')\oplus
+ \operatorname{RHom}_{\mathcal Q}(V,V')
+ \longrightarrow \operatorname{RHom}_{\mathcal S}(\bar F V,q_{\mathcal D}D'),\\
+ (a,b)\longmapsto (q_{\mathcal D}a)\alpha-\alpha'(\bar F b)
+\end{gathered}
+\]
+のホモトピーファイバーである。従って両成分での同型が $H^0$ で
+貼合せと可換ならば、可換性のホモトピーを選んで三つ組の同型を得る。
+
+$X,Y\in\mathcal C$ に対し、式\eqref{eq:dr-bar}から $FX,FY$ に対する
+同じ三角への写像は第一項で擬同型である。
+実際、導来テンソルを取る圏が同値であり、二つの加群の比較は混合射の仮定である。
+従って残る二項の正方形はホモトピー引き戻しであり、上のファイバーの記述から
+式\eqref{eq:node-pullback}は充満忠実である。
+下方有界性があれば、二つの三角の中項は十分負の次数でともに消えるので、
+$V=q_{\mathcal C}X,\ W=q_{\mathcal C}Y$ について式\eqref{eq:negative-test}を得る。
+直和因子を取れば一般の場合も従う。
+
+$V=q_{\mathcal C}X$ として三つ組を実現する。
+$H^0$ の Verdier 商で $\alpha$ を
+$FX\xleftarrow{u}D_1\xrightarrow{v}D$ と書く。
+冪等完備化前の商は充満で、$u$ の錐は $\mathcal P'$ に属し、
+$v$ も商で可逆なのでその錐も $\mathcal P'$ に属する。
+$FX\to\operatorname{Cone}(u)$ を $X\to P_1$ に持ち上げて
+そのファイバーを $X_1$ とすれば、$X_1\to X$ の像を $u$ と同定できる。
+次に $\operatorname{Cone}(v)[-1]\to D_1$ を $P_2[-1]\to X_1$ に持ち上げ、
+その錐を $X_2$ とすれば $X_1\to X_2$ の像が $v$ になる。
+ここで $P_1,P_2\in\mathcal P$ であり、順に終域、始域について混合射を使った。
+商では $q_{\mathcal C}X\leftarrow q_{\mathcal C}X_1\to q_{\mathcal C}X_2$ の
+両矢が可逆で、誘導される同型の $\bar F$ による像は $\alpha$ である。
+従って指定の三つ組は $X_2$ の像に同型となる。
+
+一般には $V$ を $q_{\mathcal C}X$ の冪等元 $e$ の像とする。
+$V\oplus V[1]$ は $1-e$ の錐で、冪等完備化前の商で実現できる。
+従って三つ組とそのシフトの直和が像に入る。
+充満忠実性と $\mathcal C$ の冪等完備性から元の三つ組も像に入る。
+\end{proof}
+
+\begin{proposition}[負次数による関手の決定]\label{prop:node-rigidity}
+補題\ref{lem:node-pullback}の下方有界性までを仮定する。
+$\Lambda=\C[\beta]$、$\Lambda^\pm=\C[\beta,\beta^{-1}]$、
+$|\beta|=-2$、微分零とし、
+\[
+ \mathcal Q\simeq\prod_{j=1}^n\Perf(\Lambda),\qquad
+ \mathcal S\simeq\prod_{j=1}^n\Perf(\Lambda^\pm)
+\]
+とする。このとき始域の因子の置換、各因子での整数シフトと
+$\beta$ の非零定数倍を許せば、$\bar F$ は各因子での係数拡大と自然同値である。
+特に同じ $(\mathcal D,\mathcal P')$ に向かう二つのこのような図式の
+全圏は、$\mathcal P'$ を介した外側の同値を延長する同値を持つ。
+\end{proposition}
+\begin{proof}
+$\Perf(\Lambda^\pm)$ の対象は自由加群のシフトの有限直和である。
+実際、周期性で偶奇の二種類にすれば、零次の射は各種類の間の
+複素行列となり、階数標準形を取れば錐と直和因子で閉じている。
+従って $\mathcal Q$ の各自由生成元の像は、一つの因子の自由加群の
+シフト一つである。十分負の偶数次の自己射の次元は
+各種類の重複度の平方和であり、式\eqref{eq:negative-test}で一だからである。
+異なる生成元の像は同じ因子に入らない。
+入れば偶数次または奇数次の一方でいくらでも低い次数に射が残る。
+また各 $\beta$ の像は高い冪が非零なので周期元の非零定数倍となる。
+
+この比較を関手に持ち上げる。導来森田理論
+\cite[定理6.1、7.2(2)]{ToenMorita} により、各自由生成元上の
+$\Lambda$ 左作用を持つ右 $\mathcal S$ 加群を比較すればよい。
+二つの模型を $M,N$、$\beta$ の作用を $a,b$ とする。
+右加群としてホモトピー射影的に取り、上の調整後の同型を
+右加群の擬同型 $f:M\to N$ で表す。すると $fa$ と $bf$ はホモトピックである。
+ここで $M$ の両側加群としての表示
+\[
+ \operatorname{Cone}\bigl(\Lambda\otimes_\C M[2]
+   \xrightarrow{\ \beta\otimes1-1\otimes a\ }
+       \Lambda\otimes_\C M\bigr)\xrightarrow{\ \sim\ }M
+\]
+を使う。実際、矢印は最高冪を見れば単射で、余核は作用によって $M$ となる。
+$1\otimes m\mapsto f(m)$ を $\Lambda$ 線形に延ばした写像と
+この矢印の合成は、上のホモトピーを同じく延ばすと零にホモトピックである。
+よって錐から $N$ への両側加群写像を得る。これは右加群として
+$m\mapsto1\otimes m$ と合成すると $f$ になるから擬同型である。
+これで各因子の自然同値を得た。
+式\eqref{eq:node-pullback}で $\mathcal D$ に恒等関手を用いれば、
+$\mathcal P'$ の対象は第二成分が零の三つ組なので最後の主張も従う。
+\end{proof}
+
+\begin{lemma}[節点と安定化群]\label{lem:singular-factors}
+$Z=Y_0$ のとき $l=1$、$Z=[M_0/G]$ のとき $l=n$ とする。
+$M_0$ は $\A^2_{q,h}$ 上射影的であり、両場合に
+\[
+ \mathcal S_Z=\bigl(D^b_{\mathrm{coh}}(Z)/\Perf(Z)\bigr)^\natural
+       \simeq \prod_{j=1}^l\Perf(\Lambda^\pm)
+\]
+となる。後者の因子は一方の節点の安定化群 $H_n$ の指標で添字付けられる。
+\end{lemma}
+\begin{proof}
+\paragraph{縮約後の豊富な束}
+$M$ で $[v:t]$ からの $\OO(1)$ を $H$、命題\ref{prop:pantsclosure}の
+二つの例外因子を $B_1,B_2$ とする。
+$2H-B_1-B_2$ は各 $\Gamma_\pm$ 上次数 $2-1-1=0$ である。
+実際、系\ref{cor:two-node-contraction}の二チャートで
+両端の例外因子の方程式はそれぞれ $z=0,z^{-1}=0$ である。
+同系の降下判定によりこの束は $M_0$ 上の完全複体から来る。
+全幾何点での導来ファイバーが零次の直線なので降下先も直線束である。
+
+二つの例外二次曲線での次数はそれぞれ二である。
+実際、$-B_i$ はブローアップの例外射影空間の $\OO(1)$ を制限したものである。
+原点以外の軸上で本体の狭義変換は既約で、
+式\eqref{eq:pantsquartic}で一つの二重根を除くと二つの単根がある。
+二重根での二枝は異なる接線を持ち、ブローアップ後はそれぞれ
+例外因子と一度横断するので、本体での次数は $4-2=2$ である。
+軸の外では各曲線成分が $\PP^1$ に有限全射である。
+原点で残る曲線は上の例外二次曲線の像であるから、
+降下した束は全ての幾何ファイバーの全曲線成分に正次数を持つ。
+系\ref{cor:two-node-contraction}の固有性とファイバーごとの豊富性判定より
+相対豊富であり、射影性を得る。
+
+\paragraph{局所化と生成}
+まず同変構造を忘れ、$Y_0$ では補題\ref{lem:contract}の節点チャート、
+$M_0$ では系\ref{cor:two-node-contraction}の $T$ を取る。
+特異点圏からこれらへの制限は充満忠実である。
+実際、命題\ref{prop:node-quotient}の第一段の計算は任意の有界連接複体 $F,F'$
+について適用でき、商での射は
+\[
+ \mathbf R\Gamma\operatorname{Cone}\bigl(
+ F^\vee\otimes^{\mathbf L}F'\longrightarrow
+ \mathbf R\mathcal Hom(F,F')\bigr)
+\]
+である。式\eqref{eq:dr-bar}の第一項の同定には第二変数について
+完全複体の生成性 \cite[Tag 09IP]{stacks-gen} を使う。
+この評価写像の錐は節点外で消え、開制限と可換である。
+
+アファインの表示には
+$A=\C[r,s,u,v]/(rv-su)$ を使い、
+一節点では $1-su$ を可逆にし、二節点では
+$(r,s,u,v)=(x,h,q,y)$ として $T$ に平坦基底変換する。
+$N=A/(r,s)$ とその引き戻しに同じ記号を使う。
+命題\ref{prop:node-quotient}の二周期分解と評価の計算は
+局所化前の $A$ でも同じである。平坦基底変換でも各次数の計算は保たれる。
+実際、有限階数の自由加群による上に有界な分解と有界な行先を使え、
+$N^\vee$ も有界連接である。従って商での $N$ の次数付き自己射は
+各節点一つずつの $\Lambda^\pm$ の積である。
+二節点への分解は原点の逆像の座標環 $\C[b]/(b^2-1)$ による。
+
+この $N$ は各アファインの特異点圏を厚生成する。
+任意の有界連接複体 $F$ の商での零次自己射は
+座標環上有限生成で節点だけに台を持つ。実際、上の錐で
+$F^\vee$ は Gorenstein 性から有界連接で、両項とも各次数で連接である。
+よって $r,s,u,v$ の十分高い冪は商で $F$ に零として作用する。
+これらの冪の Koszul 複体を $F$ に掛けると、商では各段が零射の錐となる。
+前段までの分裂は座標環の作用と可換だからである。
+従って $F$ はその結果の直和因子であり、その結果は有限長の
+コホモロジーを持つから節点の剰余体から作れる。
+一方 $N$ を正則列 $u,v$ で割れば剰余体の直和を得る。
+さらに $N$ はこのアファイン上の閉部分スキームの構造層であり、
+スキーム論的閉包を取って大域に延長できる。
+従って冪等完備化後には制限は同値である。
+
+\paragraph{二節点の同変構造}
+忘却と誘導は完全複体を保ち、商と冪等完備化の後にも両随伴を与える。
+同変対象間の商での射は忘却後の商での射の $G$ 不変部分である。
+実際、忘却後の射を誘導し、単位と余単位を両側に付けて $|G|$ で割ると、
+忘却後は共役平均となり、元々同変な射に対しては元の射に戻る。
+この議論は商に降りた単位と余単位にも適用できる。
+従って開制限は同変な商でも充満忠実である。
+また同変対象は忘却後の誘導の直和因子なので、誘導した $N$ で生成できる。
+
+$N=\OO_T/(x,h)$ は自然に $G$ 同変である。
+$H_n$ の $(r,s,u,v)$ に対する重みは $(0,-1,1,0)$ である。
+命題\ref{prop:node-quotient}の $(r\ s),D,D^\#$ を順に微分とする分解で、
+零番目の基底の重みを零とし、正の奇数番で $(0,-1)$、
+正の偶数番で $(-1,0)$ とすれば、全ての列が斉次である。
+ゆえに二段戻る同型は重み零で、各節点の周期元を $H_n$ が固定する。
+一方の節点で周期元を選び、もう一方ではその移送を選べばよい。
+
+$G$ は可換で、$H_n$ の指標 $\chi^j$ は $\lambda^j$ に延長できる。
+$N$ の二つの指標捻りの間の射の不変部分は、
+一方の節点での $H_n$ 不変部分である。
+従って制限指標が異なれば全次数で零であり、一致すれば
+零次の可逆射があって自己射代数は $\Lambda^\pm$ となる。
+誘導した $N$ は正則表現による捻りなので、
+異なる制限指標を一度ずつ取った $n$ 対象が直交して厚生成する。
+
+\paragraph{増強の同定}
+以上の各生成元に対し、次数 $-2$ の周期元の閉代表によって
+$\Perf(\Lambda)$ からの準関手を作る。周期元の錐を殺すので
+$k=\Lambda/(\beta)$ の厚い包で割った商を経由する。
+この商の自由生成元の自己射は $\Lambda^\pm$ である。
+実際、自由生成元に入る分母として
+$\beta^m:\Lambda[2m]\to\Lambda$ だけを用いてよい。
+任意の分母の錐 $C$ は $\thick(k)$ に入り、$m\gg0$ で
+$\operatorname{Hom}^0(\Lambda[2m],C[i])=0$ が $i=0,-1$ に対し成り立つので、
+分母を通る持ち上げとその一意性が得られる。
+従って射は $\beta$ 倍による直極限で計算できる。
+商から $\Perf(\Lambda^\pm)$ への係数拡大と、
+上の生成元の厚い包への準関手は、ともにこの自己射を全次数で同型に移す。
+冪等完備化すればいずれも同値であり、直交する各因子を合わせて結論を得る。
+\end{proof}
+
+\begin{theorem}[外側からの延長]\label{th:node-extension}
+四次型の $n>0$ と両方の $a$ について、外側の整数次数付き
+$\C$ 線形 dg 森田同値
+\begin{equation}\label{eq:outer-input}
+                 \theta:\mathcal P_U\xrightarrow{\sim}\Perf([M_0/G])
+\end{equation}
+が与えられれば、それは
+\[
+             \Cat(U)\xrightarrow{\sim}\Perf([M/G])
+\]
+に延長する。右辺での外側の埋め込みは $\mathbf L\pi^*$ とする。
+中心の作用の指定は要らない。この延長では実球面 $L_j$ を、
+置換と各々の整数シフトを除いて $Q_j^G$ に移せる。
+
+また $X=X_2$ では $[M_0/G],[M/G],\pi$ をそれぞれ
+$Y_0,Y_{\mathrm q},f$ に替えて同じ結論を得る。
+この場合、定理\ref{th:seven}と補題\ref{lem:contract}が外側の同値を与え、
+第八対象の制限の認識を用いずに
+$\Cat(X_2)\simeq\Perf(Y_{\mathrm q})$ が従う。
+\end{theorem}
+\begin{proof}
+二つの場合の縮約先を $Z$ と書く。
+$Z=[M_0/G]$ では $R_0=\C[q^{2n},h^{2n}]$、
+$Z=Y_0$ では $R_0=\C[p,q]$ とする。
+前者では式\eqref{eq:pantsgroup}より両生成元が不変である。
+いずれも商を取る前のスキームは $\Spec R_0$ 上射影的である。
+前者では補題\ref{lem:singular-factors}と底の有限射の合成を用いた。
+またいずれも Gorenstein 三次元で、絶対双対化複体は $\OO[3]$ である。
+$M_0$ については命題\ref{prop:pantsclosure}の不変な体積形式が
+節点の外で与える自明化を正規性により延長できる。
+
+\paragraph{外側の一変数だけに作用させる有限性}
+$\mathcal C$ を余芯側または解消側の全圏とし、与えられた外側の同値の逆、
+または縮約からの引き戻しを
+$i:\Perf(Z)\hookrightarrow\mathcal C$ と書く。
+$E\in\mathcal C$、$P\in\Perf(Z)$ について
+\[
+   \operatorname{Hom}^*_{\mathcal C}(iP,E),\qquad
+   \operatorname{Hom}^*_{\mathcal C}(E,iP)
+\]
+はそれぞれ前合成、後合成により $R_0$ 上有限生成である。
+解消側では射影性と有限群の不変部分を取ることから従う。
+余芯側では、定理\ref{th:quotcenter}で使った正の対に対して
+\cite[定理5.5、系5.8]{P} を用いる。いずれの射空間も全圏の
+$\HH^0$ 上有限生成であり、この作用は $iP$ における成分との合成で計算できる。
+従って同じ生成系で $\End^0_{\mathcal C}(iP)$ の右または左加群として有限である。
+この環は $\End^0_Z(P)$ に同型で、固有性から $R_0$ 上有限である。
+これで主張を得る。特に $E$ に対する $R_0$ の作用を選ぶ必要はない。
+また両側の全圏で任意の二対象間の射は下に有界である。
+
+\paragraph{制限米田関手}
+$P\mapsto\operatorname{RHom}_{\mathcal C}(iP,E)$ を
+$F_E\in D_{\mathrm{qc}}(Z)$ で表す。これは完全複体による導来森田同値である。
+有限群の商では、スキーム上の完全生成元を誘導すれば
+忘却との随伴によりコンパクト生成元となる。
+逆に完全複体は忘却後の誘導の直和因子なのでコンパクトである。
+この構成は $E$ について準関手的であり $F_{iP}\simeq P$ である。
+
+$F_E$ は有界連接である。実際、商を取る前のスキームの
+$\PP^d_{R_0}$ への閉埋め込みを取り、$\OO(j)$ の制限を
+$0\le j\le d$ で試す。商の場合は各制限を誘導して $P$ に取れば、
+随伴により忘却後の $F_E$ を試せる。前段の $R_0$ 作用はこの表示では
+通常のスカラー作用である。従って定理\ref{th:criterion}の証明の
+対角の分解で、閉埋め込みによる直像が有界連接となる。
+これで $F:\mathcal C\to\mathcal D=D^b_{\mathrm{coh}}(Z)$ が得られ、
+始域が外側の射は定義から保たれる。
+
+\paragraph{終域が外側の射}
+$z$ を $\Spec R_0$ の閉点とし、
+$P_z=P\otimes_{R_0}^{\mathbf L}k(z)$ と置く。
+二つのパラメータの Koszul 複体を用いるため $P_z$ は完全である。
+$iP_z$ は固有対象である。実際、任意の $E$ からの全射空間は
+前段により $R_0$ 上有限生成で、極大イデアルが $P_z$ 上零として作用する。
+二つの生成元による積の零ホモトピーは Koszul 複体で対応する基底ベクトルとの
+外積で与えられ、$Z$ の底上の平坦性を要しない。
+従って $\mathcal C$ では補題\ref{lem:shared-duality}の三次元双対性が使える。
+解消側では固有台の Serre 双対性を用いる。
+一方 $\mathcal D$ でも
+\[
+ \operatorname{RHom}_Z(P_z,F_E)^{\vee_\C}
+       \simeq \operatorname{RHom}_Z(F_E,P_z[3]).
+\]
+実際、$P_z$ は完全かつ固有台である。
+商を取る前のスキームの射影コンパクト化を取り、
+$P_z^\vee\otimes^{\mathbf L}F_E$ を零で延長して
+双対性 \cite[Tag 0FVU、補題48.27.1(5)]{stacks-proper-dual} を適用する。
+台は境界と交わらず、双対化複体の開制限は上の $\OO[3]$ である。
+有限群の商では射影埋め込みの全ての移送の積への像の閉包を取って
+同変にコンパクト化し、不変な自明化を用いて不変部分を取る。
+補題\ref{lem:mixed}と同じく、
+$E$ から $iP_z$ への非零な射には、逆向きの射との合成が
+$iP_z$ の非零な自己射となるものがある。この自己射は保たれる。
+従って比較は単射であり、逆向きの保存と両側の双対性により次元も一致する。
+
+ここで、次の比較の錐を $P$ の完全関手 $C_E(P)$ として取る。
+\[
+ \operatorname{RHom}_{\mathcal C}(E,iP)\longrightarrow
+ \operatorname{RHom}_Z(F_E,P).
+\]
+両項は $\Perf(Z)$ 上の左 dg 加群であり、錐はその導来圏で取る。
+特にコホモロジーの長完全列は $P$ の自己射によって $R_0$ 線形である。
+右辺は Gorenstein 性により $F_E^\vee\otimes^{\mathbf L}P$ の
+導来大域切断として有界連接なので、錐の各コホモロジーも $R_0$ 上有限である。
+$z$ の二つのパラメータを $t_1,t_2$ とし、
+$P_1=\operatorname{Cone}(t_1:P\to P)$ と置けば、
+$P_z$ は $P_1$ 上の $t_2$ の錐である。
+$C_E(P_z)=0$ だから $C_E(P_1)$ のコホモロジー上で $t_2$ は全射である。
+$z$ で局所化して中山の補題を使い、次に $t_1$ について同じ議論をすると、
+$C_E(P)$ のコホモロジーは $z$ で零となる。全閉点で試して混合射の保存を得る。
+
+\paragraph{二つの図式の比較}
+余芯側の商には定理\ref{th:cover-node}の Viterbo 制限による証明を用いる。
+解消側には系\ref{cor:two-node-contraction}と
+命題\ref{prop:quartic-spheres}の代数側の部分、
+または命題\ref{prop:node-quotient}の解消側の計算を用いる。
+後者で用いる正次数の消滅の入力を明記する。
+$B=\OO_{D_3}$ は定理\ref{th:match}の解消側の生成性により
+外側とともに全圏を生成し、$\mathbf Rf_*B=\OO_{D'}$ である。
+Cartier 分解によって $\OO_{Y_{\mathrm q}}\to B$ との後合成は
+$\Ext^2(B,\OO_{Y_{\mathrm q}})\to\Ext^2(B,B)$ 上で
+$H^1(D_3,\OO_{D_3}(D_3))$ の恒等写像となる。
+従って定理\ref{th:elliptic-hms}の証明中の
+式\eqref{eq:dr-bar}の二次の全射性には解消上の計算だけで足りる。
+ここでは余芯側の $A_+[1]$ の制限も、それを出て戻る積も比較しない。
+
+補題\ref{lem:singular-factors}により、いずれの図式でも
+商の因子数と特異点圏の因子数が一致する。
+従って補題\ref{lem:node-pullback}と命題\ref{prop:node-rigidity}から
+所望の延長を得る。各因子で $\beta$ の非零定数倍は剰余体を保つので、
+商での球面の像は置換とシフトを除いて対応する。
+元の圏で両側の球面は外側の右直交に入り、この部分圏から商への射影は
+式\eqref{eq:dr-bar}により充満忠実である。従って元の圏でも対応する。
+
+最後に $X_2$ では、定理\ref{th:eight-disks}の証明の有限濾過を
+式\eqref{eq:new-choice}の変更後の七対象から使う。
+式\eqref{eq:four-traj}の $i=1,\sigma=+$ で $C_2^{+\tau}$ を、
+$i=1,\sigma=-,\tau=+$ で $C_1^{--}$ を、
+$i=2,\sigma=-$ で $C_3^{-\tau}$ を得る。
+従って定理\ref{th:seven}の七対象の厚い包は十二余芯の厚い包である。
+補題\ref{lem:contract}によりこれを $\Perf(Y_0)$ と同定して上の議論が適用できる。
+この場合の球面の行先はシフトを除き $P_m$ である。
+\end{proof}
+
+この経路では補題\ref{lem:eighth-slice}、\ref{lem:twice}の第八対象の認識と
+定理\ref{th:allquartic}を使わない。
+$Y_0$ による $X_2$ の証明には相対球状捻りも要らない。
+$[M_0/G]$ の場合は命題\ref{prop:quartic-spheres}の代数側の証明に
+式\eqref{eq:fourierJ}の捻りとフロップ、McKay 対応を用いている。
+一方、
+$A_+$ 自身の行先や各球面のシフト、指標の順序はここでは指定していない。
+一般の $n$ についてこの経路だけで全同値を構成するには、
+式\eqref{eq:outer-input}を独立に与える必要がある。
