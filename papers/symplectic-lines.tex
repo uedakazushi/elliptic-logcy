@@ -1,0 +1,755 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathbf F_2}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\id}{\operatorname{id}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
+\title{指数二の Fano 三様体の直線族と\\シンプレクティック写像類の作用}
+\author{}
+\date{2026年12月27日\quad v0.1（草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+滑らかな三次三様体の任意のシンプレクティック自己同型は、
+幾何的モノドロミーが定める三次ホモロジーの二次精密化を保つ。
+これにより Randal-Williams の保存問題に次数三で肯定的に答える。
+四次二重立体と二次式二本の完全交叉でも三次ホモトピー群におけるシンプレクティック像と
+幾何的モノドロミーの一致を示す。証明では写像トーラスの中の
+直線類の正則球面を用いて第一 Pontryagin 類の変位に整除性を示し、
+中心元の持ち上げとの交換子に適用する。
+同じコホモロジー類に属するシンプレクティック形式の道連結成分の下界と、
+Lagrange 三球面で実現できる原始な類の判定を与える。
+さらに変位を、臨界点をもつ球面の掃く三次サイクルで表す。
+\end{abstract}
+
+\section{序論}
+
+$Z$ は次のいずれかとする。次数 $d$ は豊富な生成元 $h$ の三乗の積分値であり、
+$c_1(TZ)=2h$ である。
+\[
+\begin{array}{c|l|rr}
+d&Z& b_3 & \nu\\\hline
+4&\PP^5\text{ 内の滑らかな二次式二本の完全交叉}&4&4\\
+3&\PP^4\text{ 内の滑らかな三次三様体}&10&6\\
+2&\PP^3\text{ の滑らかな四次曲面に沿って分岐する二重被覆}&20&12
+\end{array}
+\]
+$\nu$ は一般の複素構造で一般の一点を通る直線の数である。
+$[\omega]=h$ の K\"ahler 形式を一つとる。三次ホモロジー
+$P=H_3(Z,\Z)$ と三次ホモトピー群 $\Lambda=\pi_3 Z$ を
+\[
+      0\longrightarrow\Z/d\{\eta\}\longrightarrow\Lambda
+      \xrightarrow{\mathrm{Hur}}P\longrightarrow0
+\]
+で比較する。$P$ の交叉形式とその引き戻しを $\lambda$ と書く。
+$G_\Lambda$ を捩れを各点で固定し $\lambda$ を保つ自己同型群とする。
+二次精密化とは $\mu(x+y)=\mu(x)+\mu(y)+\lambda(x,y)\bmod 2$
+を満たす $\FF$ 値関数である。
+
+\begin{theorem}\label{th:main}
+三つの場合に $\Lambda$ 上の射影族のモノドロミー像と
+$\operatorname{Symp}(Z,\omega)$ の像は一致する。両者は
+$G_\Lambda$ の中で次の二次精密化 $\mu$ の安定化群となる。
+\begin{enumerate}
+\item $d=2$ では $P/2P$ 上の Arf 不変量零の二次精密化の
+引き戻しである。指数は $2^9(2^{10}+1)$ である。
+\item $d=3$ では $P/2P$ 上の Arf 不変量一の標準的な二次精密化の
+引き戻しである。指数は $496$ である。
+\item $d=4$ では $\mu(\eta)=1$ である。指数は $16$ である。
+\end{enumerate}
+いずれの場合も $\bar x=\mathrm{Hur}(x)$ が原始的な $x\in\Lambda$ は、
+$\mu(x)=1$ のとき、かつそのときに限り Lagrange 埋め込み
+$S^3\to Z$ で実現する。
+\end{theorem}
+
+\begin{theorem}\label{th:components}
+固定した $Z$ 上のシンプレクティック形式の空間で、
+向きを保つ微分同相による $\omega$ の引き戻しが通る道連結成分の数は少なくとも
+\[
+       \begin{cases}
+       16\cdot 6^4=20\,736 & d=4,\\
+       496\cdot 2^{10}=507\,904 & d=3,\\
+       2^9(2^{10}+1)\cdot 2^{20} & d=2
+       \end{cases}
+\]
+である。これらの形式は全て同じコホモロジー類をもち、
+定める概複素構造も互いにホモトピックである。
+\end{theorem}
+
+\paragraph{既存の結果と問題}
+三次元射影超曲面で Randal-Williams \cite[定理A、定理2.1、注意3.8]{rw-monodromy}
+は Beauville のホモロジー上のモノドロミーの記述を補い、
+$\pi_3$ 上の像と滑らかな写像類群における核を求めた。
+同論文の序の問(i)は任意のシンプレクティック自己同型がその二次精密化を保つかを問う。
+三次の場合、本稿で加わるのはこの上界である。
+Smith \cite[補題2.6、2.7]{smith-cubic} と Looijenga
+\cite[第8.1節]{looijenga-cubic} は三次の消滅類とその交叉形式を扱う。
+Chen \cite[定理B]{chen-extend} による周囲の射影空間への延長可能性は
+幾何的モノドロミーを特徴付ける。ここでは延長を仮定しない。
+多重次数 $(2,2)$ の場合には \cite[注意5.10]{rw-monodromy} で触れられた
+完全交叉への拡張のうち、$\pi_3$ の作用を扱う。
+指標多様体としての表示には Smith \cite[第2節]{smith-pencils} があり、
+Daemi--Scaduto \cite[定理1.6]{daemi-scaduto} は符号付き非分離曲線から
+Lagrange 球面の複体への単射を構成した。本稿は類の実現を決める。
+球面の同位類の決定は残る。
+
+四次二重立体については、Gabri\'elov \cite[系4]{gabrielov} の局所交叉行列と
+Beauville \cite[定理3]{beauville-mono} の消滅格子の定理を組み合わせる。
+後者の通常の射影完全交叉に関する結果からは、この重み付き超曲面の
+捩れを含む作用は直ちには読めない。ここでは27個の消滅球面から
+整数基底を与える20個を選び、残りから捩れ方向の作用を取り出す。
+
+\paragraph{方法}
+直線の空間を用いたシンプレクティック形式の区別には
+Smith--Ward \cite{smith-ward} の三次三様体と二次元球面の積での研究がある。
+本稿は六次元の標的の写像トーラスを用いる。直線の族は実五次元となる。
+その四次元切断の署名から、第一 Pontryagin 類の変位に対し
+滑らかな写像類全体では成立しない整除性を得る。
+Kreck--Su \cite[定理2.6、4.6]{kreck-su} の記述との比較で、
+この情報をホモロジーに自明に作用する部分群から全体へ移す。
+最後に臨界点付き直線の空間と Lagrange 正則ホモトピーにより
+変位の非消滅の幾何的な意味を調べる。
+\cite[序の問(ii)]{rw-monodromy} の変位の消滅そのものは未解決である。
+
+
+\section{三次ホモトピー群と写像トーラス}
+
+\paragraph{位相と族}
+射影族にはそれぞれ滑らかな交叉を与える二次式の鉛筆、滑らかな三次超曲面、
+滑らかな零点をもつ四次形式 $F$ に対する $w^2=F$ の族を用いる。
+最後の族では $w$ は $\OO_{\PP^3}(2)$ のファイバー座標である。
+各径数空間は連結である。道に沿い類 $h$ の K\"ahler 形式を選べる。
+実際、相対豊富束の計量を局所的に選び、各ファイバー上の形式を
+底の一の分割で貼ればよい。従って Moser の定理で基点を移せ、
+幾何的モノドロミーの微分同相類はシンプレクティックに実現される。
+分岐被覆では被覆変換に関して平均した K\"ahler 形式を使える。
+
+いずれも単連結で $H_2(Z,\Z)=\Z$、$h$ はその双対の生成元である。
+$d=3,4$ では Lefschetz の定理による。$d=2$ では Fermat 型をとり、
+無限遠の切断 $S$ を除くと
+\[
+             U=\{x^4+y^4+z^4+w^2=1\}
+\]
+は Milnor ファイバーであり、27 個の三次元球面の一点和とホモトピー同値である
+\cite[定理6.5]{milnor-fiber}。$U$ からの基本群の全射性と
+対の Thom 同型 $H_i(Z,U)=H_{i-2}(S)$ を使えばよい。
+$S$ は次数二の del Pezzo 曲面で、$H_1(S)=0$ であり直線をもつ
+（分岐四次曲線の複接線の逆像の一成分）。
+従って全整数ホモロジーは自由で、$P$ 上の交叉形式は完全である。
+$r=12/d,\ \kappa=r-2,\ \chi=\chi(Z)$ と書くと
+\[
+ c_1=2h,\quad c_2=rh^2,\quad c_3=(\chi/d)h^3,\quad
+ p_1/2=-\kappa h^2,\quad
+ \chi=\begin{cases}0&d=4,\\-6&d=3,\\-16&d=2.\end{cases}
+\]
+実際、接束の全 Chern 類は順に $(1+h)^6/(1+2h)^2$、
+$(1+h)^5/(1+3h)$、$(1+h)^4(1+2h)/(1+4h)$ である。
+最後は全空間 $\operatorname{Tot}(\OO(2))$ 内の法束が $\OO(4)$ であることを使った。
+$P$ の階数は $4-\chi$ である。
+
+$Y$ を Euler 類 $h$ の主円束とする。$Y$ は二連結であるから
+$\Lambda=\pi_3Y=H_3(Y,\Z)$ であり、Gysin 列
+\[
+ H_4(Z)\xrightarrow{h\cap} H_2(Z)\xrightarrow{p^!} H_3(Y)
+       \longrightarrow H_3(Z)\longrightarrow0
+\]
+の最初の矢が $d$ 倍なので序論の完全列を得る。
+$\eta$ は直線上の円束の類である。
+向きを保つ微分同相は $h$ を保ち、円束への持ち上げは
+$H^1(Z,\Z)=0$ によりホモトピーを除いて一意である。
+
+\begin{lemma}\label{le:deck}
+$d=2$ の被覆変換は $\Lambda$ に $-1$ として作用する。
+\end{lemma}
+\begin{proof}
+$U$ で無限遠の方程式により円束の切断をとる。
+$H_3(U)\to H_3(Y)$ は全射である。実際、$H_3(Z,U)=H_1(S)=0$ で、
+$S$ 上の直線の周りの法円周管を切断で持ち上げて半径を零に近づければ
+$\pm\eta$ を得る。これは法方向の微分が二つの円周を同型に写すからである。
+$U$ は二連結なのでこの全射は $\pi_3(U)\to\pi_3(Z)$ に等しい。
+$x,y,z$ の一般の小さな一次項で多項式を Morse 化する。
+27 個の消滅球面は $\pi_3(U)$ を生成し、被覆変換は各球面上で次数 $-1$ である。
+実際、各臨界点は $w=0$ にあり、局所 Morse 座標で $w$ の反転だけを行う。
+移送には不変計量を選べる。局所 Milnor ファイバーを使ってよいのは、
+重み付き拡大縮小で小さい非零値に移した後、Milnor 球の外には位相変化がないからである。
+具体的に未摂動のレベルでノルム平方の臨界点では、非零座標の各単項式の偏角が等しい
+（Lagrange 乗数の方程式）。従って値を小さくすると全臨界点は原点に近づく。
+球を固定して十分小さく摂動しても、球内の対と射影コンパクト化の対を同時に
+移送できる。これで主張を得る。
+\end{proof}
+
+\paragraph{滑らかな写像類}
+$G=\pi_0\operatorname{Diff}^+(Z)$、$I,J$ をそれぞれ $P,\Lambda$ への作用の核とし、
+$H=H^3(Z,\Z)=\Hom(P,\Z)$ と置く。Poincar\'e 双対で交代形式も同一視し、
+$\lambda(x,y)=\int_Z xy$ と書く。
+$f\in I$ の写像トーラス $B_f$ で $i:Z\to B_f$ を基点ファイバーとする。
+$\widehat h$ は $h$ の一意な延長である。$B_f$ は spin である。
+実際、$w_2$ はファイバーで消え、法二の二次の制限は単射である。
+Wang 列で $H^4(B_f,\Z)$ は自由なので、整数類
+\begin{equation}\label{eq:delta}
+      i_!\Delta(f)=-p_1(TB_f)/2-\kappa\widehat h^2
+\end{equation}
+が $\Delta(f)\in H$ を一意に定める。幾何的モノドロミーで $I$ に属すものは
+$\Delta=0$ である。円周上の族で定義方程式の係数束は自明化でき、
+上の接束計算が垂直接束にもそのまま成り立つ。
+
+\begin{lemma}\label{le:ks}
+$G\to G_\Lambda$ は全射であり $\Delta:J\to 2H$ も全射である。
+$A_g$ を $g$ の $P$ 上の作用、および $H$ 上の反変双対作用とする。
+$G$ 上に $c(gg')=c(g)+A_gc(g')$ を満たす $H$ 値写像が存在し、
+$c|_I=-\Delta$ かつ
+\[
+    c(g)\bmod2=\mu_0\circ g^{-1}-\mu_0,\qquad
+    \mu_0(t,p)=\psi(p)+\kappa t\bmod 2
+\]
+となる。ここで $\Lambda=\Z/d\oplus P$ のある分裂を使い、
+$\psi$ は $P/2P$ のある二次精密化である。
+\end{lemma}
+\begin{proof}
+Kreck--Su \cite[定理2.6、補題4.2、命題4.5、定理4.6]{kreck-su}
+の spin の場合を用いる。必要な仮定は単連結性、$H_2=\Z$、$h^3\ne0$
+およびここでは $b_3\ge4$ で、全て確認した。第一の全射は定理2.6である。
+規格化を詳述する。$2k=-\kappa d$ とし、$h^2/d$ の延長 $y$ をとると
+$I$ での二成分は
+\[
+    i_!a=\widehat h^2-dy,\qquad i_!b=p_1(TB_f)/2-2ky.
+\]
+$(a,b)$ を $(d,2k)H$ で割り、第二成分を二で割る前の記法である。
+第一成分の法 $d$ 還元が $\Lambda$ での平行移動を符号を除いて与え、
+像は $(H\times 2H)/(d,2k)H$ 全体である。ゆえに
+$-\Delta=b+\kappa a$ は準同型で、$J$ 上の像は $2H$ である。
+特に $J$ では $\widehat h^2$ が $d$ で割れる。
+
+定理4.6の半直積への埋め込みで一般の $g$ にも $([a,b],A_g)$ が対応し、
+$b\bmod 2=\psi\circ A_g^{-1}-\psi$ となる。従って $c=b+\kappa a$ をとれる。
+ここで積は左作用で書き、写像トーラスの向きにより両座標の符号が反転する
+規約では同時に符号を直す。$\kappa$ が奇数のときに必要な
+$a\bmod2$ の解釈も確認する。同論文の図(4.5)、(4.6)の構成で、
+連結和の $\#(S^3\times S^3)$ 部分から来る元は $a=0$ であり、
+その部分の三次球面で分裂を選ぶと平行移動も零である。
+この部分から $\Sp(P)$ に全射するので、$I$ 上での記述から
+一般にも $g(t,p)=(t+\tau_g(A_gp),A_gp)$ と書けば
+$\tau_g\bmod2=a\bmod2$ となる（$d=4$）。$\kappa d$ は偶数だから
+$\mu_0$ は良定義で、所望の等式を得る。
+\end{proof}
+
+
+\section{直線族の整数指数}
+
+\paragraph{基点での正則性と評価次数}
+一般の複素構造 $J_0$ を基点に選ぶ。次数一の球面は全て埋め込みで、
+その空間 $\mathcal F_0=F_0$ は正則であることを確認する。
+$d=3,4$ では直線の法束はそれぞれ $\OO(1)^3,\OO(1)^4$ の
+階数二、次数零の部分束で、分裂型は $(0,0)$ または $(1,-1)$ である。
+$d=3$ で一般の一点を通る直線は射影接平面の二次式と三次式の共通零点に対応する。
+一点と接超平面を固定して両係数を独立に選べるので横断的な六点となる。
+$d=4$ では二つの二次式の共通零点である。
+対角形で初めの三座標だけが非零の点をとると、その三座標の接条件を
+射影化で除いた後、残り三座標上の相異なる固有値の二次式二本が残り、相異なる四点となる。従って評価の次数は四である。
+
+$d=2$ では射影は直線 $\ell$ への同型であり、持ち上げは
+$g\in H^0(\ell,\OO(2)),\ g^2=F|_\ell$ である。
+Grassmann 多様体上のこの階数三の束での五条件は、$F$ の変分で横断的である。
+従って一般の $F$ では滑らかな曲面を得る。これは無限小変形についても
+直線の空間である。実際、一次の射影は微小変形でも二つの切断で張る一次系による
+直線への同型であり、残る座標が $g$ である。ゆえに法束の切断空間は二次元で、
+次数零より $H^1$ は消える。評価次数は次の通り。
+分岐外の点を原点として方向 $v\in\PP^2$ に沿い $F(tv)=\sum a_i(v)t^i$ と書く。
+$c_0^2=a_0$ の一方を指定し、$g=c_0+c_1t+c_2t^2$ とすると
+一次、二次の係数比較で $c_1,c_2$ が順に定まり、条件は
+$a_3=2c_1c_2,\ a_4=c_2^2$ で尽きる。左辺の独立性から一般には横断的な十二点となる。
+この計算は普遍族の射影の優越性も示す。
+
+\paragraph{写像トーラスの族}
+$f\in I$ がシンプレクティック自己同型で代表されるとし、同じ記号で書く。
+垂直接束 $E$ は複素階数三で $c_1(E)=2\widehat h$ だから
+$TB_f=E_{\R}\oplus\R$ は spin である。従って
+\[
+               c_2(E)\bmod 2=w_4(TB_f)=0.
+\]
+実際、第一から第三までの Wu 類は向きと spin 条件で消え、第四も
+七次元で三次の類に対する $\mathrm{Sq}^4$ が零なので消える。
+\paragraph{直線類の球面のモジュライ}
+通常の複素構造 $J_0$ から $f^*J_0$ への$\omega$ が飼い馴らす概複素構造の道を、
+両端の襟で一定、内部で一般に取る。両端を貼った族で、面積一の
+無標点正則球面を再径数化で割った空間を $\mathcal F$ とする。
+これは向き付けられた閉五次元多様体で、基点は $\mathcal F\to S^1$ の正則値、
+その逆像は直線の Fano 曲面 $F_0$ である。以下、他の値の正則性は要らない。
+実際、面積の最小性から全て単純であり、
+Gromov コンパクト性 \cite[定理3.1]{fish-gromov} において
+非定数成分は一つである。無標点の安定木には定数成分も残らない。
+内部では \cite[定理4.12および定理4.8の証明]{wendl-lectures} の径数付き横断性を
+直線類に限って用いる。すなわち単純曲線の単射点で、径数方向にも台を局所化した
+概複素構造の変分を許して余核を消し、道の空間への射影に Sard--Smale を適用する。
+端での正則性もこの類だけで足りる。実次元は $2c_1(E)[\mathrm{line}]+1=5$ である。
+
+普遍球面束と評価写像、整数類を
+\[
+ \mathcal F\xleftarrow{\ \pi\ }\mathcal U
+ \xrightarrow{\ e\ }B_f,\qquad
+ u=e^*\widehat h,\quad v=c_1(T_\pi),\quad D=\pi_*u^2
+\]
+と書く。ここで $\pi_*$ はファイバー積分である。
+$u$ は各球面で次数一である。構造群 $\mathrm{PSL}_2(\C)$ を
+$\mathrm{SO}(3)$ に縮約すると $T_\pi\oplus\R$ は底から来る。
+従って $v^2$ は底の第一 Pontryagin 類の引き戻しで、$\pi_*v^2=0$。
+Leray--Hirsch により $v=2u+\pi^*a$ と書き、その平方を積分すると
+有理係数で $a=-D$ となる。
+
+\paragraph{指数と偶奇}
+$e^*E$ 上のファイバー方向の複素線形 Cauchy--Riemann 作用素の
+複素族指数を $\mathcal I$ とする。すると $w_2(T\mathcal F)=c_1(\mathcal I)\bmod 2$ である。
+実際、線形化の実作用素は同じ記号を保って複素線形に変形できる。
+全体の正則性から $T\mathcal F$ の実安定類はその指数に径数の自明実直線を足し、
+再径数化の随伴束を引いたものとなる。後者は複素行列式が自明である。
+この議論は各時刻の核次元が跳んでも成立する。
+ここでは捩れも含めて
+\begin{equation}\label{eq:lines-int-index}
+                 c_1(\mathcal I)=3D-\pi_*e^*c_2(E)
+                       \quad\text{in } H^2(\mathcal F,\Z)
+\end{equation}
+が成立する。後で $\mathcal F$ の spin 条件に使うので整数で証明する。
+$c_1(\mathcal L)=u$ の直線束にファイバー方向の正則構造を入れる。
+ファイバーで $\OO(1)$ なので切断空間は階数二の束 $W=\pi_!\mathcal L$ をなし、
+評価全射 $\pi^*W\to\mathcal L$ から $u^2-\pi^*c_1(W)u+\pi^*c_2(W)=0$、
+従って $c_1(W)=D$ となる。
+$K$ 理論の Leray--Hirsch 定理 \cite[定理2.25]{hatcher-k} により
+\[
+                [e^*E]=A+(\mathcal L-1)B
+\]
+と底の仮想束 $A,B$ を用いて書ける。実際、$1,\mathcal L-1$ は各球面で基底である。
+階数と第一 Chern 類から $\operatorname{rk}A=3,\ \operatorname{rk}B=2,\ c_1(A)=0$。
+整数の Chern 類の積公式と指数の射影公式から
+\[
+ c_2(e^*E)=c_2(A)+u^2-u c_1(B),\qquad \mathcal I=A+(W-1)B .
+\]
+前者は分裂原理で $B$ の各根 $t$ に対する比 $(1+t+u)/(1+t)$ を
+仮想重複度込みで掛ければ分かる。従って
+$\pi_*e^*c_2(E)=D-c_1(B)$、$c_1(\mathcal I)=2D+c_1(B)$ となり、
+式\eqref{eq:lines-int-index}を得る。
+
+
+\begin{lemma}\label{lem:line-parity}
+$d=4$ で $f\in I$ がシンプレクティックなら $\widehat h^2\equiv0\bmod2$、
+従って $\Lambda$ 上の平行移動は $\Hom(P,2\Z/4)$ に属する。
+\end{lemma}
+\begin{proof}
+$h^2$ は直線の双対の四倍である。基点のファイバーを $i:Z\to B_f$ とすれば、
+法二の Wang 列より一意な $A\in H^3(Z,\mathbf F_2)$ で
+$\widehat h^2=i_!A$ と書ける。ここで $f$ は三次に恒等であり、
+$H^4(Z,\Z)$ は自由なので法二の三次にも恒等である。
+$x_k\in H^3(Z,\Z)$ を任意に三つとり、Wang 列で延長して
+$b_k=\pi_*e^*\widehat x_k\in H^1(\mathcal F,\Z)$ とする。
+$c_2(E)$ の消滅は法二で成立し、Wu 公式により
+\[
+ \int_{\mathcal F} D b_1b_2b_3
+ \equiv\int_{\mathcal F} w_2(T\mathcal F)b_1b_2b_3
+ =\int_{\mathcal F}\mathrm{Sq}^2(b_1b_2b_3)=0\pmod2.
+\]
+最後は各一次類が整数から来るので $\mathrm{Sq}^1$ も消えることによる。
+
+\paragraph{基点での検出}
+$c(x)=(\pi_0)_* e_0^*x$ を基点の円柱写像とする。
+$F_0$ はアーベル曲面で
+$c:H^3(Z,\Z)\to H^1(F_0,\Z)$ は整数同型である。
+実際、直線自身の Abel--Jacobi 写像が同型である
+\cite[第3.2節、定理3.3]{donagi-pencil}。
+ループに沿う直線の掃く三次サイクルがその格子写像であり、双対が $c$ である。
+基点での横断的引き戻しにより $D\bmod 2$ は
+$\pi_*e^*i_! A=(F_0\hookrightarrow\mathcal F)_!c(A)$、
+$b_k|_{F_0}=c(x_k)$ である。従って
+\[
+               \int_{F_0}c(A)c(x_1)c(x_2)c(x_3)=0\pmod2.
+\]
+四次元トーラスの一次の外積は三次を生成するから $c(A)=0$、従って $A=0$ となる。
+最後に補題\ref{le:ks}の $a$ の記述を使う。
+\end{proof}
+
+\section{第一 Pontryagin 類の変位の整除性}
+
+\begin{theorem}\label{th:div}
+$f\in J$ がシンプレクティック自己同型で代表されれば
+\[
+             \Delta(f)\in m_d H,\qquad (m_4,m_3,m_2)=(12,4,4).
+\]
+$d=3$ では $f\in I$ で十分である。
+\end{theorem}
+\begin{proof}
+$J$ では $\widehat h^2$ が $d$ で割れる。
+式\eqref{eq:delta}と $H^5(Z)=0$ より
+\[
+     c_2(E)=r\widehat h^2+i_!\Delta(f),\qquad
+     c_3(E)=(\chi/d)\widehat h^3 .
+\]
+\paragraph{整数の一次類と積の消滅}
+任意の $x\in H^3(Z,\Z)$ の延長 $X$ を $\widehat h X=0$ となるように選べる。
+実際、$H^5(B_f,\Z)=i_! H^4(Z,\Z)$ であり、$\widehat h X$ の係数は
+$\int_{B_f}\widehat h^2 X$ で$d$ の倍数である。$X$ に $i_! h$ の整数倍を加えればよい。
+この条件で延長は一意である。$b_x=\pi_*e^*X\in H^1(\mathcal F,\Z)$ と置く。
+$\mathcal U$ で $u^2=Du+K$ と書き、底からの引き戻しを省く。
+$u e^*X=0$ であるから
+\[
+                 e^*X=(u-D)b_x,\qquad K b_x=0.
+\]
+以後、特性類の計算は有理係数で行う。
+$\lambda(x,y)=\int_Z xy$ とすると、$X$ と $y$ の同様の延長 $Y'$ について
+$XY'=\lambda(x,y)\widehat h^3/d$ である。実際、六次はファイバーで決まる。
+この式を引き戻して $u$ の係数を比べると
+\begin{equation}\label{eq:line-products}
+            -D b_x b_y=\tfrac1d\lambda(x,y)(D^2+K).
+\end{equation}
+$x$ が原始的なら交叉一の $y$ をとり、さらに $b_x$ を掛ければ
+$D^2 b_x=0$ である。従ってこれは全ての $x$ で成り立つ。
+
+\paragraph{直線族の第一 Pontryagin 類}
+$z=e^*i_!\Delta(f)$、$C=\pi_*z$ とする。$h\Delta(f)=0$ から $uz=0$ である。
+族の指数定理 \cite[定理5.1]{as-family} の次数六の項を使う。
+$\operatorname{ch}_2(e^*E)=(2-r)u^2-z$、
+$\operatorname{ch}_3(e^*E)=(4/3-r+\chi/(2d))u^3$ であり、
+$v=2u-D,\ v^2=D^2+4K$ から
+\[
+  2\operatorname{ch}_2(\mathcal I)
+   =2\pi_*\bigl(\operatorname{ch}_3(e^*E)+\operatorname{ch}_2(e^*E)v/2+u v^2/6\bigr).
+\]
+再径数化の複素随伴表現は $\mathrm{SO}(3)$ 上で標準三次元表現の
+複素化だから、その実第一 Pontryagin 類は $2(D^2+4K)$ である。
+実際、標準束の引き戻しが $T_\pi\oplus\R$ で、引き戻しは単射である。従って
+\[
+  p_1(T\mathcal F)=D C+\alpha D^2+\beta K,\qquad
+ (\alpha,\beta)=
+ \begin{cases}(-6,-12)&d=4,\\(-11,-18)&d=3,\\(-23,-32)&d=2.\end{cases}
+\]
+実際、$-zv$ の積分は $DC$ で、残りには
+$\pi_*u^3=D^2+K,\ \pi_*(u^2v)=D^2+2K$ を用いる。
+
+\paragraph{四次元の整除性}
+基点の包含を $i_0:F_0\to\mathcal F$、円柱写像を $c(x)=(\pi_0)_*e_0^*x$
+とすると、横断的引き戻しで $C=(i_0)_!c(\Delta(f))$ である。
+式\eqref{eq:line-products}と $\int_{\mathcal U_0}u^3=\nu d$ から
+\begin{equation}\label{eq:pairing}
+ \int_{\mathcal F}p_1(T\mathcal F)b_x
+   =\int_{\mathcal F}DCb_x
+   =\int_{F_0}D_0\,c(\Delta(f))\,c(x)
+   =-\nu\lambda(\Delta(f),x).
+\end{equation}
+ここで $D_0$ は $D$ の制限である。特に基点だけで同じ積の計算をすると
+任意の $y,x$ に対し $\int D_0 c(y)c(x)=-\nu\lambda(y,x)$ を得る。
+
+$b_x$ を円周値写像で表し、正則値の逆像を $M$ とする。
+法束は自明で $w_2(TM)=D|_M\bmod2$ である。
+$d=4,2$ では $D=\pi_*e^*\widehat h^2$ は偶数なので $M$ は spin であり、
+署名定理と Rokhlin の定理から $\int_M p_1$ は48の倍数である。
+$d=3$ では $D|_M$ が $w_2$ を整数に持ち上げるので
+spin$^c$ Dirac 指数 $\int_M(3D^2-p_1)/24$ は整数である。
+$D^2 b_x=0$ に注意すると $\int_M p_1$ は24の倍数となる。
+これらを $\nu=4,12,6$ でそれぞれ割り、$\lambda$ の完全性から結論を得る。
+$d=3$ で $f\in I$ のときは $f^3\in J$ と $\Delta(f^3)=3\Delta(f)$ を使う。
+\end{proof}
+
+
+\section{モノドロミー像}
+
+$\mathcal S\subset G$ をシンプレクティック自己同型の像、
+$\mathcal M\subset\mathcal S$ を幾何的モノドロミーの像とする。
+二種類の像を $\Lambda$ への作用で比較する。
+
+\begin{lemma}\label{le:comm}
+$B\subset G$ は部分群で $z\in B,\ A_z=-1$ とする。
+全ての $g\in B$ について $\Delta([g,z])\in4H$ であり、
+さらに $\kappa$ が偶数または $(H/2H)^B=0$ と仮定する。
+このとき $B$ は $\mu(\eta)=\kappa\bmod 2$ となる二次精密化を保つ。
+\end{lemma}
+\begin{proof}
+補題\ref{le:ks}の交差準同型に対し
+\[
+      -\Delta(gzg^{-1}z^{-1})=2c(g)+(A_g-1)c(z).
+\]
+従って $c(z)\bmod2$ は不変である。$\kappa$ 偶数のときにも $-1$ は
+$P/2P$ に恒等であるから $c(z)$ は偶数である。
+$c(z)=2u$ と書き、二で割って法二に落とすと
+$c(g)\equiv (1-A_g)u$ である。ゆえに $\mu=\mu_0+u\bmod2$ をとれる。
+\end{proof}
+
+\paragraph{球面の捻り}
+$Z$ 内の Lagrange 三球面の類を $x\in\Lambda$ とする。
+球面に沿うシンプレクティック Dehn 捻りは
+$\Lambda$ 上で $y\mapsto y\pm\langle\bar y,\bar x\rangle x$ を与える。
+捩れまで確認するため、球面の余接円板近傍 $N$ 上で $Y$ を自明化し、
+捻りと円の恒等の積を外側の恒等に貼り合わせる。
+変位は切除によって
+\[
+ H_3(N\times S^1,\partial N\times S^1)\longrightarrow H_3(N\times S^1)
+\]
+を経由する。両辺は射影でそれぞれ $H_3(N,\partial N), H_3(N)$ に同型であり、
+局所変位は通常の Picard--Lefschetz 公式である。零切断の持ち上げが
+$H_3(Y)$ で $x$ を表す。
+よって $\bar x$ が原始的なら、捻りの保つ二次精密化は $x$ 上で一をとる。
+実際、交叉一の相手に不変性を適用すればよい。
+以下、通常二重点の消滅球面に対する幾何的モノドロミーにもこの公式を使う。
+局所モデル $\sum z_i^2=t$ で実球面が消滅し、その近傍でのモノドロミーが
+余接束の捻りである。相対 K\"ahler 形式による移送が Lagrange 性を保つ。
+
+\subsection{三次三様体}
+
+Randal-Williams \cite[定理A(i)、注意3.8]{rw-monodromy} によれば
+$\mathcal M$ の $\Lambda$ 上の像は標準的な Arf 不変量一の
+二次精密化を保つ部分群全体である。特に $A_z=-1$ なる $z\in\mathcal M$ がある。
+定理\ref{th:div}により補題\ref{le:comm}を $B=\mathcal S$ に適用できる。
+ここで得る精密化は標準のものと一致する。実際、両者の差は $P/2P$ の
+不変一次形式であり、標準の二次精密化の値が一の全ての元で、
+その transvection による不変性から零である。
+これらの元は空間を張る。例えば零でない等方元 $v$ に直交する値一の元 $w$ を
+$v^\perp/\langle v\rangle$ で選べば $v=w+(w+v)$ である。
+従って二つの像は一致する。
+この場合は \cite[第3.3--3.4節]{rw-monodromy} の接構造の変位でも
+交換子の議論を行える。ここでは三つの次数に共通な補題\ref{le:ks}を用いた。
+
+\subsection{四次二重立体}
+
+補題\ref{le:deck}の $z$ は $\Lambda$ 上で中心的なので、全ての
+$g\in\mathcal S$ に対し $[g,z]\in J$ となる。従って定理\ref{th:div}と
+補題\ref{le:comm}から $\mathcal S$ は $P/2P$ 上の二次精密化 $\mu$ を保つ。
+ここでは $I$ での法四整除性を先に仮定する必要がない。
+
+補題\ref{le:deck}の27個の消滅球面は、四次形式の定数項を動かす
+（射影化では無限遠の座標の四乗の係数を動かす）族で実現できる。
+Gabri\'elov \cite[第2節、系4]{gabrielov} の識別基底をとる。
+これは Morse 化に対して消滅路を選んで得られる基底である。
+Morse 化の選択を変える場合も、単純臨界点と相異なる臨界値を保つ
+小変形のパスに沿って路を運べる。すなわち局所変形空間で二つの摂動を含む
+有限次元族をとり、悪い解析集合を避ければよい。
+従って変数ごとの一次摂動を用いた上の族にも適用できる。
+添字を $111,112,\ldots,333$ の辞書式とし、
+$A=I_3-E_{12}-E_{23},\ F=A^{\otimes3}$ とする。
+交叉行列は全体符号を除き $F-F^t$ である。
+
+初めの20個の $P$ への像は基底である。実際、対応する主小行列 $B$ の
+行列式は一である。交叉グラフは連結で（各添字を一ずつ下げられる）、
+中心 $111$、腕 $112,\ 121$--$131,\ 211$--$311$ の六元は
+法二で誘導 $E_6$ 図形をなす。
+各ベクトルは交叉一の相手をもち $\mu$ の値は一である。
+交叉が $\pm1$ の二元は対応する transvection 群で互いに移るので、
+20個の transvection の生成する群に関してこれらの元は一つの軌道に属する。
+その軌道を消滅格子のベクトル集合にとれば、
+Beauville \cite[第3節、定理3]{beauville-mono} が適用できる。
+従ってこの部分群だけで $\Sp(P)$ 内の $\mu$ の安定化群全体となる。
+全 $\Sp(P)$ は $\mu$ を保たないので、もう一つの選択肢は排除される。
+
+数値の検算を記す。$B$ を有理数上で消去するには、残りの先頭行の最初の非零成分を
+ピボットとし、対応する二行二列の Schur 補を順序を保ってとる。
+ピボットは順に $-1,-1,-1,1,1,-1,-2,-1,-3/2,-1/3$ で、
+その積の平方は一である。
+法二では同時に二次形式の値を記録すればよい。
+残った列の先頭 $v$ と交叉一の最初の $w$ を組にし、
+他の $y$ を $y+B(y,v)w-B(y,w)v$ に替える（交叉が $-1$ なら $w$ の符号を直す）。
+残りの順序を保存する。法二での $w$ の位置（一始まり）と二次形式の値の組は
+\[
+\begin{array}{c|rrrrrrrrrr}
+\text{位置}&2&2&2&5&4&2&5&4&2&2\\
+(\mu(v),\mu(w))&11&00&01&11&10&11&00&01&00&11
+\end{array}
+\]
+であり、Arf 不変量は零である。
+
+最後に、初めの20個を $\Lambda$ でとると直和分裂を与える。
+対応する捻りはこの分裂を保つ。27個全てで $\Lambda$ を生成するので、
+残る7個の中に捩れ成分が非零な元 $(1,p)$ がある。$p$ は全交叉図で
+交叉一の相手をもち原始的である。従ってこの捻りの $P$ 上の作用を
+分裂を保つ上記の群で打ち消せば、$\lambda(-,p)\bmod2$ という非零の
+平行移動が得られる。共役で得るベクトルの張る空間は、
+$p$ と奇数の交叉をもつ基底元の transvection を使えばその基底元を含む。
+連結性により基底全体を含むので、全平行移動が得られた。
+これで $\Lambda$ 上でも $\mathcal M,\mathcal S$ の像はともに
+$\mu$ の安定化群である。
+
+\subsection{二次式二本の完全交叉}
+
+\paragraph{自由部分}
+$\mathcal M$ は $P$ 上に $\Sp(P)$ 全体を誘導する。比較のため
+\cite[例2.2]{smith-pencils} も参照されたい。
+鉛筆の全空間は $\PP^5$ の $Z$ に沿うブローアップであり、五次コホモロジーは
+$H^3(Z)$ に同型である。一方、鉛筆の射影の $R^4\Z$ は六判別点で分岐する
+二重被覆 $C\to\PP^1$ による定数層の順像である。滑らかな二次四様体では
+二つの平面族の類が基底であり、一つの固有値での退化でこの二元は交換される
+（対角形でその座標を平方根で規格化する）。特異二次式の射影錐では頂点の補集合が
+滑らかな二次三様体上の直線束で、Thom 同型により四次は $\Z$ である。
+超平面類の平方は一般ファイバーで二元の和に移り、従ってこの stalk を生成する。
+また奇数次は消える。Leray 列より五次は $H^1(C)$ に同型である。
+これらは移送と可換で、被覆の同定を変える自由度は全体符号だけである。
+一座標の反転は $P$ に $-1$ を誘導する。実際、固定集合は Euler 数八の
+次数四 del Pezzo 曲面なので、Lefschetz 数から三次の跡は $-4$ である。
+符号反転は射影変換群内の道で恒等と結べるので $\mathcal M$ に入る。
+六点の交換も対角係数を動かし、座標置換を射影変換の道で戻せば実現できる。
+
+六点を順に結ぶ鎖の五本の弧の半捻りは、各弧の持ち上げに沿う
+Dehn 捻りに対応する。隣接する持ち上げの交叉数を順に一と取れば、
+初めの四本の交叉行列の行列式が一であることから、
+適当なシンプレクティック基底で五つのベクトルは
+\[
+               e_1,\quad f_1,\quad e_2-e_1,\quad f_2,\quad -e_2
+\]
+となる。これらの transvection は $\operatorname{Sp}_4(\Z)$ を生成する。
+実際、各二次元平面には $\operatorname{SL}_2(\Z)$ 全体がある。
+従って異なる平面の原始元 $p,q$ に対し $p+q$ の transvection もあり、
+$p,q$ それぞれの逆を合成すれば
+$x\mapsto x+\langle x,p\rangle q+\langle x,q\rangle p$ が得られる。
+各平面での操作で原始元を $r e_1+s e_2$ にし、
+$(p,q)=(e_1,f_2),(f_1,e_2)$ の操作で互除法を行えば $e_1$ になる。
+対になる元は $p=e_1$、$q=e_2,f_2$ の操作で第二平面の成分を消し、
+$e_1$ の transvection で $f_1$ にできる。残りは第二平面での操作で足りる。
+比較同型で二つの交代形式は符号を除き一致する。実際、
+全シンプレクティック群に不変な交代形式は比例し、両方が完全である。
+
+\begin{proposition}\label{pr:sign}
+偶数個の座標の反転の群（全反転を除く）は
+$\Lambda$ 上の平行移動群 $\Hom(P,2\Z/4)$ に同型に写る。
+\end{proposition}
+\begin{proof}
+この群は位数16であり、上で見た通り $P$ には自明に作用する。
+$F_0$ はアーベル曲面であり、円柱写像が同型なので各元は $F_0$ 上で
+平行移動である。この作用は忠実である。一般の点を通る相異なる直線を
+全て固定すれば、その点も固定するからである。
+従って非自明な元 $f$ は非零の二等分点 $\tau$ による移動である。
+
+$f$ は正則なので一定の複素構造で $\mathcal F$ を作れる。
+$\mathcal F$ は $F_0$ の実普遍被覆と $\R$ の積を、周期格子と
+$(\widetilde\tau,1)$ で割ったトーラスである。
+$D$ は $D_0$ の不変な定数二形式をこのトーラスに降ろしたもので表される。
+実際、時間を二重被覆すると $f^2=1$ で族は直積となる。
+その上で $\widehat h$ は一意性から $h$ の引き戻しなので $D$ も $D_0$ から来る。
+有限被覆での引き戻しは有理係数で単射である。
+式\eqref{eq:pairing}の直後の等式と整数同型 $c$ から、
+$D_0$ はユニモジュラーな交代形式の四倍である。
+実際、四次元トーラス上の二形式と一次類二つの積は、交代行列の相補な
+添字の成分を符号付きで読むので、四で割った後の Pfaffian は単数となる。
+
+従ってある格子ベクトル $v$ に対し
+$D_0(\widetilde\tau,v)\equiv2\bmod4$ である。
+これは $\mathcal F$ で上の斜めの周期と $(v,0)$ の張る二次元トーラス上の
+$D$ の値である。ゆえに $\widehat h^2$ は四で割れず、$f\notin J$ となる。
+補題\ref{lem:line-parity}と位数から結論を得る。
+\end{proof}
+
+以上により、任意の $f\in I\cap\mathcal S$ は同じ $\Lambda$ 作用をもつ
+幾何的な符号反転を除くと $J$ に入る。符号反転の変位は零だから
+$\Delta(I\cap\mathcal S)\subset12H$ である。
+$\Sp(P)$ への全射性から $(H/2H)^{\mathcal S}=0$ であり、
+補題\ref{le:comm}によって $\mathcal S$ は $\mu(\eta)=1$ の二次精密化を保つ。
+この安定化群の $\Sp(P)$ への射影の核はちょうど命題\ref{pr:sign}の群である。
+従って $\mathcal M$ だけで安定化群を尽くす。
+
+\subsection{原始な類と形式の成分}
+
+\begin{proof}[定理\ref{th:main}の証明の結び]
+$d=2,3$ の指数は種数 $g=b_3/2$ で Arf 不変量 $\epsilon$ の二次精密化の個数
+$2^{g-1}(2^g+(-1)^\epsilon)$ である。実際、法二のシンプレクティック群は
+同じ Arf 不変量の精密化に推移的であり、個数は双曲平面を一つ加えるごとに
+偶奇を保つ三通りと変える一通りを数えればよい。
+法二の transvection は整数に持ち上がるので整数群でも同じである。
+$d=4$ では $\mu(\eta)=1$ の精密化全体を平行移動で移し合え、指数は16である。
+
+実現の必要性は球面の捻りから既に分かった。各場合に一つは原始な例がある。
+$d=2$ では上の消滅球面、$d=3$ では
+\cite[補題2.6、2.7]{smith-cubic} の消滅球面が交叉一の相手をもつ。
+$d=4$ では実数 $\lambda_1<\cdots<\lambda_6$ に対し
+$\sum z_i^2=\sum\lambda_i z_i^2=0$ とする。
+$z_2=\sqrt{-1}$ のチャートで他の座標を実、$z_1>0$ とすると
+\[
+ \sum_{k\ge3}(\lambda_k-\lambda_1)z_k^2=\lambda_2-\lambda_1,\qquad
+ z_1^2=1-\sum_{k\ge3} z_k^2>0
+\]
+であり $Z$ 内の三球面となる。第二に $z_1,z_3$ を実、$z_3>0$、
+$z_k=\sqrt{-1}\,y_k$（$k\ge4$、$y_k$ は実）とすると
+\[
+ (\lambda_3-\lambda_1)z_1^2+\sum_{k\ge4}(\lambda_k-\lambda_3)y_k^2
+  =\lambda_3-\lambda_2,\qquad
+ z_3^2=1+\sum_{k\ge4}y_k^2-z_1^2>0
+\]
+で $Z$ 内の三球面となる。ともに共役と座標反転を合成した反正則等長対合の
+固定軌跡にあるから Lagrange である。交点は $z_4=z_5=z_6=0$、
+$z_1,z_3>0$ の一点で、局所座標 $z_4,z_5,z_6$ で横断する。
+よって第一の球面の $P$ への像は原始的である。
+$d=4$ では $\Sp(P)$ は原始元に推移的である。$d=2,3$ では
+法二の直交群は値一の元に推移的であり（Witt の補題）、
+法二で一致する原始元は主合同部分群で移し合える。
+後者は、各原始元を先頭とする整数シンプレクティック基底を
+同じ法二基底に持ち上げて作れば分かる。対になる相手は交叉を偶数だけ補正でき、
+残りは直交補空間で法二還元の全射性を用いる。
+最後に同じ原始元上の許される持ち上げは、いずれの次数でも
+既に求めた平行移動で移し合える。よって幾何的モノドロミーの一軌道である。
+\end{proof}
+
+
+\begin{proof}[定理\ref{th:components}の証明]
+補題\ref{le:ks}と定理\ref{th:main}から $[G:J\mathcal S]$ は上記の指数である。
+また $\Delta(J)=2H$ と定理\ref{th:div}から
+\[
+ [J\mathcal S:\mathcal S]=[J:J\cap\mathcal S]\ \ge\
+              [2H:m_d H]=(m_d/2)^{b_3}.
+\]
+この二つを掛ければ所望の数となる。
+向きを保つ微分同相は $h$ を固定する。二つの引き戻しをシンプレクティック形式の道で結べれば、
+$b_2=1$ なので正定数倍で各時刻の類を $h$ に揃えられる。
+Moser の定理より二つの微分同相の差はシンプレクティック自己同型に同位である。
+道が連続の場合も、閉形式の空間の開集合内で局所的に線分を使って滑らかにできる。
+従って $[G:\mathcal S]$ が下界を与える。
+概複素構造については \cite[注意3.3]{rw-monodromy} と同様で、
+第\ref{sec:critical-lines}節の定理\ref{th:imm-components}の直後に詳述する。
+\end{proof}
+
+\input{sections/critical-lines}
+
+\begin{proposition}
+$J\cap\mathcal S$ で $\Delta$ が非零の値をとるなら、
+同一の $\pi_3$ 類を表す Lagrange 埋め込み $S^3\to Z$ で、
+互いに Lagrange 正則ホモトピックでないものが無限個ある。
+\end{proposition}
+\begin{proof}
+$\Delta(f)\ne0$ なる $f$ をとる。定理\ref{th:main}の原始な実現類の
+$P$ への像は有理数上で $P$ を張る。実際、$d=4$ では全原始元を含み、
+他でも法二で値一の元は全体を張り、各々を原始元に持ち上げられる。
+よって $\langle\Delta(f),[L]\rangle\ne0$ となる埋め込み $L$ がある。
+$f^n L$ と $L$ の間に Lagrange はめ込みの道があれば、
+端を貼って $S^3\times S^1\to B_{f^n}$ を得る（貼り方に応じて道を逆にする）。
+$E$ の引き戻しは Lagrange 接空間から $TS^3$ の複素化の引き戻しであり自明である。
+また $\widehat h$ の引き戻しは零である。従って $c_2(E)$ の積分から
+$n\langle\Delta(f),[L]\rangle=0$ を得る。従って $n=0$ であり、
+全ての冪は同じ $\pi_3$ 類をもち、互いに異なる正則ホモトピー類を与える。
+\end{proof}
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{mirror}
+\endgroup
+\end{document}
