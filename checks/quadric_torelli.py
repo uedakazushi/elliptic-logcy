@@ -1,0 +1,87 @@
+"""Exact polynomial and lattice tests for quadric-torelli §§4–6.
+
+The finite field example tests identities only. No period is computed here.
+"""
+from itertools import combinations
+from math import prod
+from sympy import Poly, symbols
+
+p = 101
+z = symbols("z")
+F = frozenset(range(10))
+B = (22, 29, 53, 65, 70, 87)
+coeff = (94, 19, 60, 8, 16, 83)
+
+
+def evaluate(roots, x):
+    return prod(x - a for a in roots) % p
+
+
+def mixed(x):
+    return sum(c * x**i for i, c in enumerate(coeff)) % p
+
+
+def poly(expr):
+    return Poly(expr, z, modulus=p)
+
+
+def polynomial(roots):
+    return poly(prod(z - a for a in roots))
+
+
+def interpolate(points, values, x):
+    return sum(y * evaluate(set(points) - {a}, x)
+               * pow(evaluate(set(points) - {a}, a), -1, p)
+               for a, y in zip(points, values, strict=True)) % p
+
+
+M = poly(sum(c * z**i for i, c in enumerate(coeff)))
+H = polynomial(F) - M**2
+A = H.exquo(polynomial(B))
+assert A.degree() == 4 and H.is_sqf and H.gcd(polynomial(F)).degree() == 0
+# The 6-by-6 evaluations give s_b², t_b² and s_b t_b.
+d = [evaluate(set(B) - {b}, b) for b in B]
+count = 0
+for group in combinations(range(1, 10), 4):
+    left = {0, *group}
+    right = F - left
+    data = []
+    for b, derivative in zip(B, d, strict=True):
+        inv = pow(derivative, -1, p)
+        ss = evaluate(left, b) * inv % p
+        st = mixed(b) * inv % p
+        tt = st**2 * pow(ss, -1, p) % p
+        assert tt == evaluate(right, b) * inv % p
+        data.append((ss, st, tt))
+    for x in F:
+        basis = [evaluate(set(B) - {b}, x) for b in B]
+        reconstructed = [sum(a * b for a, b in zip(column, basis, strict=True)) % p
+                         for column in zip(*data, strict=True)]
+        assert reconstructed == [evaluate(left, x), mixed(x), evaluate(right, x)]
+    count += 1
+assert count == 126
+for nodes in combinations(F, 6):
+    assert all(interpolate(nodes, list(map(mixed, nodes)), x) == mixed(x) for x in B)
+print("g=2: 126 unordered partitions, 210 interpolation sets, 6 coefficients per polynomial")
+
+# Coordinates below are multiplied by two. The glue and its dual have opposite
+# half-integer cosets because N is odd. Test all signed cross-block reflections.
+for g in range(2, 7):
+    n = 2 * g + 1
+    size = 2 * n
+    for parity in (0, 2):
+        half = [1] * size
+        if sum(half) % 4 != parity:
+            half[0] = -1
+        roots = [[2 * ((i == j) - (i == j + 1)) for i in range(size)]
+                 for j in range(size - 1)]
+        roots.append([2, 2] + [0] * (size - 2))
+        for i in range(n):
+            for j in range(n, size):
+                for sign in (1, -1):
+                    for x in [half] + roots:
+                        y = x.copy()
+                        y[i], y[j] = sign * x[j], sign * x[i]
+                        assert sum(y) % 4 == sum(x) % 4
+                        assert sum(a*a for a in y) == sum(a*a for a in x)
+print("g=2..6: signed transpositions preserve both glued lattices")
