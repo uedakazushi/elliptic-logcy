@@ -1,5 +1,5 @@
-"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--10."""
-from itertools import combinations, product
+"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--11."""
+from itertools import combinations, permutations, product
 import sympy as sp
 
 
@@ -127,8 +127,52 @@ def check_root_action():
           "cubic truncation and dual-number fibre product OK")
 
 
+def check_relative_comparisons():
+    """Two-term bimodule resolution and all candidate relative vertex maps."""
+    matrices = 0
+    relabelings = 0
+    for d in range(1, 9):
+        for m in range(1, d+1):
+            for pos in combinations(range(d), m):
+                gaps = [v-u for u, v in zip(pos, pos[1:] + (pos[0]+d,))]
+                for a in range(1, 5):
+                    p = a*d
+                    rows = [j for j, gap in enumerate(gaps) if p-gap > 0]
+                    differential = sp.zeros(len(rows), m)
+                    for row, j in enumerate(rows):
+                        differential[row, (j+1) % m] += 1
+                        differential[row, j] -= (-1)**(p*gaps[j])
+                    r = differential.rank()
+                    actual = (m-r, len(rows)-r)
+                    expected = ((1, 0) if (m, a) == (1, 1)
+                                else (0, 0) if p % 2 else (1, 1))
+                    assert actual == expected
+                    matrices += 1
+                if d > 6:
+                    continue
+                D = [[path_degree(d, pos, i, j) for j in range(m)] for i in range(m)]
+                valid = set()
+                for perm in permutations(range(m)):
+                    # Intertwining b fixes every shift modulo d. The row i=0
+                    # fixes all others after fixing shift[0] up to full periods.
+                    shift = [pos[0]-pos[perm[0]] + D[perm[0]][perm[j]]-D[0][j]
+                             for j in range(m)]
+                    relabelings += 1
+                    if all((pos[perm[j]]+shift[j]-pos[j]) % d == 0 for j in range(m)) and all(
+                            D[perm[i]][perm[j]] + shift[i]-shift[j] == D[i][j]
+                            for i, j in product(range(m), repeat=2)):
+                        valid.add((perm, tuple(shift)))
+                translations = {(tuple((j+n) % m for j in range(m)),
+                                 tuple(pos[j]-pos[(j+n) % m]-d*((j+n)//m)
+                                       for j in range(m))) for n in range(m)}
+                assert valid == translations
+    print("Relative signed differential matrices:", matrices,
+          "vertex relabelings:", relabelings)
+
+
 if __name__ == "__main__":
     check_reindexing()
     check_factorization()
     check_mixed_orbit()
     check_root_action()
+    check_relative_comparisons()
