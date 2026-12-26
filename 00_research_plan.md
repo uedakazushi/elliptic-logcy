@@ -22,7 +22,7 @@
 6. [混合型の第19節](papers/sections/mixed-invariants.tex)では (M) を使わずに両側の三次の捩れ六次元、整数交叉と錐頂点上の Euler 形式の基本因子 $1,3,3$ と根基階数二を得た。命題19.4では絡み数と有向圏による基底を全体の符号を除いて比較する。この一致から全同値の誘導写像までは結論しない。
 7. **SL₂ 楕円型**　[第20–39節](papers/sections/quadric-intro.tex)では、五余芯の高次積から四点付き曲線を復元し、二度の dg 商で全圏を比較する。[定理38.5・系38.9・命題38.12](papers/quadric/eighth.tex)にクレパント解消との同値、中心上の線形性、十四余芯の像を置く。三つの球面の像を全同値から得る議論と第30節の直接計数を区別する。
 8. [第40節](papers/sections/synthesis.tex)は三族の結論をまとめる。全同値に依存しない系40.1の一般階数は $(1,3,4,3,1)$。系19.6の仮定を満たす種数一の族には非定数の $j$ が必要である。混合型の定数商は一次の階数が四となる。[第IV部](papers/sections/fermat-metric.tex)は通常三次型の Fermat 代表での特殊 Lagrange トーラス束と周期の局所比較で、大域 SYZ や全同値を仮定しない。
-9. **全四次型と二次曲面二枚の補集合**　[定理40.15・系40.16](papers/quadric/cover-conjugation.tex)は、正の全 $n$ について式 (40.9) の二重被覆のクレパント解消 $M$ の位数 $2n$ の商と、二次曲面二枚の補集合に対する $M$ 自身を与える。入力は第38節の同値と十四標識。新しい部分は [八標識の剛性](papers/quadric/cover-mirror.tex)と、二つの相対球状捻りで [McKay 対応](papers/quadric/cover-mckay.tex)を補正する計算である。これは $n=1$ の証明案の完成度に依存し、独立検証は未了。[パンツ](papers/sections/pants.tex)の分岐被覆と偶 Clifford 代数の貼り合わせは候補を別に導く。
+9. **全四次型と二次曲面二枚の補集合**　[定理40.15・系40.16](papers/quadric/cover-conjugation.tex)は、正の全 $n$ について式 (40.9) の二重被覆のクレパント解消 $M$ の位数 $2n$ の商と、二次曲面二枚の補集合に対する $M$ 自身を与える。入力は第38節の同値と十四標識。新しい部分は [八標識の剛性](papers/quadric/cover-mirror.tex)と、二つの相対球状捻りで [McKay 対応](papers/quadric/cover-mckay.tex)を補正する計算である。これは $n=1$ の証明案の完成度に依存し、独立検証は未了。[パンツ](papers/sections/pants.tex)の分岐被覆と偶 Clifford 代数の貼り合わせは候補を別に導く。[命題40.17](papers/quadric/cover-hochschild.tex)では全同値を使わず三次の有限長部分が交叉形式の階数に一致することを示した。
 
 **次の一手（優先順）**
 

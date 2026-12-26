@@ -75,6 +75,13 @@ def check_groups():
                      if (r-a*b) % 2 == 0}
             assert len(group) == N
             assert all((2*(r+s)) % N == 0 for r,s in group)
+            r = a + ((n-a) % 2)
+            axes = {(x, y) for x, y in group if (x == 0) != (y == 0)}
+            curves = {(x, y) for x, y in group if x*y and (x+y) % N == 0}
+            points = {(x, y) for x, y in group if x*y and (x+y) % N == n}
+            assert len(axes) == 2-r
+            assert len(curves) == n-1 and len(points) == n-2+r
+            assert 4*(len(curves)+len(points)) == 8*n-12+4*r
             # Two generators suffice to test all monomials.
             gens = ((2 % N, -2 % N), (a, (n-a) % N))
             assert {((i*2+j*a)%N,(-i*2+j*(n-a))%N)
