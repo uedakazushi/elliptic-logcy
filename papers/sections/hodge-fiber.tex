@@ -712,7 +712,7 @@ $\widehat h^2=i_!A$ と書ける。ここで $f$ は三次に恒等であり、
 $H^4(Z,\Z)$ は自由なので法二の三次にも恒等である。
 
 \paragraph{直線類の球面のモジュライ}
-通常の複素構造 $J_0$ から $f^*J_0$ への tame な概複素構造の道を、
+通常の複素構造 $J_0$ から $f^*J_0$ への適合概複素構造の道を、
 両端の襟で一定、内部で一般に取る。両端を貼った族で、面積一の
 無標点正則球面を再径数化で割った空間を $\mathcal F$ とする。
 これは向き付けられた閉五次元多様体で、基点は $\mathcal F\to S^1$ の正則値、
@@ -722,7 +722,7 @@ Gromov コンパクト性 \cite[定理3.1]{fish-gromov} において
 非定数成分は一つである。無標点の安定木には定数成分も残らない。
 基点では直線の法束は $\OO(1)^4$ の階数二、次数零の部分束で、
 分裂型は $(0,0)$ または $(1,-1)$ なので正則である。
-内部では \cite[定理4.12の証明]{wendl-lectures} の径数付き横断性を
+内部では \cite[定理4.12および定理4.8の証明]{wendl-lectures} の径数付き横断性を
 直線類に限って用いる。すなわち単純曲線の単射点で、径数方向にも台を局所化した
 概複素構造の変分を許して余核を消し、道の空間への射影に Sard--Smale を適用する。
 端での正則性もこの類だけで足りる。実次元は $2c_1(E)[\mathrm{line}]+1=5$ である。
@@ -747,19 +747,33 @@ $e^*E$ 上のファイバー方向の複素線形 Cauchy--Riemann 作用素の
 全体の正則性から $T\mathcal F$ の実安定類はその指数に径数の自明実直線を足し、
 再径数化の随伴束を引いたものとなる。後者は複素行列式が自明である。
 この議論は各時刻の核次元が跳んでも成立する。
-族の指数定理 \cite[第5節、定理5.1]{as-family} から、有理係数で
+ここでは捩れも含めて
+\begin{equation}\label{eq:lines-int-index}
+                 c_1(I)=3D-\pi_*e^*c_2(E)
+                       \quad\text{in } H^2(\mathcal F,\Z)
+\end{equation}
+が成立する。後で $\mathcal F$ の spin 条件に使うので整数で証明する。
+$c_1(\mathcal L)=u$ の直線束にファイバー方向の正則構造を入れる。
+ファイバーで $\OO(1)$ なので切断空間は階数二の束 $W=\pi_!\mathcal L$ をなし、
+評価全射 $\pi^*W\to\mathcal L$ から $u^2-\pi^*c_1(W)u+\pi^*c_2(W)=0$、
+従って $c_1(W)=D$ となる。
+$K$ 理論の Leray--Hirsch 定理 \cite[定理2.25]{hatcher-k} により
 \[
- \begin{split}
- c_1(I)
- &=\pi_*\bigl((\operatorname{ch}(e^*E)\operatorname{Td}(T_\pi))_{[4]}\bigr)\\
- &=\pi_*\bigl(2u^2-e^*c_2(E)+uv+v^2/4\bigr)
-   =3D-\pi_*e^*c_2(E).
- \end{split}
+                [e^*E]=A+(\mathcal L-1)B
 \]
+と底の仮想束 $A,B$ を用いて書ける。実際、$1,\mathcal L-1$ は各球面で基底である。
+階数と第一 Chern 類から $\operatorname{rk}A=3,\ \operatorname{rk}B=2,\ c_1(A)=0$。
+整数の Chern 類の積公式と指数の射影公式から
+\[
+ c_2(e^*E)=c_2(A)+u^2-u c_1(B),\qquad I=A+(W-1)B .
+\]
+前者は分裂原理で $B$ の各根 $t$ に対する比 $(1+t+u)/(1+t)$ を
+仮想重複度込みで掛ければ分かる。従って
+$\pi_*e^*c_2(E)=D-c_1(B)$、$c_1(I)=2D+c_1(B)$ となり、
+式\eqref{eq:lines-int-index}を得る。
+
 $x_k\in H^3(Z,\Z)$ を任意に三つとり、Wang 列で延長して
 $b_k=\pi_*e^*\widehat x_k\in H^1(\mathcal F,\Z)$ とする。
-上式はまず $b_1b_2b_3$ と掛けて積分し、この整数の等式を法二で読む。
-これにより指数公式から捩れについての結論を引く必要がない。
 $c_2(E)$ の消滅は法二で成立し、Wu 公式により
 \[
  \int_{\mathcal F} D b_1b_2b_3
@@ -982,3 +996,135 @@ $P$ 上の符号から偶数個の反転である。位数を比べると指標�
 以上は作用の像と球面の類についての結論である。
 $P$ への像が零または非原始な球面の存否、同じ類を表す球面の同位、
 および写像類群そのものの生成はここでは決めない。
+
+\subsection{第一 Pontryagin 類の変位}
+
+三次ホモトピー群の作用を固定しても、直線の族からもう一つの障害が得られる。
+$P$ に恒等に作用する向きを保つ微分同相 $f$ に対し
+\[
+ i_!\Delta(f)=-\tfrac12 p_1(TB_f)-\widehat h^2,\qquad
+                      \Delta(f)\in H^3(Z,\Z)
+\]
+と定める。$B_f$ は spin であり、$p_1(TZ)=-2h^2$ なので Wang 列から
+右辺はこの形に一意に書ける。ここで
+$c(TZ)=(1+h)^6/(1+2h)^2$ より $c_2(TZ)=3h^2$、$c_3(TZ)=0$ である。
+$\Delta$ は Kreck--Su \cite[第4.1節、補題4.1]{kreck-su} の準同型
+$\bar v_{x,p}$ の二成分の和に負号を付けたものである。
+実際、同論文の $d=4,\ 2k=-4$ で対角関係はこの和で消える。
+写像トーラスの円周の向きによる全体符号は以下の結論に影響しない。
+
+\begin{theorem}\label{th:pontryagin12}
+$P$ に恒等に作用する $Z$ のシンプレクティック自己同型について
+\[
+                      \Delta(f)\in 12H^3(Z,\Z).
+\]
+一方、$\Lambda$ に恒等な向きを保つ微分同相での $\Delta$ の像は
+$2H^3(Z,\Z)$ 全体である。
+\end{theorem}
+\begin{proof}
+最後の主張は \cite[補題4.2、4.4、命題4.5、定理2.6]{kreck-su} による。
+第一成分を零とした代表では、第二成分は同論文の規格化した $v_p$ の二倍である。
+射影族の移送で $P$ に恒等なものは $\Delta=0$ である。
+実際、円周上の鉛筆の階数二の束は自明だから、族の法束は
+相対 $\OO(2)$ の二つの和であり、射影空間の Euler 列から
+写像トーラス上でも $p_1=-2\widehat h^2$ である。
+定理\ref{th:closed-mu}で同じ $\Lambda$ 作用の移送を取り除き、
+$f$ は $\Lambda$ に恒等としてよい。
+すると $\widehat h^2$ は四で割れる。実際、
+$Y$ の三次の法四コホモロジーは $\operatorname{Hom}(\Lambda,\Z/4)$ で、
+全て $\widehat Y$ に延長する。$h\bmod4$ に円周積分される元を延長すると
+積分は $\widehat h\bmod4$ となるから、Gysin 列が主張を与える。
+以下、補題\ref{lem:line-parity}の記号を使う。
+垂直接束について
+\[
+             c_2(E)=3\widehat h^2+i_!\Delta(f),\qquad c_3(E)=0
+\]
+である。後者は $H^5(Z)=0$ による。
+
+\paragraph{整数の一次類と積の消滅}
+任意の $x\in H^3(Z,\Z)$ の延長 $X$ を $\widehat h X=0$ となるように選べる。
+実際、$H^5(B_f,\Z)=i_! H^4(Z,\Z)$ であり、$\widehat h X$ の係数は
+$\int_{B_f}\widehat h^2 X$ で四の倍数である。$X$ に $i_! h$ の整数倍を加えればよい。
+この条件で延長は一意である。$b_x=\pi_*e^*X\in H^1(\mathcal F,\Z)$ と置く。
+$\mathcal U$ で $u^2=Du+K$ と書き、底からの引き戻しを省く。
+$u e^*X=0$ であるから
+\[
+                 e^*X=(u-D)b_x,\qquad K b_x=0.
+\]
+以後、特性類の計算は有理係数で行う。
+$\lambda(x,y)=\int_Z xy$ とすると、$X$ と $y$ の同様の延長 $Y'$ について
+$XY'=\lambda(x,y)\widehat h^3/4$ である。実際、六次はファイバーで決まる。
+この式を引き戻して $u$ の係数を比べると
+\begin{equation}\label{eq:line-products}
+            -D b_x b_y=\tfrac14\lambda(x,y)(D^2+K).
+\end{equation}
+$x$ が原始的なら交叉一の $y$ をとり、さらに $b_x$ を掛ければ
+$D^2 b_x=0$ である。従ってこれは全ての $x$ で成り立つ。
+
+\paragraph{直線族の第一 Pontryagin 類}
+$z=e^*i_!\Delta(f)$、$C=\pi_*z$ とする。$h\Delta(f)=0$ から $uz=0$ である。
+族の指数定理 \cite[定理5.1]{as-family} の次数六の項を使う。
+$\operatorname{ch}_2(e^*E)=-u^2-z$、
+$\operatorname{ch}_3(e^*E)=-5u^3/3$ であり、
+$v=2u-D,\ v^2=D^2+4K$ から
+\[
+ \begin{split}
+  2\operatorname{ch}_2(I)
+   &=2\pi_*\bigl(-5u^3/3+(-u^2-z)v/2+u v^2/6\bigr)\\
+   &=-4(D^2+K)+DC .
+ \end{split}
+\]
+再径数化の複素随伴表現は $\mathrm{SO}(3)$ 上で標準三次元表現の
+複素化だから、その実第一 Pontryagin 類は $2(D^2+4K)$ である。
+実際、標準束の引き戻しが $T_\pi\oplus\R$ で、引き戻しは単射である。従って
+\[
+              p_1(T\mathcal F)=-6D^2-12K+DC .
+\]
+ここで $\mathcal F$ は spin である。実際、補題\ref{lem:line-parity}で得る
+整数の指数の式と $\widehat h^2\equiv c_2(E)\equiv0\bmod2$ を使う。
+
+\paragraph{四次元の整除性}
+基点での横断的引き戻しから $C$ は $c(\Delta(f))$ の Gysin 像である。
+添字 $0$ を基点への制限として、式\eqref{eq:line-products}より
+\[
+ \begin{split}
+ \int_{\mathcal F}p_1(T\mathcal F)b_x
+   &=\int_{F_0}D_0\,c(\Delta(f))\,c(x)\\
+   &=-\tfrac14\lambda(\Delta(f),x)\int_{F_0}(D_0^2+K_0)
+    =-4\lambda(\Delta(f),x).
+ \end{split}
+\]
+最後の積分は $\int_{\mathcal U_0}u^3=4\int_Z h^3=16$ である。
+実際、通常の複素構造で一点を通る直線の方向は射影接平面の二つの二次式で決まる。
+対角形で初めの三座標だけが非零の点をとると、その三座標の接条件を
+射影化で除いた後、残り三座標上の相異なる固有値の二次式二本が残り、
+相異なる四点となる。従って評価の次数は四である。
+
+整数一次類 $b_x$ を円周値写像で表すと、その正則値の逆像は法線が自明な
+閉 spin 四次元多様体である。よって左辺は $48$ の倍数である。
+これは署名定理と Rokhlin の定理から従い、同じことは四次元の spin Dirac 作用素の
+複素指数 $-\int p_1/24$ が四元数構造により偶数となることからも分かる。
+$\lambda$ の完全性から $\Delta(f)$ は十二で割れる。
+\end{proof}
+
+\begin{corollary}\label{cor:forms20736}
+系\ref{cor:forms16}で得られる道連結成分の数は少なくとも
+\[
+                         16\cdot 6^4=20\,736
+\]
+である。各二次精密化に対し、既に $\pi_3$ への作用を固定して
+少なくとも $6^4$ 個の成分がある。
+\end{corollary}
+\begin{proof}
+向きを保つ微分同相群を $G$、シンプレクティック自己同型群と
+微分同相群の単位成分で生成される部分群を $H$ とする。
+$\Lambda$ への作用の核を $J$ とすると、定理\ref{th:closed-mu}と
+\cite[定理2.6]{kreck-su} より $[G:HJ]=16$ である。
+$\Delta$ は同位類で決まるから定理\ref{th:pontryagin12}より
+\[
+ [HJ:H]=[J:J\cap H]\ \ge\
+        [2H^3(Z,\Z):12H^3(Z,\Z)]=6^4 .
+\]
+系\ref{cor:forms16}の Moser の議論を用いればよい。
+この下界は $\Delta$ の消滅も、十二の倍数の実現も主張しない。
+\end{proof}

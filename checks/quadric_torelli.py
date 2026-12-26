@@ -344,3 +344,20 @@ for x in vectors[1:]:
     assert allowed == [t for t in range(4) if mu_mod2(x, t) == 1]
     assert {sum(b*c for b,c in zip(a,x)) % 4 for a in preserving} == {0, 2}
 print("line index coefficient 3, 16/256 translations and two lifts per nonzero vector")
+
+# Thm 6.29. Push the degree-six terms formally in the sphere bundle.
+# u*z=0 and pi_*z=C, where z is the pullback of the distortion.
+k_sym, z_sym = symbols("k_sym z_sym")
+ch3 = -5*u_sym**3/3 - u_sym*z_sym
+ch2 = -u_sym**2-z_sym
+poly = Poly(2*(ch3+ch2*v_sym/2+u_sym*v_sym**2/6), u_sym, z_sym)
+push = {(3, 0): d_sym**2+k_sym, (2, 0): d_sym, (1, 0): 1,
+        (0, 1): c_sym, (1, 1): 0, (0, 0): 0}
+twice_ch2 = sum(coef*push[powers] for powers, coef in poly.terms())
+adj = 2*(d_sym**2+4*k_sym)
+assert (twice_ch2-adj).expand() == -6*d_sym**2-12*k_sym+d_sym*c_sym
+# Degree 4 from the two conics of tangent directions. Test the factor
+# versus the smooth lattice 2Z and the 48-divisibility on a spin slice.
+assert [t for t in range(0, 48, 2) if (4*t) % 48 == 0] == [0, 12, 24, 36]
+assert 16*(12//2)**4 == 20736
+print("degree-six family index terms, adjoint subtraction, and 16*6^4")
