@@ -1,8 +1,8 @@
-"""Exact polynomial and lattice tests for quadric-torelli §§4–9.
+"""Exact polynomial and lattice tests for quadric-torelli §§4–11 and the mirror sign test.
 
 The finite field example tests identities only. No period is computed here.
 """
-from itertools import combinations
+from itertools import combinations, product
 from fractions import Fraction
 from math import comb, prod
 from sympy import Matrix, Poly, eye, kronecker_product, symbols
@@ -185,3 +185,61 @@ for signs in range(32):
     invariants.add(Fraction(1728*4*I**3, 4*I**3 - J*J))
 assert len(invariants) == 32
 print("g=2: 32 distinct rational j values in one exact example")
+
+# §10. In each D_N^vee use doubled coordinates; the class of e_1 is 2,
+# those of a half-spinor and its negative are 1 and 3, in some order.
+# The sum of coordinates mod 4 distinguishes the classes for odd N.
+for g in range(2, 7):
+    n, N = 2*g - 1, 2*g + 1
+    counts = {(0, 0): 1}
+    for _ in range(N):
+        new = {}
+        for (d, r), count in counts.items():
+            for x in (-2, 0, 2):
+                if d+x*x <= 8:
+                    key = (d+x*x, (r+x) % 4)
+                    new[key] = new.get(key, 0) + count
+        counts = new
+    assert counts[(8, 0)] == 2*N*(N-1) and counts[(4, 2)] == 2*N
+    for m in range(2, n):
+        assert m*N > 8  # half-integral coordinates cannot occur at norm 2
+        root_count = m*counts[(8, 0)] + (counts[(4, 2)]**2 if m == 2 else 0)
+        assert root_count == (4*N*(2*N-1) if m == 2 else m*2*N*(N-1))
+        faces = [frozenset(range(i*N, (i+1)*N)) for i in range(m)]
+        unions = [a | b for a, b in combinations(faces, 2)]
+        if m >= 3:
+            assert {a & b for a, b in combinations(unions, 2) if a & b} == set(faces)
+print("g=2..6: two-face roots, multi-face roots and reconstruction by pair unions")
+
+# §11. A double commutator isolates the designated b even if the first
+# commutator introduces a translation on the other factor.
+def affine_monodromy(h, b):
+    return h.row_join(b).col_join(Matrix([[0, 0, 1]]))
+
+
+def group_commutator(x, y):
+    return x*y*x.inv()*y.inv()
+
+
+for active in (True, False):
+    d = affine_monodromy(-eye(2) if active else eye(2), Matrix([2, -3]))
+    for j in range(-3, 4):
+        h = eye(2) if active else Matrix([[1, j], [0, 1]])
+        b = Matrix([1-j, j+1])
+        a = affine_monodromy(h, b)
+        assert group_commutator(d, group_commutator(d, a)) == affine_monodromy(
+            eye(2), (4 if active else 0)*b)
+print("two translation blocks: double commutator isolates one factor")
+
+# Mirror §6. Check only the final mod-4 implication, not the Floer operations.
+matrices = 0
+for a, b, c, d in product(range(4), repeat=4):
+    if (a*d - b*c) % 4 != 1:
+        continue
+    matrices += 1
+    for delta in (-1, 1):
+        compatible = [eps for eps in (-1, 1)
+                      if (a*d - b*c - delta**2*eps) % 4 == 0]
+        assert compatible == [1]
+assert matrices == 48
+print("SL2(Z/4): 48 matrices and both signs of xy force discriminant +1")
