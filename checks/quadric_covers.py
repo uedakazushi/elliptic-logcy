@@ -1,4 +1,4 @@
-"""Checks for the covers, Clifford charts and sign action in Sections 36 and 40.
+"""Checks for the covers, Clifford charts and sign action in Sections 36–38 and 40.
 
 All divisor vectors use degrees along C0, F1, E1, F2, E2, L+, L-.
 The checks do not establish Floer or derived equivalences.
@@ -191,6 +191,12 @@ def check_groups():
             assert len(axes) == 2-r
             assert len(curves) == n-1 and len(points) == n-2+r
             assert 4*(len(curves)+len(points)) == 8*n-12+4*r
+            dim = 3*len(curves)+4*len(points)
+            assert dim == 7*n-11+4*r
+            assert ((dim+11)*2) % 7 == r
+            assert (dim+11-4*r)//7 == n
+            if n == 2:
+                assert dim == (3,11)[a]
             # Two generators suffice to test all monomials.
             gens = ((2 % N, -2 % N), (a, (n-a) % N))
             assert {((i*2+j*a)%N,(-i*2+j*(n-a))%N)
@@ -202,10 +208,55 @@ def check_groups():
                     assert inv == ((i+(n-1)*j) % N == 0)
 
 
+def check_marked_and_massey():
+    A, B, C, k, u, v, b, c, q, r = s.symbols('A B C k u v b c q r')
+    z = A, B, C, k, u, v, b, c
+
+    def relations(z):
+        A, B, C, k, u, v, b, c = z
+        return A*C-A*B-k*C-u*A+c, B*C-A*B-v*(C-u)-b
+
+    def swap12(z):
+        A, B, C, k, u, v, b, c = z
+        return A, A-B+v-k-u, A-C, k, -v, -u, b+c, -c
+
+    def swap34(z):
+        A, B, C, k, u, v, b, c = z
+        return k-A, u-C, v-B, k, v, u, b+c-k*u, k*(u+v)-c
+
+    ideal = s.groebner(relations(z), *z)
+    fixed = []
+    for swap in (swap12, swap34):
+        assert all(s.expand(x-y) == 0 for x,y in zip(swap(swap(z)), z))
+        assert all(ideal.reduce(s.expand(f))[1] == 0 for f in relations(swap(z)))
+        fixed.extend(x-y for x, y in zip(swap(z)[3:], z[3:]))
+    assert all(s.expand(x-y) == 0 for x,y in zip(swap12(swap34(z)),swap34(swap12(z))))
+    assert list(s.groebner(fixed,k,u,v,b,c)) == [u,v,c]
+    p = B*(C-A)
+    K = s.Matrix([[A-C,A-B-2*p*q],[C,B]])
+    f = A*B-(A-2*p*q)*C
+    assert s.expand(K.det()-f) == 0
+    assert (K*K.adjugate()-s.eye(2)*f).applyfunc(s.expand).is_zero_matrix
+    assert (s.Matrix([[B*C,p]])*K).applyfunc(s.expand) == s.Matrix([[0,s.expand(-B*f)]])
+    tensor = s.kronecker_product
+    d1, d2 = s.Matrix([[0,q*r**2],[r,0]]), s.Matrix([[0,-v],[u,0]])
+    unit = s.eye(4)
+    d = tensor(d1, s.eye(2)) + tensor(s.diag(1,-1), d2)
+    assert d.extract([2,1],[0,3]) == s.Matrix([[r,v],[u,q*r**2]])
+    assert d.extract([0,3],[2,1]) == s.Matrix([[q*r**2,-v],[-u,r]])
+    theta = tensor(s.Matrix([[0,-q*r],[1,0]]), s.eye(2))
+    H = tensor(s.Matrix([[0,-q],[0,0]]), s.eye(2))
+    assert d*d == (q*r**3-u*v)*unit
+    assert (d*theta+theta*d).is_zero_matrix
+    assert d*H+H*d == theta*theta == -q*r*unit
+    assert theta*H+H*theta == -q*unit and (H*H).is_zero_matrix
+
+
 if __name__ == '__main__':
+    check_marked_and_massey()
     check_pairs()
     check_coordinates()
     check_node_and_probes()
     check_groups()
     check_outer_labels()
-    print('First exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    print('Four marks, presentation, Massey matrices, outer dimensions, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')

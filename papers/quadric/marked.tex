@@ -92,24 +92,36 @@ $M^\vee$ で捻ると構造層と四つの切断の構造層を得る。
 各射のコホモロジーは自由なので、定理\ref{th:bounded}の入力数についての
 帰納法を頂点ごとに適用し、$R$ 線形で各単位に関して厳密単位的な
 極小 $A_\infty$ 模型を取れる。ここで基礎体は $\C$ とする。
-\cite[Proposition 1.1.5, Theorems 1.4.2, 2.2.8, 2.2.11]{lp-moduli} により、
-この代数のゲージ同値類は
+\cite[Proposition 1.1.5(i), Theorems 1.4.2, 2.2.8, 2.2.11]{lp-moduli} により、
+二項積と頂点を固定したこの代数の極小構造のゲージ同値類は
 \[
-                      U_4(R)=\A^5(R)
+           M_\infty(E_{1,4})(R)\simeq U_4(R)=\A^5(R)
 \]
-で分類され、四入力までで決まる。同論文の (2.1.1) は可換 $\C$ 代数上の
+で分類され、四入力までで決まる。ゲージ変換の一次成分は恒等写像である。
+同論文の (2.1.1) は可換 $\C$ 代数上の
 関手の間の射で、定理はこれを表現するスキームの同型である。
 従って体上の各点で別々に選んだ同値を貼る必要はない。
 $A_i$ の単元倍と $B_i$ の逆数倍は頂点でのスカラーによる共役なので
-類を変えない。$e$ の変更だけが残り、$e$ を $\lambda e$ に替えると
-$n$ 入力の演算は $\lambda^{n-2}$ 倍となる
-\cite[Lemma 2.1.2]{lp-moduli}。
+各演算を保つ。$e$ を $\lambda e$ に替え、$A_i$ を固定すると
+$B_i$ は $\lambda B_i$ となる。新しい基底での演算は
+\[
+ g_\lambda^{-1}\mu_n g_\lambda^{\otimes n}=\lambda^{n-2}\mu_n,
+ \qquad g_\lambda(x)=\lambda^{|x|}x
+\]
+である。これは $|\mu_n|=2-n$ から従い、
+\cite[Lemma 2.1.2(i), (2.1.2)]{lp-moduli} の作用と一致する。
 
 具体的には各側に、四つの互いに素な滑らかな標点 $Q_i$ と双対化層の
 大域切断の基底 $\omega$ を備えた平坦射影種数一曲線族 $D\to\operatorname{Spec}R$
 が付く。各ファイバーで $h^0(\mathcal O(Q_i))=1$、$\sum Q_i$ は相対豊富である。
 対応は $(\mathcal O_D,\mathcal O_{Q_1},\ldots,\mathcal O_{Q_4})$ の
-自己射代数を取るものである。基底 $e$ は Serre 双対で $\omega$ と対にする。
+自己射代数を取るものである。Serre 双対で $\langle e,\omega\rangle=1$ とする。
+$A_i$ が制限写像のとき、$B_i$ は $\mathcal O_D\subset\mathcal O_D(Q_i)$
+の商を $\omega$ と対にして一となる接ベクトルで自明化した拡大である。
+実際、$B_iA_i$ はこの単純極の主部の連結像であり、$\omega$ との対は
+留数一である \cite[Lemmas 1.1.1, 1.1.2 の証明および §2.1]{lp-moduli}。
+従って $e\mapsto\lambda e$ に対し $\omega\mapsto\lambda^{-1}\omega$ となり、
+留数で規格化した函数の極の係数は $\lambda$ 倍になる。
 この五対象は上の豊富性の議論で $\operatorname{Perf}(D)$ を生成する。
 従って余芯側に付く曲線族を $D_A$ とすれば
 \[
@@ -166,7 +178,7 @@ $Z_\pm$ を保つ。$x_4$ の反転は $U,V$ を保ち $Z_\pm$ を交換する�
 従って系\ref{cor:opposites}により $p$ の局所化後はそれぞれ
 $N_i$ に置換 $(12),(34)$ を誘導する。生成元 $a_i$ は単元倍にしか変わらず、
 錐 $P_i$ にも同じ置換が生じる。
-一般点で $e$ が定数体 $\C(p,q)$ の非零元倍に移ることは
+一般点で $e$ が函数体 $\C(p,q)$ の非零元倍に移ることは
 $\omega$ の規格化の変更で吸収される。
 \cite[(2.1.1), Lemma 2.1.2, Theorem 2.2.8]{lp-moduli} の対応は
 点の番号変更に関して自然であるから、微分を忘れた曲線には所要の自己同型がある。
@@ -181,9 +193,17 @@ $\omega$ の規格化の変更で吸収される。
 これは余芯を保ち、各 $a_i$ は単元倍になるので $P_i$ も保つ。
 $A_i$ の倍率は共役で除ける。残る $B_i$ の倍率は
 $B_i A_i=e$ より $\lambda^{-1}$ である。
-従って係数に $\sigma_\lambda$ を施した極小模型の類は、元の模型で
-$B_i$ を $\lambda^{-1} B_i$ に取り直した類である。
-\cite[Lemma 2.1.2]{lp-moduli} から重み $d$ の座標に $\lambda^{-d}$ が掛かる。
+ここで一般点に移る。局所化は平坦で、この基底のまま極小模型を
+$\C(p,q)$ に移せる。係数に $\sigma_\lambda$ を施した極小模型から元の模型への
+同型の一次成分は $g_{\lambda^{-1}}$ である。これを分離するとゲージ変換が残り、
+\[
+ [\sigma_\lambda(\mu_\bullet)]
+ =[(g_{\lambda^{-1}}^{-1}\mu_n g_{\lambda^{-1}}^{\otimes n})_{n\ge2}]
+ =[(\lambda^{2-n}\mu_n)_{n\ge2}].
+\]
+よって重み $d$ の座標の値 $h\in R$ は
+$h(\lambda^{-2}p,\lambda q)=\lambda^{-d}h(p,q)$ を満たす。
+両辺とも多項式なので、この等式は $R$ で成立する。
 \end{proof}
 
 \begin{corollary}\label{cor:actual-rank}
@@ -217,45 +237,77 @@ $D_A$ は標点を除くと次の二式で与えられる。
 $k=2pq,\ b=p$ となる。
 \end{lemma}
 \begin{proof}
+\paragraph{四捩れ点と微分への作用}
 $D_A$ の一般ファイバーで $Q_1$ を原点に取る。
 系\ref{cor:actual-rank}より原点を保つ自己同型は $\pm1$ だけである。
 従って $(34)$ は反転で、$Q_2$ は非零二捩れ点、$Q_4=-Q_3$ である。
 $(12)$ は $Q_3$ を固定するので平行移動ではあり得ず、$z\mapsto Q_2-z$ である。
 従って $2Q_3=Q_2$ である。切断同士が異なることがここで効いている。
+両自己同型はともに $\omega$ を $-\omega$ に移す。従って各置換と微分の
+符号変更を組み合わせた $U_4$ の二つの対合が、$D_A$ の定める点を固定する。
+これは一般点で従い、$U_4$ がアファインで $R\hookrightarrow\C(p,q)$ が
+単射だから底全体でも従う。
 
+\paragraph{二つの対合の共通固定部分}
+この部分は任意の可換 $\C$ 代数上で計算できる。
+\cite[Lemma 1.1.3, (1.1.3)--(1.1.6), (1.1.9)]{lp-moduli} に従い、
+$(A,B,C)=(h_{12},h_{13},h_{14})$ とする。
+$h_{1i}\omega$ の留数は $Q_1,Q_i$ で順に $1,-1$ であり、
+$A(Q_3)=B(Q_2)=C(Q_3)=0$ と規格化する。
+$k=c_{24}=A(Q_4),\ u=c_{42}=C(Q_2),\ v=c_{34}=B(Q_4)$ と置けば
+$a=v-k-u$ である。同論文の (1.1.4) の $b,c$ を用いると、
+五座標 $(k,u,v,b,c)$ に関して標点の補集合の二式は
+\[
+ AC=AB+kC+uA-c,\qquad BC=AB+v(C-u)+b
+\]
+となる。$Q_1$ で $(A-B)(Q_1)=-a$、$(A-C)(Q_1)=-v$ である。
+実際、第一式を $A$ で、第二式を $B$ で割ると、
+$C/A,C/B$ はともに $Q_1$ で一になる。
+
+各置換と同時に $\omega$ の符号を替えた後の規格化された函数は
+留数と三つの零点から決まる。これを二式に代入すると
+\[
+\begin{array}{c|c|c}
+ & (A',B',C') & (k',u',v',b',c')\\ \hline
+ (12) & (A,A-B+a,A-C) & (k,-v,-u,b+c,-c)\\
+ (34) & (k-A,u-C,v-B) & (k,v,u,b+c-ku,k(u+v)-c)
+\end{array}
+\]
+を得る。例えば $(12)$ では $u'=(A-C)(Q_1)$ であり、
+$b'=B'C'-A'B'-v'(C'-u')=b+c$ である。
+従って共通固定部分スキームは $u=v=c=0$ の平面に等しい。
+実際、二つの行から $u=-v$ と $u=v$、第一行から $c=-c$ が必要で、
+これらの条件で全ての座標が固定される。元の座標では
+\begin{equation}\label{eq:lp-five}
+                 (a,c_{24},c_{42},b,c)=(-k,k,0,b,0)
+\end{equation}
+である。よって式\eqref{eq:marked-quadrics}は底全体で成立する。
+残る三次式 $AB^2=A^2B-kAB+bA-kb$ も、二式にそれぞれ $B,A$ を
+掛けて $ABC$ を消去すれば従う。
+重み一の $k$、重み二の $b$ の巻き数は補題\ref{lem:marked-automorphisms}より
+それぞれ $-1,-2$ である。$p^i q^j$ の巻き数が $-2i+j$ なので
+$k=pqK(pq^2),\ b=pL(pq^2)$ を得る。
+
+\paragraph{Weierstrass 座標との照合}
+一般ファイバーでの二係数の意味を確かめる。
 $\omega=dx/(2y)$ となる Weierstrass 座標を取り、
 $x$ の平行移動で $Q_2=(0,0)$ とする。
-$Q_3=(b,kb/2)$ と書くと $bk\ne0$ である。
-接線 $y=kx/2$ は $Q_2$ を通るから、三次式からその二乗を引くと
-$x(x-b)^2$ となる。従って
+$Q_3=(b_0,k_0b_0/2)$ と書くと $b_0k_0\ne0$ である。
+接線 $y=k_0x/2$ は $Q_2$ を通るから、三次式からその二乗を引くと
+$x(x-b_0)^2$ となる。従って
 \[
-           y^2=x(x-b)^2+(kx/2)^2 .
+           y^2=x(x-b_0)^2+(k_0x/2)^2 .
 \]
-\cite[(1.1.3)--(1.1.5), (1.1.9)]{lp-moduli} の規格化で
-$(A,B,C)=(h_{12},h_{13},h_{14})$ は
+このとき
 \[
- A=k/2-y/x,\qquad B=-\frac{y+kx/2}{x-b},\qquad
- C=-\frac{y-kx/2}{x-b}
+ A=k_0/2-y/x,\qquad B=-\frac{y+k_0x/2}{x-b_0},\qquad
+ C=-\frac{y-k_0x/2}{x-b_0}
 \]
 である。各函数は $Q_1$ と添字の標点のみに単純極を持つ。
 $Q_1$ で $-x/y$ を局所変数に使えば $\omega$ を掛けた留数が一であり、
 他端では負一である。また $A(Q_3)=B(Q_2)=C(Q_3)=0$ である。
-$AB=x-b,\ BC=x,\ AC=AB+kC$ なので二式を得る。
-実際、残る三次式も
-\[
-                  AB^2=A^2B-kAB+bA-kb
-\]
-であり二式に従う。同論文の (1.1.4) の $b,c$ を用いると
-$U_4$ の五座標は
-\begin{equation}\label{eq:lp-five}
-                 (a,c_{24},c_{42},b,c)=(-k,k,0,b,0)
-\end{equation}
-となる。このうち最初の三つの重みは一、最後の二つは二である。
-
-曲線を与える点は初めから $U_4(R)$ にあり、$R\hookrightarrow\C(p,q)$ は単射である。
-従って $k,b$ は多項式で、式\eqref{eq:lp-five}と\eqref{eq:marked-quadrics}は
-底全体で成立する。補題\ref{lem:marked-automorphisms}から巻き数は $-1,-2$
-なので所要の形になる。
+$A(Q_4)=k_0,\ AB=x-b_0,\ BC=x$ なので $k=k_0,\ b=b_0$ であり、
+$K,L$ はともに零多項式ではない。
 
 解消側では $M$ の一次自己射を相対 Serre 双対により $dx/(2y)$ に合わせる。
 この微分は底全体で相対双対化層を生成する。実際、三次曲線の随伴公式で
@@ -270,15 +322,25 @@ $t_0\in\C^\times$ について $D_A^\circ$ の $t=t_0$ 上にある有効 Cartie
 \end{lemma}
 \begin{proof}
 $\mathcal C^\circ$ は命題\ref{prop:constant}の直前で用いた
-$\mathcal C_p$ と同じ圏で、$\HH_0$ の捩れは $q$ で消える。
+$\mathcal C_p$ と同じ圏である。ここではその $\HH_0$ の捩れが
+$q$ の局所化後に消えることだけで足りる。実際、
+補題\ref{lem:shared-localization}の双対性と補題\ref{lem:split}より
+\[
+ \HH_0(\mathcal C^\circ)[q^{-1}]
+ \simeq \SH^3(X)[(pq)^{-1}]
+ \simeq H^3(P;\C)\otimes_\C\C[p^{\pm1},q^{\pm1}]
+\]
+は自由である。$P$ は定理\ref{th:generic-rank}の証明の法円束の積である。
 補題\ref{lem:marked-automorphisms}の直前の
 $\mathcal C^\circ\simeq\operatorname{Perf}(D_A^\circ)$ を使う。
 同補題より全空間が滑らかなので $\mathcal O_F,\mathcal O_J$ は完全である。
-$\mathcal O_F$ では $t-t_0$ のある冪が零であるから、
-その恒等射の Hochschild ホモロジー類も同じ冪で消える。
-$t=pq^2$ かつ $t_0\ne0$ より $(q,t-t_0)=R_p$ であり、この類は零である。
-$J$ は固有だから $\operatorname{RHom}(\mathcal O_J,-)$ を適用すれば
-$\chi(\mathcal O_J,\mathcal O_F)=0$ となる。三次元双対性と
+$\mathcal O_F$ では台の条件と Noether 性から $t-t_0$ のある冪が零であり、
+中心作用によりその恒等射の Hochschild ホモロジー類も同じ冪で消える。
+従ってこの類は局所化後に零となり、局所化前にも $q$ のある冪で消える。
+$t=pq^2$ かつ $t_0\ne0$ より両冪が生成するイデアルは $R_p$ であり、
+この類は零である。$J$ は固有だから命題\ref{prop:constant}の直前の
+超跡の議論で $\chi(\mathcal O_J,\mathcal O_F)=0$ となる。
+補題\ref{lem:shared-duality}の三次元双対性と
 Cartier 分解から
 \[
  0=\chi(\mathcal O_F,\mathcal O_J)
