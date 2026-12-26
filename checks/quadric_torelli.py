@@ -4,7 +4,7 @@ The finite field example tests identities only. No period is computed here.
 """
 from itertools import combinations
 from math import prod
-from sympy import Poly, symbols
+from sympy import Matrix, Poly, eye, kronecker_product, symbols
 
 p = 101
 z = symbols("z")
@@ -111,3 +111,26 @@ for stationary in subsets:
         assert passes == common_sign_possible
         cases += 1
 print(f"g=2: parity and half-period obstruction on {cases} binary pairs")
+
+# §6.3: an infinitesimal perturbation of D_A D_B at a double root
+# is absorbed by the constant and linear coefficients of m.
+# These and the Higgs tests below are rational linear-algebra checks only.
+
+for g in range(2, 7):
+    a, b = g - 1, g
+    u = 2*g + 3
+    value, derivative = g + 1, -2*g
+    jac = Matrix([[value, value*u], [derivative, value + derivative*u]]) * 2
+    assert jac.det() == 4 * value**2
+
+    def rank_one_forms(h):
+        for t in range(2*h + 2):
+            v = Matrix([t**j for j in range(h)])
+            yield v*v.T
+
+    # Directly stack the equations theta_A*alpha=0 and beta*theta_B=0
+    # on the two a-by-b matrices, in row-major order.
+    hA = Matrix.vstack(*(kronecker_product(t, eye(b)) for t in rank_one_forms(a)))
+    hB = Matrix.vstack(*(kronecker_product(eye(a), t.T) for t in rank_one_forms(b)))
+    assert hA.rank() == hB.rank() == a*b
+print("g=2..6: two jet conditions and zero common kernel of the independent Higgs matrices")
