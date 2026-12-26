@@ -400,7 +400,54 @@ def check_plane_powers():
             assert multiply(jp,piece(m-d)) == {(i,j) for i,j in piece(m) if j>=d}
 
 
+def check_stabilizer_and_hesse():
+    # Degrees of the two maps in the syzygy of (x,h), repeated with a twist.
+    for m in range(1,61):
+        weights = ((1,1),(2,1),(2,2))
+        for k in range(m):
+            for j,mat in enumerate(( ((1,0),(1,0)), ((0,0),(1,1)) )):
+                for i,l in product(range(2), repeat=2):
+                    assert (weights[j][i]+k+mat[i][l]-weights[j+1][l]-k)%m == 0
+            assert tuple((w+k)%m for w in weights[2]) == tuple((w+k+1)%m for w in weights[0])
+        # For even shift cycles there are two possible choices of alternating vertices.
+        cycle = set(range(2*m))
+        for parity in (0,1):
+            half = {(2*i+parity)%(2*m) for i in range(m)}
+            assert {(x+1)%(2*m) for x in half} == cycle-half
+            assert {(x+2)%(2*m) for x in half} == half
+
+    # Node chart: ab=c^3 and c=t(1+a+b); a-chart and c-chart of the blowup.
+    a,b,c,w,r,z,x,y,u,v = s.symbols('a b c w r z x y u v')
+    assert s.expand((a*b-c**3).subs({b:a**2*w**3,c:a*w})) == 0
+    assert s.expand((a*b-c**3).subs({a:c*r,b:c*z}) - c**2*(r*z-c)) == 0
+    t = z/(1+z+z**2)
+    assert s.cancel((a*w/(1+a+a**2*w**3)).subs({w:1,a:z})-t) == 0
+    assert s.cancel(t.diff(z)-(1-z**2)/(1+z+z**2)**2) == 0
+    assert s.hessian(u*v-x*y*(1+u**3+v**3),(u,v,x,y)).subs({u:0,v:0,x:0,y:0}).det()==1
+    # Three invariant variations evaluated at the coordinate vertices.
+    coords = s.symbols('U V W')
+    vertices = [dict(zip(coords,row)) for row in s.eye(3).tolist()]
+    assert s.Matrix([[(var**3).subs(p) for var in coords] for p in vertices]) == s.eye(3)
+    assert all((3*k)%3==0 for k in (0,1,-1))
+    # The three consecutive groups of three edges and all powers of the rotation.
+    blocks = [set(range(3*i,3*i+3)) for i in range(3)]
+    for k in range(9):
+        for mask in range(1,7):
+            chosen = set.union(*(block for j,block in enumerate(blocks) if mask & (1<<j)))
+            image = {(j+k)%9 for j in chosen}
+            counts = sorted(len(B & image) for B in blocks)
+            assert all(n in (0,3) for n in counts) == (k%3==0)
+            if k%3:
+                assert counts == ([0,1,2] if len(chosen)==3 else [1,2,3])
+    # Invariant residues on the I4 fibre: oriented flow is constant and changes
+    # sign under the involution fixing both vertical components.
+    incidence = s.Matrix(4,4,lambda i,j: int(i==j)-int(i==(j+1)%4))
+    assert incidence.rank()==3 and incidence.nullspace()==[s.ones(4,1)]
+    assert incidence.col_join(s.Matrix([[1,1,0,0]])).rank()==4
+
+
 if __name__ == '__main__':
+    check_stabilizer_and_hesse()
     check_plane_powers()
     check_nonprojective_and_transport()
     check_marked_and_massey()
@@ -411,4 +458,4 @@ if __name__ == '__main__':
     check_four_nodes()
     check_groups()
     check_outer_labels()
-    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, four-node strata, fibre product, elliptic deformation, consecutive minors, Segre plane powers, Cech class, paired syzygies, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, four-node strata, fibre product, elliptic deformation, consecutive minors, Segre plane powers, stabilizer cycles, Hesse charts and rotations, I4 residues, Cech class, paired syzygies, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')

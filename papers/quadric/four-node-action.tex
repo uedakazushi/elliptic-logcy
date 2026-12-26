@@ -1,0 +1,159 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{四節点の二軌道を区別する二次の作用}\label{sec:four-node-action}
+
+式\eqref{eq:four-node-plane}の $Z=Z_{0,0}$ に戻り、
+$G=G_{n,a}^{(4)}$、$H_n=\ker(\delta:G\to\mu_2)$、
+$\mathcal P=\Perf([Z/G])$ とする。
+定理\ref{th:four-node-lift}の証明で得た特異点圏の分解を
+\[
+ \mathcal S=\prod_{\rho=\pm2\mathrm i}\mathcal S_{\Sigma_\rho},
+ \qquad
+ \mathcal S_{\Sigma_\rho}
+      =\prod_{\chi\in H_n^\vee}\mathcal S_{\rho,\chi},
+ \qquad
+ \mathcal S_{\rho,\chi}\simeq\Perf(\Lambda^\pm)
+\]
+と書く。各因子で直既約対象 $N_{\rho,\chi}$ を一つ取り、
+二次 Hochschild コホモロジーの作用の核を
+\[
+ K_{\rho,\chi}=\ker\left(
+    \HH^2(\mathcal P)\longrightarrow
+    \operatorname{Hom}_{\mathcal S}(N_{\rho,\chi},N_{\rho,\chi}[2])
+                         \right)
+\]
+とする。行先は一次元である。
+
+\begin{theorem}[四節点の軌道の復元]\label{th:four-node-action}
+全ての $n>0$ と両方の $a$ について、$K_{\rho,\chi}$ は超平面であり、
+\[
+                 K_{\rho,\chi}=K_{\rho',\chi'}
+                 \quad\Longleftrightarrow\quad \rho=\rho'
+\]
+である。従って $\mathcal P$ の任意の $\C$ 線形森田自己同値 $\alpha$ は
+二軌道の置換 $\tau$ を誘導し、
+$\alpha_{\mathrm{sg}}(\mathcal S_{\Sigma_\rho})=
+\mathcal S_{\Sigma_{\tau(\rho)}}$ となる。二通りの置換はともに実現する。
+
+$\rho\in D_j\subseteq\{2\mathrm i,-2\mathrm i\}$ の軌道 $\Sigma_\rho$ だけを解消する
+二つの同変射影的部分小解消 $\pi_j:M_j\to Z$ に対し、
+$i_j=\mathbf L\pi_j^*$ とする。森田同値
+\[
+ \widetilde\alpha:\Perf([M_2/G])\xrightarrow{\sim}\Perf([M_1/G]),
+ \qquad \widetilde\alpha i_2\simeq i_1\alpha
+\]
+が存在するための必要十分条件は、向きによらず $\tau(D_2)=D_1$ である。
+また定理\ref{th:node-transport}で特殊化を $i_1\alpha$ と指定したとき、
+持ち上げが存在すれば、行先を射影的部分小解消の変形の $G$ 同変完全圏に取れる。
+\end{theorem}
+\begin{proof}
+\paragraph{作用と指標捻り}
+命題\ref{prop:outer-smoothing}と同じく、対角両側加群の二次の自己射を
+右加群に導来テンソルして有界連接圏に作用させ、商と冪等完備化へ移す。
+この作用は森田同値で移送される。実際、対角と右加群の移送はともに
+同値を与える両側加群とその逆による導来テンソルであり、
+有界連接圏と完全圏が保たれることは定理\ref{th:node-transport}で示した。
+直既約対象は各因子でシフトを除いて一つであり、シフトで作用の核は変わらない。
+従って因子間で核が一致するという関係は内在的である。
+
+定理\ref{th:relative-hh}のグラフによる分解
+\[
+ \HH^2(\mathcal P)=
+       \bigoplus_{g\in G}\Ext^2_{Z\times Z}(\OO_\Delta,\OO_{\Gamma_g})^G
+\]
+を用いる。指標捻りは $g$ 成分にその指標の $g$ での値を掛ける。
+特に $\delta$ による捻りは $g\notin H_n$ の成分に負号で作用する。
+一方、各節点での $H_n$ 同変な完備化ではこの捻りは恒等関手に同型である。
+従って各因子の二次自己射には恒等として作用し、
+$g\notin H_n$ の成分は全ての因子で評価が零となる。
+
+\paragraph{固定曲線での留数}
+$1\ne g\in H_n$ なら $g$ の固定スキーム $C$ は $h=q=0$ のファイバーである。
+これは四本の射影直線
+\[
+ X=\rho W,\quad 2B=\rho Y\quad(\rho=\pm2\mathrm i),
+ \qquad
+ Y=\eta W,\quad 2B=\eta X\quad(\eta=\pm1)
+\]
+が四角形をなす節点曲線である。実際、$W=1$ での式は
+$(X^2+4)(Y^2-1)=0$ であり、$W=0$ の四点は相異なる滑らかな点である。
+グラフ埋め込みを $j_g$ とすると、
+$\mathbf L j_g^*\OO_\Delta$ は零次に $\OO_C$ を持ち、
+負次数の層も余次元二の $C$ に台を持つ。
+従って定理\ref{th:relative-hh}の証明と同じく、Gorenstein 性による
+二次未満の局所 $\Ext$ の消滅と閉埋め込みの双対性から
+\[
+ \Ext^2_{Z\times Z}(\OO_\Delta,\OO_{\Gamma_g})
+       \simeq H^0(Z,\mathcal Ext^2_Z(\OO_C,\OO_Z))
+       \simeq H^0(C,\omega_C)
+\]
+を $G$ 同変に得る。最後に、定理\ref{th:two-quadrics-smoothing}の
+随伴公式が $s=2$ でも双対化層を不変に自明化することを用いた。
+
+$\delta=-1$ の元は各 $X=\rho W$ の直線を保ってその両端の節点を交換する。
+双対化層の切断は各直線で両端に高々単純極を持つ微分であり、
+留数の和は零である。不変なら両留数は等しいため、ともに零である。
+節点を挟む二枝の留数も逆符号なので、残りの直線の留数も全て零になる。
+各射影直線には正則微分がないから $H^0(C,\omega_C)^G=0$ である。
+以上で各因子への作用は恒等成分だけで決まる。
+指標捻りはこの成分を固定し、$G^\vee\to H_n^\vee$ は全射なので、
+同じ $\rho$ に属する全ての指標で核が一致する。
+
+\paragraph{二つの評価の独立性}
+双対数環上で $u=\epsilon u_0,\ v=\epsilon v_0$ とする。
+式\eqref{eq:four-node-plane}の変形の $W=1$ での可換な積の一次項は、
+このアファイン開集合で対角の二次 $\Ext$ の不変類を与える。
+実際、平坦性を使って剰余写像の $\C$ 線形分裂を取り、積を移せばよい。
+分裂の変更はコバウンダリーを加え、主開集合への制限は局所化した変形の類を与える。
+後者は、元の両側バー分解の両端を局所化して局所化環のバー分解に写すと、
+二つの分裂の差がやはりコバウンダリーを与えることから分かる。
+その局所 $\Ext$ 層での像は滑らかな点の近傍で零なので、零と貼り合わせて
+大域切断を得る。対角の局所 $\Ext$ 層は対角上の連接層であり、
+$Z$ はアファイン底上の射影曲線族だから二次以上のコホモロジーが消える。
+従って局所から大域へのスペクトル系列の端写像は二次で全射である。
+平均によりこの切断を恒等成分の不変類に持ち上げる。
+アファイン開集合では同じ端写像が同型だから、制限は元の類である。
+
+節点での評価を計算する。$N_{\rho,\chi}$ には
+命題\ref{prop:four-node-plane}の $h=0$ 側の因子の構造層を指標で捻った像を取る。
+これはイデアルの像と一シフト違いである。
+恒等成分の作用は命題\ref{prop:outer-smoothing}のように
+同変構造を忘れて開制限した対角の作用で計算できる。
+軌道 $\Sigma_\rho$ の一方の点 $p$ で $x,y,h,Q$ を式\eqref{eq:node-parameters}の
+$u=v=0$ の座標に固定する。このとき変形の方程式は
+\[
+                  xy-hQ=\epsilon(u_0+v_0 X)
+\]
+である。エタール写像を与える主開近傍まで縮め、その環を $R$ とする。
+$N=R/(x,h)$ の自由分解は通常二重点の分解の平坦な引き戻しである。
+従って命題\ref{prop:outer-smoothing}と同じく、二次の第二基底を
+バー分解の $[y|x]1_N-[Q|h]1_N$ に移すと、積の一次項を $c$ として
+作用は
+\[
+            \big(c(y,x)-c(Q,h)\big)\bmod \mathfrak m_p
+                            =u_0+\rho v_0
+\]
+となる。実際、表示したバー鎖の境界は $y[x]1_N-Q[h]1_N$ で、
+二次の値は $\Ext^2_R(N,N)=R/(x,h,Q,y)$ の当該点 $p$ の成分で読む。
+変数の持ち上げを変えたときの左辺の変化は四変数のイデアルに入る。
+また $N^\vee\simeq N[-1]$ なので評価写像の錐から、
+この二次の値は特異点圏でも保たれる。
+以上はエタール座標における自由分解と $R$ 自身のバー分解の比較であり、
+完備局所環の絶対 Hochschild コチェインへの基底変換を要しない。
+
+$(u_0,v_0)=(1,0),(0,1)$ から得る二類の評価行列は行が
+$(1,\rho)$ で、正則である。従って二つの核は相異なる超平面であり、
+任意の自己同値が誘導する因子の置換は二軌道の分割を保つ。
+恒等と定理\ref{th:four-node-lift}の対合
+$(X,B,h)\mapsto(-X,-B,-h)$ が二通りの置換を与える。
+
+\paragraph{解消への延長と変形}
+二つの既存の解消については定理\ref{th:stabilizer-lift}の条件が
+$\tau(D_2)=D_1$ に一致する。特殊化を $i_1\alpha$ とすると、
+定理\ref{th:node-transport}の条件は
+$D_2=\tau^{-1}(D_1)$ の各軌道での局所自明性である。
+命題\ref{prop:four-node-plane}でこの $D_2$ を解消する $\pi_2$ を取り、
+定理\ref{th:partial-resolution}で固有射に持ち上げる。
+$H^2(Z,\OO_Z)=0$ なので射影的に取れる。形式系でも各切断で整合的に取れる。
+その引き戻しの特殊化を $\widetilde\alpha$ で比較すればよく、
+$\alpha$ 自身を変形族上の自己同値へ延長する仮定は要らない。
+\end{proof}
