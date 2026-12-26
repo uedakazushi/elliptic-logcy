@@ -1,0 +1,151 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{異なる節点三様体の間での部分小解消の移送}
+\label{sec:resolution-equivalence}
+
+ここでは節点の安定化群が全て自明な場合を扱う。特に群作用なしの場合を含む。
+このとき式\eqref{eq:sg-transport}に現れる因子の移送は
+射影的部分小解消の存在そのものを保ち、完全圏の同値を解消後まで延ばす。
+
+$Z,G$ に対し $\Omega= \operatorname{Sing}(Z)/G$ と置く。
+各軌道の代表の完備局所環に $xy=hq$ という表示を選び、
+穿孔上の $(x,h)$ の類を $+1$ とする。滑らかな部分 $Z_{\mathrm{reg}}$ 上の
+$G$ 線形化された直線束の局所類の格子を
+\[
+    L(Z,G)=\operatorname{im}\left(
+       \operatorname{Pic}([Z_{\mathrm{reg}}/G])\longrightarrow\Z^\Omega\right)
+\]
+と書く。軌道内の他の点では移送した向きを使う。
+
+\begin{theorem}[射影的部分小解消と圏同値の移送]\label{th:resolution-equivalence}
+$Z_j$ ($j=1,2$) は通常二重点のみを持つ複素準射影三様体、
+$G_j$ はその上に作用する有限群で、節点上で自由に作用するとする。
+$\mathcal P_j=\Perf([Z_j/G_j])$ の間の $\C$ 線形森田同値
+$\alpha:\mathcal P_2\xrightarrow{\sim}\mathcal P_1$ を与える。
+\begin{enumerate}
+\item $\alpha$ は節点軌道の全単射 $\tau:\Omega_2\to\Omega_1$ と
+各軌道での符号を誘導し、その符号付き置換は $L(Z_2,G_2)$ を
+$L(Z_1,G_1)$ に同型に移す。
+解消しない軌道に $0$、解消する軌道に向きに応じて $\pm1$ を置いた図式が
+同変射影的部分小解消で実現する条件は、それがこの格子のある元の
+成分ごとの符号と一致することである。
+\item $\pi_j:M_j\to Z_j$ を定理\ref{th:partial-resolution}のような
+同変射影的部分小解消とし、解消する軌道集合を $B_j\subseteq\Omega_j$ とする。
+$i_j=\mathbf L\pi_j^*$、$\mathcal C_j=\Perf([M_j/G_j])$ と置く。
+次が同値である。
+\[
+   \tau(B_2)=B_1
+   \quad\Longleftrightarrow\quad
+   \text{森田同値 }\widetilde\alpha:\mathcal C_2\xrightarrow{\sim}\mathcal C_1
+   \text{ で }\widetilde\alpha i_2\simeq i_1\alpha\text{ となるものがある。}
+\]
+両側が既に射影的なら、ここでは向きの一致を要しない。
+\end{enumerate}
+従って片側の部分小解消だけを指定しても、他方で対応する軌道を解消する
+射影的部分小解消と、指定した同値の延長が存在する。
+\end{theorem}
+\begin{proof}
+\paragraph{局所類の格子}
+完備局所環の穿孔上の Picard 群は次数によって $\Z$ となる。
+実際、標準小解消は正則である。穿孔上は明らかで、
+例外曲線の閉点では二つの標準チャートの完備局所環が三変数の冪級数環である。
+従って穿孔上の直線束は余次元二の例外曲線を越えて一意に延長できる。
+次数零なら定理\ref{th:partial-resolution}の形式函数の議論で自明であり、
+$I=(x,h)$ が次数一を与える。反対側の $J=(x,q)$ は
+$IJ=x(x,h,q,y)$ により逆の類を与える。
+
+定理\ref{th:node-transport}の有界連接圏の復元と完備化の議論は
+二つの異なる底の間の同値にも使える。従って $\alpha$ は
+$\mathcal D_j=D^b_{\mathrm{coh}}([Z_j/G_j])$ の間の同値を誘導し、
+特異点圏の冪等完備化では
+$\mathcal S_j\simeq\prod_{\Omega_j}\Perf(\Lambda^\pm)$ の間の同値となる。
+各因子の直既約対象は $I$ のシフトだけだから、
+因子は全単射 $\tau$ で移り、$I$ の移る先のシフトの偶奇が符号を決める。
+定理\ref{th:four-node-lift}の行列式の議論により、
+$\mathcal D_j$ の対象の滑らかな部分での行列式の局所類は、
+各因子で $I$ の偶シフトの重複度から奇シフトの重複度を引いた整数である。
+局所的な分解の各項は完備化した環上で実際に有界連接複体から来るので、
+冪等完備化前の商で比較できる。
+しかも滑らかな部分の任意の線形化された直線束は、
+開埋め込みで直像して階数一反射的層に延ばせる。
+これは正規性と余次元から、局所的に因子の閉包に対応する連接層であり、
+延長の一意性により線形化も延びる。従って全ての局所類がこの方法で得られ、
+逆同値も使って格子の主張を得る。
+
+\paragraph{符号の実現}
+相対豊富束の全移送のテンソル積を滑らかな部分に制限すれば、
+解消の符号が格子から来る。逆に格子の元を与える反射的層を $\mathcal I$ とし、
+\[
+ \mathcal R_m=\operatorname{im}\left(
+    \operatorname{Sym}^m\mathcal I\longrightarrow
+                 (\mathcal I^{\otimes m})^{\vee\vee}\right),\qquad
+ M=\operatorname{Proj}_Z\bigoplus_{m\ge0}\mathcal R_m
+\]
+とする。積は正則部分での積の反射的延長から来る。
+この代数は次数一で生成され、射影的で同変な射を得る。
+完備化は平坦で有限表示加群の双対と可換である。
+
+局所類が $d>0$ のとき $\mathcal I$ の完備化は通常の冪 $I^d$ と同型になる。
+実際、$x=ac,\ h=ae,\ q=bc,\ y=be$ と書くと、環は
+$(a,b)$ と $(c,e)$ について総次数の等しい単項式の形式和である。
+$I^d$ は $a$ の指数が $d$ 以上の部分全体である。
+各項から $a^dc^ke^{d-k}$ の一つを括れるからである。
+最低の $a$ 指数は積で加法的なので $I^d$ は $I$ 準素であり、
+高さ一の素イデアルの記号冪に等しい。従って反射的である。
+負の場合も $J$ で同様である。ゆえに局所的には通常の Rees 代数の
+$|d|$ 次 Veronese を得る。これは指定した標準小解消を与え、
+零の成分では層が可逆なので何も変えない。これで (1) が従う。
+
+\paragraph{全ての解消軌道での商の計算}
+添字 $j$ を省く。$\mathcal Q=(\mathcal C/i\mathcal P)^\natural$ は
+解消した軌道の各代表の完備局所底上での同じ商の直積に同値である。
+実際、式\eqref{eq:bounded-q}の証明の錐で $E$ を任意の完全対象に替えると、
+各コホモロジーは解消点に台を持つ有限長層である。有限被覆を使って
+平坦な完備化と可換であり、全移送の不変部分は軌道の一代表の値だから
+充満忠実性を得る。局所商では $T=\OO(1)$ の像が厚生成する。
+これは式\eqref{eq:transport-gluing}の直前での二束の生成性による。
+大域の線形化した相対豊富束の像は局所商で $T$ の像の正個の直和になる。
+実際、式\eqref{eq:detect-rigid}の証明の完全列で $\OO$ の像は零である。
+各成分の射影と一つの直和因子を取れば本質的全射性が従う。
+
+局所商における $T$ の自己射を計算する。
+引き戻しの図式で $T$ の自己射から $I$ の自己射への写像は
+非正次数で同型、一次で単射である。実際、零次はいずれも底の環で、
+$\End(I)$ については高さ一で可逆であることと正規性を使う。
+また $\Ext^1(T,T)=H^1(\OO)=0$ である。
+従って補題\ref{lem:node-pullback}の射のファイバー列により
+商から特異点圏への自己射の写像も非正次数で同型となる。
+局所商の正次数の自己射は式\eqref{eq:bounded-q}の錐の上界で消える。
+よって自己射のコホモロジー環は $\C[\beta,\beta^{-1}]$ の
+非正次数部分 $\C[\beta]$ である。次数 $-2$ の閉代表を選べば
+一生成元の自由代数からの擬同型を得る。従って
+\[
+                    \mathcal Q\simeq\prod_{B}\Perf(\Lambda).
+\]
+
+\paragraph{指定した同値の延長}
+延長があれば、完全対象からの射を比較して
+$\mathbf R\pi_{1*}\widetilde\alpha\simeq\alpha\mathbf R\pi_{2*}$ を
+右加群として得る。両辺の特異点圏での像の厚包を比較すれば
+式\eqref{eq:detect-rigid}より $\tau(B_2)=B_1$ である。
+逆にこの等式を仮定し、$\alpha^{-1}$ を用いて両方の図式の行先を
+$\mathcal D_2,\mathcal S_2$ に揃える。
+商からの両関手は同じ $B_2$ の直積因子に入る。ここに行先を制限しても
+式\eqref{eq:negative-test}の射の比較は変わらない。
+従って命題\ref{prop:node-rigidity}の証明をこの因子に適用できる。
+すなわち商の生成元の置換、シフト、周期元の倍率の調整により、
+$\mathcal S_2$ への両関手を自然同値にできる。
+式\eqref{eq:transport-gluing}で第一成分に恒等を使えば、
+所要の $\widetilde\alpha$ を得る。空の集合については商を零とする。
+\end{proof}
+
+\begin{corollary}[幾何的な行先]\label{cor:geometric-target}
+定理\ref{th:node-transport}で節点の安定化群が全て自明ならば、
+持ち上げが存在するとき、行先を同変な固有部分小解消の変形の完全圏に取れる。
+\end{corollary}
+\begin{proof}
+前定理で $Z_1=Z_2=Z$ とし、移送した軌道を解消する $\pi_2$ を取る。
+これらの軌道は全て局所自明なので、定理\ref{th:partial-resolution}で
+$\pi_2$ を固有射として持ち上げる。その引き戻しの特殊化を
+$\widetilde\alpha$ で比較すればよい。変形後の射影性には依然として
+命題\ref{prop:projective-lift}の条件を要する。
+\end{proof}

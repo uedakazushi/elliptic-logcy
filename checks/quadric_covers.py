@@ -380,7 +380,28 @@ def check_nonprojective_and_transport():
             assert s.expand((-1)**k*minor.det()-u**(d-k-1)*v**k) == 0
 
 
+def check_plane_powers():
+    """Bidegree (m,m) in the completed node, truncating by total degree."""
+    # Store the exponents of a,c. The exponents of b,e are then forced.
+    def piece(m):
+        return set(product(range(m+1), repeat=2))
+
+    def multiply(left, right):
+        return {(a+c,b+d) for a,b in left for c,d in right}
+
+    ip, jp = {(0,0)}, {(0,0)}
+    I, J = {(1,1),(1,0)}, {(1,1),(0,1)}
+    assert multiply(I,J) == multiply({(1,1)},piece(1))
+    for d in range(1,13):
+        ip, jp = multiply(ip,I), multiply(jp,J)
+        assert len(ip) == len(jp) == d+1
+        for m in range(d,17):
+            assert multiply(ip,piece(m-d)) == {(i,j) for i,j in piece(m) if i>=d}
+            assert multiply(jp,piece(m-d)) == {(i,j) for i,j in piece(m) if j>=d}
+
+
 if __name__ == '__main__':
+    check_plane_powers()
     check_nonprojective_and_transport()
     check_marked_and_massey()
     check_pairs()
@@ -390,4 +411,4 @@ if __name__ == '__main__':
     check_four_nodes()
     check_groups()
     check_outer_labels()
-    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, four-node strata, fibre product, elliptic deformation, consecutive minors, Cech class, paired syzygies, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, four-node strata, fibre product, elliptic deformation, consecutive minors, Segre plane powers, Cech class, paired syzygies, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
