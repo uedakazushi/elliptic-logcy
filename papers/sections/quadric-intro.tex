@@ -369,6 +369,24 @@ II 型の K3 退化の貼り合わせにも現れる \cite[Construction 4.3]{ale
 系\ref{cor:trace-count}では非常に一般の楕円曲線でこの例外を与える点が
 ちょうど五十八個あることを有限多項式計算を用いて示す。
 
+指定点が分かっても、楕円曲線の分岐四点を種数二曲線の分岐六点に対して
+どこに置くかが残る。定理\ref{th:four-pairs}で被覆の反不変部分を整数で計算し、
+この四点の上の対が定める $D_4$ 上の Abel--Jacobi 写像を得る。
+Carlson \cite[命題9、定理A]{carlson-ext} は特異曲線の拡大類を計算し、
+正規化が非超楕円的な場合に最短ベクトルから特異点の逆像を復元した。
+ここでは正規化に相当する曲線が種数二である。被覆の無限遠の三重積で
+格子の長さを測り、異なる二つのファイバーから一点ずつを取ることで、
+超楕円対合による曖昧さを除く。この結果、被覆側の制限環と対合、
+純粋商の偏極から全点で元の開三様体が戻る（定理\ref{th:cover-end-torelli}）。
+
+被覆側の制限環を使わなくても、Gao--Ge--Kühne \cite[定理1.1]{ggk-uniform}
+の一様 Mordell--Lang 定理を階数高々四の群に適用すれば、候補数は一様有界になる
+（定理\ref{th:uniform-cover}）。例\ref{ex:double-ambiguous}ではさらに、
+三対を交換する対合と両立する拡大を調べる。定理\ref{th:trace-rank}の八点の独立性と
+Barroero--Capuano \cite[定理1.1]{bc-legendre} の楕円曲線族での独立な二関係の
+有限性を用い、定理\ref{th:trace-finite}でトレースを含む図式の一致を
+有限個の組に絞る。特に非常に一般の楕円曲線では先の五十八点も全て区別される。
+
 \subsection{証明の依存関係と関連する計算}
 定理\ref{th:elliptic-hms}のために第\ref{sec:geometry}節の局所化と双対性、
 第\ref{sec:resolution}節の解消を準備し、第\ref{sec:cocores}--\ref{sec:comparison}節で
@@ -423,6 +441,8 @@ $\mathrm{SL}_2$ の開部分としての位置付けとモジュライについ�
 \input{quadric/unmarked-period}
 \input{quadric/end-period}
 \input{quadric/pencil-period}
+\input{quadric/cover-torelli}
+\input{quadric/trace-rank}
 \input{quadric/numerical}
 \input{quadric/generic}
 \input{quadric/models}
