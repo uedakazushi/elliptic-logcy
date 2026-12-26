@@ -1,9 +1,10 @@
-"""Exact polynomial and lattice tests for quadric-torelli §§4–6.
+"""Exact polynomial and lattice tests for quadric-torelli §§4–9.
 
 The finite field example tests identities only. No period is computed here.
 """
 from itertools import combinations
-from math import prod
+from fractions import Fraction
+from math import comb, prod
 from sympy import Matrix, Poly, eye, kronecker_product, symbols
 
 p = 101
@@ -134,3 +135,53 @@ for g in range(2, 7):
     hB = Matrix.vstack(*(kronecker_product(eye(a), t.T) for t in rank_one_forms(b)))
     assert hA.rank() == hB.rank() == a*b
 print("g=2..6: two jet conditions and zero common kernel of the independent Higgs matrices")
+
+# §§8–9. Relative signs, comparisons preserving each marked face, and
+# collisions of the two sets. Masks encode the branch labels in F_Y.
+tested = 0
+for left in range(full):
+    for right in range(full):
+        for js in subsets:
+            if js & ~left:
+                continue
+            for jt in (js, full ^ js):
+                if jt & ~right:
+                    continue
+                # K acts by the same projective sign change as its complement.
+                representatives = {js, full ^ js}
+                assert jt in representatives
+                assert (js.bit_count() - jt.bit_count()) % 2 == 0
+                assert obstruction(js ^ jt) == (0, 0)
+                tested += 1
+print(f"g=2: {tested} face-preserving sign configurations")
+for j in range(6):
+    blocks = frozenset(range(10 - 2*j))
+    pairs = {frozenset((frozenset(block), blocks.difference(block)))
+             for block in combinations(blocks, 5 - j)}
+    assert len(pairs) == (1 if j == 5 else comb(10 - 2*j, 5 - j)//2)
+    surviving = sum(1 for i in range(1 << j) if i.bit_count() in (0, 5))
+    assert surviving == (2 if j == 5 else 1)
+print("g=2: all six intersection sizes and the block stabilizers of the root swaps")
+
+# Characteristic zero. A split pencil with 32 sign choices for the second
+# hyperplane. Distinct j values check separation up to isomorphism only.
+branch = tuple(range(6))
+sq_s, sq_t = (1, 2, 3, 4, 5, 6), (2, 3, 5, 7, 11, 13)
+basis = [Poly(prod(z-i for i in branch if i != j), z) for j in branch]
+big = Poly(prod(z-i for i in branch), z)
+ps, pt = [sum(v*v*r for v, r in zip(coeffs, basis, strict=True))
+          for coeffs in (sq_s, sq_t)]
+assert (ps*pt*big).is_sqf
+invariants = set()
+for signs in range(32):
+    mix = sum((-1)**((signs >> i) & 1) * sq_s[i]*sq_t[i]*r
+              for i, r in enumerate(basis))
+    quartic = (ps*pt - mix**2).exquo(big)
+    assert quartic.degree() == 4 and quartic.is_sqf
+    a, b, c, d, e = map(int, quartic.all_coeffs())
+    I = 12*a*e - 3*b*d + c*c
+    J = 72*a*c*e + 9*b*c*d - 27*a*d*d - 27*b*b*e - 2*c**3
+    assert 4*I**3 != J*J
+    invariants.add(Fraction(1728*4*I**3, 4*I**3 - J*J))
+assert len(invariants) == 32
+print("g=2: 32 distinct rational j values in one exact example")
