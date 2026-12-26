@@ -168,6 +168,66 @@ def recover_by_finite_length():
     print("Link order and compact image recover n and r (1..120), shared centres at 1,5")
 
 
+def end_and_period():
+    # Classification 10.2. Test the formulas, not the topology.
+    links, covers = set(), set()
+    for n in range(61):
+        for d, e in ((3, 3), (4, 2)):
+            if n == 0 and d == 4:
+                continue
+            q = 6*n//e
+            A = Matrix([[0, q], [-q, 0]])
+            B = Matrix([[0, 1], [1, -q], [0, 1]])
+            b6 = 2*(10-d)+2-B.rank()+2-A.rank()
+            assert b6 == (16 if not n else 14 if d == 3 else 12)
+            assert smith_normal_form(A, domain=ZZ).applyfunc(abs) == q*eye(2)
+            if not n:
+                continue
+            for a in range(e):
+                b = (n-a) % e
+                if a > b:
+                    continue
+                def defect(m):
+                    r = sum(m*x % e != 0 for x in (a,b))
+                    return 2*(10-d)-2*e*r
+                link, cover = (b6, q, defect(1)), (n, defect(1), defect(2))
+                assert link not in links and cover not in covers
+                links.add(link)
+                covers.add(cover)
+    assert len(links) == len(covers) == 210
+
+    # Mirror 24.12-13. Representatives with b=0 in the glued lattice.
+    n, *v = symbols('n v1:6')
+    deg = (3*n-sum(v))/2
+    assert expand(deg**2-sum((n-deg-x)**2 for x in v)) == n**2-sum(x*x for x in v)
+    I = eye(6)
+    Q = I.copy()
+    for i in range(1,6):
+        Q[i,i] = -1
+    u, w = I[:,0]+I[:,1], I[:,0]-I[:,1]
+    for i in range(2,6):
+        z = 2*I[:,i]
+        T = I + (z*u.T-u*z.T+2*u*u.T)*Q
+        assert T.T*Q*T == Q and T*u == u
+        assert T*z == z+4*u and T*w == w+2*z+4*u
+    roots = [I[:,i]+s*I[:,j] for i in range(6) for j in range(i+1,6) for s in (-1,1)]
+    assert sum((r*r.T for r in roots), zeros(6)) == 10*I
+    assert sum(p[0]==0 for p in permutations(range(6))) == 120
+    # Example 24.14 in the subgroup Z*p + Z/4*c.
+    x = Matrix([[1, 0], [-1, 2], [-1, 1], [2, 0], [3, 0], [4, 0]])
+    z = 2*I[:,2]
+    T = I + (z*u.T-u*z.T+2*u*u.T)*Q
+    delta = T.T*x - x[[1,0,2,3,4,5],:]
+    assert delta[:,0] == zeros(6,1) and all(c%4 == 0 for c in delta[:,1])
+    def unoriented(i, shift=0):
+        a,b = x[i,0], x[i,1]+shift
+        return abs(a), (b if a>0 else -b)%4
+    target = {unoriented(i) for i in range(6)}
+    assert len(target)==6
+    assert unoriented(0,2) == unoriented(1) and unoriented(2,2) not in target
+    print("210 link and double-cover tuples, Lorentzian form, transvections, root sum and special pair OK")
+
+
 def veronese():
     # Check the weights as linear functions of k for all relevant exponents.
     # A standard monomial involves a single vertex or two neighbors.
@@ -376,6 +436,7 @@ if __name__ == '__main__':
     check_refinements()
     quotient_centres()
     recover_by_finite_length()
+    end_and_period()
     # A diagonal pencil, fixed smooth infinity section and smooth fibre at t=0.
     x, t = symbols("x t")
     delta = discriminant(prod(x-a for a in range(1, 5)) * (x-5-t), x)
