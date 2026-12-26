@@ -165,6 +165,59 @@ def check_outer_labels():
                 assert action == ([2,3,4,1] if a else [2,1,4,3])
 
 
+def check_smoothing():
+    h, q, v, t, x, y, b, w, l, u, z = s.symbols("h q v t X Y B W l u z")
+    c = 1-l**2/4
+    first = x*y-l*w**2-u*b*w
+    second = b**2+y**2-c*x**2/4-(1-l**2/2)*w**2
+    central = {x:h*t**2, y:q*v**2, w:v*t, l:h*q, u:0}
+    g = v**2+h**2*t**2/4
+    assert s.expand(first.subs(central)) == 0
+    assert s.expand(second.subs(central)-b**2+g*(t**2-q**2*g)) == 0
+    S, T, V = s.symbols('S T V')
+    f = (x*y-l)**2/S+y**2-c*x**2/4-1+l**2/2
+    crit = l*x/(x**2+S)
+    slope = 1/(x**2+S)+x**2/16+s.Rational(1, 2)
+    assert s.cancel(s.diff(f, y).subs(y,crit)) == 0
+    assert s.cancel(f.subs(y,crit)+1+x**2/4-l**2*slope) == 0
+    assert s.cancel(slope.subs(x**2,-4)-S/(4*(S-4))) == 0
+    assert s.expand(f.subs({l:0,S:4})-(x**2+4)*(y**2-1)/4) == 0
+    for x0,y0 in product((2*s.I,-2*s.I),(1,-1)):
+        node = f.subs({l:q*h,S:4,x:x+x0,y:y+y0})
+        tangent = s.Poly(s.expand(node), x,y,h,q)
+        assert all(sum(m) >= 2 for m in tangent.monoms())
+        assert s.hessian(node,(x,y,h,q)).subs({x:0,y:0,h:0,q:0}).det() != 0
+    # Linear coefficient of DL = f I at the two nodes.
+    P, Q = (s.Matrix(2, 2, s.symbols(a + '0:4')) for a in ('P','Q'))
+    units = [s.eye(4).col(i).reshape(2, 2) for i in range(4)]
+    linear = s.Matrix([e for U in units for e in U*Q-P*U.adjugate()])
+    assert linear.jacobian(list(P)+list(Q)).rank() == 8
+    # Determinant of the pencil, invariant I and binary discriminant.
+    pencil = s.hessian(second+z*first, (x,y,b,w))/2
+    quartic = (z**2+c)*(u**2*z**2+4*l*z+4-2*l**2)
+    assert s.expand(16*pencil.det()-quartic) == 0
+    R = (4-2*T-S*(1-T/4))**2+16*T*(1-T/4)
+    L = 8*(T-4)*((S+2)*T-2*S)
+    a0,a1,a2,a3,a4 = s.Poly(quartic,z).all_coeffs()
+    def normalize(p):
+        return s.expand(p).subs({l**2:T,u**2:S})
+    assert s.expand(normalize(12*a0*a4-3*a1*a3+a2**2)-R-L) == 0
+    assert s.expand(normalize(s.discriminant(quartic,z))-L*R**2) == 0
+    U = L/R
+    assert s.expand(R.subs(T,4)) == 16
+    assert s.cancel(s.diff(U,T).subs(T,4)-S-4) == 0
+    assert s.cancel(U.subs(T,0)-64*S/(S-4)**2) == 0
+    assert s.expand(R.subs(S,0)-16) == s.expand(R.subs(S,4)-T*(16-3*T)) == 0
+    assert s.cancel(s.diff(U,T).subs(T,0)+16*(S+4)*(S**2+16)/(S-4)**4) == 0
+    J = (1+U)**3/U
+    assert s.series(J.subs(S,4),T,0,0).removeO() == 256/T**2-368/T
+    assert s.series(J.subs(S,-4),T,0,4).removeO() == (
+        s.Rational(27,4)-81*T**2/256-81*T**3/512)
+    assert s.expand(S*(V-4)**2-V*(S-4)**2-(S-V)*(16-S*V)) == 0
+    assert s.cancel((2*S/(S+2)*2*V/(V+2)-16).subs(V,16/S)
+                    +16*(S+4)**2/((S+2)*(S+8))) == 0
+
+
 def check_groups():
     for n in range(1, 61):
         N = 2*n
@@ -195,17 +248,31 @@ def check_groups():
             assert dim == 7*n-11+4*r
             assert ((dim+11)*2) % 7 == r
             assert (dim+11-4*r)//7 == n
+            smooth = 2*len(curves)+4*len(points)
+            assert smooth == 6*n-10+4*r and smooth+n-1 == dim
+            assert (-(smooth+10)//2) % 3 == r
+            assert (smooth+10-4*r)//6 == n
             if n == 2:
-                assert dim == (3,11)[a]
+                assert dim == (3,11)[a] and smooth == (2,10)[a]
             # Two generators suffice to test all monomials.
             gens = ((2 % N, -2 % N), (a, (n-a) % N))
             assert {((i*2+j*a)%N,(-i*2+j*(n-a))%N)
                     for i,j in product(range(n), (0,1))} == group
+            eq = sum(y == 0 for x,y in group)
+            eh = sum(x == 0 for x,y in group)
+            assert (2//eq,2//eh).count(2) == r
+            assert ({(y,x) for x,y in group} == group) == (n % 2 == 0)
+            valuations = set()
             for i,j in product(range(N), repeat=2):
                 inv = all((u*i+v*j) % N == 0 for u,v in gens)
+                if inv:
+                    assert i % eq == j % eh == 0
+                    valuations.add((i//eq,j//eh))
                 assert inv == ((i-j) % n == 0 and (j+a*((i-j)//n)) % 2 == 0)
                 if a:
                     assert inv == ((i+(n-1)*j) % N == 0)
+            index, rem = divmod((N//eq)*(N//eh),len(valuations))
+            assert not rem and eq*eh*index == 2*n
 
 
 def check_marked_and_massey():
@@ -257,6 +324,7 @@ if __name__ == '__main__':
     check_pairs()
     check_coordinates()
     check_node_and_probes()
+    check_smoothing()
     check_groups()
     check_outer_labels()
-    print('Four marks, presentation, Massey matrices, outer dimensions, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
