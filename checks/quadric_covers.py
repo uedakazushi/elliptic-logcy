@@ -1,4 +1,4 @@
-"""Checks for the covers, Clifford charts and sign action in Section 40.
+"""Checks for the covers, Clifford charts and sign action in Sections 36 and 40.
 
 All divisor vectors use degrees along C0, F1, E1, F2, E2, L+, L-.
 The checks do not establish Floer or derived equivalences.
@@ -105,6 +105,50 @@ def check_node_and_probes():
     assert 8/s.Rational(9,10)**2 < 16 < 6**3/(4*s.Rational(8,5)**2)
 
 
+def check_outer_labels():
+    # Quarter turns in H, S. The output weight fixes a single top term.
+    def winding(pair):
+        h, t = pair
+        assert (t - 2*h) % 4 == 0
+        return (t - 2*h) // 4
+    short = [(1, 2), (3, 2), (0, 0), (4, 4), (2, 0), (2, 4)]
+    for h, t in short:
+        seen = set()
+        for k in range(61):
+            for i in range(k+1):
+                pair = (h+4*i, t+4*(k-i))
+                sig = sum(pair), winding(pair)
+                assert sig not in seen and sig[1] == winding((h,t)) + k-3*i
+                seen.add(sig)
+            assert len(seen) == (k+1)*(k+2)//2
+    for x, y, expected in [((1,2),(3,2),(0,0)), ((3,2),(1,2),(1,0))]:
+        hits = [(i,j) for i,j in product(range(2), repeat=2)
+                if sum(y)+4*(i+j) <= 2+sum(x)
+                and winding(y)-2*i+j == winding((2,0))+winding(x)]
+        assert hits == [expected]
+    # For each of the six lines take both signs, then quotient by d for a=1.
+    for n in range(1,61):
+        for a in (0,1):
+            m = (1+a)*n
+            def char(j, sign):
+                # Values on (2,-2) and (a,n-a), in units of 1/(2n).
+                return (2*j % (2*n), (a*j+n*sign) % (2*n))
+            labels = {(j,b):char(j,b) for j,b in product(range(m),range(2))}
+            assert 6*len(set(labels.values())) == 12*n
+            for (j,b), val in labels.items():
+                if a:
+                    assert labels[(j+n)%m,1-b] == val
+                assert labels[(j+1)%m,b] == tuple(
+                    (x+y)%(2*n) for x,y in zip(val,char(1,0)))
+            if n == 2:
+                keys = [(j,0) for j in range(m)]
+                if not a:
+                    keys += [(0,1),(1,1)]
+                vals = [labels[key] for key in keys]
+                action = [1+vals.index(labels[(j+1)%m,b]) for j,b in keys]
+                assert action == ([2,3,4,1] if a else [2,1,4,3])
+
+
 def check_groups():
     for n in range(1, 61):
         N = 2*n
@@ -147,4 +191,5 @@ if __name__ == '__main__':
     check_coordinates()
     check_node_and_probes()
     check_groups()
-    print('Node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    check_outer_labels()
+    print('Quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')

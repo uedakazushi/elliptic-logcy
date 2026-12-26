@@ -1,0 +1,254 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{十二余芯の直接比較と全ての被覆への降下}\label{sec:outer-cover}
+
+\paragraph{巻数と代数側の比較関手}
+$X=X_2$ 上の十二余芯の厚い包を $\mathcal P_X$ と書く。
+定理\ref{th:seven}と補題\ref{lem:contract}による同値を
+$\Phi:\mathcal P_X\xrightarrow{\sim}\Perf(Y_0)$、$I_f=\mathbf Lf^*$ と置く。
+実際、式\eqref{eq:four-traj}で $i=1$ の関係から
+$C_2^{+\tau},C_1^{--}$、$i=2$ の関係から $C_3^{-\tau}$ が得られる。
+従って七対象の完全包が $\mathcal P_X$ である。
+以下、余芯を比較するときに $U$ は余芯 $C_1^{++}$ またはその像 $\OO$ を表す。
+
+命題\ref{prop:qcoveraction}の $W_c$ は七対象を固定する。
+$g_c$ は $E_2$ を保つので $Y_0$ に降りる。実際、縮約の各ファイバーを
+ファイバーに移すので、そのグラフの像から第一因子への射は有限双有理で、
+$Y_0$ の正規性により同型である。作用全体についても同じ議論が使える。
+$g_c^*$ は七直線束を固定し、中心への作用が $W_c$ と同じである。
+よって命題\ref{prop:seven-rigid}を合成 $(g_c^*)^{-1}\Phi W_c\Phi^{-1}$
+に適用して $\Phi W_c\simeq g_c^*\Phi$ を得る。
+この議論で命題\ref{prop:qcoveraction}から必要なのは $C_i$ の部分と
+中心の作用だけである。
+
+$Y=Y_{\mathrm q}$ 上の式\eqref{eq:fourierJ}の同値 $J$ により
+\begin{equation}\label{eq:outer-J}
+ J_{\mathrm{out}}=J\mathsf S^2 I_f:
+ \Perf(Y_0)\xrightarrow{\sim}\mathcal K_{\langle\iota\rangle}
+ \simeq\Perf([M_0/\langle\iota\rangle])
+\end{equation}
+を定める。最後の同定は $\mathbf L\pi^*$ による。
+実際、$\mathsf S$ は縮約点から離れた鎖 $D_{012}$ の相対双対化層による捻りで、
+$I_f$ の像を保つ。これは補題\ref{lem:twice}の相対球状捻りの構成と
+$I_f$ の充満忠実性から従う。$J$ の制限が表示の同値を与えることは
+命題\ref{prop:quartic-spheres}の代数側の部分と系\ref{cor:two-node-contraction}で示した。
+式\eqref{eq:outer-J}は中心 $R$ を保ち、$\Gm$ 同変である。
+実際、$I_f\mathsf T\simeq\mathsf S I_f$ であり、$\mathsf S$ の評価の核も不変因子からの線形化を持ち、
+$p\ne0$ では恒等だから $R$ に恒等的に作用する。
+二つの縮約は各々の例外集合を保つ作用と可換である。
+
+\begin{lemma}\label{lem:outer-sign}
+命題\ref{prop:qcoveraction}の $\sigma$ と $\langle\iota\rangle$ の符号指標
+$\varepsilon$ について、準関手の同型
+\[
+      J_{\mathrm{out}}\Phi\,\sigma \simeq
+                (-\otimes\varepsilon)J_{\mathrm{out}}\Phi
+\]
+がある。ここであらかじめ仮定する余芯の同定は定理\ref{th:seven}の七行だけである。
+\end{lemma}
+
+\begin{proof}
+$\Psi=\mathsf S I_f\Phi$ とする。式\eqref{eq:fourierJ}により
+\[
+ J_{\mathrm{out}}\Phi=\mathsf B\mathsf F
+       \bigl((\mathsf R\Psi)\otimes\OO_Y(-S_+-S_-)\bigr).
+\]
+$P_+=O,\ P_-=T$ とし、$M_\tau=C_2^{-\tau}$ とその像 $F-P_\tau$、
+$Z_\tau=C_3^{+\tau}$ とその像 $F-O-S_\tau$ に同じ記号を用いる。
+$\Psi$ は $U$ を $L_c=F-O-T$ に移し、残る六行
+$V,W',M_\pm,Z_\pm$ はそのままである。
+実際、$0\to\OO_Y\to\OO_Y(D_{012})\to\mathcal G\to0$ は各 $q$ 切片で
+非分裂であり、六本は鎖上で非輪状である。
+ここでは補題\ref{lem:twice}の証明中の直線束の計算だけを使う。
+
+\paragraph{二つの錐}
+$D(\tau)=C_2^{+\tau}$ と書く。式\eqref{eq:four-traj}の
+$i=1,\sigma=+$ の濾過から零次の自由生成元で
+\begin{equation}\label{eq:outer-cone}
+    \operatorname{Cone}(U\to M_\tau)
+      \simeq\operatorname{Cone}(V\to D(\tau))=:H_\tau
+\end{equation}
+を得る。実際、組 $\{U,V\}$ と $\{M_\tau,D(\tau)\}$ の内部は直交し、
+組をまたぐ射は順方向が零次、逆が一次でいずれも自由階数一である。
+定理\ref{th:cone-obstruction}の証明の交互性と生成性の議論で、
+外からは第一組に直交する $Z_+$ で試験する。これでシフト差も消える。
+もう一つの組合せでは $\operatorname{Cone}(V\to M_\tau)$ と
+$\operatorname{Cone}(U\to D(\tau))$ が同型になるが、
+$W'$ からの零次の射は前者では $R/(p)$ を含み、後者では $R$ である。
+実際、$W'\to V\to M_\tau$ の積は $p$ の単元倍であるのに対し、
+$W'$ は $U$ と直交し、$D(\tau)$ への零次の射は自由階数一である。
+ここでは七行の同値と式\eqref{eq:two-products}の解消側の $b_{M_\tau}=p$ を用いた。
+
+$\Psi$ で移すと $L_c\to M_\tau$ は $P_{-\tau}$ の標準切断になり、
+$\Psi H_\tau\simeq\OO_{P_{-\tau}}$ を得る。実際、一般ファイバーで次数一で、
+垂直零因子がないため標準切断は自由生成元である。
+特に $M_\tau\to H_\tau$ は移した後に制限射となり、
+$\operatorname{Hom}^0(M_\tau,H_\tau)=R$ の生成元である。
+また $M_\tau$ と $D(\tau)$ の直交性から
+\[
+ \operatorname{Hom}^0(M_\tau,H_\tau)\longrightarrow
+ \operatorname{Hom}^1(M_\tau,V)
+\]
+は同型である。$U$ と $V$ の直交性から
+$\operatorname{Hom}^1(H_\tau,V)\to\operatorname{Hom}^1(M_\tau,V)$ も同型なので、
+$H_\tau\to V[1]$ は自由生成元である。Cartier 切断上で全ての直線束は自明であり、
+$\OO_{P_{-\tau}}$ の $V$ による標準拡大がこの生成元を与える。
+従って $\Psi D(\tau)=V+P_{-\tau}$ である。
+
+また定理\ref{th:cone-obstruction}の四項の関係で
+$\operatorname{Cone}(C_3^{-\tau}\to M_-)\simeq
+ \operatorname{Cone}(Z_\tau\to M_+)$ である。
+右辺を $\Psi$ で移すと $M_+|_{S_\tau}$ になる。
+$Z_\tau$ は $C_3^{-\tau}$ と直交するから、
+$\operatorname{Hom}^0(Z_\tau,M_-)\to\operatorname{Hom}^0(Z_\tau,M_+|_{S_\tau})=R$
+は全射である。従って $M_-\to M_+|_{S_\tau}$ は制限の単元倍で、
+$\Psi C_3^{-\tau}=F-T-S_\tau$ となる。
+
+\paragraph{第七の標識の復元}
+以上で $\Psi$ による対の像は
+\[
+\begin{array}{c|cc}
+ D&\Psi D&\Psi(\sigma D)\\ \hline
+ V& V&W'\\
+ M_\tau& M_\tau&V+P_\tau\\
+ Z_\tau& F-O-S_\tau&F-T-S_{-\tau}
+\end{array}
+\]
+となる。$\mathsf R$ は $F_2$ 次数一の列に $D_3$ を加え、次数零なら固定する。
+従って表\eqref{eq:retwist}の第二行から第四行の直線束が得られる。
+補題\ref{lem:mcmarked}の式\eqref{eq:armdiff}と普遍族による計算を
+この三行に適用すると、$J_{\mathrm{out}}\Phi$ では各対が
+$\varepsilon$ によるテンソル積で交換される。
+この議論は表の第一行の余芯側の同定を使わない。
+また $\mathbf L\pi^*$ は指標倍と可換で充満忠実なので、対の比較は縮約先に降りる。
+
+$J_{\mathrm{out}}\Phi$ で $-\otimes\varepsilon$ を $\mathcal P_X$ に戻した対合を
+$\sigma'$ とする。$\sigma^{-1}\sigma'$ は中心 $R$ に恒等的に作用し、
+$V,W',M_\pm,Z_\pm$ と $D(+)=\sigma M_-$ を固定する。
+ゆえに $V\to D(+)$ の自由生成元の錐 $H_+$ を固定し、さらに
+$M_+\to H_+$ の自由生成元の錐を一つ戻した $U$ を固定する。
+従って $\Phi$ で移して命題\ref{prop:seven-rigid}を用いると $\sigma'\simeq\sigma$ となる。
+逆にこの結論と表\eqref{eq:retwist}の第一行の直線束の計算から、
+$\Psi(C_1^{--})\simeq\OO_Y$ も従う。実際、$\mathsf R L_c=L_c+D_3$ と
+$\mathsf R\OO_Y=\OO_Y$ はその行の対である。
+\end{proof}
+
+\begin{theorem}[外側の直接比較]\label{th:outer-direct}
+四次型の全ての $n>0$ と両方の $a$ について、式\eqref{eq:outer-input}の同値がある。
+その構成に用いる標識付き同値は定理\ref{th:seven}で足りる。
+具体的には
+\[
+ \mathcal I=\{ C_1^{--}, C_1^{+-}, C_2^{-,+}, C_2^{-,-}, C_3^{+,+}, C_3^{+,-}\}
+\]
+と置く。$M_0$ 上に $I\in\mathcal I$ で添字付けた六本の直線束 $E_I$ があり、
+$G=G^{(4)}_{n,a}$ 線形化を適切に取れば $12n$ 個の外側余芯の像は
+\[
+              E_I\otimes\gamma
+       \qquad (I\in\mathcal I,\ \gamma\in G^\vee)
+\]
+となる。$w$ の $\exp(2\pi\sqrt{-1}/m)$ 倍は指標 $\lambda$ による
+テンソル積に対応する。ここで $a=0,1$ に応じ $m=n,2n$ とする。
+\end{theorem}
+
+\begin{proof}
+\paragraph{合成の整合性と外側への降下}
+巻数の各 $W_c$ と $g_c^*$ の比較、補題\ref{lem:outer-sign}と
+式\eqref{eq:outer-J}の同変性により、
+$\mu_{4n}\times\langle\sigma\rangle$ の作用と、
+$\Perf([M_0/\langle\iota\rangle])$ 上の引き戻しおよび符号指標による
+作用は各元で同型である。合成の同型の比較には
+$\Perf(Y_0)$ の負次数の Hochschild コホモロジーの消滅と
+零次が $R$ であることを使う。特異点があっても、直和を保つ延長と準連接複体の核表示
+\cite[定理7.2、8.9、系8.13]{ToenMorita}で恒等関手の自己射は絶対積上の対角層の
+自己射であり、対角層は次数零の層である。零次の自己射は
+$\Gamma(Y_0,\OO)=R$ で、これは中心の $M_+$ での評価でも検出できる。
+従って同型の空間に正のホモトピー群はなく、合成の比は $\C^\times$ 値二コサイクルとなる。
+定理\ref{th:quarticcover}の証明の中心拡大の議論と同じく、
+二生成元の持ち上げの冪を一に規格化すると交換子は二乗が一である。
+よって第一の持ち上げを二乗すれば
+$\mu_{2n}\times\langle\sigma\rangle$ 上で合成まで一致させられる。
+
+式\eqref{eq:qcoverfirst}、\eqref{eq:qcoversecond}は十二余芯の厚い包に制限できる。
+実際、巡回被覆では各余芯の全ての持ち上げがその全指標による線形化に対応し、
+$d$ による商では交換される二余芯の和が誘導対象となる。
+標数零なのでこれらが同変圏を分裂生成する。
+
+\paragraph{指標と線形化}
+$H_m\times\langle\iota\rangle$ を $(c,e)\mapsto(c,c^{-1}e)$
+で二次元トーラスに入れる。第二因子の符号指標は $e=\lambda\mu$ である。
+$E_I$ は $J_{\mathrm{out}}\Phi(I)$ の線形化を忘れたものとする。
+実際に直線束であることは、$\mathbf L\pi^*$ で引き戻すと
+表\eqref{eq:retwist}の最初の四行の左側の束から $S_++S_-$ を引き、
+フロップと普遍族によって得られる直線束になることから従う。
+全ての幾何点で導来ファイバーが次数零の直線だからである。
+各 $I$ の第零の持ち上げを運んで $H_m\times\langle\iota\rangle$
+線形化を選ぶ。合成の整合性により、$I$ と $\sigma I$ の第 $j$ の持ち上げは
+それぞれ $E_I\otimes\lambda^j$ と $E_I\otimes\lambda^j e$ になる。
+この記述は第零の線形化を固定した後のものである。
+
+$a=0$ なら既にこの群が $G$ である。$a=1$ ではさらに
+$\kappa=\lambda^n e$ を掛ける対合について同変化する。
+系\ref{cor:cover-pants}の証明の二重エタール被覆は $M_0$ でも使える。
+実際、$\ker\kappa=G$ からのスタックの被覆の直像代数は
+$\OO\oplus\kappa$ であり、その自由加群を作る操作が誘導に当たり、
+被覆上では線形化の制限になる。従って商の余芯
+$\{I_j,(\sigma I)_{j+n}\}$ の像は $E_I\otimes\lambda^j$ の制限である。
+$G$ 上では $e=\lambda^n$ で、$\lambda$ の位数は $2n$ だから、
+これで全ての指標を得る。両場合で持ち上げの添字を一つ進める作用は
+指標倍と可換な構成を通じて $\otimes\lambda$ になる。
+\end{proof}
+
+\paragraph{二つの二重被覆}
+$n=2$ では $\mu_8$ から $\mu_4$ への制限が合成の交換子を消す。
+$E_I$ の四つの捻りを、第一行では $I_0,I_1,(\sigma I)_0,(\sigma I)_1$、
+第二行では $I_0,I_1,I_2,I_3$ の降下の順に書くと
+\[
+\begin{array}{c|c|c|c}
+ (a_0,a_\infty)&G\text{ の }(\lambda,\mu)&\text{四指標}&
+     \text{一つ進める作用}\\ \hline
+ (0,0)&\{(\pm1,\pm1)\}&1,\lambda,\lambda\mu,\mu
+       &(1\ 2)(3\ 4)\\
+ (1,1)&\{(c,c):c^4=1\}&1,c,c^2,c^3&(1\ 2\ 3\ 4)
+\end{array}
+\]
+となる。特に後者で二つ進めると同時符号反転になる。
+どちらも六行にこの四列を付けた二十四対象による比較である。
+また $M_0$ 自身の完全圏は六本の $E_I$ で分裂生成される。
+実際、任意の完全複体は誘導してから線形化を忘れたものの直和因子である。
+
+\begin{corollary}\label{cor:outer-shifts}
+定理\ref{th:outer-direct}の同値は整数次数付き全圏の同値に延長できる。
+その延長で、ある $j_0\in\Z/n$、$s\in\{0,1\}$ により同時に
+\[
+                L_j\longmapsto Q_{j+j_0}^G[s]\qquad(j\in\Z/n)
+\]
+とできる。ここでは定理\ref{th:elliptic-hms}の第八の行、
+命題\ref{prop:fourteen}の有界余芯の認識、定理\ref{th:allquartic}を使わない。
+\end{corollary}
+
+\begin{proof}
+定理\ref{th:node-extension}を適用する。その証明における二つの制限米田関手は、
+片側で $w$ の回転、他側で $\lambda$ の指標倍を施すと、ともに
+$Z=[M_0/G]$ 上での $\lambda$ の指標倍と可換である。
+実際、外側の埋め込みを $i$、全圏の対応する作用を $t$ とすれば
+\[
+  \operatorname{RHom}(iP,tE)\simeq
+  \operatorname{RHom}(i(P\otimes\lambda^{-1}),E)
+\]
+であり、表現する複体についての主張が従う。商への関手 $\bar F$ にも降りる。
+
+両側の商の第 $j$ 因子で、球面の像が $k[-1]$ となるように
+自由生成元を選ぶ。$t$ は両側でこの生成元を次の因子の生成元に
+シフトなしで移す。実際、球面をシフトなしで次に移すので因子は決まり、
+移した生成元の $k[-1]$ への導来射は元のものと等しい。
+定理\ref{th:cover-node}の証明の剰余体への射による判定から、
+これは無シフトの自由項一つである。
+
+命題\ref{prop:node-rigidity}で各生成元の $\bar F$ による像は
+$\mathcal S_Z$ の一因子の自由生成元のシフトである。
+補題\ref{lem:singular-factors}の $N$ の指標捻りで番号を付けると、
+$\lambda$ はこの因子も一つ進め、偶奇を保つ。
+従って二つの図式を合わせる置換は平行移動で、必要なシフトの偶奇も全因子で共通である。
+$\mathcal S_Z$ では周期元が可逆なので、その共通の代表 $s$ に全てのシフトを取れる。
+各因子で周期元のスカラーを合わせて同命題の貼合せを行えばよい。
+これは延長関手そのものの同変構造までは主張しない。
+\end{proof}
