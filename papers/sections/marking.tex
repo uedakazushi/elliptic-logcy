@@ -607,33 +607,67 @@ $S_0,S_2,S_1$ なので、残る $S_1$ も生成される。
 \subsection{三項の次数と消滅路の順序}
 
 \begin{lemma}\label{lem:three-degree}
-$\Perf(\mathcal C)$ の例外列の三項 $X_1,X_2,X_3$ をこの順に取る。
-各順方向の射は単一の次数 $a_{ij}$ に集中し、非零であり、
-少なくとも一組の次元は二以上とする。このとき
-$a_{12}+a_{23}-a_{13}\ne 2$ である。
+体 $k$ 上の遺伝的 $k$ 線形アーベル圏の有界導来圏で、例外列の三項
+$X_1,X_2,X_3$ をこの順に取る。三組の順方向の次数付き射空間がすべて非零なら、
+各々は単一次数 $a_{ij}$ に集中し、
+\[
+ \Delta(X_1,X_2,X_3):=a_{12}+a_{23}-a_{13}\in\{0,1\}.
+\]
+この差は各項のシフトに依存しない。
 \end{lemma}
 \begin{proof}
-$\mathcal C$ は滑らかな固有軌道体曲線で $\omega_{\mathcal C}^3\simeq\mathcal O$ である。
-後者は第\ref{sec:mixedcut}節の随伴公式からも従う。
-連接層の圏は遺伝的である。実際、曲線の局所自由分解と、
-層 $\mathcal{E}xt^1$ の台が零次元であることから従う。
-切断三角は従って分裂し、直既約対象は層のシフトである。
-各項のシフトは左辺を変えないので層とする。
+遺伝性から切断三角は分裂するので、直既約性により $X_i=P_i[s_i]$ と
+書ける。ここで $P_i$ は元のアーベル圏の対象である。
+$P_i$ から $P_j$ への射の次数 $d$ はシフト後に $d+s_i-s_j$ に
+なるので、以下 $s_i=0$ とする。
 
+例外対 $(P,Q)$ について、非零射 $f:P\to Q$ は単射または全射である
+（加群の場合は \href{https://www.math.uni-bielefeld.de/~ringel/opus/tilted.pdf}{Happel--Ringel,
+\emph{Tilted algebras}, 補題4.1}）。実際 $I=\operatorname{im} f$、
+$D=Q/I\ne0$ とする。$\operatorname{Ext}^2(D,\ker f)=0$ より
+$0\to I\to Q\to D\to0$ は $0\to P\to V\to D\to0$ を
+$P\twoheadrightarrow I$ に沿って押し出したものである。
+$\operatorname{Ext}^1(Q,P)=0$ なので $Q\to D$ は $t:Q\to V$ に持ち上がる。
+合成 $Q\xrightarrow{t}V\to Q$ は $D$ に恒等射を誘導し、
+$\operatorname{End}(Q)$ が基礎体なので恒等射である。
+よって $t$ の $I$ への制限は $P\twoheadrightarrow I$ を分裂させ、
+$P$ の直既約性から $P\simeq I$ を得る。
+単射なら $\operatorname{Ext}^1(Q,Q)$ から、全射なら $\operatorname{Ext}^1(P,P)$ から
+$\operatorname{Ext}^1(P,Q)$ への全射がある。従って $\operatorname{Hom}(P,Q)\ne0$
+なら $\operatorname{Ext}^1(P,Q)=0$ で、単一次数性が従う。
+
+$\Delta=2$ なら $(a_{12},a_{23},a_{13})=(1,1,0)$ である。
+非零射 $P_1\to P_3$ が単射なら
+$\operatorname{Ext}^1(P_3,P_2)\twoheadrightarrow\operatorname{Ext}^1(P_1,P_2)$、
+全射なら $\operatorname{Ext}^1(P_2,P_1)\twoheadrightarrow\operatorname{Ext}^1(P_2,P_3)$
+があり、いずれも半直交性に反する。
+$\Delta=-1$ なら次数は $(0,0,1)$ で、非零射
+$P_1\xrightarrow{f}P_2\xrightarrow{g}P_3$ の合成は零である。
+従って $f$ は全射でなく単射、$g$ は単射でなく全射である。すると
+\[
+ 0=\operatorname{Ext}^1(P_2,P_2)\twoheadrightarrow
+ \operatorname{Ext}^1(P_2,P_3)\twoheadrightarrow\operatorname{Ext}^1(P_1,P_3)
+\]
+となり矛盾する。各次数は零か一なのでこれで尽くされる。
+\end{proof}
+
+$\mathcal C$ の連接層の圏は遺伝的である。実際、滑らかな曲線上の局所自由分解と、
+層 $\mathcal{E}xt^1$ の台が零次元であること、有限群の不変部分を取る操作の
+完全性から従う。よって補題を $\Perf(\mathcal C)$ に適用できる。
+
+\paragraph{同じ傾きの例外層の数値的制約}
+この曲線ではさらに、同じ傾きの二つの例外層の間の Euler 数の絶対値は一以下である。
 直既約層は半安定である。傾きは $\mathcal C$ の楕円曲線被覆
 $\{a^3+b^3+c^3=0\}\to\mathcal C$ へ引き戻して測り、捩れ層は傾き無限大とする。
 被覆上の Harder--Narasimhan 濾過は一意性で同変になり降下する。
 高い傾きの項 $P$ とそれより低い傾きの項 $Q$ では
 $\operatorname{Ext}^1(Q,P)=\operatorname{Hom}(P,Q\otimes\omega_{\mathcal C})^\vee=0$
 なのでこの濾過は分裂する。
-問題の差が二なら次数は順に $a_{12}=a_{23}=1,\ a_{13}=0$ である。
-Serre 双対性から $\mu_1\ge\mu_2\ge\mu_3$、非零の射 $X_1\to X_3$ から
-$\mu_1\le\mu_3$ となる。
-
-この共通の傾きの半安定層の圏は有限長である。
+一つの傾きの半安定層の圏は有限長である。
 実際、有限傾きでは真の部分対象と商がともにこの傾きなら階数が下がり、
 捩れ層では長さを使える。単純対象は安定層である。
-$\tau=(-)\otimes\omega_{\mathcal C}$ の単純対象上の軌道は長さ一または三で、
+第\ref{sec:mixedcut}節の随伴公式により $\omega_{\mathcal C}^3\simeq\mathcal O$
+なので、$\tau=(-)\otimes\omega_{\mathcal C}$ の単純対象上の軌道は長さ一または三で、
 異なる軌道の間では Hom と $\operatorname{Ext}^1$ がともに零である。
 従って直既約層の組成因子は一軌道に収まり、長さ一の軌道では Euler 形式が零である。
 長さ三の軌道で単純対象を $\tau$ の順に取り、重複度ベクトルを $v,w$ とすると
@@ -642,44 +676,87 @@ $\tau=(-)\otimes\omega_{\mathcal C}$ の単純対象上の軌道は長さ一ま�
  \chi(v,v)=\tfrac12\sum_{i\bmod 3}(v_i-v_{i+1})^2 .
 \]
 例外性から後者は一である。従って $v$ は定数ベクトルを除きある標準基底の
-正負いずれかであり、$w$ も同様である。ゆえに $|\chi(v,w)|\le1$ となり、
-単一次数で二次元以上の射があることに反する。
-\end{proof}
+正負いずれかであり、$w$ も同様である。ゆえに $|\chi(v,w)|\le1$ となる。
 
 \begin{proposition}\label{prop:weakmark}
 標識 (M) は第\ref{sec:mixedcut}節の扇について成り立つ。
+さらに補題\ref{lem:eightimages}の八球面を並べた列に対し、
+(M) と同じ意味の標識が存在する必要十分条件は、各 $\nu$ について
+$A_0,B_0,C_{\nu1}$ がこの巡回順で現れることである。
+同値を列ごとに選ぶとき、該当する線形順序は $8!/4=10080$ 通りである。
 \end{proposition}
 \begin{proof}
-\cite[命題2.2、図5]{Ke} は、上の八球面を原特異点のある distinguished basis
-として与える。まずこの基底を取る。補題\ref{lem:eightimages}と
-補題\ref{lem:mckay}で一つの同値の下での無順序の像は分かっている。
-基点での時計回りの順序と有向圏について
-\cite[第2.3節、定理7.1、式 (7.5)--(7.6)]{KeT} を使う。
-この基底の有向圏の三角化の導来圏は $\Perf(\mathcal C)$ と同値である。
-個々の対象の像はこの定理からは用いない。
-コンパクト球面間の順方向の射は包み込みを外で行うことにより全圏で計算できる。
+\emph{必要性。}
+$\Perf(\mathcal C)$ の例外対 $(E,F)$ では自然な写像
+\[
+ \operatorname{RHom}_{\mathcal C}(E,F)\longrightarrow
+ \operatorname{RHom}_{\mathcal T}(i_*E,i_*F)
+\]
+は擬同型である。実際、Cartier 因子の自己交叉三角よりその錐は
+$\operatorname{RHom}_{\mathcal C}(E,F\otimes\omega_{\mathcal C})[-1]
+\simeq\operatorname{RHom}_{\mathcal C}(F,E)^\vee[-2]=0$ である。
+逆向きは順方向の双対を $[-2]$ ずらしたものである。
 
 $A=A_0,\ B=B_0,\ C=C_{\nu1}$ の三項を取る。
-補題\ref{lem:mckay}のシフトと、Cartier 因子の自己交叉による順方向の射の一致から
-$A\to B,\ B\to C,\ A\to C$ は次数零で次元は順に $2,1,1$ である。
-逆向きはすべて次数二である。従って $ACB,CBA,BAC$ のいずれの順序でも
-$a_{12}+a_{23}-a_{13}=2$ になる。有向圏の三項は例外列なので
-補題\ref{lem:three-degree}に反する。よってどの腕でも巡回順は $ABC$ である。
+補題\ref{lem:eightimages}と補題\ref{lem:mckay}のシフトを選べば
+$A\to B,\ B\to C,\ A\to C$ は次数零で次元は順に $2,1,1$ であり、
+逆向きはすべて次数二である。従って $ABC,BCA,CAB$ では $\Delta=0$、
+$ACB,CBA,BAC$ では $\Delta=2$ になる。
+標識があれば順方向の射の一致により、後者は補題\ref{lem:three-degree}に反する。
 
-ここで列の変更と標識の関係を確認する。既に充満例外列の順像である列に
-隣接 Hurwitz 移動 $(S,T)\mapsto(\tau_S T,S)$ を施せば、
-順方向の射の一致と \cite[系17.17]{SeBook} により
-対応する二項の左変異の順像となる。逆操作は余評価と右変異で同様である。
-一方、先頭を末尾に回すにはこの移動を反復すると、残りの全項に
-先頭の球面による同じ捻りが掛かり、その球面自身もシフトを除いて不変である。
-従って同値の側にも一つの共通の自己同値を許せば、単なる巡回移動の前後で
-標識の存在は同値である。
+\emph{変異と巡回移動。}
+標識を持つ列の隣接二項 $(S,T)$ に対応する例外対を $(E,F)$ とし、
+シフトを $E,F$ に吸収して $H=\operatorname{RHom}_{\mathcal C}(E,F)$ と置く。
+上の擬同型と \cite[系17.17]{SeBook} の完全三角から、標識の同値の下で
+\[
+ \begin{aligned}
+ \tau_S T &\longmapsto i_*\operatorname{Cone}(H\otimes E\to F),\\
+ \tau_T^{-1} S &\longmapsto i_*\operatorname{Cone}(E\to H^\vee\otimes F)[-1]
+ \end{aligned}
+\]
+となる。第二式は逆捻りの余評価三角を使った。
+従って Hurwitz 移動 $(S,T)\mapsto(\tau_S T,S)$ とその逆
+$(S,T)\mapsto(T,\tau_T^{-1} S)$ は左変異と右変異に対応する。
+例えば第一の錐を $L$ とすれば、評価により $\operatorname{RHom}(E,L)=0$、
+従って定義三角と半直交性から
+\[
+ \operatorname{RHom}(L,L)\simeq\operatorname{RHom}(F,L)
+ \simeq\operatorname{RHom}(F,F).
+\]
+$(L,E)$ は元と同じ部分圏を生成する例外対であり、右変異にも双対な議論が使える。
+従っていずれも充満例外列を保つ。
 
-そこで $A$ を先頭にすると三つの $C_{\nu1}$ はすべて $B$ より後に来る。
+先頭 $S_1$ を末尾に運ぶには正の捻りを使う移動を七回施す。結果は
+$(\tau_{S_1}S_2,\ldots,\tau_{S_1}S_8,S_1)$ であり、全項に共通に
+$\tau_{S_1}^{-1}$ を施せば $\tau_{S_1}^{-1}S_1\simeq S_1[1]$ である。
+この共通の自己同値は標識の同値に吸収できるので、
+単なる巡回移動の前後で標識の存在は同値である。
+両方向で直交する二項については Hurwitz 移動は単なる交換になる。
+
+\emph{十分性。}
+巡回移動で $A$ を先頭にすれば三つの $C_{\nu1}$ はすべて $B$ より後に来る。
 各 $C_{\nu2}$ は $C_{\nu1}$ 以外の全項と両方向で直交する。
-第一腕項より前にある第二腕項は直交交換で先頭へ運び、巡回移動で最後へ送る。
+対応する第一腕項より前にある第二腕項は直交交換で先頭へ運び、巡回移動で最後へ送る。
 あとは直交交換だけで補題\ref{lem:mckay}の順になるため、
 操作を逆にたどって所望の順序を得る。
+$A$ を先頭にしたとき四項 $B,C_{11},C_{21},C_{31}$ のうち
+$B$ が最初という条件だけなので、切れ目の八通りを戻すと $8\cdot7!/4$ 通りを得る。
+これは対象列の分類であり、各順序を同一の消滅路系から読み取る主張は含まない。
+
+\emph{消滅路の順序。}
+\cite[命題2.2、図5]{Ke} は上の八球面が適切な順序で原特異点の
+distinguished basis になることを与える。その基点での時計回りの巡回順に
+切れ目を入れ、有向圏を取る
+\cite[定義2.19、注意2.20、定理7.1、式 (7.5)--(7.6)]{KeT}。
+この有向圏の有界導来圏は $\Perf(\mathcal C)$ と同値である。
+ここで用いるのは基底の選択によらない導来同値である。
+\cite[式 (7.7)]{KeT} の計算用の基底と \cite[図5]{Ke} の八球面との
+項別の同定や、この導来同値での個々の対象の像は仮定しない。
+順方向の射はコンパクト球面間の Floer 理論で与えられ、
+包み込みを外で行うことにより全圏の射と一致する。
+従って有向圏の例外列にも上と同じ $\Delta$ の計算が適用でき、
+補題\ref{lem:three-degree}から各腕の巡回順は $ABC$ である。
+十分性によってこの基底に標識を得る。
 
 最後に \cite[注意4.2]{KeT} の通り $x_1^3+x_2^3+x_3^3$ 自身を
 $T_{3,3,3}$ の代表に使える。別の滑らかな斉次三次式から比較する場合も、
@@ -709,8 +786,10 @@ Milnor 球の境界での横断性を保てば、内部の臨界点は重複度�
 運ばれた球面の同位は一次コホモロジーが零なので Hamilton 同位である。
 ここでは基点を含む正則部分と消滅円板の近傍を同時に移す。
 同じ Morse 化での二つの基底は
-\cite[定理2.22、補題2.23]{KeT} により隣接 Hurwitz 移動で結ばれる。
-従って上の変異との両立により、指定した $P_a$ の扇でも (M) が成り立つ。
+\cite[式 (2.29)--(2.31)、定理2.22、補題2.23]{KeT} により隣接 Hurwitz 移動で結ばれる。
+この規約では後の路の始めに前の路に沿う時計回りの一周を加えて交換すると
+球面の対は $(\tau_S T,S)$ になる。切れ目をまたぐ移動では先に巡回移動で
+切れ目を移せる。従って上の変異との両立により、指定した $P_a$ の扇でも (M) が成り立つ。
 \end{proof}
 
 \begin{proof}[定理\ref{th:mhms} (ii) の証明の結び]

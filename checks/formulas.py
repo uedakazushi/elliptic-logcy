@@ -1,5 +1,6 @@
 """Exact checks for the numerical formulas in both papers. Python 3.10+, SymPy."""
 from itertools import permutations, product
+from math import gcd
 from sympy import discriminant, prod, expand, symbols, series, zeros, Rational, eye, Matrix, ZZ, kronecker_product
 from sympy.matrices.normalforms import smith_normal_form
 
@@ -95,6 +96,48 @@ def check_matrix(e, n, a, b):
         side = legs[subdivision % 2]
         j = len(side)//2
         side.insert(j, tuple(x+y for x,y in zip(side[j-1],side[j])))
+
+
+def quotient_centres():
+    # The lattice from the two covers, after dividing out pseudoreflections.
+    for n in range(1, 61):
+        signatures = set()
+        for e in (2, 3):
+            for a in range(e):
+                b = (n-a) % e
+                ga, gb = gcd(e, a), gcd(e, b)
+                order = n*e//(ga*gb)
+                assert (n-a)//gb * (e//ga) + (a//ga) * (e//gb) == order
+                assert gcd((n-a)//gb, e//gb) == gcd(a//ga, e//ga) == 1
+                r = int(a != 0) + int(b != 0)
+                if a <= b:
+                    # At r=1 the number of torsion curves distinguishes d=3,4.
+                    sig = order, (1 if e == 3 else 2) if r == 1 else 0
+                    assert sig not in signatures
+                    signatures.add(sig)
+                for ell in range(-12, 13):
+                    # The smallest exponent at fixed winding; multiply by (xy)^e.
+                    q0 = max(0, -n*ell)
+                    q = q0 + (-a*ell-q0) % e
+                    p = q+n*ell
+                    m = (-a*ell-q)//e
+                    assert min(p, q) in range(e)
+                    assert (p-q, q+e*m) == (n*ell, -a*ell)
+                    assert (p % gb, q % ga) == (0, 0)
+                    assert (p % e, q % e) == ((b*ell) % e, (-a*ell) % e)
+                    # A winding divisible by e is the AB=H^n subring.
+                    if ell % e == 0:
+                        assert (p, q) == (n*max(ell, 0), n*max(-ell, 0))
+                if (e, n, a) in ((2, 2, 1), (3, 1, 2)):
+                    for p, q in product(range(25), repeat=2):
+                        lattice = (p-q) % n == 0 and (q+a*((p-q)//n)) % e == 0
+                        assert lattice == ((p+q) % order == 0)
+                if r == 1:
+                    # Redistribute the powers of a unit on each principal open.
+                    for weight in (-e, 1):
+                        assert len({weight*i % n for i in range(n)}) == n
+        assert len(signatures) == (3 if n % 2 else 4)
+    print("Quotient lattices, both Veronese examples and fixed-n counts OK (n=1..60)")
 
 
 def veronese():
@@ -303,6 +346,7 @@ def marked_fibre():
 
 if __name__ == '__main__':
     check_refinements()
+    quotient_centres()
     # A diagonal pencil, fixed smooth infinity section and smooth fibre at t=0.
     x, t = symbols("x t")
     delta = discriminant(prod(x-a for a in range(1, 5)) * (x-5-t), x)
