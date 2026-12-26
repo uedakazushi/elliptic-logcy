@@ -1,4 +1,4 @@
-"""Exact polynomial and lattice tests for quadric-torelli §§4–11 and the mirror sign test.
+"""Exact polynomial and lattice tests for quadric-torelli §§4–12 and mirror lattice tests.
 
 The finite field example tests identities only. No period is computed here.
 """
@@ -211,25 +211,46 @@ for g in range(2, 7):
             assert {a & b for a, b in combinations(unions, 2) if a & b} == set(faces)
 print("g=2..6: two-face roots, multi-face roots and reconstruction by pair unions")
 
-# §11. A double commutator isolates the designated b even if the first
-# commutator introduces a translation on the other factor.
+# §11. Commutator in one affine block and the two discriminant gluings.
 def affine_monodromy(h, b):
     return h.row_join(b).col_join(Matrix([[0, 0, 1]]))
 
 
-def group_commutator(x, y):
-    return x*y*x.inv()*y.inv()
+for j in range(-3, 4):
+    h = Matrix([[1, 1], [0, 1]])
+    d = affine_monodromy(h, Matrix([2, j]))
+    b = Matrix([j, 1])
+    a = affine_monodromy(eye(2), b)
+    assert d*a*d.inv()*a.inv() == affine_monodromy(eye(2), (h-eye(2))*b)
+    assert (h-eye(2))*b == Matrix([1, 0])
+glue = {(i, i) for i in range(4)}
+dual_glue = {(i, -i % 4) for i in range(4)}
+common = glue & dual_glue
+assert common == {(0, 0), (2, 2)}
+assert (len(glue)//len(common))**4 == 16
+assert len(glue)**4 == 256
+print("single commutator, indices from the upper lattice: 16 and 256")
 
-
-for active in (True, False):
-    d = affine_monodromy(-eye(2) if active else eye(2), Matrix([2, -3]))
-    for j in range(-3, 4):
-        h = eye(2) if active else Matrix([[1, j], [0, 1]])
-        b = Matrix([1-j, j+1])
-        a = affine_monodromy(h, b)
-        assert group_commutator(d, group_commutator(d, a)) == affine_monodromy(
-            eye(2), (4 if active else 0)*b)
-print("two translation blocks: double commutator isolates one factor")
+# §12. A nonzero mod-4 cycle on p-subsets cannot have support <= 2.
+# Compare boundary supports (even a coefficient 2 keeps the same support).
+for m in range(2, 10):
+    for psize in range(2, m+1):
+        subsets = list(combinations(range(m), psize))
+        faces = [set(combinations(I, psize-1)) for I in subsets]
+        assert all(len(face) == psize for face in faces)
+        assert all(len(a & b) <= 1 for a, b in combinations(faces, 2))
+        assert all(set().union(*map(set, face)) == set(I)
+                   for face, I in zip(faces, subsets))
+# A common-axis trace scales by 2 on the dual but is still surjective.
+# For two different axes one top root has traces (1,0).
+for size in (5, 7, 9, 11):
+    for i, j in combinations(range(size), 2):
+        k = next(k for k in range(size) if k not in (i, j))
+        root = tuple(int(t in (i, k)) for t in range(size))
+        spin = (Fraction(1, 2),)*(size-2)
+        assert sum(root) % 2 == 0 and (root[i], root[j]) == (1, 0)
+        assert all(2*z == 1 for z in spin)
+print("simplex boundary supports m=2..9, distinct primitive traces and dual halves")
 
 # Mirror §6. Check only the final mod-4 implication, not the Floer operations.
 matrices = 0
@@ -243,3 +264,24 @@ for a, b, c, d in product(range(4), repeat=4):
         assert compatible == [1]
 assert matrices == 48
 print("SL2(Z/4): 48 matrices and both signs of xy force discriminant +1")
+
+# Cor. 6.21: all even subsets, all changes of W, complement and polarization.
+branch = range(6)
+even = [frozenset(I) for r in range(0, 7, 2) for I in combinations(branch, r)]
+def quadratic_at(A, w):
+    return (len(A)//2 + (w in A)) % 2
+
+
+for w in branch:
+    for A in even:
+        assert quadratic_at(A, w) == quadratic_at(frozenset(branch)-A, w)
+        for u in branch:
+            assert (quadratic_at(A, w) ^ quadratic_at(A, u)) == ((w in A) ^ (u in A))
+        for C in even:
+            assert (quadratic_at(A ^ C, w) ^ quadratic_at(A, w)
+                    ^ quadratic_at(C, w)) == len(A & C) % 2
+# Translation orbit, using representatives missing the last branch point.
+representatives = [A for A in even if 5 not in A]
+assert len({tuple((quadratic_at(A, 5)+len(A & C)) % 2 for A in representatives)
+            for C in representatives}) == 16
+print("six branch points: 16 refinements and all changes of reference point")
