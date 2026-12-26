@@ -353,7 +353,35 @@ def check_marked_and_massey():
     assert theta*H+H*theta == -q*unit and (H*H).is_zero_matrix
 
 
+def check_nonprojective_and_transport():
+    x,y,t,u,v,r,w,e = s.symbols('x y t u v r w e')
+    a,b = -3,t+2
+    delta = -16*(4*a**3+27*b**2)
+    assert s.expand(delta+432*t*(t+4)) == 0
+    j = s.cancel(-1728*64*a**3/delta)
+    assert s.cancel(j+6912/(t*(t+4))) == 0
+    assert s.cancel(t*j.diff(t)-13824*(t+2)/(t*(t+4)**2)) == 0
+    assert s.cancel(j.subs(t,(1+e)*t).diff(e).subs(e,0)-t*j.diff(t)) == 0
+    assert s.expand(y**2-(x-1)**2*(x+2)-t-(y**2-x**3-a*x-b)) == 0
+    assert s.expand(u*v-r*w-((u-r)*v-r*(w-v))) == 0
+    assert s.expand(((1-e)*(1+e)-1)*u*v + e**2*u*v) == 0
+    # Points over the fibre product of two dual-number rings.
+    coeffs = s.Matrix([[1,2*s.I],[1,-2*s.I]])
+    uv = s.Matrix([[-2*s.I,2*s.I],[1,1]])
+    assert coeffs*uv == s.Matrix([[0,4*s.I],[-4*s.I,0]])
+    # Consecutive monomial relations for O(d) on the exceptional line.
+    for d in range(1,10):
+        relations = s.zeros(d,d-1)
+        for k in range(d-1):
+            relations[k,k],relations[k+1,k] = -v,u
+        for k in range(d):
+            minor = relations.copy()
+            minor.row_del(k)
+            assert s.expand((-1)**k*minor.det()-u**(d-k-1)*v**k) == 0
+
+
 if __name__ == '__main__':
+    check_nonprojective_and_transport()
     check_marked_and_massey()
     check_pairs()
     check_coordinates()
@@ -362,4 +390,4 @@ if __name__ == '__main__':
     check_four_nodes()
     check_groups()
     check_outer_labels()
-    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, four-node strata, Cech class, paired syzygies, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, four-node strata, fibre product, elliptic deformation, consecutive minors, Cech class, paired syzygies, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')

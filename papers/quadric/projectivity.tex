@@ -1,0 +1,136 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{部分小解消の射影性と例外曲線上の次数}
+
+定理\ref{th:partial-resolution}の局所自明性を仮定する。
+固有な持ち上げの射影性は、解消点を除いた開集合上で判定できる。
+ここで射影的とは、底上の有限型準連接層の射影化への閉埋め込みを持つことをいう。
+
+\begin{proposition}[射影的持ち上げの判定]\label{prop:projective-lift}
+$Z_A^\circ=Z_A\setminus\Sigma$、$Z^\circ=Z\setminus\Sigma$、
+$C_p=\pi^{-1}(p)$ ($p\in\Sigma$) とする。
+定理\ref{th:partial-resolution}の任意の固有な持ち上げ $\pi_A:M_A\to Z_A$ について、
+制限は同型
+\[
+ \operatorname{Pic}(M_A)\xrightarrow{\sim}\operatorname{Pic}(Z_A^\circ),
+ \qquad
+ \operatorname{Pic}(M)\xrightarrow{\sim}\operatorname{Pic}(Z^\circ)
+\]
+を与える。$L\in\operatorname{Pic}(Z_A^\circ)$ の特殊化を $M$ へ延長した束を
+$\overline L_0$ と書く。このとき $\pi_A$ が射影的であるための必要十分条件は
+\[
+  \operatorname{Pic}(Z_A^\circ)\longrightarrow\Z^\Sigma,\qquad
+  L\longmapsto\bigl(\deg(\overline L_0|_{C_p})\bigr)_{p\in\Sigma}
+\]
+の像が全成分正のベクトルを含むことである。$L$ の線形化は仮定しない。
+\end{proposition}
+\begin{proof}
+$Z_A^\circ$ 上で $\pi_A$ は同型である。実際、両側とも $A$ 上平坦で
+特殊化が同型なので、極大イデアルの冪による濾過の各商で同型になる。
+$\Sigma$ を含み、残りの節点を避けるアファイン開集合 $U\subset Z$ を取り、
+$M_U=\pi^{-1}(U)$、$U^\circ=U\setminus\Sigma$ と置く。
+$M_U$ は正則で、除いた例外曲線の余次元は二なので、
+$U^\circ$ 上の直線束は因子の閉包により $M_U$ へ延びる。
+これを $Z^\circ$ 上の束と貼って特殊ファイバーでの全射性を得る。
+
+さらに $\mathbf R\pi_*\OO_M=\OO_Z$ と $U$ のアファイン性から
+$H^2(M_U,\OO)=0$ であり、各節点での深さが三なので
+$H^1(U^\circ,\OO)=H^2_\Sigma(U,\OO)=0$ である。
+従って小拡大ごとの単元完全列により、$M_U$ 上の延長は
+$M_A$ の対応する開集合へ持ち上がり、重なりでは $L$ と同型になる。
+これで変形後も全射である。
+また例外曲線の和を $C$ とすると、$C$ 上の各点で $M$ の深さは二以上なので、
+$M$ 上の任意の直線束の $C$ に台を持つ局所コホモロジーの零次と一次は消える。
+$M_A$ 上の直線束を底の極大イデアルの冪で濾過すると、平坦性により
+各商は特殊化の有限直和なので、同じ消滅が従う。
+二つの直線束の間の同型とその逆は、比の束とその双対の切断として
+$C$ を越えて一意に延びる。これで単射性も得る。
+
+固有射 $\pi_A$ の正次元の幾何ファイバーは $C_p\simeq\PP^1$ だけである。
+従ってファイバーごとの豊富性判定と固有射の射影性判定
+（Stacks Project, \href{https://stacks.math.columbia.edu/tag/0D2S}{Tag 0D2S}、
+\href{https://stacks.math.columbia.edu/tag/0BCL}{Tag 0BCL}）から結論を得る。
+必要なら相対豊富束の全移送のテンソル積を取れば、正次数を保って線形化できる。
+\end{proof}
+
+\begin{example}[固有な持ち上げが射影的にならない一次変形]\label{ex:nonprojective-lift}
+$G$ を自明群とし、$B=\Spec\C[t,(t+4)^{-1}]$ 上の平面三次曲線族
+\[
+ S\subset\PP^2_B,\qquad y^2z=x^3-3xz^2+(2+t)z^3
+\]
+の自己ファイバー積 $Z=S\times_B S$ を取る。
+$\pi:M\to Z$ を対角のブローアップとする。
+$A=\C[\epsilon]/(\epsilon^2)$、$B_A=B\times\Spec A$ とし、
+$S_A=S\times\Spec A$ の式で $t$ を $(1+\epsilon)t$ に替えた族を $S'_A$ とする。
+このとき $Z_A=S_A\times_{B_A}S'_A$ への $\pi$ の固有な持ち上げと
+定理\ref{th:partial-resolution}の埋め込みの持ち上げは存在するが、
+射影的な持ち上げは存在しない。
+\end{example}
+\begin{proof}
+各曲線族の方程式は各ファイバーで非零なので相対 Cartier 因子を定め、
+各族は平坦である。特に $Z_A$ は $A$ 上平坦である。
+$S$ は $z=1$ では $t$ 偏微分、無限遠では $z$ 偏微分から滑らかである。
+判別式は $-432t(t+4)$ だから、特異ファイバーは
+$t=0$ の既約節点三次曲線だけである。その節点 $(x,y)=(1,0)$ で $z=1$ とし、
+完備局所座標 $u=y+(x-1)\sqrt{x+2}$、$v=y-(x-1)\sqrt{x+2}$ を取ると
+$uv=t$ である。第二因子の同じ座標を $r,s$ と書く。
+少なくとも一方で $S\to B$ が滑らかなら、他方への射影も滑らかである。
+従って $Z$ の特異点は節点の対一つだけで、そこでは
+\[
+  uv-rs=(u-r)v-r(s-v)=0 .
+\]
+対角のイデアルは $(u-r,s-v)$ で、他では可逆なので、
+$\pi$ は射影的小解消である。変形後の式 $rs=(1+\epsilon)uv$ は
+新しい座標 $r'=(1+\epsilon)^{-1}r$ で $r's=uv$ となる。
+よってこの一点を $\Sigma$ として定理\ref{th:partial-resolution}が適用できる。
+
+\paragraph{一般ファイバーにおける直線束}
+$K=\C(t)$、$K_\epsilon=K[\epsilon]/(\epsilon^2)$ とし、
+$S$ の一般ファイバーを $E$、$S_A,S'_A$ の $\Spec K_\epsilon$ への制限を
+順に $E_1,E_2$ と書く。$E_1$ は $E$ の自明な変形である。
+$E_2$ の $j$ 不変量は
+\[
+ j(t)+\epsilon t j'(t),\qquad j(t)=\frac{-6912}{t(t+4)},\qquad t j'(t)\ne0
+\]
+なので、$E_2$ は曲線としても非自明な変形である。
+実際、曲線の自明化があれば平行移動で零切断を合わせられる。
+
+$E_1\times_{K_\epsilon}E_2$ 上の任意の直線束の特殊化は
+$E\times_K E$ 上で二つの直線束の外積になることを示す。
+第一射影 $p_1$ のファイバー上の次数は底が連結なので一定である。
+第二因子の零切断の整数倍で捻り、各ファイバーで
+次数一となる束 $N$ を得る。各幾何ファイバーで $h^0=1,\ h^1=0$ なので、
+完全直像と基底変換（Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/0A1H}{Tag 0A1H}）により
+$\mathbf R p_{1*}N$ は零次の直線束である。
+評価 $p_1^*p_{1*}N\to N$ は各幾何ファイバーで単純零点を一つ持つ。
+従って零因子から $E_1$ への射は相対微分によりエタールで、
+固有かつ次数一なので同型である。すなわち
+$N\simeq p_1^*p_{1*}N\otimes\OO(\Gamma_f)$ となる射 $f:E_1\to E_2$ がある。
+
+$f$ の特殊化 $f_0:E\to E$ が非定数なら、標数零の種数一曲線の間の
+非定数射なので Hurwitz の公式により有限エタールである。$E_2$ の一次変形類
+$\kappa\in H^1(E,T_{E/K})$ は
+\[
+  f_0^*\kappa=0\quad\text{in } H^1(E,f_0^*T_{E/K})
+\]
+を満たす。実際、$E_2$ をアファイン開被覆上で自明化すると、
+遷移の一次項が $\kappa$ を表し、その引き戻しは
+自明な始域からの射 $f$ の各表示の一次項の差になる。
+一方、有限エタール射のトレースを次数で割ればこの引き戻しは分裂単射である。
+従って $\kappa=0$ となり、$E_2$ の非自明性に反する。
+よって $f_0$ は定数であり、グラフの特殊化は第二因子の $K$ 有理点 $f_0(0)$ の逆像である。
+捻りを戻しても特殊化は外積である。
+
+\paragraph{例外曲線上の次数}
+$Z_A^\circ$ 上の任意の直線束 $L$ に対し、命題\ref{prop:projective-lift}の
+$\overline L_0$ を考える。一般ファイバーは解消点を避けるので、
+上で示した通り $\overline L_0|_{E\times_K E}$ は外積である。
+各因子の束は因子の閉包により正則曲面 $S$ へ延びる。
+それらの引き戻しを除くと $M$ 上に残る束は垂直因子で表せる。
+$Z\to B$ の全ファイバーは整で、$\pi$ の例外集合の余次元は二だから、
+$M$ 上の各垂直素因子は $B$ の一点の引き戻しに重複度一で等しい。
+従って $\overline L_0$ は $Z$ からの引き戻しであり、例外曲線上の次数は常に零である。
+これで同命題により射影性が排除される。
+なお $H^2(Z,\OO_Z)$ は $B$ の一般点で局所化すると
+$H^2(E\times_K E,\OO)\simeq K$ となり、消滅しない。
+\end{proof}

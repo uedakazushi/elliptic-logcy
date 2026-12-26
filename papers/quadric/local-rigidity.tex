@@ -1,0 +1,112 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\begin{lemma}[特異点圏で剛な対象による平滑化の障害]\label{lem:rigid-local-node}
+$R$ を複素三様体の通常二重点の完備局所環とし、有限群 $H$ が
+$R$ に作用するとする。$Z_*=[\Spec R/H]$ と置き、
+$F\in D^b_{\mathrm{coh}}(Z_*)$ の
+$\mathcal S_*=(D^b_{\mathrm{coh}}(Z_*)/\Perf(Z_*))^\natural$
+での像を $\bar F$ とする。
+\[
+       \bar F\ne0,\qquad
+       \operatorname{Hom}_{\mathcal S_*}(\bar F,\bar F[1])=0
+\]
+と仮定する。剰余体 $\C$ の可換局所 Artin $\C$ 代数 $A$ に
+$H$ は自明に作用し、$R_A$ は完備局所環としての $R$ の
+$H$ 同変な $A$ 平坦変形とする。
+$H$ 同変な $R_A$ 加群の複体 $F_A$ で
+$F_A\otimes_A^{\mathbf L}\C\simeq F$ となるものがあれば、
+$R_A$ は特殊ファイバーの同定を保って $H$ 同変に $R\otimes_\C A$ と同型である。
+\end{lemma}
+\begin{proof}
+\paragraph{同変な方程式}
+$\mathfrak m$ を $A$ の極大イデアルとする。
+$R$ の余接空間の基底を平均により $H$ 同変に $R_A$ に持ち上げ、
+変数にこの線形作用を与えた $S_A=A[[z_1,z_2,z_3,z_4]]$ から
+$R_A$ への全射を取る。実際、還元後は完備性により全射であり、
+$\mathfrak m$ は冪零である。$S=\C[[z_1,z_2,z_3,z_4]]$ とする。
+平坦性から核の還元は $S\to R$ の核であり、
+従って核は一つの方程式で生成される。
+特殊ファイバーの方程式の非退化二次部を $f$ とする。
+$H$ は $\C f$ にある指標で作用するので、その指標への射影を取れば
+二次部を保って方程式全体にも同じ指標を持たせられる。
+
+まず特殊ファイバーで次数 $j\ge3$ の項を順に消す。
+四偏微分が一次式全体を張るので、消したい斉次項は
+次数 $j-1$ の係数を持つ導分 $D$ により $D(f)$ と書ける。
+$f$ とこの項の指標が一致するため、$D$ を共役平均しても同じ値を得る。
+従って同変な座標変更を順に行い、完備性により方程式を $f$ にできる。
+次に $\mathfrak m$ の冪について一段ずつ、誤差の非定数部分を
+同様に消す。今度は導分の係数が小拡大の核に入るので、
+変数に関する定数を含む修正も許され、修正の二次以上の項は消える。
+これで
+\[
+                     R_A=S_A/(f-\sigma),\qquad \sigma\in\mathfrak m
+\]
+を得る。特に指標が非自明なら $\sigma=0$ である。
+以下 $\sigma\ne0$ と仮定し、初めて非零になる切断に
+$R_A,F_A$ を導来基底変換する。再びその底を $A$ と書くと、
+$\sigma\in N,\ \mathfrak m N=0$ となる小拡大の核 $N$ があり、
+$A'=A/N$ 上では同変な積になっている。
+
+\paragraph{関係加群の剛性}
+$A$ を剰余体で濾過すると $F_A$ は有界連接である。
+有限個の生成元の全移送を使い、上に有界な同変複体 $P^\bullet$ で
+各項が $R_A$ 上有限自由となる分解を取る。
+十分小さい $i$ で
+\[
+ M_A=\operatorname{coker}(P^{i-1}\longrightarrow P^i),
+ \qquad M=M_A\otimes_A\C
+\]
+と置く。左側の尾部は $M_A$ の $A$ 平坦分解を与え、
+$j>0$ で $\operatorname{Tor}^A_j(M_A,\C)=H^{i-j}(F)=0$ だから
+$M_A$ は $A$ 平坦である。実際、有限長加群の濾過により
+全てのイデアル商に対しても同じ消滅が従う。
+特殊ファイバーで深さ補題を繰り返すと $M$ は極大 Cohen--Macaulay である。
+切断の残りの有限自由部分は完全なので、$\mathcal S_*$ で $M$ の像は
+$\bar F$ のシフトである。特に $M$ は同変構造を忘れても非自由である。
+
+$R$ は Gorenstein なので $\mathbf R\operatorname{Hom}_R(M,R)$ は
+零次に集中する。従って
+$\mathbf R\operatorname{Hom}_R(M,R)\otimes_R^{\mathbf L}M$
+の正次数は消える。補題\ref{lem:singular-factors}の証明の
+評価写像の錐をこの局所環で用い、平均により不変部分を取ると
+\[
+       \Ext^1_R(M,M)^H
+          \simeq\operatorname{Hom}_{\mathcal S_*}(\bar F,\bar F[1])=0 .
+\]
+これにより $M_A\otimes_A A'$ は同変に $M\otimes_\C A'$ と同型である。
+実際、$A'$ に至る各小拡大 $B\to B'$ の核を $J$ とし、
+$M_B=M_A\otimes_A B$ と書く。前段の自明化による
+$M\to M_{B'}$ に沿って
+\[
+        0\longrightarrow M\otimes_\C J\longrightarrow M_B
+          \longrightarrow M_{B'}\longrightarrow0
+\]
+を引き戻す。得られた $R$ 加群の拡大類は $H$ 不変なので零である。
+分裂を平均し、$B$ 線形に延ばすと $M\otimes_\C B\to M_B$ が得られ、
+これは平坦性と冪零性から同型である。
+
+\paragraph{極小表示の定数項}
+ここからは同変構造を忘れる。$S$ 上でも $M$ の深さは三なので、
+正則局所環上の Auslander--Buchsbaum 公式と $fM=0$ から極小自由分解
+\[
+            0\longrightarrow S^r\xrightarrow{D} S^r
+                  \longrightarrow M\longrightarrow0
+\]
+を得る。$DL=f1_r$ となる行列 $L$ は存在し、$D$ の単射性から一意である。
+変数を零とした値を $(0)$ で表すと、極小性から $D(0)=0$ であり、
+$L(0)$ は非可逆である。実際、可逆なら $D=fL^{-1}$ となり $M$ は $R$ 上自由になる。
+
+前段の自明化を使い、この分解の $A'$ への係数拡大を
+$M_A$ の $S_A$ 自由分解に持ち上げる。生成元を持ち上げた全射の核は
+$A$ 平坦で、$A'$ に還元すると $D$ の列が基底をなす。
+これらの持ち上げは平坦性と冪零性から再び基底をなす。
+得られた行列を $D_A$ とすれば
+$D_A L_A=(f-\sigma)1_r$ となる $L_A$ があり、
+一意性から $L_A$ も $A'$ 上で $L$ に戻る。
+従って $D_A(0)$ の全成分は $N$ に入り、$N^2=0$ より
+\[
+                   D_A(0)L(0)=-\sigma 1_r .
+\]
+これを $\ker L(0)\subset\C^r$ の非零ベクトルに適用すると
+$\sigma\ne0$ に矛盾する。
+\end{proof}

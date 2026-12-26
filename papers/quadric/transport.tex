@@ -1,0 +1,307 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{特殊化の同定と特異点圏の移送}\label{sec:node-transport}
+
+定理\ref{th:four-node-lift}の二軌道の場合には、節点を交換する幾何的な
+対合と穿孔上の行列式が使えた。一般の自己同値については、移送後に
+行列式の次数が相殺される可能性があり、自己同値を変形族に延ばせるとも限らない。
+そこで必要性には特異点圏での一次自己射を、十分性にはその圏を通じた貼合せを使う。
+
+\input{quadric/local-rigidity}
+
+定理\ref{th:partial-resolution}の記号で
+\[
+ \mathcal P=\Perf([Z/G]),\quad\mathcal C=\Perf([M/G]),\quad
+ \mathcal D=D^b_{\mathrm{coh}}([Z/G]),\quad
+ \mathcal S=(\mathcal D/\mathcal P)^\natural,\qquad i=\mathbf L\pi^*
+\]
+と置く。$\mathcal S$ で節点の $G$ 安定な集合 $B$ の外への制限が消える
+直積因子を $\mathcal S_B$ と書く。$\alpha$ を $\mathcal P$ の
+$\C$ 線形森田自己同値とし、右加群の移送から来る $\mathcal S$ 上の
+自己同値を $\alpha_{\mathrm{sg}}$ と書く。これらの記述も以下で示す。
+
+\begin{theorem}[任意の同定に対する持ち上げ判定]\label{th:node-transport}
+$T$ を $Z_A$ が局所自明な節点全体とする。外側の導来特殊化に標準同定を用い、
+特殊化した埋め込みを $i\alpha$ と指定する。
+定理\ref{th:partial-resolution} (3) の意味の持ち上げが存在するための
+必要十分条件は
+\begin{equation}\label{eq:sg-transport}
+             \alpha_{\mathrm{sg}}^{-1}(\mathcal S_\Sigma)
+                       \ \subseteq\ \mathcal S_T
+\end{equation}
+である。同定を忘れる場合は、これを満たす $\alpha$ の存在が必要十分である。
+$T$ に沿う別の射影的部分小解消の存在は仮定しない。
+完備局所 Noether 底上の整合的な系については、全切断に共通の $T$ を使えばよい。
+\end{theorem}
+
+\begin{proof}
+\paragraph{有界連接圏と特異点圏の復元}
+右加群による延長は準連接導来圏の直和を保つ同値である。
+非固有な場合にもこれが有界連接圏を保つことを確認する。
+局所閉埋め込み $j:Z\to\PP^m$ を取り、$\OO(0),\ldots,\OO(m)$ の
+制限を自明部分群から誘導した有限個の完全対象を使う。
+それらからの射は同変構造を忘れて $\mathbf Rj_*$ を取った後の
+各捻りからの射である。射影空間の対角の分解により、
+これらの射複体のコホモロジーの上下界から元の複体の上下界が
+一定のずれを除いて得られる。実際、$\mathbf Rj_*$ の値を復元した後、
+$Z$ が閉となる開集合へ制限すると閉埋め込みによる完全忠実な
+層の直像がコホモロジー層に現れる。逆に任意の固定した完全対象からの
+射は、有限アファイン被覆により上下界を一定量しか変えない。
+従って試験対象の逆像と順像を用いれば、同値とその逆は一様な幅で
+上下界を保つ。
+
+有界な対象 $F$ が連接である条件は、任意の整数 $r$ に対して
+完全対象から $F$ への射で錐が次数 $r$ 以下となるものが存在することである。
+一方向は豊富束の負の捻りとその誘導による上に有界な有限階数局所自由分解を
+切って得る。逆は固定した次数で十分低くまで近似すればよい。
+よって $\alpha$ は $\mathcal D$ と $\mathcal S$ に作用する。
+
+各節点軌道の代表 $p$ で完備化し、安定化群 $G_p$ を用いると
+\[
+ \mathcal S\simeq\prod_{[p]}
+ \left(D^b_{\mathrm{coh}}([\Spec\widehat{\OO}_{Z,p}/G_p])/
+                        \Perf([\Spec\widehat{\OO}_{Z,p}/G_p])\right)^\natural .
+\]
+実際、補題\ref{lem:singular-factors}の評価写像の錐による射の計算は、
+完全対象の生成性と有限群の平均によりこの場合にも通用する。
+Gorenstein 性から双対が有界連接で、錐の各コホモロジーは
+節点に台を持つ有限長層である。有限長の \v{C}ech 計算により射は保たれる。
+各完備局所環で、極大イデアルと同じ根基を持つ有限個の不変函数を取る。
+例えば各座標の全移送から作る基本対称式でよい。
+非同変な商での零次自己射は有限長なので高い冪の Koszul 複体を掛けると、
+平均により同変な商でも元の対象は得られた対象の直和因子となる。
+これは有限長同変加群から生成され、従って閉点の剰余体の全表現から生成される。
+それらは軌道上の層から得られる。以上で直積分解を得る。
+同じ議論は節点の一部だけを含む安定な開集合でも使える。
+
+\paragraph{商と混合射}
+$\mathcal Q=(\mathcal C/i\mathcal P)^\natural$、$q:\mathcal C\to\mathcal Q$ とする。
+$\mathbf R\pi_*$ は $i\mathcal P$ に関する混合射を両方向に保つ。
+一方は随伴による。他方には任意の完全対象 $Y$ で自然な比較
+\[
+             \mathbf R\pi_*(Y^\vee)\longrightarrow(\mathbf R\pi_*Y)^\vee
+\]
+が同型であることと射影公式を用いる。比較は積と
+$\mathbf R\pi_*\OO_M=\OO_Z$ から来るので、同変構造を忘れて完備化で確かめればよい。
+標準小解消の完備局所底への引き戻しでは $\OO,\OO(1)$ が完全圏を厚生成する。
+実際、元の全空間への射はアファインであり、さらに $\PP^1$ への射も
+アファインなので、$\PP^1$ 上の二束からの引き戻しで生成する。
+$\OO(1)$ と $\OO(-1)$ の高次直像は形式函数定理で消える。
+零次は例外曲線を除いた直線束の直像である。例外曲線は正則な全空間で
+余次元二だからである。前者は平面イデアル $I=(x,h)$ で、
+商が正則二次元なので極大 Cohen--Macaulay である。
+後者は反射性によりその双対であり、比較は穿孔上で同型だから結論を得る。
+
+$F=\alpha^{-1}\mathbf R\pi_*$ とし、商に誘導される関手を
+$b:\mathcal Q\to\mathcal S$ とする。補題\ref{lem:node-pullback}により
+\begin{equation}\label{eq:transport-gluing}
+ \mathcal C\simeq \mathcal D\mathop{\times}\limits^h_{\mathcal S}\mathcal Q,\qquad
+ X\longmapsto(FX,qX,\theta_X),\qquad i\alpha P\longmapsto(P,0,0).
+\end{equation}
+ここで $\theta_X$ は商での標準同型である。
+
+\paragraph{解消した全因子を検出する対象}
+相対豊富束の全移送のテンソル積に正則表現を掛けたものを $E$ とし、
+$V=qE$ と置く。次が成り立つ。
+\begin{equation}\label{eq:detect-rigid}
+ \thick(bV)=\thick(b\mathcal Q)=\alpha_{\mathrm{sg}}^{-1}(\mathcal S_\Sigma),
+ \qquad \operatorname{Hom}^1_{\mathcal S}(bV,bV)=0 .
+\end{equation}
+実際、移送前には $\Sigma$ 外の成分は消える。各解消点で束の次数を
+$d>0$ とする。$\PP^1$ の二変数の次数 $d-1$ の単項式と
+隣り合う項の一次関係から得る完全列
+\[
+      0\longrightarrow\OO^{d-1}\longrightarrow
+        \OO(1)^d\longrightarrow\OO(d)\longrightarrow0
+\]
+を小解消に引き戻す。従って同変構造を忘れると束の直像は
+特異点圏で $I^{\oplus d}$ である。$I$ は生成元で奇次数の自己射は消える
+（補題\ref{lem:singular-factors}の二周期分解を完備化する）。
+正則表現を掛けると、忘却後の対象を自明部分群から誘導したものの
+有限直和になる。任意の同変対象は忘却後の誘導の直和因子だから
+生成性を得る。一次自己射の消滅は忘却後の消滅から従う。
+
+また
+\begin{equation}\label{eq:bounded-q}
+ \operatorname{Hom}^{>0}_{\mathcal Q}(V,V)=0,\qquad
+ \operatorname{Hom}^k_{\mathcal Q}(W,V)=0\quad(k\gg0,\ W\in\mathcal Q)
+\end{equation}
+である。後者の上界は $W$ に依存してよい。実際、$W=qY$ として
+式\eqref{eq:dr-bar}を用いると、射複体は
+\[
+ \mathbf R\Gamma\operatorname{Cone}\left(
+   \mathbf R\pi_*(Y^\vee)\otimes^{\mathbf L}\mathbf R\pi_*E
+       \longrightarrow\mathbf R\pi_*(Y^\vee\otimes E)\right)^G
+\]
+である。第一項の同定は $i\mathcal P$ を経由する射の導来テンソルで、
+第二の加群を表す $\mathbf R\pi_*E$ を一般の準連接複体に替えて
+両辺の直和保存性と完全対象の場合の米田の補題を使う。
+合成は射影公式による表示の積写像となる。
+錐は $\Sigma$ に台を持ち、各項は上に有界である。$Y=E$ のとき
+$\mathbf R\pi_* E$ は形式函数定理から零次、$\mathbf R\pi_* E^\vee$ は
+ファイバー次元から一次以下、自己準同型束の直像は零次である。
+有限点上では大域切断で上界が上がらない。
+直和因子を取れば主張を得る。
+
+\paragraph{必要性のための局所化}
+全節点を含む安定なアファイン開集合 $j:U\hookrightarrow Z$ を取る。
+$\mathcal D_U=D^b_{\mathrm{coh}}([U/G])$、
+$\mathcal K=\Perf_{Z\setminus U}([Z/G])$ とすると
+\[
+ (\mathcal C/i\alpha(\mathcal K))^\natural\simeq
+ \mathcal C_U:=\mathcal D_U\mathop{\times}\limits^h_{\mathcal S}\mathcal Q .
+\]
+まず $\mathcal D/\mathcal K\simeq\mathcal D_U$ である。
+補集合は正則な軌跡に含まれるので、制限で消える有界連接複体は完全である。
+また開集合上の有界連接複体は項ごとの準連接直像の中に
+制限が元に一致する連接部分複体を取って延ばせる。
+実際、有限個の局所生成元を含む連接部分層を選び、微分と全移送の像を加えればよい。
+射の局所化も同じ方法で分かる。開制限が非輪状な複体を零にする商では、
+大域の複体はその制限の項ごとの直像への像に取り替えられる。
+延長同士はその和への包含で同型となる。鎖写像を延ばすには行先の延長に像を加え、
+ホモトピーを延ばすには同様に各成分の像と微分を加える。
+これは合成についても共通の拡大で整合し、準同型を表す屋根の分母が
+開集合で擬同型なら商で可逆になる。従って有界複体のホモトピー圏からの
+局所化で逆を得る。シフトを含めた全ての射の同型から dg 商でも従う。
+
+式\eqref{eq:transport-gluing}の第一成分だけを制限した関手を考える。
+$i\alpha(\mathcal K)$ を経由する射の導来テンソルは混合射の保存により
+$\mathcal D$ で $\mathcal K$ を経由するものと同じである。
+よって式\eqref{eq:dr-bar}を両方に適用すると、商での射複体は
+式\eqref{eq:node-pullback}の証明のファイバーの第一成分を
+$\mathcal D_U$ での射に替えたものになる。三つ組の第一成分は大域へ延ばせ、
+$\mathcal S$ も貼合せの同型も変わらないので本質的全射でもある。
+
+$FE|_U$ の上に有界な有限階数同変自由分解の十分低い次数で余核を取り、
+そのシフト $N$ で $\mathcal S$ の $bV$ を表す。
+補題\ref{lem:rigid-local-node}と同じくシフト前の加群は極大 Cohen--Macaulay である。
+三つ組 $X_U=(N,V,\theta)$ を取る。評価の錐の表示から
+\[
+ \operatorname{Hom}^k_{\mathcal D_U}(D,N)\longrightarrow
+             \operatorname{Hom}^k_{\mathcal S}(\bar D,bV)
+\]
+は任意の $D$ に対し十分高い次数で同型である。
+実際、$D^\vee\otimes^{\mathbf L}N$ は上に有界である。
+$D=N$ なら双対のシフトと元のシフトが相殺し、アファイン上で
+このテンソルの正次数が消えるので、全ての $k>0$ で同型となる。
+従って射複体のファイバー列と式\eqref{eq:detect-rigid}、\eqref{eq:bounded-q}から
+\[
+ \Ext^2_{\mathcal C_U}(X_U,X_U)=0,\qquad
+ \operatorname{Hom}^k_{\mathcal C_U}(Y_U,X_U)=0\quad(k\gg0)
+\]
+を得る。特に前者には $\mathcal S$ での一次自己射の消滅を使った。
+
+$X_U$ の右米田加群を商に沿って $\mathcal C$ に制限する。
+この制限は加群の導来圏で充満忠実である。実際、商の対角を与える
+式\eqref{eq:dr-bar}に制限した加群をテンソルすると
+$i\alpha(\mathcal K)$ 上で消えるため第一項が消え、再拡大の余単位が同型となる。
+従って補題\ref{lem:module-lift}が使える。
+$i\alpha$ に沿う制限は $P\mapsto\operatorname{RHom}_{\mathcal D_U}(P|_U,N)$、
+すなわち $\mathbf Rj_*N$ に対応する。
+持ち上げが存在すれば定理\ref{th:outer-artin}のグラフによる基底変換から
+この複体が持ち上がる。開制限して完備化し、$bV$ の非零成分ごとに
+補題\ref{lem:rigid-local-node}を用いると、対応する全節点で局所自明となる。
+式\eqref{eq:detect-rigid}より必要性が従う。
+
+\paragraph{十分性のための貼合せ}
+式\eqref{eq:sg-transport}を仮定する。$\mathcal D_T$ を $T$ の外で完全な
+$\mathcal D$ の対象の充満部分圏とする。$b$ の像は $\mathcal S_T$ に入るので、
+式\eqref{eq:transport-gluing}の $\mathcal D,\mathcal S$ は
+$\mathcal D_T,\mathcal S_T$ に替えられる。
+以下 $\mathcal H[A]$ は $\C$ 線形 dg 圏 $\mathcal H$ の係数を
+$A$ に拡大して完全包を取ったものとする。
+
+今度は節点のうち $T$ だけを含む安定なアファイン開集合 $U$ を取り、
+定理\ref{th:partial-resolution}の証明によりその上で同変な積表示を固定する。
+$\mathcal D_{A,T}$ を $D^b_{\mathrm{coh}}([Z_A/G])$ の中で
+$\mathcal P_A$ と、$U$ 上の $T$ に台を持つ有界連接複体を
+定数に延ばして開埋め込みで導来直像したものとで厚生成する。
+台が大域でも閉なので後者は補集合の近くで零である。
+全ての対象は $A$ 上有限 Tor 振幅を持つ。
+開制限は $\mathcal D_U[A]$ に入り、従って商への関手を係数拡大して
+\[
+                  r_A:\mathcal D_{A,T}\longrightarrow\mathcal S_T[A]
+\]
+を得る。実際、積上への定数延長から来る $\mathcal D_U[A]$ の関手は
+充満忠実である。定数対象間の射には各項有限階数の上に有界な分解と
+有界な行先が使え、射複体は体上の計算の係数拡大となる。
+またアファイン上の完全対象は誘導した自由加群で厚生成される。
+従って $r_A$ は $\mathcal P_A$ 上零である。
+
+$\mathcal D_{A,T}$ の射複体は任意の中間商への導来基底変換と可換である。
+両方が完全なら有限被覆で計算し、片側が台を持つ生成元なら
+両方向とも $U$ 上だけで計算できる。そこでの主張は定数対象の計算から
+有限回の錐と直和因子に移して従う。これで全生成元対を尽くす。
+同じ比較は $r_A$ と可換である。実際、制限と特殊化は可換で、
+定数延長からの充満忠実な関手と商関手の係数拡大は中間商に関して自然である。
+
+次の引き戻しで、右の関手を $b$ の係数拡大とする。
+\[
+       \mathcal D_{A,T}\mathop{\times}\limits^h_{\mathcal S_T[A]}\mathcal Q[A].
+\]
+対象と射は補題\ref{lem:node-pullback}の三つ組の模型を用いる。
+$(P_A,0,0)$ により $\mathcal P_A$ は充満忠実に入る。
+射複体の有限ホモトピーファイバーは導来テンソルと可換なので、
+ここで選んだ三つ組の充満部分圏の導来特殊化から特殊ファイバーの
+引き戻しへの比較は充満忠実である。これは各成分の射複体を
+ホモトピー平坦に分解して得る比較であり、引き戻し全体の
+基底変換に関する本質的全射性は使っていない。
+
+\paragraph{特殊化の生成}
+各 $X\in\mathcal C$ に対し、$D=(FX)|_U$ と置く。
+$U/G$ 上で $T/G$ を切り出す有限個の函数の十分高い冪を取り、
+その Koszul 複体を $D$ に掛けたものを $D'$ とする。
+商の零次自己射は有限長なので、各冪は $\bar D$ に零として作用する。
+函数の作用は自然変換であるから、各段の分裂後も次の作用は零である。
+従って函数が $m$ 個なら
+\[
+     \overline{D'}\simeq bW,\qquad
+        W=\bigoplus_{a=0}^{m} (qX)[a]^{\oplus\binom ma}.
+\]
+ここで Koszul 複体は次数 $-m$ から零に置いた。
+$D'$ は $T$ に台を持つため、これと $W$ と上の同型を全て定数に延ばして
+三つ組を得る。$T$ が空の場合は第一成分を零、$W=qX$ とすればよい。
+
+これらの三つ組と $(P_A,0,0)$ で厚生成される部分圏を行先とする。
+特殊化の完全包の像は $\mathcal C$ で $i\alpha\mathcal P$ を含み、
+$\mathcal Q$ では全ての $qX$ を直和因子として含む対象を含む。
+従って像は $\mathcal C$ 全体である。実際、像で割る商関手は
+$\mathcal Q$ を経由し、その生成元を全て零にする。
+このとき埋め込みの特殊化は式\eqref{eq:transport-gluing}から正に $i\alpha$ である。
+
+形式系の場合、有限個の節点からなる $T$ は切断を深くすると減少し安定する。
+安定した段で条件を満たす $\alpha$ を一つ選び、開集合と積表示の系、
+特殊ファイバーでの Koszul 複体と貼合せを固定する。
+定数に延ばした三つ組はどの中間商にも降り、完全対象の還元は
+定理\ref{th:partial-resolution}の証明の通り完全圏を厚生成する。
+よって中間商での射の比較と併せて整合的な系を得る。
+\end{proof}
+
+\begin{corollary}[同定を忘れた軌跡の表現可能性]\label{cor:transport-functor}
+$\alpha_{\mathrm{sg}}^{-1}(\mathcal S_\Sigma)$ の射影が非零になる節点軌道の集合を
+$B_\alpha$ とする。全ての軌道 $p$ に独立な平滑化座標 $t_p$ を持つ形式族、
+すなわち形式冪級数環の座標にこれらが含まれ、各 Artin 点で軌道 $p$ が
+局所自明である条件が $t_p=0$ となる族を考える。
+そのパラメータ関手のうち、同定を忘れて持ち上がる部分関手が
+プロ表現可能であるための必要十分条件は、有限集合族 $\{B_\alpha\}_\alpha$ に
+包含に関する最小元があることである。ここでプロ表現可能とは、この部分関手自身が
+完備局所環で表されることをいう。
+\end{corollary}
+\begin{proof}
+定理\ref{th:node-transport}により各 Artin 環で
+$V(t_p:p\in B_\alpha)$ の点集合の和集合を取る。
+最小元があればその一つでよい。異なる極小元 $B_1,B_2$ があれば、
+双対数環上で $B_j$ の上だけ $t_p=0$、他では $t_p=\epsilon$ とした二点を取る。
+剰余体上の二つの双対数環のファイバー積において両者を合わせた点は、
+$B_1\cap B_2$ 上でだけ $t_p=0$ となる。そこに含まれる $B_\alpha$ は存在しない。
+従ってこの部分関手はファイバー積の点からの全射性すら満たさない。
+\end{proof}
+
+特に全節点を解消すれば同定の有無による差はない。安定化群が全て自明なら
+各軌道は一つの $\Perf(\Lambda^\pm)$ を与えるから、自己同値から実際に
+誘導される置換で $\Sigma$ を $T$ に移せるかが判定条件である。
+定理\ref{th:four-node-lift}の二軌道では各々が $n$ 因子を持ち、
+対合もあるので同定を忘れた条件が軌道数だけで決まる。
+一軌道だけを解消すると式\eqref{eq:four-node-plane}では
+$t_\pm=u\pm2\mathrm i v$ が独立で、極小元は二つの一元集合である。
+従ってこの平面上では同定を忘れた持ち上げの存在を
+任意個の形式方程式で判定することもできない。
