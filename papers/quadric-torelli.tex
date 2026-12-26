@@ -21,6 +21,8 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
+% 証明内でも安全な段落見出し（amsthm のリストと干渉させない）。
+\renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
 
 
 \newcommand{\Z}{\mathbb Z}
