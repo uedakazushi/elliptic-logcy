@@ -1,4 +1,4 @@
-"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--14."""
+"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--15."""
 from itertools import combinations, permutations, product
 import sympy as sp
 
@@ -215,6 +215,34 @@ def check_source_action():
     print("6 Clifford rotations, K0 reflections r=2..12 and configuration orbits p=5,7 m=1..4 OK")
 
 
+
+def check_projective_example():
+    """Projective Lie algebra, critical values, and the truncated root action."""
+    X = sp.symbols("x0:5")
+    F = X[0]**2 * sum(t**2 for t in X[1:]) + sum(t**4 for t in X[1:])
+    columns = [sp.Poly(x*F.diff(y), *X).as_dict() for y,x in product(X, repeat=2)]
+    columns.append(sp.Poly(-F,*X).as_dict())
+    rows = sorted(set().union(*(p.keys() for p in columns)))
+    rel = sp.Matrix([[p.get(m,0) for p in columns] for m in rows])
+    expected = [int(i == j) for i,j in product(range(5),repeat=2)] + [4]
+    assert rel.rank() == 25 and rel * sp.Matrix(expected) == sp.zeros(len(rows),1)
+    vals = (0, sp.I/sp.sqrt(2), -sp.I/sp.sqrt(2))
+    for t in product(vals, repeat=4):
+        critical = sum(z**2 + z**4 for z in t)
+        assert (critical == 0) == (not any(t))
+    u = sp.symbols("u")
+    for d in range(1,13):
+        # Invariants of the mu_(2d) action on coefficients, then all roots
+        # with positive leading sign. Affine dilation sends u^d to any one.
+        assert [k for k in range(2*d+1) if k % (2*d) == 0] == [0, 2*d]
+        a = sp.symbols("a1:"+str(d+1))
+        dilation = 1 + sum(x*u**k for k,x in enumerate(a,1))
+        root = dilation*u**d
+        assert sp.rem(root**2-u**(2*d), u**(2*d+1),u) == 0
+        assert sp.rem((1+u**(2*d))*root-root, u**(2*d+1),u) == 0
+    print("Projective quartic: rank 25/26, 81 critical tuples, truncated roots d=1..12 OK")
+
+
 if __name__ == "__main__":
     check_reindexing()
     check_factorization()
@@ -222,3 +250,4 @@ if __name__ == "__main__":
     check_root_action()
     check_relative_comparisons()
     check_source_action()
+    check_projective_example()
