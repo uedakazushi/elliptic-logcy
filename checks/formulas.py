@@ -3,6 +3,7 @@ from itertools import permutations, product
 from math import gcd
 from sympy import discriminant, prod, expand, symbols, series, zeros, Rational, eye, Matrix, ZZ, kronecker_product
 from sympy.matrices.normalforms import smith_normal_form
+from sympy import I as imaginary_unit, Poly
 
 
 def chern(d, e):
@@ -253,6 +254,124 @@ def end_and_period():
     print("210 link, ring and double-cover tuples, isometries, roots, special pair, local system and six forms OK")
 
 
+def trace_exceptions():
+    # Mirror 24.18. Common labels for the two marked pencils.
+    Q = Matrix.diag(1,-1,-1,-1,-1,-1)
+    k = Matrix([[1,-1,-1,2,3,4]])
+    m = Matrix([[0,2,1,0,0,0]])
+    def swap(a,b):
+        P = eye(6)
+        P.row_swap(a,b)
+        return P
+    def reflection(v):
+        v = Matrix(v)
+        return eye(6)-2*v*v.T*Q/(v.T*Q*v)[0]
+    u = Matrix([1,1,0,0,0,0])
+    z = Matrix([0,0,2,0,0,0])
+    t_inv = eye(6)+(u*z.T-z*u.T+2*u*u.T)*Q
+    maps = [
+        (swap(0,1)*t_inv,0,1),
+        (reflection([1,0,0,-1,-1,1]),1,2),
+        (reflection([3,1,-2,-1,-2,1]),2,4),
+        (reflection([1,0,0,1,0,-1])*reflection([1,0,0,0,0,0])*swap(3,5),3,5),
+    ]
+    for g,a,b in maps:
+        P = swap(a,b)
+        assert g.T*(P*Q*P)*g == Q and abs(g.det())==1
+        assert k*g == k and all(n%4 == 0 for n in m*g-m)
+        for v in product(range(2),repeat=6):
+            if sum(v)%2 == 0:
+                assert len({n%2 for n in (g-P)*Matrix(v)}) == 1
+    allowed = set()
+    for p in permutations(range(6)):
+        if p[0]!=1 or {p[3],p[5]}!={3,5}:
+            continue
+        sizes = []
+        for a in range(6):
+            n,b = 1,p[a]
+            while b!=a:
+                n,b = n+1,p[b]
+            sizes.append(n)
+        if sizes.count(1)<=2 and len(set(sizes)-{1})==1:
+            allowed.add(p)
+    assert allowed == {(1,0,4,3,2,5), (1,0,2,5,4,3), (1,0,4,5,2,3),
+                       (1,2,4,3,0,5), (1,4,0,3,2,5)}
+    i,z = imaginary_unit,symbols("z")
+    def quotient(a):
+        return a+1/a
+    B = [quotient(a) for a in (z,-1/z,i/z,z**2,z**3,z**4)]
+    det = Matrix([[B[a]*B[b],B[a]+B[b],1] for a,b in ((0,1),(2,4),(3,5))]).det()
+    coeff = Poly(expand(-z**9*det),z).all_coeffs()
+    assert len(coeff)==19 and coeff[-1]==1 and coeff[:6]==[1,i,-i,-1,2+i,-3-i]
+    power = [0]
+    for j in range(1,6):
+        power.append(expand(-j*coeff[j]-sum(coeff[h]*power[j-h] for h in range(1,j))))
+    assert power[5] == 24*i
+    print("Trace exceptions: four integral maps, five permutations, degree 18 and fifth power sum OK")
+
+
+def count_exceptions():
+    # Verify x(3p) by the line through p and 2p in characteristic zero.
+    x,t = symbols("x t")
+    f = x*(x**2+t*x+1)
+    d,h = (x**2-1)**2,4*f
+    den = x*h-d
+    num = (3*x**2+2*t*x+1)*den-4*f*h
+    phi = x*(x**4-6*x**2-4*t*x-3)**2
+    assert expand(num**2-((t+x)*h+d)*den**2-h*phi)==0
+    # Homogeneous coordinates, specialized at s=3 modulo 11.
+    x = Poly(symbols('x'),symbols('x'),modulus=11)
+    one = x**0
+    s,t = 3,7
+    cubic = x*(x**2+t*x+1)
+    d,h = (x*x-1)**2,4*cubic
+    b = [(x,one),(one,x),None,(d,h),
+         (x*(x**4-6*x**2-4*t*x-3)**2,(x*h-d)**2),
+         ((d**2-h**2)**2,4*d*h*(d**2+t*d*h+h**2))]
+    def norm(expr):
+        # split into coefficients of the two homogeneous coordinates at label 2
+        b[2] = (one,0*x)
+        L = expr()
+        b[2] = (0*x,one)
+        M = expr()
+        b[2] = None
+        a = x**2+2*(t+1)*x+1
+        return (L*(x-1))**2 + 2*L*M*a + (M*(x-1))**2
+    def row(i,j):
+        u,v = b[i]
+        w,z = b[j]
+        return u*w,u*z+w*v,v*z
+    def F():
+        a,e,f = row(0,1)
+        r,w,v = row(2,4)
+        j,k,l = row(3,5)
+        return a*(w*l-k*v)-e*(r*l-j*v)+f*(r*k-j*w)
+    G=norm(F).exquo(d-h)
+    assert G.degree() == 58 and G.is_irreducible
+    # Frobenius criterion, with the two prime divisors of 58.
+    power = x
+    for j in range(1,59):
+        square = power**2 % G
+        fourth = square**2 % G
+        power = (((fourth**2 % G)*square % G)*power) % G
+        if j in (2,29):
+            assert (power-x).gcd(G).degree()==0
+    assert power == x
+    def bracket(i,j):
+        return b[i][0]*b[j][1]-b[i][1]*b[j][0]
+    def H(i,j,k,l):
+        return bracket(i,k)*bracket(j,l)+bracket(i,l)*bracket(j,k)
+    C = (bracket(1,3)*bracket(0,5))**2+(bracket(0,3)*bracket(1,5))**2
+    A = H(0,1,3,5)
+    B = norm(lambda:H(0,1,2,4))
+    assert (A.degree(),B.degree(),C.degree())==(21,24,42)
+    assert A.gcd(norm(lambda:H(2,4,3,5))).degree()==0
+    assert B.gcd(norm(lambda:H(3,5,2,4))).degree()==0
+    for i,j in [(0,1),(1,0)]:
+        assert C.gcd(H(i,4,3,5)).gcd(norm(lambda:H(j,2,3,5))).degree()==0
+    print("Mod 11, s=3: degree 58 irreducible, all four other gcds constant")
+
+
 def veronese():
     # Check the weights as linear functions of k for all relevant exponents.
     # A standard monomial involves a single vertex or two neighbors.
@@ -462,6 +581,8 @@ if __name__ == '__main__':
     quotient_centres()
     recover_by_finite_length()
     end_and_period()
+    trace_exceptions()
+    count_exceptions()
     # A diagonal pencil, fixed smooth infinity section and smooth fibre at t=0.
     x, t = symbols("x t")
     delta = discriminant(prod(x-a for a in range(1, 5)) * (x-5-t), x)
