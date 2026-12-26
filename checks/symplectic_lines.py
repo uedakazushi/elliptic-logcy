@@ -116,14 +116,15 @@ def arithmetic(d, arf):
     square = s.expand(c1**2)
     p_b, c_b = [-nu*f.coeff(D).coeff(C) for f in (p1, square)]
     assert (p_b, c_b) == {2: (-12, -72), 3: (-6, -12), 4: (-4, 0)}[d]
-    # Spin for d=2,4; use the spin-c index for d=3.
-    modulus, coefficient = (48, p_b) if d % 2 == 0 else (24, p_b - 3*c_b)
-    divisor = modulus // gcd(modulus, int(coefficient))
-    assert divisor == {2: 4, 3: 4, 4: 12}[d]
+    # M is spin for all three d. The stable normal correction is -p1(TB).
+    coefficient = p_b + 2*nu
+    assert coefficient == nu
+    divisor = 48 // gcd(48, int(coefficient))
+    assert divisor == {2: 4, 3: 8, 4: 12}[d]
     g = rank // 2
     index = 2**rank if d == 4 else 2**(g - 1)*(2**g + (-1)**arf)
     bound = index*(divisor//2)**rank
-    assert bound == {2: 2**9*1025*2**20, 3: 496*2**10, 4: 20736}[d]
+    assert bound == {2: 2**9*1025*2**20, 3: 496*4**10, 4: 20736}[d]
     print(f"V{d}: nu={nu}, chi={chi}, r={r}, b3={rank}, p1/2={(2-r)*h**2}, "
           f"c1(I)={c1}, p1(TF)={p1}, divisor={divisor}, bound={bound}")
 
@@ -162,7 +163,54 @@ def subgroup_checks():
     print("central sections: parity obstruction, mod-3 characters and retraction")
 
 
+def affine_checks():
+    for d in range(3, 241):
+        N = (2 if d % 4 == 0 else 1)*(3 if d % 3 == 0 else 1)
+        m = gcd(d, 12)
+        m0 = N*(2 if N % 2 == 0 else 1)
+        # Possible orders of eta after the mixed commutator test.
+        orders = {b for b in range(1, d + 1)
+                  if d % b == 0 and b // gcd(b, 2) == N}
+        assert orders == {m0, m}
+        torsion = {x for x in range(m) if d % 2 or x % 2 == 0}
+        assert len(torsion) == N
+        assert {x for x in torsion if x % m0 == 0} == {0}
+        for e in range(1, N + 1):
+            if N % e == 0:
+                ep = e*(2 if e % 2 == 0 else 1)
+                assert sum(x % ep == 0 for x in torsion)*e == N
+        # On R0 evaluate psi by dividing t by two (inverse mod N for d odd).
+        psi = lambda x: (x*pow(2, -1, N) if d % 2 else x//2) % N
+        for w in range(d):
+            assert psi((2*w) % d) == w % N
+            if d % 2 or w % 2 == 0:
+                assert (psi(w) == 0) == (w % m == 0)
+    # Rank-two P over Z/4 and d divisible by 4. Verify the affine law
+    # against all possible reductions mod 2, including the radical.
+    def q(t, x, y):
+        return (t + x*y) % 2
+    elements = list(product(range(4), repeat=3))
+    moves = []
+    for a, b, c, d, u, v in product(range(2), repeat=6):
+        if (a*d - b*c) % 2 == 0:
+            continue
+        # A(t,x,y)=(t+ux+vy,ax+by,cx+dy); q(Az)-q(z)=<z,s>.
+        i, j = (v+b*d) % 2, (u+a*c) % 2
+        w = i*j
+        assert all((q(t+u*x+v*y, a*x+b*y, c*x+d*y)-q(t,x,y)
+                    -x*j+y*i) % 2 == 0 for t,x,y in elements)
+        moves.append((a,b,c,d,u,v,w,i,j))
+    for a,b,c,d,u,v,w,i,j in moves:
+        for t,x,y in elements:
+            if q(t,x,y) == 0:
+                # B^{-1}z + s, reduced mod two.
+                h, k = d*x-b*y, a*y-c*x
+                assert q(t-u*h-v*k+w, h+i, k+j) == 0
+    print("affine obstruction: d=3..240, central indices and mod-2 affine action")
+
+
 if __name__ == "__main__":
+    affine_checks()
     subgroup_checks()
     arithmetic(2, milnor(2, 3, 3, 20))
     arithmetic(3, milnor(3, 2, 4, 10))

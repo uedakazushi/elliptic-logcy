@@ -36,7 +36,7 @@
 \renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
 \title{指数二の Fano 三様体の直線族と\\シンプレクティック写像類の作用}
 \author{}
-\date{2026年12月27日\quad v0.2（草稿）}
+\date{2026年12月27日\quad v0.3（草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -52,6 +52,8 @@ Lagrange 三球面で実現できる原始な類の判定を与える。
 さらに変位を、臨界点をもつ球面の掃く三次サイクルで表す。
 任意の次数三以上の三次元超曲面で、幾何的モノドロミーを含む
 滑らかな写像類群の全ての部分群を分類する。
+さらに超平面切断の補集合の安定枠を用い、幾何的モノドロミーを核とする
+三次ホモトピー群の商に値をとる交差準同型を構成し、その像を決定する。
 \end{abstract}
 
 \section{序論}
@@ -100,7 +102,7 @@ $S^3\to Z$ で実現する。
 \[
        \begin{cases}
        16\cdot 6^4=20\,736 & d=4,\\
-       496\cdot 2^{10}=507\,904 & d=3,\\
+       496\cdot 4^{10}=520\,093\,696 & d=3,\\
        2^9(2^{10}+1)\cdot 2^{20} & d=2
        \end{cases}
 \]
@@ -135,7 +137,7 @@ Beauville \cite[定理3]{beauville-mono} の消滅格子の定理を組み合わ
 直線の空間を用いたシンプレクティック形式の区別には
 Smith--Ward \cite{smith-ward} の三次三様体と二次元球面の積での研究がある。
 本稿は六次元の標的の写像トーラスを用いる。直線の族は実五次元となる。
-その四次元切断の署名から、第一 Pontryagin 類の変位に対し
+普遍球面束を写像トーラス内のサイクルに沿って引き戻し、得られる spin 四次元多様体の署名から、第一 Pontryagin 類の変位に対し
 滑らかな写像類全体では成立しない整除性を得る。
 Kreck--Su \cite[定理2.6、4.6]{kreck-su} の記述との比較で、
 この情報をホモロジーに自明に作用する部分群から全体へ移す。
@@ -145,7 +147,7 @@ Kreck--Su \cite[定理2.6、4.6]{kreck-su} の記述との比較で、
 
 
 \paragraph{滑らかな写像類での違い}
-第\ref{sec:intermediate}節だけは任意の次数 $d\ge3$ の三次元射影超曲面を扱う。
+第\ref{sec:intermediate}節以降は任意の次数 $d\ge3$ の三次元射影超曲面を扱う。
 \cite[第11節]{kreck-su} の Torelli 群の交換子と
 \cite[定理A、補題2.2]{rw-monodromy} のモノドロミーの中心を組み合わせる。
 幾何的像を含む部分群は、二次精密化の保存の有無と
@@ -157,6 +159,21 @@ Dehn 捻りが射影空間に延長できることが同値となる（系\ref{c
 三次の場合、仮に変位が消滅しても、
 問(iii)の像の一致にはさらに位数三の中心部分を調べる必要がある
 （系\ref{co:cubic}）。
+
+第\ref{sec:affine}節では、この有限部分まで含めた障害を与える。
+Randal-Williams \cite[系3.10、定理5.1]{rw-monodromy} の
+接構造の安定化群とその上の有限障害を、写像類群全体で定義された
+一つの交差準同型にまとめる。値域は $\pi_3 X$ の Hopf 類の位数だけを
+$\gcd(d,12)$ に縮めた群で、像は二次精密化の零点集合である
+（定理\ref{th:enhanced}）。これと $\pi_3 X$ 上の作用とを合わせると、
+円板部分を除いた写像類群と中間部分群の具体的な表示が得られる
+（定理\ref{th:affine-group}）。構成には
+Kupers--Randal-Williams \cite[第2.5節]{krw-framings} の枠と二次形式の関係を
+補集合の二重に適用する。
+Chen の定理Bは延長問題との同値を与え、本稿の計算は延長を
+三球面の管状近傍で判定する公式を与える（命題\ref{pr:local-cocycle}）。
+その結果、問(ii)の消滅はホモロジーで非零の全 Lagrange 三球面の
+捻りが幾何的像を生成することと同値になる。
 
 \section{三次ホモトピー群と写像トーラス}
 
@@ -340,7 +357,7 @@ $u$ は各球面で次数一である。構造群 $\mathrm{PSL}_2(\C)$ を
 $\mathrm{SO}(3)$ に縮約すると $T_\pi\oplus\R$ は底から来る。
 従って $v^2$ は底の第一 Pontryagin 類の引き戻しで、$\pi_*v^2=0$。
 Leray--Hirsch により $v=2u+\pi^*a$ と書き、その平方を積分すると
-有理係数で $a=-D$ となる。
+有理係数で $a=-D$ となる。次にこの等式も整数係数で確認する。
 
 \paragraph{指数と偶奇}
 $e^*E$ 上のファイバー方向の複素線形 Cauchy--Riemann 作用素の
@@ -354,11 +371,13 @@ $e^*E$ 上のファイバー方向の複素線形 Cauchy--Riemann 作用素の
                  c_1(\mathcal I)=3D-\pi_*e^*c_2(E)
                        \quad\text{in } H^2(\mathcal F,\Z)
 \end{equation}
-が成立する。後で $\mathcal F$ の spin 条件に使うので整数で証明する。
+が成立する。後で普遍球面束の spin 条件に使うので整数で証明する。
 $c_1(\mathcal L)=u$ の直線束にファイバー方向の正則構造を入れる。
 ファイバーで $\OO(1)$ なので切断空間は階数二の束 $W=\pi_!\mathcal L$ をなし、
 評価全射 $\pi^*W\to\mathcal L$ から $u^2-\pi^*c_1(W)u+\pi^*c_2(W)=0$、
-従って $c_1(W)=D$ となる。
+従って $c_1(W)=D$ となる。さらにこの商は各球面を一次系で同型に写すので、
+$T_\pi=\Hom(\ker(\pi^*W\to\mathcal L),\mathcal L)$ である。
+これより整数で $v=2u-\pi^*D$ が従う。
 $K$ 理論の Leray--Hirsch 定理 \cite[定理2.25]{hatcher-k} により
 \[
                 [e^*E]=A+(\mathcal L-1)B
@@ -416,7 +435,7 @@ $b_k|_{F_0}=c(x_k)$ である。従って
 \begin{theorem}\label{th:div}
 $f\in J$ がシンプレクティック自己同型で代表されれば
 \[
-             \Delta(f)\in m_d H,\qquad (m_4,m_3,m_2)=(12,4,4).
+             \Delta(f)\in m_d H,\qquad (m_4,m_3,m_2)=(12,8,4).
 \]
 $d=3$ では $f\in I$ で十分である。
 \end{theorem}
@@ -481,14 +500,31 @@ $\pi_*u^3=D^2+K,\ \pi_*(u^2v)=D^2+2K$ を用いる。
 ここで $D_0$ は $D$ の制限である。特に基点だけで同じ積の計算をすると
 任意の $y,x$ に対し $\int D_0 c(y)c(x)=-\nu\lambda(y,x)$ を得る。
 
-$b_x$ を円周値写像で表し、正則値の逆像を $M$ とする。
-法束は自明で $w_2(TM)=D|_M\bmod2$ である。
-$d=4,2$ では $D=\pi_*e^*\widehat h^2$ は偶数なので $M$ は spin であり、
-署名定理と Rokhlin の定理から $\int_M p_1$ は48の倍数である。
-$d=3$ では $D|_M$ が $w_2$ を整数に持ち上げるので
-spin$^c$ Dirac 指数 $\int_M(3D^2-p_1)/24$ は整数である。
-$D^2 b_x=0$ に注意すると $\int_M p_1$ は24の倍数となる。
-これらを $\nu=4,12,6$ でそれぞれ割り、$\lambda$ の完全性から結論を得る。
+\paragraph{普遍球面束上の spin 切断}
+$\mathcal F$ 上では $w_2(T\mathcal F)=D\bmod2$ が残り得る。
+しかし $c_2(E)\equiv0\bmod2$ と式\eqref{eq:lines-int-index}から
+\[
+  w_2(T\mathcal U)=\pi^*D+v=0\pmod2 .
+\]
+そこで $X$ の双対を使い、$\mathcal U$ 上で四次元の多様体を作る。
+$\pi_3 Z\to H_3(Z)$ は全射なので、$x$ の双対を三球面からの写像で表す。
+$f\in J$ よりこの写像と $f$ で移した写像をホモトピーで結べる。
+端を貼って $a:S^3\times S^1\to B_f$ とする。向きを選ぶと $a_!1$ は
+$x$ に制限され、$a^*\widehat h=0$ なので正規化の一意性から $a_!1=X$ となる。
+
+$a$ を滑らかにし $e$ に横断的に摂動する。
+$M=\mathcal U\times_{B_f}(S^3\times S^1)$ は閉じた向き付き四次元多様体である。
+接束の安定類は二つの接束の和から $TB_f$ を引いたものだから $M$ は spin であり、
+$S^3\times S^1$ の平行化可能性から
+\[
+ \int_M p_1(TM)
+ =\int_{\mathcal U}p_1(T\mathcal U)e^*X-\nu\int_{B_f}p_1(TB_f)X
+ =-\nu\lambda(\Delta(f),x)+2\nu\lambda(\Delta(f),x).
+\]
+実際、第一項では $v^2=\pi^*(D^2+4K)$ の寄与は消え、式\eqref{eq:pairing}が残る。
+第二項では $\deg e=\nu$、$\widehat h X=0$ と式\eqref{eq:delta}を使った。
+署名定理と Rokhlin の定理より $48\mid\nu\lambda(\Delta(f),x)$ である。
+$\nu=4,6,12$ と $\lambda$ の完全性から主張を得る。
 $d=3$ で $f\in I$ のときは $f^3\in J$ と $\Delta(f^3)=3\Delta(f)$ を使う。
 \end{proof}
 
@@ -560,10 +596,12 @@ $\delta^{\mathrm{hyp}}|_I=-\Delta$ である。
 従って $z^*=-1,\ \delta^{\mathrm{hyp}}(z)=0$ と定理\ref{th:div}から
 \[
       2\delta^{\mathrm{hyp}}(g)
-       =\delta^{\mathrm{hyp}}(z^{-1}g^{-1}zg)\in4H
+       =\delta^{\mathrm{hyp}}(z^{-1}g^{-1}zg)\in8H
                  \qquad(g\in\mathcal S).
 \]
-これを二で割ると保存を得る。
+二で割ると $\delta^{\mathrm{hyp}}(g)\in4H$ が従い、特に保存を得る。
+従って同じ $\Lambda$ 作用をもつ幾何的移送を左から除けるので、
+$J$ での整除性に戻れば実は $\delta^{\mathrm{hyp}}(\mathcal S)\subset8H$ である。
 
 \subsection{四次二重立体}
 
@@ -779,6 +817,7 @@ $n\langle\Delta(f),[L]\rangle=0$ を得る。従って $n=0$ であり、
 \end{proof}
 
 \input{sections/intermediate-groups}
+\input{sections/affine-framing}
 
 \begingroup
 \small

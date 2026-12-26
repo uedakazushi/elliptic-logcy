@@ -1,0 +1,495 @@
+% !TeX root = ../symplectic-lines.tex
+\section{補集合の安定枠による延長判定}\label{sec:affine}
+
+引き続き $X\subset\PP^4$ は次数 $d\ge3$ の滑らかな超曲面とする。
+$\delta$ の値を双対性で $P$ に移すと、右作用は $g_*^{-1}$ となる。
+\[
+   m=\gcd(d,12),\qquad \Lambda_m=\Lambda/\langle m\eta\rangle,\qquad
+   \operatorname{pr}:\Lambda_m\longrightarrow P .
+\]
+$\eta$ の像は位数 $m$ である。$d$ 偶数なら $m$ も偶数であり、
+奇数なら $\mu(\eta)=0$ なので $\mu$ は $\Lambda_m$ に降りる。
+
+\begin{theorem}\label{th:enhanced}
+$\delta$ を持ち上げ、幾何的モノドロミー $\mathcal M$ 上で零となる右交差準同型
+\[
+ \widetilde\delta:G\longrightarrow\Lambda_m,\qquad
+ \widetilde\delta(fg)=g_*^{-1}\widetilde\delta(f)+\widetilde\delta(g)
+\]
+が一意に存在する。これは次の全単射を誘導する。
+\[
+       \mathcal M\backslash G\ \xrightarrow{\ \sim\ }\
+       \{a\in\Lambda_m\mid\mu(a)=0\}.
+\]
+従って微分同相が $\PP^4$ に延長できるための必要十分条件は
+$\widetilde\delta=0$ である。さらに $d$ の約数 $b$ に対し
+$\Lambda/\langle b\eta\rangle$ に値をもち、$\delta$ を持ち上げ、
+核が $\mathcal M$ となる右交差準同型が存在するための必要十分条件は
+\[
+       \frac{b}{\gcd(b,2)}=N_d,\quad\text{すなわち}\quad
+       b=m\ \text{または}\ b=m_0:=4^{[4\mid d]}3^{[3\mid d]}
+\]
+である。さらに $\mu$ も降りることを要求する場合の最小の法は $m$ である。
+\end{theorem}
+
+ここで剰余類は集合として考える。例えば三次では $\Lambda_m=\pi_3 X$ であり、
+$\delta=0$ のときに残る三通りは、ちょうど Hopf 類の三つの倍数である。
+以下では補集合の微分からこの元を計算する。
+
+\subsection{相対的な枠の変位}
+
+滑らかな超平面切断 $D$ と $U=X\setminus D$ をとる。
+$\mathcal A$ を $U$ のコンパクト台の微分同相の群とし、
+同位をとる際も共通のコンパクト集合の外で恒等とする。
+恒等で延長して得る写像を $\Pi:\mathcal A\to G$ と書く。
+対を Fermat 型と座標超平面の対に変形すると、
+$U$ は四変数の Fermat 多項式の Milnor ファイバーになるから
+二連結で三球面の一点和の型をもつ \cite[定理6.5]{milnor-fiber}。
+$h_D$ を $h|_D$ の双対とし、$L=H_3(U,\Z)=\pi_3 U$ と置く。
+Thom 同型と $H_4(X)=\Z[D]$、$H_1(D)=0$ から
+\[
+ 0\longrightarrow R=H_2(D,\Z)/\Z h_D
+ \xrightarrow{\ \mathrm{tube}\ } L\xrightarrow{p}P\longrightarrow0 .
+\]
+$R$ は交叉形式の根基で、$\mathcal A$ はこれを各点ごとに固定する。
+実際、管を任意に小さくできる。
+包含が誘導する $j:L\to\Lambda$ は
+\begin{equation}\label{eq:tube-affine}
+ j(w)=t(w)\eta\quad(w\in R),\qquad
+ t([z])=h_D\cdot z\bmod d
+\end{equation}
+を満たす（管の向きをこのようにとる）。
+実際、$h$ の単位円束 $Y$ は二連結で $H_3(Y)=\Lambda$ である。
+$D$ の方程式を単位化して $U$ 上で持ち上げた管を半径零まで縮めると、
+法線方向の位相が一周して $z$ 上の円束になる。
+$H_2(X)\to H_3(Y)$ は次数一の類を $\eta$ に送るので式を得る。
+Fermat 曲面は直線を含むので $h_D$ は原始的で $t,j$ は全射である。
+また $Q=h_D^\perp\subset H_2(D,\Z)$ は $R$ 内で $\ker t$ に一致する。
+
+$\bar\theta^{\mathrm{hyp}}$ は
+$5\OO(1)-\OO(d)-\C^4$ の実化で定まる安定接構造である。
+$D$ の方程式で $\OO(1)|_U$ を自明化すると、
+標準の接構造から $U$ の安定枠 $\sigma$ を得る。
+$f\in\mathcal A$ に対し、$\sigma$ と $f^*\sigma$ の相対的な差を
+\[
+            y(f)\in H^3_c(U,\Z)=L
+\]
+と書く。符号は $\delta$ と揃える。実際、差を表す $U^+\to\mathrm{SO}$
+（$U^+$ は一点コンパクト化）は $H^1_c(U,\Z/2)=0$ により
+$\mathrm{Spin}$ に基点を保って持ち上がる。
+安定 $\mathrm{Spin}$ の六次以下の非零のホモトピー群は
+$\pi_3=\Z$ だけなので、この差が零であることはコンパクト集合の外で
+定値な安定枠のホモトピーがあることと同値である。
+合成と台の忘却をとると
+\begin{equation}\label{eq:y}
+ y(fg)=g_*^{-1}y(f)+y(g),\qquad p(y(f))=\delta(\Pi f).
+\end{equation}
+第二式では、台の近くで $\OO(1)$ の分類写像を自明化に沿って定値にとり、
+枠の比較を外で恒等に延長すればよい。
+大域的な比較に使う線束同型の選択は $H^1(X,\Z)=0$ により影響しない。
+
+\begin{lemma}\label{le:framed-kernel}
+$y(f)=0$ なら $\Pi f\in\mathcal M$ である。
+\end{lemma}
+\begin{proof}
+$\ker\delta=\mathcal M K$ の元の障害を
+$\kappa:\mathcal M K\to K/D_*$ と書く。これは中心成分をとる準同型である。
+\cite[定理5.1、命題5.3、5.5、補題5.9]{rw-monodromy} と
+\cite[式(5.4)、補題5.2]{chen-extend} によれば、
+接構造のホモトピーを選び、底の円には円板を境界づける安定枠を使って
+写像トーラスの類を $\pi_7(MT\bar\theta^{\mathrm{hyp}})$ にとると、
+その所定の商への像が $\kappa$ である。
+ここで必要なのは底の球面スペクトラムから来る
+$\pi_7^s(S^0)$ の像がこの商で零となることである
+\cite[補題5.8の証明末尾]{rw-monodromy}。
+
+$f$ と枠のホモトピーの台を内部に含むコンパクトな滑らかな領域 $W\subset U$
+を選び、カラーを含む $W$ の近傍で上記分類写像を定値にする。
+枠のホモトピーは外側で積の接構造と貼り合う
+\cite[式(3.1)]{rw-monodromy}。
+写像トーラスの外側 $S^1\times(X\setminus\operatorname{int}W)$ を
+$D^2\times(X\setminus\operatorname{int}W)$ で埋めて角を丸めると、
+もとの写像トーラスは構造付きで
+\[
+        T_{f|W}\ \cup_{S^1\times\partial W}\ (D^2\times\partial W)
+\]
+にボルダントである。こちらでは分類写像が全体で定値で、安定枠が残る。
+従って底の像に属し、$\kappa(\Pi f)=0$ となる。
+この切貼りは $W$ 自身の連結度に条件を課さない。
+\end{proof}
+
+\subsection{二重化と局所微分同相}
+
+$U$ から端を切り落としたものを $W$ とし、台をその内部にとる。
+以下の議論は、$\OO(1)$ が自明で三球面の一点和の型をもつ
+任意のコンパクトな六次元部分多様体 $W\subset X$ にも適用できる。
+$y_W$ はその内部での変位、$j_W:H_3(W)=\pi_3 W\to\Lambda$ は包含とする。
+補題\ref{le:framed-kernel}と式\eqref{eq:y}も同じ証明で成り立つ。
+
+\begin{lemma}\label{le:local-moves}
+$v\in H_3(W)$ は法束が自明な滑らかな埋め込み三球面で表される。
+その近傍内に台をもつ次の二種類の微分同相がある。
+\begin{enumerate}
+\item $\tau_v$ は余接円板束の捻りであり、$H_3(W)$ と $\Lambda$ 上で
+それぞれ $v$ と $j_Wv$ の transvection を誘導する。ある整数 $r_v$ に対し
+$y_W(\tau_v)=r_v v$ であり、$v$ の $P$ への像が原始的なら
+$r_v=1+\mu(j_Wv)\bmod2$ である。
+\item $b_v$ は両群に自明に作用し、$y_W(b_v)=2v$ を満たす。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+一般のはめ込みをとり、二重点の個数が奇数なら小球内の Whitney はめ込みと
+連結和をとる。奇数次元では二枝の順序で符号を変えられ、単連結かつ余次元三
+なので Whitney の操作で二重点を対ごとに除ける
+\cite[補題2.7の証明]{krw-framings}。法束は $\pi_2\mathrm{SO}(3)=0$ より自明である。
+捻りの作用は第5節の切除と同じである。変位も台から来るので $v$ の倍数である。
+原始的な場合、交叉一の相手に $\mu$ の変化を評価し、
+$\delta\bmod2$ の公式を使うと偶奇が従う。
+
+$S^3\times D^3$ に座標をとり、$s_0\in S^3$ を固定する回転群の生成写像
+$a:(D^3,\partial D^3)\to(\mathrm{SO}(3),1)$ で境界近く恒等なものを選ぶ。
+$(s,t)\mapsto(a(t)s,t)$ は横断円板 $\{s_0\}\times D^3$ を各点ごとに固定する。
+従って切除による局所変位はホモロジー上零である。この円板に沿う微分では
+三次元の回転だけが残る。$\pi_3\mathrm{SO}(3)\to\pi_3\mathrm{SO}$ は二倍
+\cite[補題3.2]{krw-framings} なので、生成元の符号を選べば第二の主張を得る。
+\end{proof}
+
+\begin{lemma}\label{le:double}
+$W$ の安定枠から $H_3(W)$ の交叉形式の二次精密化 $q_W$ が定まり、
+常に $q_W(y_W(f))=0$ である。
+$H_3(W)$ が $P$ への像の原始的な元で生成されるなら
+$q_W=\mu\circ j_W$ となる。
+\end{lemma}
+\begin{proof}
+$W$ の二重 $B=\partial(W\times[0,1])$ には積から安定枠が入る。
+境界は双対性から連結で、van Kampen と Mayer--Vietoris および
+$H_1(\partial W)=0$ から $B$ は二連結である。
+片側の包含 $\iota$ には折り返しによる左逆がある。
+反対側に恒等で延長した $f_B$ の枠の変位は $\iota_* y_W(f)$ である。
+
+安定枠による $B$ 上の二次精密化を $q_B$ と書く。
+ここで使う構成を記す \cite[第2.5.2節、補題2.7、2.8]{krw-framings}。
+$\pi_3$ では $\mathrm{SO}(6)\to\mathrm{SO}$ が同型なので、
+枠束の三次ホモトピー群は安定化しても変わらない（束の完全列で
+$\pi_4 B$ からの境界も安定枠により零）。
+この群は固定したモデルの枠を用いて厚み付きはめ込み
+$S^3\times D^3\looparrowright B$ の正則ホモトピー類で表される。
+芯の二重点数の偶奇は二次精密化を与える。実際、連結和で増える項は
+二つの芯の交叉数である。ファイバーの $\pi_3\mathrm{SO}(6)$ 上では
+Whitney はめ込みが値一を与えるので法二還元である。
+安定枠による分裂に制限すると $H_3(B)=\pi_3 B$ 上の $q_B$ を得る。
+従って枠を変えたときの差は変位の法二還元であり、
+\[
+ q_B((f_B)_*x)-q_B(x)=\lambda(x,\iota_* y_W(f))\pmod2.
+\]
+左の二つの形式は Arf 不変量が同じなので
+$q_B(\iota_* y_W(f))=0$ である。ここでは
+$q(x)+\lambda(x,z)=q(x+z)+q(z)$ により、$q(z)=1$ なら
+零と一の個数が入れ替わることを使った。$q_W=\iota^*q_B$ とすればよい。
+
+$v$ の射影が原始的なら、$W$ 内の交叉一の相手がなくても
+$B$ 内には $\iota_*v$ の交叉一の相手がある。
+$\tau_v$ を $B$ に延長してこの相手に上式を適用すると、
+$1+q_W(v)=r_v\bmod2$ である。補題\ref{le:local-moves}により
+$q_W(v)=\mu(j_Wv)$ を得る。両精密化の差は加法的なので主張が従う。
+\end{proof}
+
+\begin{proposition}\label{pr:affine-image}
+$U$ では
+\[
+          y(\mathcal A)=\{v\in L\mid \mu(jv)=0\}.
+\]
+\end{proposition}
+\begin{proof}
+$p$ は全射なので補題\ref{le:double}が必要性を与える。
+原始的な射影をもつ値零の元は、補題\ref{le:local-moves}の
+$\tau_v$ に $b_v$ の冪を掛けて変位を $v$ に揃えれば実現する。
+
+一般に $\mu(jv)=0$ とする。$p(v)$ をある双曲平面内にとり、
+それと直交する双曲平面で原始元を一つ選び、$L$ に持ち上げたものを $u$ とする。
+$\mu(ju)=0$ としてよい。実際、$d$ 偶数なら $t$ で調整でき、
+奇数なら直交補空間の種数は四以上で、法二の非零等方元を
+原始元に持ち上げてその元を含む双曲平面を使える。
+すると $v-u$ も原始的な射影をもち値零である。
+二つの元は直交するので、それぞれ上で作った微分同相は相手の元を固定する。
+積の変位は $v$ である。
+\end{proof}
+
+\subsection{有限障害の計算}
+
+\begin{lemma}\label{le:affine-central}
+$\Pi$ は全射であり、$\Pi f\in\mathcal M$ となる必要十分条件は
+\[
+           y(f)\in R,\qquad t(y(f))=0\bmod m
+\]
+である。
+\end{lemma}
+\begin{proof}
+\paragraph{交換子}
+$\mathcal A_0=\Pi^{-1}(\ker\delta)$ と置く。
+$y$ はこの部分群上では $R$ 値の準同型であり、
+命題\ref{pr:affine-image}から像は
+\[
+  R_0=\{w\in R\mid \mu(t(w)\eta)=0\}
+  =\begin{cases}
+  R& d\text{ 奇数},\\
+  t^{-1}(2\Z/d)&d\text{ 偶数}
+  \end{cases}
+\]
+となる。補題\ref{le:framed-kernel}より
+$\kappa\Pi|_{\mathcal A_0}$ は準同型 $\psi:R_0\to K/D_*$ を経由する。
+
+$w\in R$ を任意にとる。$v,v'\in L$ は射影の交叉が一となるようにとり、
+$i=\tau_{v+w}\tau_v^{-1}$、$b=b_{v'}$ とする。補題\ref{le:local-moves}より
+\[
+     i_*x=x\pm\lambda(x,v)w,\qquad b_*x=x,\qquad y(b)=2v' .
+\]
+従って式\eqref{eq:y}から $y(ibi^{-1}b^{-1})=\pm2w$ である。
+一方、$\Pi i\in I$ の平行移動は
+$\pm\lambda(-,p(v))t(w)$ であり、$\Pi b\in J$ は
+$v_p(\Pi b)=p(v')$ を満たす。補題\ref{le:central-action}により、
+$K/D_*=\Z/N_d$ の生成元を一度選び直せば
+\begin{equation}\label{eq:affine-double}
+                  \psi(2w)=t(w)\bmod N_d \qquad(w\in R).
+\end{equation}
+符号は交叉と捻りの規約だけに依存し、各素因子での非零定数倍は
+中国剰余定理により同時に吸収できる。
+
+この計算から $\Pi$ の全射性も分かる。
+実際、捻りで $\Sp(P)$ の生成元を持ち上げられ、上の $i$ で平行移動を尽くす。
+$J/K$ は $b$ で、$K/D_*$ は上の交換子で尽くされ、円板は $U$ 内にとれる。
+
+\paragraph{原始格子での消滅}
+$Q\subset R_0$ で $\psi$ が零であることを示す。
+対 $(X,D)$ の移送は $\sigma$ をホモトピーの範囲で保つ。
+実際、定義式と超平面の切断を道に沿って選べ、終点での
+非零定数倍はホモトピーで吸収される。従って移送による共役で
+$y$ は共変である。コンパクト台の微分同相に対する比較は、
+枠をホモトピーさせても台の外で常に恒等である。
+さらに移送の $G$ での像は $\mathcal M$ に入るから $\kappa$ も共役で不変である。
+よって $\psi|_Q$ は対のモノドロミーで不変である。
+$z_4^d=F(z_0,\ldots,z_3)$ と $z_4=0$ の対を使うと、
+滑らかな次数 $d$ の曲面の全モノドロミーが $Q$ に作用する。
+係数の射影空間内の閉路は、非零スカラーの群が連結なので閉路に持ち上がる。
+
+ここで用いる整数格子の事実を確認する。
+一般の Lefschetz 鉛筆で $\PP^3$ を軸に沿って吹き上げた全空間を $T$ とすると、
+$H_2(D)\to H_2(T)$ の核は $Q$ である。実際、超平面と例外因子は
+$D$ でそれぞれ $h_D,dh_D$ を与え、$H_2(T)$ は自由である。
+臨界値を全て含む閉円板の逆像は正則ファイバーに三次元の消滅鎖を付けて得られ、
+残る正則な円板からの相対三次群は $H_1(D)=0$ である。
+従って $Q$ は整数で消滅類により生成される。
+節点を一つ指定する入射多様体の既約性から、一般の一節点曲面の集合は連結であり、
+これらの類は符号を除いて一軌道をなす
+（消滅格子については \cite[第1節]{beauville-mono} も参照）。
+
+各消滅類 $a$ の $Q$ 内の交叉の最大公約数は一である。
+実際、$a^2=-2$ なので、そうでなければ全ての消滅類が $Q$ と偶数で交わり、
+$2^{\operatorname{rk}Q}$ が $|\det Q|=d$ を割ることになる。
+行列式の等式はユニモジュラー格子 $H_2(D)$ 内で
+$\Z h_D\oplus Q$ が指数 $d$ であることから従い、
+随伴公式から $\operatorname{rk}Q=d(d^2-4d+6)-3$ なのでこれは不可能である。
+そこで $a$ と交叉一の元に Picard--Lefschetz 反射を施し、
+$\psi$ の不変性を使うと $\psi(a)=0$ となる。
+
+\paragraph{法の決定}
+$d$ が奇数なら $2$ は $N_d$ に対して可逆なので、式\eqref{eq:affine-double}より
+$\psi(y)=0$ は $t(y)=0\bmod N_d$ と同値である。この場合 $m=N_d$ である。
+$d$ が偶数で $y\in R_0$ なら $t(y)=2t(w)$ と書け、$y-2w\in Q$ である。
+従って $\psi(y)=t(w)\bmod N_d$ であり、$2N_d=m\mid d$ だから
+$\psi(y)=0$ は $t(y)=0\bmod m$ と同値である。
+\end{proof}
+
+\begin{proof}[定理\ref{th:enhanced}の証明]
+$\Pi f$ に $j(y(f))\bmod m\eta$ を対応させる。
+式\eqref{eq:y}と $j$ の同変性によりこれは $\mathcal A$ 上の右交差準同型で、
+補題\ref{le:affine-central}より $\ker\Pi$ 上で零である。
+よって $G$ に降り、核が $\mathcal M$ になる。
+値の等しい二元 $f,g$ は $fg^{-1}\in\mathcal M$ を満たし、
+命題\ref{pr:affine-image}と $j$ の全射性から所望の全単射を得る。
+延長の主張は Chen \cite[定理B]{chen-extend} から従う。
+
+二つの持ち上げの差は $\Z/m$ 値の準同型で $\mathcal M$ 上零である。
+$D_*$ と交換子で消えるので $K$ で消え、$J/K=H$ の
+$\Sp(P)$ 余不変商は零なので $J$ でも消える。
+$G_\Lambda$ も完全である。実際、平行移動の余不変商は同じ理由で零であり、
+$\Sp(P)$ は完全である。余不変商の消滅にはシンプレクティック基底の
+各元に沿う transvection を、その対の元に作用させればよい。従って一意である。
+
+最後に法 $b$ の持ち上げを仮定すると、$K/D_*$ は $\Z/b$ に単射する。
+$t(w)=1$ として上の $i,b_{v'}$ を使うと、その交換子は $K/D_*$ の生成元に写る。
+一方、$\Pi b_{v'}$ が $\Lambda$ に自明に作用することから、交差準同型の式で
+交換子の値は $\Pi i$ の平行移動を $2p(v')$ に評価したものに符号を付けた値、
+すなわち $\pm2\eta$ である。従って $b/\gcd(b,2)=N_d$ を得る。
+逆に法 $m_0$ への射影でも核は変わらない。$m\ne m_0$ なら $d\equiv2\bmod4$ で、
+射影で消える非零元 $m_0\eta$ は $\mu$ の値が一だからである。
+$\mu$ まで降りるには $d$ 偶数なら法も偶数でなければならず、
+この条件と $m_0$ の倍数という条件を合わせた最小値は $m$ である。
+\end{proof}
+
+\begin{corollary}\label{co:relative-mon}
+$\Pi(\ker y)=\mathcal M$ であり、
+$y(\ker\Pi)=\ker(L\xrightarrow{j}\Lambda\to\Lambda_m)$ である。
+\end{corollary}
+\begin{proof}
+一般の一節点退化の消滅球面の射影は原始的である。
+実際、節点を指定する入射多様体の既約性から、これらの類は符号を除いて
+一軌道である。ある素数 $\ell$ ですべて割れれば、
+生成元となる小円の作用は全て $P$ 上で法 $\ell^2$ で恒等となる。
+しかし $\mathcal M$ の像は任意の原始元に沿う transvection の平方を含み、
+これは法 $\ell^2$ で恒等でない。
+こうした捻りの $\Lambda$ 上の中心ベクトルを $L$ に持ち上げると、
+$\mu$ の値は一である。補題\ref{le:local-moves}より同じ作用で $y=0$ の
+微分同相がとれ、補題\ref{le:framed-kernel}より延長は $\mathcal M$ に入る。
+元の捻りとの差は $J\cap\mathcal M=D_*$ に入り、円板上の微分同相は $y=0$ である。
+小円による生成性から第一の等式が従う。
+第二の等式で右辺の任意の元は命題\ref{pr:affine-image}で実現され、
+その延長は補題\ref{le:affine-central}より $\mathcal M$ に入る。
+第一の等式で同じ延長をもつ変位零の元を左から除けばよい。
+\end{proof}
+
+
+\subsection{円板部分を除いた写像類群の表示}
+
+\begin{theorem}\label{th:affine-group}
+$g\mapsto (g_*|_\Lambda,\widetilde\delta(g))$ は $G/D_*$ を
+次の全ての組のなす群に同型に写す。
+\[
+  (A,a)\in G_\Lambda\times\Lambda_m,\qquad
+  \mu(a)=0,\qquad
+  \mu(Ax)-\mu(x)=\lambda(x,a)\bmod2\quad(x\in\Lambda).
+\]
+積は $(A,a)(B,b)=(AB,B^{-1}a+b)$ とする。
+さらに第\ref{sec:intermediate}節の不変量 $n,e$ に対し
+$e'=4^{[2\mid e]}3^{[3\mid e]}$ と置くと、
+対応する部分群はこの表示で
+\[
+  a\in e'\Lambda_m,\qquad
+  \operatorname{pr}(a)\in
+    \begin{cases}
+       2nP &\text{定理\ref{th:intermediate}の場合},\\
+       nP &\text{定理\ref{th:outside}の場合}
+    \end{cases}
+\]
+により与えられる。
+\end{theorem}
+\begin{proof}
+積と必要条件は交差準同型の式および定理\ref{th:enhanced}と
+$\delta$ の法二還元から従う。核は $J\cap\mathcal M=D_*$ である。
+与えた $A$ を $G$ に持ち上げると、その変位の $P$ 成分と
+$\operatorname{pr}(a)$ の差は偶数である。$\delta(J)=2P$ により右から
+$J$ の元を掛け、この成分を合わせられる。
+残る差は $\ker(\mu|_{\langle\eta\rangle\subset\Lambda_m})$ に入る。
+これは奇数次なら位数 $m$、偶数次なら位数 $m/2$、従って常に位数 $N_d$ である。
+$K/D_*$ はここに単射し、位数から全射でもある。従って差を消せる。
+
+表示した条件は部分群を定め、$\mathcal M$ を含む。
+$A=1$ で許される $P$ 成分はどちらでもちょうど $2nP$ である。
+実際、第二の場合は $n$ が奇数で、さらに $A=1$ が偶数性を課す。
+また $e'\mid 2n$ なので $2nP$ の任意の元は
+$\Lambda_m\to P$ の加法的分裂で持ち上げれば全条件を満たす。
+$K/D_*$ のうち $e'\Lambda_m$ に入る部分は指数 $e$ である。
+第二の場合には $e'=e\mid n$ で、$\mu$ の値が零かつ射影が原始的な
+元の $n$ 倍も変位として実現するので $\Gamma$ に含まれない。
+第一の場合は射影が偶数ゆえ $\Gamma$ に含まれる。分類の一意性で結論を得る。
+\end{proof}
+
+\subsection{一つの三球面に台をもつ写像類}
+
+\begin{proposition}\label{pr:local-cocycle}
+$X$ 内の向き付けた滑らかな埋め込み三球面 $S$ の管状近傍 $N$ をとる。
+$f$ がその内部に台をもち、$y_N(f)=r[S]$ なら
+\[
+           \widetilde\delta([f])=r[S]_{\pi_3}\bmod m\eta .
+\]
+ここでは $S$ が超平面切断と交わってよく、ホモロジー類の仮定もない。
+\end{proposition}
+\begin{proof}
+\paragraph{原始的な場合}
+$S$ のホモロジー類が原始的ならこれを含むシンプレクティック基底をとる。
+残りを $\pi_3 X$ に持ち上げ、補題\ref{le:local-moves}と同じ Whitney の操作で
+埋め込み三球面にし、互いの交点も双曲対ごとに一点だけにできる。
+実際、異なる球面では反対符号の交点を対にし、円板の内部を一般の位置で
+全ての球面から離し、$S$ 以外の側を動かせばよい。
+各対の近傍は二つの自明円板束を一点で配管した
+$S^3\times S^3$ から開球を除いたものである。
+これらを管でつなぎ、穴あき連結和 $W_{g,1}$ を得る。
+必要なら台を同位で縮め、$N$ をその中にとる。
+
+この部分多様体上の $\widetilde\delta$ の制限と $j_W y_W\bmod m\eta$ は
+$P$ 成分が同じなので差は $\Z/m$ 値の準同型である。
+両者とも円板部分で零であり、穴あき連結和の境界固定写像類群を
+円板部分で割った群は $g=b_3/2\ge5$ で完全である
+\cite[定理6.2の証明、第27頁]{rw-monodromy}。
+従って差は零である。$N$ 上の安定枠は $\OO(1)$ の自明化がホモトピーで一意なので
+$W_{g,1}$ 上から制限したものと同じであり、結論を得る。
+
+\paragraph{一般の場合}
+$[S]$ と直交し、$[S]+[V]$ も原始的となる原始的なホモロジー類を選び、
+$\mu([V]_{\pi_3})=0$ となる持ち上げをとる。
+これは命題\ref{pr:affine-image}の最後と同じ選び方で可能である。
+Whitney の操作でこれを $S$ と交わらない埋め込み $V$ で表す。
+二つの近傍を管でつないだ $W$ は三球面二つの一点和の型をもち、
+$H_3(W)$ の交叉は恒等的に零である。
+$V,S+V$ は $H_3(W)$ の基底で、ともに $P$ で原始的だから
+補題\ref{le:double}が適用できる。
+
+$r$ が奇数なら $\mu(j_W[S])=0$ が必要で、$S+V$ も値零である。
+補題\ref{le:local-moves}により、$S+V,V$ を表す球面の近傍で
+それぞれ変位 $r(S+V),-rV$ を実現できる。$r$ が偶数なら
+$b$ の冪だけで同じことができる。これらの積 $f'$ の変位は $rS$ である。
+実際、各作用は $H_3(W)$ 上恒等である。
+原始的な場合の結果と交差準同型の式から
+$\widetilde\delta([f'])=rj_W[S]\bmod m\eta$ である。
+一方 $y_W(f(f')^{-1})=0$ なので補題\ref{le:framed-kernel}により
+$\widetilde\delta([f])=\widetilde\delta([f'])$ となる。
+\end{proof}
+
+\begin{corollary}\label{co:all-twists}
+$S$ を上の三球面とし、余接円板束による近傍の同定を選ぶ。
+捻りの局所変位の係数を $r(S)$ とする。
+\begin{enumerate}
+\item $[S]\ne0$ がホモロジーで成り立つとき、捻りが $\PP^4$ に延長できることと
+$r(S)=0$ は同値である。$[S]_{\pi_3}=a\eta$ なら条件は $m\mid a r(S)$ である。
+\item 系\ref{co:one-cycle}の四条件は、ホモロジーで非零の全ての
+Lagrange 三球面に沿う捻りが $\PP^4$ に延長できることと同値である。
+このときそれらの捻りが生成する $G$ の部分群は $\mathcal M$ に等しい。
+条件が破れればこの部分群は $G$ で有限指数となる。
+\item 三次三様体では、ホモロジーで非零の Lagrange 三球面について
+$8\mid r(S)\operatorname{div}([S])$ である。ここで $\operatorname{div}$ は
+全交叉数の最大公約数である。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+第一の主張は命題\ref{pr:local-cocycle}と定理\ref{th:enhanced}による。
+第二について、系\ref{co:one-cycle}の条件下でシンプレクティックな捻りの
+$\delta$ は零なので、ホモロジーで非零なら $r(S)=0$ となる。
+逆は特に同系の第四条件である。消滅球面は系\ref{co:relative-mon}の証明より
+ホモロジーで非零なので、これらの捻りで生成される群は $\mathcal M$ を含む。
+条件が破れれば $\delta$ が零でない捻りを含み、系\ref{co:commensurator}を使える。
+最後は三次で $\delta(\mathcal S)\subset 8H$ であることによる。
+\end{proof}
+
+\paragraph{係数の幾何的な意味}
+余接円板束のモデルに、一般の一節点退化の消滅球面から来る安定枠を一つ固定する。
+この枠で捻りの局所変位は零である。実際、捻りは幾何的移送であり、
+芯のホモロジー類が非零なので $\delta$ から係数が読める。
+任意の $S$ の近傍を同じモデルで表示し、引き戻した枠と基準の枠の差を
+$[S^3,\mathrm{SO}]=\Z$ で測ると、符号を除いてこれが $r(S)$ である。
+実際、枠を $\alpha:N\to\mathrm{SO}$ で変えると、差の変化は
+$\alpha\circ\tau$ と $\alpha$ の境界相対の差になる。
+横断円板で評価すると、捻った円板と元の円板を逆向きに貼った三次類は
+芯の符号倍だからである。従って同じ近傍の表示を $f$ で移送したとき
+\[
+          r(fS)-r(S)=\pm\langle\delta(f),[S]\rangle
+\]
+となる。符号は捻りと向きの規約で共通に決まる。
+
+さらに $r(S)\equiv1+\mu([S]_{\pi_3})\bmod2$ は射影が原始的でなくても成立する。
+命題\ref{pr:local-cocycle}の後半の $W$ を使えば $q_W=\mu j_W$ であり、
+$[S]$ は $H_3(W)$ では原始的なので、二重の中の交叉一の相手に
+補題\ref{le:double}の証明を適用できる。
+例えば $4\mid d$ のとき $[S]_{\pi_3}=2\eta$ なら、
+捻りは $\Lambda$ に自明に作用し、$\delta$ は零だが、
+$r(S)$ が奇数なので $\PP^4$ には延長できない。
+この類は滑らかな埋め込みで実現できる。Lagrange 埋め込みによる実現は別問題である。
