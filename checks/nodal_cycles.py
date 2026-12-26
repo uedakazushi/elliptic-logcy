@@ -1,4 +1,4 @@
-"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--15."""
+"""Finite and symbolic checks for nodal-cycles.tex, sections 3, 7--15, 18."""
 from itertools import combinations, permutations, product
 import sympy as sp
 
@@ -243,6 +243,72 @@ def check_projective_example():
     print("Projective quartic: rank 25/26, 81 critical tuples, truncated roots d=1..12 OK")
 
 
+def check_quartic_slice():
+    """Transversality, all signed permutations, and the root character."""
+    from collections import Counter
+    X = sp.symbols("x0:5")
+    x0, *rest = X
+    V = X[1:4]
+    F = x0**2 * sum(t**2 for t in rest) + sum(t**4 for t in rest)
+    tangent = [x*F.diff(y) for y,x in product(X[:4],repeat=2)]
+    extra = [V[i]**2 * V[j]**2 for i,j in combinations(range(3),2)]
+    extra += [x*sp.prod(V) for x in V]
+    from itertools import combinations_with_replacement as multisets
+    U = [a*sp.prod(m) for a in (x0**2,X[4]**2) for m in multisets(V,2)]
+    U += [x0*sp.prod(m) for m in multisets(V,3)] + extra
+    columns = [sp.Poly(p,*X).as_dict() for p in tangent+[x0**4]+U]
+    rows = sorted(set().union(*(p.keys() for p in columns)))
+    assert len(rows) == 45 and all(r[4] in (0,2) for r in rows)
+    assert sp.Matrix([[p.get(m,0) for p in columns] for m in rows]).rank() == 45
+    monomials = [next(iter(p)) for p in columns[17:]]
+    dims, prime_spaces = Counter(), set()
+    # A signed permutation of monomials fixes one vector on each positive cycle.
+    for perm, signs in product(permutations((1,2,3)),product((-1,1),repeat=3)):
+        images = []
+        for e in monomials:
+            dest = list(e)
+            for i,j in enumerate(perm,1):
+                dest[j] = e[i]
+            images.append((monomials.index(tuple(dest)),
+                           sp.prod(a**b for a,b in zip(signs,e[1:4]))))
+        fixed, unused = [], set(range(28))
+        while unused:
+            i, sign, vector = min(unused), 1, [0]*28
+            while i in unused:
+                unused.remove(i)
+                vector[i] = sign
+                i, s = images[i]
+                sign *= s
+            if sign == 1:
+                fixed.append(tuple(vector))
+        dims[len(fixed)] += 1
+        if len(fixed) in (10,16,18):
+            prime_spaces.add(tuple(fixed))
+    assert dims == {28:1,18:10,16:9,10:8,8:12,6:8}
+    assert Counter(map(len,prime_spaces)) == {18:10,16:9,10:4}
+    assert all(sp.Matrix(U1+U2).rank()>len(U1)
+               for U1,U2 in permutations(prime_spaces,2) if len(U1)>=len(U2))
+    z = sp.Matrix(V)
+    t, s = X[4], sp.Symbol('s')
+    def R(z):
+        a,b,c = z
+        return sp.Matrix([[-sp.I*c,a+sp.I*b],[-a+sp.I*b,sp.I*c]])
+    def D(z,s):
+        I = sp.eye(2)
+        return sp.BlockMatrix([[R(z)-t*I,sp.I*s*I],[sp.I*s*I,R(z)+t*I]]).as_explicit()
+    P = sp.eye(4)[[2,3,0,1],:]
+    C = sp.diag(1,1,-1,-1)
+    assert C*P == -P*C and C*D(z,s)*C == D(z,-s)
+    E = [sp.eye(3)[:,i] for i in range(3)]
+    normals = E + [v+a*w for v,w in combinations(E,2) for a in (1,-1)]
+    for v in normals:
+        J = P * sp.diag(R(v),R(v))
+        y = z-2*v.dot(z)*v/v.dot(v)
+        assert J*P == P*J and J.det()!=0
+        assert (J*D(z,s)+D(y,-s)*J).expand() == sp.zeros(4)
+    print("Quartic slice 16+1+28, 48 actions, 23 incomparable fixed spaces, 9 root reflections OK")
+
+
 if __name__ == "__main__":
     check_reindexing()
     check_factorization()
@@ -251,3 +317,4 @@ if __name__ == "__main__":
     check_relative_comparisons()
     check_source_action()
     check_projective_example()
+    check_quartic_slice()
