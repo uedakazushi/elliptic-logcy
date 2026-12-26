@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import product
 from math import gcd
 
-from sympy import isprime, primitive_root
+from sympy import Poly, Symbol, cyclotomic_poly, isprime, primitive_root
 
 
 def elements(n, a):
@@ -14,6 +14,38 @@ def elements(n, a):
         for k in range(n):
             lam = (a * chi + 3 * k) % (3 * n)
             yield (i, j, 0), lam, (n * chi - lam) % (3 * n)
+
+
+def check_arcs(n, a):
+    """Lift the target arcs and compare with the two summands from the adjunction."""
+    for j in range(n):
+        # Each entry gives the target, degree and deck exponent on the target.
+        hits = [(k, k + n*b - j, a*b % 3)
+                for k in range(n) for b in range(3)
+                if k + n*b in (j, j+1)]
+        assert sorted(hits) == sorted([(j, 0, 0),
+                                      ((j+1) % n, 1, a if j == n-1 else 0)])
+        if j == n-1 and n >= 2 and a:
+            # Input: Euler pairings of V with V, rho V, rho^2 V.
+            def pairing(twist):
+                return sum((-1)**degree * (2, -1, -1)[(power+twist) % 3]
+                           for k, degree, power in hits if k == 0)
+            assert (pairing(-a), pairing(a)) == (-2, 1)
+
+
+def check_exact_sheets(n, a):
+    """Check nD at every lift in the integral cyclotomic ring."""
+    x = Symbol("x")
+    order = 3*n
+    phi = Poly(cyclotomic_poly(order, x), x)
+    b = (-a-1) % 3 + 1
+    for i in range(order):
+        sheet, j = divmod(i, n)
+        # Inverse Fourier transform for interpolation, evaluated at x^i.
+        powers = [((b+3*k)*(i-l)) % order for l in range(n) for k in range(n)]
+        val = sum(x**m for m in powers)
+        expected = n*x**((-a*n*sheet) % order)
+        assert Poly(val-expected, x).rem(phi).is_zero, (n, a, j, sheet)
 
 
 def check_cycle(n, a):
@@ -132,4 +164,8 @@ if __name__ == "__main__":
         for a in range(3):
             check(n, a)
             check_cycle(n, a)
+            check_arcs(n, a)
+            if n in (2, 3):
+                check_exact_sheets(n, a)
+    print("Lifted arc indices and Euler signs passed. Exact interpolation passed for n=2,3.")
     print("Hesse quotients and cyclic gluing: all 108 ordered cases for 1 <= n <= 36 passed")
