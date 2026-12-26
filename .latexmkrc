@@ -1,5 +1,5 @@
 # Run from the repository root. Fragments live under papers/sections/ and papers/quadric/.
-@default_files = ('papers/elliptic-logcy.tex', 'papers/elliptic-logcy-mirror.tex');
+@default_files = ('papers/elliptic-logcy.tex', 'papers/elliptic-logcy-mirror.tex', 'papers/nodal-cycles.tex');
 
 # Resolve \input and bibliography paths from each main document's directory.
 $do_cd = 1;
