@@ -1,4 +1,4 @@
-"""Exact polynomial and lattice tests for quadric-torelli §§4–12 and mirror lattice tests.
+"""Exact polynomial and lattice tests for quadric-torelli §§4–13 and mirror lattice tests.
 
 The finite field example tests identities only. No period is computed here.
 """
@@ -285,3 +285,62 @@ representatives = [A for A in even if 5 not in A]
 assert len({tuple((quadratic_at(A, 5)+len(A & C)) % 2 for A in representatives)
             for C in representatives}) == 16
 print("six branch points: 16 refinements and all changes of reference point")
+
+# §13. Zero extension on dual lattices, using discriminant classes.
+# For a block D_N with N odd we use twice the spin coordinates: g=(1,...,1).
+# The inner product with g/2 tests orthogonality to diagonal gluing.
+for m in range(2, 6):
+    n = 7 if m <= 4 else 9
+    for residues in product(range(4), repeat=m):
+        if sum(residues) % 4:
+            continue
+        # One lift of each discriminant class. Adding D_N cannot alter
+        # integrality of the doubled vector or parity of its coordinate sum.
+        twice_w = [a for a in residues for _ in range(n)]
+        assert sum(twice_w) % 2 == 0
+        if all(t % 2 == 0 for t in twice_w):
+            assert sum(twice_w) % 4 == 0
+        # Independently change one sign in each block of a zero-extension.
+        for signs in product((-1, 1), repeat=m):
+            assert sum(a*(n-1+s) for a, s in zip(residues, signs)) % 2 == 0
+# A 6+7+1 projection to two faces: one root goes to an isolated coordinate.
+kept = [*range(6), *range(7, 14), 14]
+root = [int(i == 0) - int(i == 6) for i in range(21)]
+def integral_gluing(vector):
+    return len({sum(vector[i:i+7]) % 2 for i in range(0, len(vector), 7)}) == 1
+
+
+assert integral_gluing(root) and not integral_gluing([root[i] for i in kept])
+assert integral_gluing([2*root[i] for i in kept])
+print("rectangular maps: doubled dual gluing and the 6+7+1 projection")
+
+# Mirror §§6.23–28. Check the Todd coefficient after fibre integration,
+# the torsion translations and the sphere transvections in one splitting.
+u_sym, d_sym, c_sym = symbols("u_sym d_sym c_sym")
+v_sym = 2*u_sym - d_sym
+index4 = Poly(2*u_sym**2 - c_sym*u_sym + u_sym*v_sym + v_sym**2/4, u_sym)
+assert (index4.nth(2)*d_sym + index4.nth(1)).expand() == 3*d_sym - c_sym
+def mu_mod2(x, t):
+    return (x[0]*x[1] + x[2]*x[3] + t) % 2
+
+
+vectors = list(product(range(2), repeat=4))
+preserving = []
+for a in product(range(4), repeat=4):
+    if all(mu_mod2(x, sum(b*c for b,c in zip(a,x))) == mu_mod2(x, 0)
+           for x in vectors):
+        preserving.append(a)
+assert set(preserving) == set(product((0, 2), repeat=4))
+for x in vectors[1:]:
+    allowed = []
+    for t in range(4):
+        for y in vectors:
+            k = sum(x[i]*y[i ^ 1] for i in range(4)) % 2
+            z = tuple(yi ^ (k*xi) for xi, yi in zip(x, y))
+            if mu_mod2(z, k*t) != mu_mod2(y, 0):
+                break
+        else:
+            allowed.append(t)
+    assert allowed == [t for t in range(4) if mu_mod2(x, t) == 1]
+    assert {sum(b*c for b,c in zip(a,x)) % 4 for a in preserving} == {0, 2}
+print("line index coefficient 3, 16/256 translations and two lifts per nonzero vector")
