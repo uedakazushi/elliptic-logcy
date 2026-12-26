@@ -1,0 +1,428 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{パンツの部分コンパクト化と四次型の二重被覆}\label{sec:pantscompare}
+
+式\eqref{eq:uspecial}の代表について、座標を可逆にした部分の
+パンツ分解から出発すると何が決まるかを調べる。
+三次型で現れた有限群をこの方法で回収し、四次型では
+一つの二次形式の偶 Clifford 代数から、定理\ref{th:bidegree}の
+二重次数 $(2,2)$ の式と比較できる模型を導く。
+以下の被覆と代数計算は全 wrapped HMS を仮定しない。
+
+\paragraph{分岐させる超平面}
+$n>0$、$a=a_0$、$b=a_\infty$ とし、
+$(d,e,c)=(3,3,1),(4,2,2)$ とする。従って $ec=d$ である。
+$\PP^{d+1}$ の座標 $[Z_1:\cdots:Z_d:T:L]$ に関する次の表の
+$c$ 本の線形方程式で $\PP^3$ を切り出す。
+\[
+ \begin{array}{c|l}
+ d=3 &\sum Z_i+T+L=0\\
+ d=4 &\sum Z_i+L=0,\quad \sum\lambda_i Z_i+T=0
+ \end{array}
+\]
+四次型の $\lambda_i$ は相異なる非零定数である。
+$T=0,L=0$ を $H_0,H_\infty$、$Z_i=0$ を $D_i$ と書く。
+これらは一般位置にある。実際、係数行列のどの $c$ 列も独立である。
+$B_d=\PP^3\setminus(H_0\cup H_\infty)$、
+$B_d^\circ=B_d\setminus\bigcup_i D_i$ と置く。
+以下 $L=1$ の座標で、左辺を $P_1,\ldots,P_c$ とし、
+$P_j(t^a Y_1^e,\ldots,t^a Y_d^e,t^n)=t^a f_j(Y,t)$ と置く。
+これで $U=\{f_1=\cdots=f_c=0,\ t\ne0\}$ は式\eqref{eq:uspecial}である。
+
+\begin{proposition}\label{prop:pantscover}
+$U^\circ=\{Y_1\cdots Y_d\ne0\}\subset U$ は
+\[
+ \pi: Z_i=t^a Y_i^e,\qquad T=t^n
+\]
+により $B_d^\circ$ の連結な $ne^d$ 重アーベル被覆になる。
+$B_d$ 上の $D_i$ に沿って同時に $e$ 乗根を取ったスタックを
+$\mathfrak S_d$ とすると、$\pi$ は $U\to\mathfrak S_d$ という
+同じ群の有限エタールなトーサーに延びる。
+$B_d^\circ$ の整数次数構造で $U$ に延長可能なものが存在するのは
+四次型のときに限り、そのとき本稿の対数次数が得られる。
+\end{proposition}
+
+\begin{proof}
+被覆変換は次の群の元による $Y_i,t$ の成分ごとの乗法である。
+\[
+ \Gamma=\{(\epsilon_1,\ldots,\epsilon_d,r):\
+ r^n=1,\ \epsilon_i^e=r^{-a}\}.
+\]
+$D_i$ と $H_0$ の一般点での正のメリディアンの像を $g_i$ と $g_0$ とする。
+前者は第 $i$ 成分だけを $e$ 乗根 $\exp(2\pi\sqrt{-1}/e)$ 倍し、
+後者では $r=\exp(2\pi\sqrt{-1}/n)$、
+$\epsilon_i=\exp(-2\pi\sqrt{-1}\,a/(ne))$ である。
+これらが群全体を生成するので被覆は連結である。
+$H_\infty$ の像も加えると可換群としての表示は
+\begin{equation}\label{eq:pantsmon}
+ g_i^e=1,\qquad g_0^n=(\prod_i g_i)^{-a},\qquad
+ g_0g_\infty\prod_i g_i=1 .
+\end{equation}
+最後の関係は一般の直線に制限すれば分かり、これらの関係だけで
+位数は $ne^d$ 以下になる。特に $g_\infty^n=(\prod_i g_i)^{-b}$ である。
+
+$B_d$ では、$\mathfrak S_d$ は $Z_i=X_i^e$ とした空間 $V$ の
+$\mu_e^d$ による商スタックである。
+$t^n=T$ を解き、さらに $\sigma^e=t^a$ を取るエタール局所で
+$X_i=\sigma Y_i$ と置けば、$U$ は $V$ の $n$ 枚の非交和となる。
+各枚では $\mu_e^d$ による標準トーサーであり、
+$r$ による枚の置換と合わせれば $\mathfrak S_d=[U/\Gamma]$ となる。
+粗空間への射は $D_i$ で分岐する。
+
+次数を測る形式を
+\[
+ \nu=\Res\frac{\bigwedge_i d\log Z_i\wedge d\log T}{P_1\cdots P_c},
+ \qquad
+ \Omega=\Res\frac{\bigwedge_i dY_i\wedge d\log t}{f_1\cdots f_c}
+\]
+とする。$ec=d$ なので被覆を記述する根の座標に戻しても
+$\Omega$ は定数倍を除き対数体積形式である。
+外積で $dt$ を二度含む項は消えるため、
+\begin{equation}\label{eq:pantsgrade}
+ \pi^*\nu=\frac{ne^d}{t^{ac}\prod_iY_i}\Omega,\qquad
+ \pi^*\left((\prod_i Z_i)\nu^{\otimes e}\right)=(ne^d)^e\Omega^{\otimes e}.
+\end{equation}
+従って $e=2$ なら右の比較で二乗標準束の自明化が降りる。
+任意の次数構造は $\nu^{\otimes2}$ と非消滅函数の積で表せる。
+$\{Y_i=0\}$ を一周する経路でその引き戻しの
+$\Omega^{\otimes2}$ に対する巻数は $-2+ek$、$k\in\Z$ となる。
+$e=3$ では零にならない。これは命題\ref{prop:grading}と同じ障害である。
+\end{proof}
+
+各 $D_i$ 上の慣性群は余法線に忠実に作用するので、
+式\eqref{eq:pantsgrade}と合わせると $\mathfrak S_d$ の標準束の位数は
+ちょうど $e$ である。四次型でも標準束自体の自明化とは区別を要する。
+また $\pi$ はスタックへのエタール射であっても、
+粗空間の滑らかなシンプレクティック形式の引き戻しは分岐点で退化する。
+
+\paragraph{四次型での小さい共通商}
+$d=4$ の場合は、$Q_0=\sum Y_i^2,\ Q_1=\sum\lambda_i Y_i^2$ とすれば
+\[
+ U\longrightarrow B=\PP^3\setminus\{Q_0Q_1=0\},\qquad (Y,t)\mapsto [Y]
+\]
+も連結な $2n$ 重エタール被覆である。実際、射影座標の局所代表 $y$ に対し
+$t^n=Q_1(y)/Q_0(y)$ と $Y=\delta y,\ \delta^2=-t^{-a}/Q_0(y)$ の順に解けばよい。
+群は $r^n=1,\ \epsilon^2=r^{-a}$ で全成分を同じ $\epsilon$ 倍する部分群である。
+$B$ は $V$ の同時符号反転による自由商で、二つの二次曲面の
+メリディアンの像はそれぞれ $g_\infty,g_0$ である。
+従って符号と単元の巻数を残す目的にはこの小さい商も使える。
+
+\paragraph{既存の定理が与える範囲}
+三次型の $B_3^\circ$ は三次元のパンツである。
+\cite[第5.3節、定理5.3.3]{LP} は被覆の誘導次数で使えるが、
+式\eqref{eq:pantsgrade}のため、そのまま三座標の埋め戻しには使えない。
+四次型の $B_4^\circ$ はパンツからもう一つ超平面を抜いたもので、
+\cite[第1.1節]{LPsquare} の
+$V_{3,2}=\operatorname{Sym}^3(\PP^1\setminus\{\text{六点}\})$
+に同型である。実際 $\nu_i=\lambda_i^{-1}$ とし、
+$[Z_i]$ に二変数三次形式の非斉次表示
+$\sum_i Z_i\prod_{j\ne i}(s-\nu_j)$ を対応させる。
+$\nu_i,\infty,0$ での評価はそれぞれ $Z_i,\sum_i Z_i,\sum_i\lambda_i Z_i$
+の非零定数倍である。この線形同型で三次形式の零因子を取ればよい。
+
+\cite[予想1.2.1、定理1.2.2]{LPsquare} の無停止の同値 (1.5) の証明範囲は
+対称積の次数一、二である。実配置に取れば
+\cite[定理1.1、1.2]{LLLM} は偏極に対応する停止を入れた圏の
+生成と形式性を与える。これらの停止を外す操作と、四つの座標を
+二次分岐させて戻す操作は別に調べる必要がある。
+
+一方、底 $B_4^\circ$ の二周期の計算には
+Morimura--Sibilla--Zhou \cite[第6.1節、定理8.11、系8.12]{MSZci}
+のトーラス内の完全交叉が使える。適用する表示を記す。
+二式の一般の線形結合で行を取り直すと、両式の台はともに標準五単体の
+六頂点となり、対応する係数の二行の比は相異なる。
+この比を互いに異なる高さの大きなパラメータの冪に変形する。
+六点の順序付き配置空間は連結で、途中も全ての二次小行列式を非零にできる。
+従って射影三空間と一般位置の六超平面の対の変形であり、
+補題\ref{lem:transport}を使える。熱帯超平面は横断する。
+実際、二つの最大項集合に共通する頂点は高々一つであり、
+各集合の一頂点から他の頂点への差は、合わせても六頂点上で森をなす。
+その差ベクトルは独立で、全域木まで延ばすと格子基底になる。
+よって混合する単体も単模である。ここでの結論は底の
+$\Z/2$ 次数に折り畳んだ Ind 圏の行列因子化による表示である。
+被覆の式への直接の代入では、各単体自体の単模性が失われる。
+同論文第8.5節で外す混合単体の単模性と第6.1節の各台への仮定は区別する。
+
+\cite[定理1.0.1]{GS} はトーラス内の超曲面を扱い、
+\cite[第1.3節、注意4、定理5.0.2]{GJ} では超曲面の補集合に関する
+関手の比較に使う分割条件もある。
+本稿の $U$ から代数的トーラスへの射は単元階数一のため全て $t$ を経由する。
+従って $U$ をそのままトーラスの閉部分多様体として扱うことはできない。
+また \cite[定理1.8、予想4.21、例1.10]{Ga} の Fermat 型で全ての
+座標を戻す議論から、ここで必要な一部の座標だけを戻す同値は従わない。
+
+\paragraph{双対群と四次型の二次形式}
+式\eqref{eq:pantsmon}の各生成元での指標の値を
+$\alpha_i,\lambda,\mu$ の順に書くと、
+\[
+ \Gamma^\vee=\{(\alpha_1,\ldots,\alpha_d,\lambda,\mu):
+ \alpha_i^e=1,\quad \lambda\mu=(\prod_i\alpha_i)^{-1},\quad
+ \lambda^n=(\lambda\mu)^a\}.
+\]
+$d$ が $e$ の倍数なので $\alpha_i$ の同時スカラー倍を割れる。
+三次型ではこの商がちょうど式\eqref{eq:hessegroup}の $G_{n,a}$ である。
+実際、$X_i$ を $\alpha_i$ 倍、$(z,h)$ を $(\lambda z,\mu h)$ とすれば
+$\sum X_i^3+zhX_1X_2X_3$ は不変であり、同時スカラー倍は
+$[X_1:X_2:X_3]$ に自明に作用する。
+この計算が回収するのは Hesse 族への作用である。
+
+以下四次型に戻り、
+\begin{equation}\label{eq:pantsgroup}
+ \widehat\Gamma=\Gamma^\vee/\mu_{2,\mathrm{diag}},\qquad
+ G_{n,a}^{(4)}=\{(\lambda,\mu)\in\Gm^2:
+        (\lambda\mu)^2=1,\ \lambda^n=(\lambda\mu)^{-a}\}
+\end{equation}
+と置く。位数は順に $8n,2n$ である。
+$G=G_{n,a}^{(4)}$ は $\widehat\Gamma$ の最後の二成分への射影像であり、
+小さい共通商 $B$ に対する被覆群の双対でもある。
+実際、$g_0,g_\infty$ の生成する部分群は
+$g_0^n=(g_0g_\infty)^a,\ (g_0g_\infty)^2=1$ を満たし、
+$g_0g_\infty$ が同時符号反転を与える。
+
+\cite[第1.3節]{LPsquare} のトーリック解消
+$Y_{3,2}\to\{X_1X_2X_3X_4=V_1V_2\}$ を考える。
+その上のポテンシャルで $U_2=2q,\ U_1=h$ と置き、
+分岐指数二に対応する項を加えた次の函数を調べる。
+\[
+ W=\sum_{i=1}^4 X_i^2+2qV_2+hV_1 .
+\]
+この追加はミラーを探すための仮定であり、以下では代数的な帰結を示す。
+$X_i,V_j,(q,h)$ の重みを順に $1,2,0$ とすると $W$ の重みは二である。
+$\Gamma^\vee$ の作用を変数への代入で表し、
+\[
+ X_i\mapsto\alpha_i X_i,\quad (q,h)\mapsto(\lambda q,\mu h),\quad
+ (V_2,V_1)\mapsto(\lambda^{-1}V_2,\mu^{-1}V_1)
+\]
+とする。トーラスの部分群なので作用は解消に持ち上がり、$W$ を保つ。
+同論文の $\phi=(2,2,1)$ のチャートでは
+\[
+ X_3=wz,\qquad V_2=X_1X_2z,\qquad V_1=wX_4 .
+\]
+従って $s=\alpha_1\alpha_2$ とすると
+$(z,w)\mapsto(s\lambda^{-1}z,\mu^{-1}\alpha_4 w)$ であり、
+$W$ は $R=\C[q,h,z]$ 上の四変数 $X_1,X_2,w,X_4$ の二次形式
+\[
+ Q=X_1^2+2qzX_1X_2+X_2^2+z^2w^2+hwX_4+X_4^2
+\]
+である。
+
+\begin{proposition}\label{prop:pantscliff}
+偶 Clifford 代数 $\operatorname{Cl}^0_R(Q)$ と $\widehat\Gamma$ の
+交叉積は次の環と $G$ の交叉積に森田同値である。
+\[
+ S=\C[q,h,v,\xi]\big/
+ \left(\xi^2-(v^2+h^2/4)\big(1-q^2(v^2+h^2/4)\big)\right).
+\]
+ここで $(q,h,v,\xi)\mapsto(\lambda q,\mu h,\mu v,\lambda^{-1}\xi)$ とする。
+この同値に二次形式の非退化性は必要ない。
+\end{proposition}
+
+\begin{proof}
+Clifford 生成元を $e_1,e_2,e_3,e_4$ とすると
+$e_1^2=e_2^2=e_4^2=1,\ e_3^2=z^2$ であり、
+異なる元の反交換子で非零のものは
+$\{e_1,e_2\}=2qz,\ \{e_3,e_4\}=h$ である。
+$R$ への上記代入に伴う半線形作用は、変数の乗数の逆を使って
+\[
+ (e_1,e_2,e_3,e_4)\mapsto
+ (\alpha_1e_1,\alpha_2e_2,\mu\alpha_4 e_3,\alpha_4 e_4)
+\]
+とする。$\mu^2=\lambda^{-2}$ より関係式は保たれ、
+偶数部分 $C=\operatorname{Cl}^0_R(Q)$ 上で作用は $\widehat\Gamma$ を経由する。
+
+$\widehat\Gamma\to\mu_2\times G$、$g\mapsto(s,\lambda,\mu)$ は全射で、
+核 $K$ は $k=(-1,-1,1,1,1,1)$ の類が生成する位数二の群である。
+$A=C\rtimes\widehat\Gamma$ の群元を $[g]$ と書く。
+$E=(1+[k])/2$ は充満冪等元である。
+実際、可逆元 $e_1e_4$ による共役で $1-E$ に移る。
+さらに
+\[
+ EAE\simeq C^K\rtimes(\mu_2\times G)
+\]
+である。$Ec[g]E$ の $c$ は $K$ 平均で置き換えられ、
+$[g]E$ は剰余類のみに依存し、異なる剰余類の台は交わらない。
+この表示での積にも持ち上げの選択は残らない。
+
+$C^K$ は可換で、
+\[
+ u=\mathrm i(e_1e_2-qz),\quad v=\mathrm i(e_3e_4-h/2),\qquad
+ u^2=1-q^2z^2,\quad v^2=z^2-h^2/4
+\]
+を生成元と関係式に持つ。ただし $\mathrm i^2=-1$ とする。
+実際、添字の昇順の単項式は Clifford 代数の $R$ 基底である。
+関係式から生成は明らかであり、外積代数上で外積と $Q$ の
+対称双線形形式による縮約との和を作用させ、$1$ の像の最高次項を
+比較すれば独立性が従う。偶数次かつ $K$ 不変なものから
+$1,u,v,uv$ が $R$ 基底となる。
+
+作用は $u\mapsto su,\ v\mapsto\mu v$ である。
+第一の $\mu_2$ は $(z,u)$ の同時符号反転であり、
+$u^2+q^2z^2=1$ より自由に作用する。
+$\C[q,h,v]$ 上の基底 $1,z,u,zu$ のうち不変なものが
+$1,\xi=zu$ であるから不変式環は $S$ となる。
+有限エタールなトーサーに沿う加群の降下は残る $G$ 作用と可換であり、
+所望の森田同値を得る。
+\end{proof}
+
+\paragraph{二重被覆の閉包と解消}
+以下 $t$ は斉次座標を表す。$[v:t]\in\PP^1$ 上の
+$\OO_{\PP^1}(2)$ のファイバー座標を $\xi$ とし、底 $\A^2_{q,h}$ 上で
+$\Spec S$ を次のように閉じる。
+\begin{equation}\label{eq:pantsquartic}
+ \mathfrak E:\quad
+ \xi^2=(v^2+h^2t^2/4)\big(t^2-q^2(v^2+h^2t^2/4)\big).
+\end{equation}
+$G$ の作用は
+$(q,h,v,t,\xi)\mapsto(\lambda q,\mu h,\mu v,t,\lambda^{-1}\xi)$
+に延びる。被約特異集合に沿うブローアップを
+$\widetilde{\mathfrak E}$、その商を
+$\mathcal Z_{n,a}=[\widetilde{\mathfrak E}/G_{n,a}^{(4)}]$ と書く。
+
+\begin{proposition}\label{prop:pantsclosure}
+$\mathfrak E$ は算術種数一の曲線の平坦射影族であり、
+$\widetilde{\mathfrak E}\to\mathfrak E$ は $G$ 同変なクレパント解消である。
+$\mathcal Z_{n,a}$ は滑らかで標準束が自明であり、
+$\Gamma(\mathcal Z_{n,a},\OO)=\C[q,h]^G$ は式\eqref{eq:quotmon}の環に一致する。
+$h\ne0$ では $p=h^2$ に沿う $\mathfrak B$ の底変換と
+$\mathfrak E$ は同型であり、この同型は両辺の解消にも持ち上がる。
+\end{proposition}
+
+\begin{proof}
+二重被覆の構造層の順像は $\OO\oplus\OO(-2)$ であり、
+平坦性、射影性と算術種数が従う。
+$q h\ne0,\ q^2h^2\ne4$ では分岐点が四つに分かれ、一般ファイバーは
+滑らかで幾何学的に整である。従って全空間も整である。
+右辺の二因子が同時に消える点はない。第一因子の零点では
+$t=1$ として微分を取り、第二因子の零点では $q$ による偏微分を見ると、
+全空間の特異集合は互いに交わらない二直線
+\[
+ \{t=1,\ v=h=\xi=0\},\qquad
+ \{v=1,\ t=q=\xi=0\}
+\]
+からなる。特に超曲面 $\mathfrak E$ は正規である。
+第一の近傍で $\xi$ を第二因子の平方根で割ると、
+エタール局所で $\xi'^2=v^2+h^2/4$ が得られる。
+第二の近傍では第一因子の平方根で割り、$q'=q\sqrt{1+h^2t^2/4}$
+と置くと $\xi'^2=t^2-q'^2$ を得る。
+いずれも曲面の $A_1$ 特異点と直線の積である。
+特異直線に沿うブローアップは横断方向に通常二重点の最小解消を与え、
+中心が $G$ 不変なので同変である。
+$t=1$ での留数形式 $dq\wedge dh\wedge dv/\xi$ は
+$v=1$ の座標に移っても符号を除いて同じ形である。
+随伴公式とクレパント性から解消上で標準束を自明化し、
+その乗数は $\lambda^2\mu^2=1$ である。
+正規性と上の順像公式から解消上の大域正則函数は $\C[q,h]$ となる。
+$q^ih^j$ が不変である条件は、$\lambda\mu=1$ に制限して
+$i-j=n\ell$、残る符号について $j\equiv-a\ell\bmod 2$ である。
+
+最後に $h\ne0$ とし、定理\ref{th:bidegree}の $\lambda,\mu$ 座標を
+$x,y$ と記す。$t\ne0$ では次を用いる。
+\[
+ x=\frac12+\frac{\mathrm i v}{ht},\qquad
+ D=p x(1-x)=\frac{v^2}{t^2}+\frac{h^2}{4},\qquad
+ \frac1y=qD+\frac{\mathrm i\xi}{t^2}.
+\]
+実際、$x$ が有限なら $y=0$ は起こらず、
+$(1/y)(2qD-1/y)=D$ はちょうど式\eqref{eq:pantsquartic}である。
+$x=\infty$ では $y$ は有限である。
+$v^2+h^2t^2/4\ne0$ のチャートで
+\[
+ y=q-\frac{\mathrm i\xi}{v^2+h^2t^2/4}
+\]
+を使えば、$t=0$ も含めて逆に $\xi$ を復元できる。
+これで同型を得る。$\mathfrak B$ に誘導される作用は
+$(x,y,p,q)\mapsto(x,\lambda y,\lambda^{-2}p,\lambda q)$ である。
+$p=h^2$ はこの開集合でエタールなので、被約特異集合に沿う
+ブローアップを両側で取れば解消も比較できる。
+\end{proof}
+
+\paragraph{Lee の階数二の模型との一致}
+この閉包自体には先例がある。Lee \cite[第3.1節 (B)、16頁]{lee-hybrid} で
+$\PP^3$ の反標準因子の次数分割を $(2,2)$ とすると、
+Hori--Vafa の四変数の積を一とし、二つずつの和を $h,2q$ とする。
+二つの線形な関係を消去して得られる同論文の射影閉包は
+\[
+ X(ht-X)Y(2qZ-Y)=t^2Z^2,\qquad [X:t],[Y:Z]\in\PP^1 .
+\]
+$X=ht/2+\mathrm i v,\ D=X(ht-X)$ と置くと、
+式\eqref{eq:pantsquartic}と底全体で同型である。
+実際、$t\ne0$ では $Y\ne0$ で $t^2 Z/Y=qD+\mathrm i\xi$、
+$D\ne0$ では $Z\ne0$ で $Y/Z=q-\mathrm i\xi/D$ を使える。
+二つの開集合で全体を覆い、どちらの式でも $\xi$ が一意に戻る。
+この同型により式\eqref{eq:pantsgroup}の作用は二変数ずつ
+$\mu,\lambda$ 倍する作用に一致する。
+従ってここでの比較は、既存の階数二の閉包を偶 Clifford 代数から導き、
+解消と同変構造を指定して全圏の計算に使うものである。
+
+\paragraph{二つの中央チャートの貼り合わせ}
+式\eqref{eq:pantsquartic}の閉包は、隣接するもう一つのチャートの
+Clifford 代数も使うと内在的に得られる。
+
+\begin{proposition}\label{prop:pantsglue}
+$Y_{3,2}$ の $\phi=(2,2,1),(2,1,1)$ の二チャートの和に
+$(q,h)$ を加えたものは、$P=\PP^1_z\times\A^2_{q,h}$ 上の
+階数四のベクトル束の全空間であり、$W$ はその二次形式である。
+$P$ 上の偶 Clifford 代数の $\widehat\Gamma$ 同変連接加群の圏は
+$\mathfrak E$ 上の $G$ 同変連接層の圏と同値である。
+\end{proposition}
+
+\begin{proof}
+$\phi=(2,1,1)$ での式は
+\[
+ X_2=w'z',\qquad V_2=X_1 w',\qquad V_1=z'X_3X_4 .
+\]
+重なりで $z'=1/z,\ w'=zX_2,\ X_3=zw$ であり、
+$X_1,X_4$ はそのままである。従ってベクトル束とその二次形式が得られる。
+新しい順序 $X_1,w',X_3,X_4$ での Clifford 生成元を $e'_i$ と書くと、
+$e_2=ze'_2,\ e_3=ze'_3$ である。
+命題\ref{prop:pantscliff}の $K$ は $P$ 上自明で、
+充満性に用いた $e_1 e_4$ は両チャートで共通である。
+従って $K$ 不変部分を取る同値は貼り合わさる。
+新チャートでの $K$ 不変代数の生成元は
+\[
+ u'=\mathrm i(e'_1 e'_2-q),\quad v'=\mathrm i(e'_3 e'_4-hz'/2),
+ \qquad (u')^2=(z')^2-q^2,\quad (v')^2=1-h^2(z')^2/4 .
+\]
+重なりで $u'=u/z,\ v'=v/z$ である。第一の $\mu_2$ は
+$(z',v')$ を同時符号反転し、$u'$ を固定する。従ってここでも作用は自由で、
+商の方程式は
+\[
+ (\xi')^2=((u')^2+q^2)(1-h^2((u')^2+q^2)/4),\qquad \xi'=z'v'
+\]
+となる。残る作用は $(u',\xi')\mapsto(\lambda u',\mu^{-1}\xi')$ である。
+
+$D_0=v^2+h^2t^2/4$ とすると、この商は
+$\mathfrak E$ の $D_0\ne0$ に
+\[
+ u'=\xi/D_0,\qquad \xi'=vt/D_0
+\]
+で同型である。実際、$M=(u')^2+q^2,\ N=1-h^2M/4$ と置けば
+$M=t^2/D_0,\ N=v^2/D_0$ であり、逆に
+$M\ne0$ で $v/t=\xi'/M$、$N\ne0$ で $t/v=\xi'/N$
+から $[v:t]$ が戻る。この二開集合は全体を覆う。
+$t=1$ の重なりで $D_0=z^2$ なので遷移式は
+$u'=u/z,\ \xi'=v/z^2$ と一致する。
+$D_0\ne0$ と $t\ne0$ は $\mathfrak E$ を覆い、
+二重トーサーによる降下も両チャートで両立する。
+\end{proof}
+
+一方、解消に関係し得る臨界点はベクトル束の零切断の外にもある。
+例えば $\phi=(2,2,1)$ で
+$h=z=X_1=X_2=X_4=0$ とすると $(q,w)$ は任意で $dW=0$ である。
+$\phi=(2,2,2)$ のチャートでは
+$X_4=c'V_1,\ V_2=c'X_1X_2X_3$ であり、
+\[
+ W=X_1^2+X_2^2+X_3^2+2qc'X_1X_2X_3+(h+(c')^2V_1)V_1 .
+\]
+被約臨界集合は $X_1=X_2=X_3=h=V_1=0$ である。
+実際、$V_1=0$ を用いると $q,c'$ の偏微分から
+$qc'X_1X_2X_3=0$ が従い、各 $X_i$ の偏微分に $X_i$ を掛ければよい。
+重なりで $c'=1/w$ だから、この臨界集合は先ほどの $(q,w)$ の平面を
+$\A^1_q\times\PP^1_w$ に補う。添字の順を反転し
+$(2q,h)$ と $(V_2,V_1)$ の両方を入れ替えると他端でも同様である。
+
+この構成から全 wrapped HMS を示すには、分岐させて四座標を
+戻すことによる圏の変形が $W$ の二次項の追加に対応することを、
+生成と整数次数、被覆群の作用を含めて証明する必要がある。
+さらに命題\ref{prop:pantsglue}は特異な $\mathfrak E$ に関する加群の比較である。
+零切断外の寄与と両端のチャートを含めた行列因子化の圏の貼り合わせ、
+およびその圏と解消上の完全圏との比較は、この議論では未解決である。

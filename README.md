@@ -1,12 +1,12 @@
 # 楕円境界を持つアフィン log Calabi–Yau 三次元多様体
 
-2026-12-26 / v0.15　日本語研究草稿
+2026-12-26 / v0.16　日本語研究草稿
 
 [研究方針](00_research_plan.md) → [分類稿](papers/elliptic-logcy.tex) · [ミラー稿](papers/elliptic-logcy-mirror.tex) · [研究ノート](01_research_notes.md) · [作業指示](AGENTS.md)
 
 滑らかな連結複素アフィン厳密 log CY 三次元多様体で、Picard 群が零、単元階数が一のものを扱う。原始単元の一般ファイバーの二次交叉形式の根基が階数二、第二 Betti 数が 8 または 7 のとき、周囲の多様体を指定せずに何が決まるかを問う。
 
-[先行研究との比較と公表価値の判定](01_research_notes.md#先行研究と公表価値の判定)　射影三様体の四次元族、物理の局所ミラーの単項式、曲面の球面対応と貼合せ原理には先例がある。本研究の焦点は抽象的な開三様体の復元、全 $n$ の圏論的・シンプレクティックな分類、三次型と $n=1$ の SL₂ 楕円型の整数次数付き全同値と局所化である。
+[先行研究との比較と公表価値の判定](01_research_notes.md#先行研究と公表価値の判定)　射影三様体の四次元族、物理の局所ミラーの単項式、曲面の球面対応と貼合せ原理には先例がある。本研究の焦点は抽象的な開三様体の復元、全 $n$ の圏論的・シンプレクティックな分類、全三次型・四次型の整数次数付き全同値と有限群の作用である。
 
 [分類稿 v0.3](papers/elliptic-logcy.tex) の命題3.1は次数未定の楕円境界の鎖を、補題4.1・系4.2は次数三・四の切断の持ち上げを、命題5.1は次数四の判別式と Euler 数を扱う。[アフィン三空間](https://github.com/uedakazushi/a3-logcy) と [SL₂](https://github.com/uedakazushi/sl2-logcy) の分類で共通に使う証明をここに収めた。指定した零ファイバーを戻して周囲の座標を得る議論は各分類稿の対象である。
 
@@ -49,15 +49,28 @@ $$
 
 被約性の証明では[補題6.11](papers/sections/compact-image.tex)で有限アーベル被覆の局所係数を扱う。一方の入力のモノドロミーが $g$、他方が $g^{-1}$ なら、積の全持ち上げは $g$ に非自明な指標成分を消す。四点球面と円筒で別々に証明し、$n=5$ を含む一端非零型では補題6.7を巻数零の局所計算からも導く。
 
-## 全三次型と $n=1$ の SL₂ 楕円型の全 wrapped HMS
+## 三次型と四次型の全 wrapped HMS
 
-[一般三次型の定理19.10・系19.11](papers/sections/hesse-hms.tex) に追加仮定のない証明案を置いた。$n>0$ では $u=t^n$ で非連結な頁を一つの停止に取り、成分の巡回を線束の $n$ 乗根の gerbe 上で表す。ミラーは下記の三様体の [位数 $9n$ の群による商](papers/sections/hesse-family.tex) であり、付加した $8n$ 余芯の像と局所化を含む。$n=0$ では $\mathcal T$ 上の $\mathcal N^{-1}$ の零切断を除く。定理19.8の商側の固定集合の計算は全同値と独立である。$d=4$ の $n>1$ に対する全同値は未解決。
+[一般三次型の定理19.10・系19.11](papers/sections/hesse-hms.tex) に追加仮定のない証明案を置いた。$n>0$ では $u=t^n$ で非連結な頁を一つの停止に取り、成分の巡回を線束の $n$ 乗根の gerbe 上で表す。ミラーは下記の三様体の [位数 $9n$ の群による商](papers/sections/hesse-family.tex) であり、付加した $8n$ 余芯の像と局所化を含む。$n=0$ では $\mathcal T$ 上の $\mathcal N^{-1}$ の零切断を除く。定理19.8の商側の固定集合の計算は全同値と独立である。
 
 [定理19.12・19.13](papers/sections/hesse-hms.tex) では、構成した同値により各中心単項式が定数倍を除き対応し、$t$ の巻数 $\ell$ が $(z,h)\mapsto(cz,c^{-1}h)$ の重み $n\ell$ に移ることの証明案を与える。対象は $n>0$ の全三次型。全同値の構成にはこの追加の巻数比較を使わない。[二本の帯](papers/sections/annulus-winding.tex)での向き、閉開写像の全成分と貼合せの自然同型を使う。原点上の固定成分の寄与とコンパクト台からの像の同定には定理6.10と全同値で足りる。
 
 [命題19.9](papers/sections/hesse-hms.tex)では全 $n>0$ の外端挿入の射を三重被覆でも計算した。[補題8.5](papers/sections/mixed-hms.tex)には一つの球面の挿入と随伴から加群を決める別証明がある。閉開写像は停止を外した全空間で用い、二次 Hamiltonian の模型の無限遠の条件の差を[開弦の継続](papers/sections/annulus-winding.tex)で処理する。命題7.1の安定円板の高さと閉じた下端での付着を点検し、一般三次型にも同じ境界評価を適用した。頁上では三乗と $3n$ 乗の自明化を揃えられる。補助束での余芯と停止の同時比較、開弦の継続での摂動と貼合せの細部には検証が残る。
 
-[ミラー稿 v0.15](papers/elliptic-logcy-mirror.tex) の **定理1.2** は $n=1$ の三族それぞれの全同値を述べる。三項とも追加仮定を置かない証明案である。原稿中の証明と独立検証を区別し、検証の残る部分は[研究ノート](01_research_notes.md)に記す。分類稿は独立した主原稿である。
+**四次型の全 $n>0$**　[定理40.15・系40.16](papers/quadric/cover-conjugation.tex)は、[定理38.5・系38.9・命題38.12](papers/quadric/eighth.tex)の $n=1$ の標識付き同値を入力とする証明案である。$a=a_0$ とし、
+
+$$
+ \mathfrak E:\ \xi^2=(v^2+h^2t^2/4)(t^2-q^2(v^2+h^2t^2/4)),\quad [v:t]\in\mathbf P^1,
+ \qquad G_{n,a}^{(4)}=\{(\lambda,\mu):(\lambda\mu)^2=1,\ \lambda^n=(\lambda\mu)^{-a}\}
+$$
+
+と置く。二本の特異直線を吹いた解消 $M$ に、位数 $2n$ の群が $(q,h,v,t,\xi)\mapsto(\lambda q,\mu h,\mu v,t,\lambda^{-1}\xi)$ で作用する。ミラーは $[M/G_{n,a}^{(4)}]$。二つの滑らかで横断する二次曲面を射影三空間から除いた補集合には $M$ 自身を得る。
+
+- [命題40.2・系40.3](papers/quadric/cover-action.tex)は被覆の全余芯による同変化。[補題40.4と定理40.5](papers/quadric/cover-mirror.tex)で八標識から関手を決定し、端の指数が一方でも零なら $[Y_{\mathrm q}/\mu_n]$ を得る。
+- [命題40.7–40.10](papers/sections/pants.tex)は分岐を伴うパンツの部分コンパクト化、偶 Clifford 代数と解消の候補を扱う。[補題40.11・系40.12](papers/quadric/cover-mckay.tex)の標準のフロップと McKay 対応だけでは符号作用が異なる。補題40.13–40.14で二つの球状捻りを先に入れ、十四対象すべてを符号指標で交換できるようにした。
+- $n=1$ の解析的入力を含む独立検証は未了。パンツの埋め戻しによる独立の証明には、深谷圏の変形と二次項の比較および零切断外を含む行列因子化の貼り合わせが残る。定理40.15はこの二点を使わない。
+
+[ミラー稿 v0.16](papers/elliptic-logcy-mirror.tex) の **定理1.2** は $n=1$ の三族それぞれの全同値を述べる。三項とも追加仮定を置かない証明案である。原稿中の証明と独立検証を区別し、検証の残る部分は[研究ノート](01_research_notes.md)に記す。分類稿は独立した主原稿である。
 
 | 対象 | ミラー | 証明の所在 |
 | --- | --- | --- |
@@ -87,6 +100,7 @@ LuaTeX-ja、BibTeX、etoolbox と和文フォントを含む TeX Live または 
 latexmk
 python -B checks/fermat.py
 python -B checks/quadric.py
+python -B checks/quadric_covers.py
 python -B checks/formulas.py
 python -B checks/ordering.py
 python -B checks/hesse.py
@@ -99,7 +113,7 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/elliptic-logcy.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/elliptic-logcy-mirror.tex"
 ```
 
-出力先は build/ で PDF と SyncTeX を同じ場所に置く。ミラー稿は [mirror.bib](papers/mirror.bib) を使う。LuaHBTeX 1.18.0、latexmk 4.86 で分類稿 v0.3 は19頁、ミラー稿 v0.15 は268頁。ローカルの TeX Live に不足した和文環境等は TEXMF の追加設定で補った。両稿の組版、参照・引用、欠字・はみ出しと SyncTeX を確認した。VS Code の画面操作は未実施。
+出力先は build/ で PDF と SyncTeX を同じ場所に置く。ミラー稿は [mirror.bib](papers/mirror.bib) を使う。LuaHBTeX 1.18.0、latexmk 4.86 で分類稿 v0.3 は19頁、ミラー稿 v0.16 は287頁。ローカルの TeX Live に不足した和文環境等は TEXMF の追加設定で補った。両稿の組版、参照・引用、欠字・はみ出しと SyncTeX を確認した。VS Code の画面操作は未実施。
 
 [検算コード](checks/formulas.py) は Chern 数の記号計算、$1\le n\le60$ の係数・パラメータ数と交叉階数、商の中心の格子と同値類の個数、$1\le n\le120$ での二つの数値からの復元と中心の一致条件、$1\le n\le12$ の境界行列・二末端のメリディアンと細分例、Veronese 環の重み制約と標準単項式、二変数の三通りの指標での不変単項式数（全次数24まで）、六群元の接表現、摂動の座標変換と捩れ排除の重み差、腕の二指標、三項の全順序、八対象の Euler 行列と三乗回転、右変異による双対基底、境界の Smith 標準形、整数交代形式の基底変換と絡み数に用いる行列恒等式、手術の特性方向の恒等式、図から入力した十二切断と八弧の端点の組合せ、局所ミラーの単項式と関係格子の飽和、形式的な転置と指標、Seifert 行列による比較、一般階数の多項式を検算する。代数幾何の全称命題や Floer 理論の解析的基礎を機械検証するものではない。GitHub の main を正本とし、PDF と組版生成物は追跡しない。
 
@@ -108,6 +122,8 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/elliptic-logcy-mirror.tex"
 [八球面の順序の検算](checks/ordering.py) は表にある直交性を入力として、全40320順序を巡回移動と直交交換で八つの連結成分に分け、標識を許す成分の大きさが10080であることを確かめる。さらに捻りの積の三乗の Euler 作用、最高次数と次元下界の漸化式一段、Keating の式 (4.15) の展開と臨界値の分離に使う二多項式の法17での平方因子の有無を検算する。球面の幾何的な配置と射の表は数値検算の結論に含まない。
 
 [Fermat 代表の検算](checks/fermat.py)は SymPy 1.14 の Smith 分解と外積代数で、整数不変格子、式 (13.4) の微分と基底、整数モノドロミー、第一 Fourier 係数、作用微分の方程式、部分 Legendre 変換・障壁・周期計量の主項、重みの共役・第一余弦成分の消去に使う作用素・平均行列式の恒等式、八対象の Euler 行列と十二係数での整数核、符号を除く候補の全列挙、三点と直線・二次曲線の条件を確認する。Floer 理論や収束評価は計算の対象外である。
+
+[一般四次型の検算](checks/quadric_covers.py) は中央七成分の次数で式 (40.13) の四腕の因子等式 を直線束七対と二本の射について調べ、Clifford チャートの遷移、フロップの座標と $1\le n\le60$ の両指数で全指標剰余類を検算する。共役関手や深谷圏の同値の機械検証は含まない。
 
 [SL₂ 楕円型の検算](checks/quadric.py)は D₆ 格子、解消の座標、周期、三球面、余芯の積、節点と McKay 対応の有限計算を扱う。
 

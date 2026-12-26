@@ -1,0 +1,93 @@
+"""Checks for the covers, Clifford charts and sign action in Section 40.
+
+All divisor vectors use degrees along C0, F1, E1, F2, E2, L+, L-.
+The checks do not establish Floer or derived equivalences.
+"""
+from itertools import product
+import sympy as s
+
+
+def check_pairs():
+    O, T, H, F, H2, S, R = (s.eye(7).col(i) for i in range(7))
+    D0, D1 = H-2*O, H-2*T
+    D2, D3 = F+O+T-2*H, H2+H-2*F
+    arms = (D0, D1, F-H2+R-S, F-H2+S-R)
+    assert sum(arms, 2*D2+2*D3) == s.zeros(7, 1)
+    V, W, Lc = H-O-T, F-H, F-O-T
+    assert (W-V, Lc) == (D2, D0+D1+D2)
+    # Lines after the first twist, including the source and target of
+    # each of the two resolutions of the bounded cocores.
+    pairs = [(0*O, Lc), (V, W), (F-O, V+O), (F-T, V+T),
+             (F-O-S, F-T-R), (F-O-R, F-T-S)]
+    def second_twist(L):
+        assert L[3] in (0, 1)
+        return L + L[3]*D3
+    pairs = [(second_twist(a), second_twist(b)) for a, b in pairs]
+    pairs.append((V-Lc, V+D3))
+    def deg(v):
+        return (v[0], v[1], v[4]+v[5], v[4]+v[6])
+    for i, (a, b) in enumerate(pairs):
+        a, b = a-S-R, b-S-R
+        assert {a[4], b[4]} <= {0, 1}
+        for u, v in zip(deg(a), deg(b)):
+            assert {u, v} == {-1, 0}, (i, u, v)
+        # Equality in the full Picard group, including the central curve.
+        delta = sum((B for B, d in zip(arms, deg(a)) if d == 0), D2+D3)
+        assert b-a == delta, i
+        assert all(2*int(d == 0)+e-d == 1 for d, e in zip(deg(a), deg(b)))
+    assert pairs[1][0]-pairs[-1][0] == Lc
+    assert pairs[1][1]-pairs[-1][1] == D2
+
+
+def check_coordinates():
+    q, h, v, z, T, a = s.symbols('q h v z T a')
+    D = v**2+h**2/4
+    x = s.Rational(1, 2)+s.I*v/h
+    assert s.cancel(h**2*x*(1-x)-D) == 0
+    # Reduce the bidegree equation modulo xi^2 = D(1-q^2D).
+    xi = s.Symbol('xi')
+    b = q*D+s.I*xi
+    assert s.expand(b*(2*q*D-b)-D-(xi**2-D*(1-q**2*D))) == 0
+    # Transition to u'=u/z, xi'=v/z^2.  Substitute z^2 = D.
+    m = (1-q**2*D)/D+q**2
+    assert s.cancel(m*(1-h**2*m/4)-v**2/D**2) == 0
+    # C-axis blow-up, alpha-chart and inverse
+    t = a*T
+    d = h*t/(h*t/2-s.I)
+    W = 1+h**2*t**2/4
+    B = -(1-d)*a
+    C = h**2/(1-d)
+    R = h*T/(h*t/2+s.I)
+    assert s.cancel(B*R-d) == 0
+    assert s.cancel(R**2+T**2*C/W) == 0
+    assert s.cancel(4*(1-d)/(2-d)**2-W) == 0
+    assert s.cancel(-2*s.I*d/(2-d)-h*t) == 0
+    # Square relation on the first Clifford chart
+    assert s.expand((1-q**2*z**2)*z**2-(D*(1-q**2*D)).subs(v**2,z**2-h**2/4)) == 0
+
+
+def check_groups():
+    for n in range(1, 61):
+        N = 2*n
+        for a in (0, 1):
+            # q,h weights in Z/(2n), kernel of chi^n epsilon for a=1.
+            group = {(r, (n*b-r) % N) for r,b in product(range(N), (0,1))
+                     if (r-a*b) % 2 == 0}
+            assert len(group) == N
+            assert all((2*(r+s)) % N == 0 for r,s in group)
+            # Two generators suffice to test all monomials.
+            gens = ((2 % N, -2 % N), (a, (n-a) % N))
+            assert {((i*2+j*a)%N,(-i*2+j*(n-a))%N)
+                    for i,j in product(range(n), (0,1))} == group
+            for i,j in product(range(N), repeat=2):
+                inv = all((u*i+v*j) % N == 0 for u,v in gens)
+                assert inv == ((i-j) % n == 0 and (j+a*((i-j)//n)) % 2 == 0)
+                if a:
+                    assert inv == ((i+(n-1)*j) % N == 0)
+
+
+if __name__ == '__main__':
+    check_pairs()
+    check_coordinates()
+    check_groups()
+    print('Seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')

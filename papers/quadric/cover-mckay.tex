@@ -1,0 +1,163 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{二重被覆の粗商と中央のフロップ}\label{sec:cover-mckay}
+
+命題\ref{prop:pantsclosure}の解消を $M=\widetilde{\mathfrak E}$ と書く。
+$G_{n,a}^{(4)}$ を含む群を $(c,\epsilon)\in\Gm\times\mu_2$ で表し、
+$(\lambda,\mu)=(c,\epsilon c^{-1})$ とする。
+$\iota=(1,-1)$ は $h,v$ の符号を同時に反転し、$\xi$ を保つ。
+$\mathfrak B$ の二つの射影座標をこの節では $x,y$ と書く。
+$i^2=-1$ として、比較に用いる有理写像は
+\[
+ p=h^2,\qquad x=\frac12+\frac{iv}{ht},\qquad
+ y=q-\frac{i\xi}{v^2+h^2t^2/4}.
+\]
+これは $\iota$ で不変であり、$c$ による $(x,y,p,q)$ の重みは
+$(0,1,-2,1)$ である。式\eqref{eq:hv-open}によれば、平面三次曲線の
+アファイン二座標の重みは $-2,-3$ となり、定理\ref{th:quarticcover}の
+$g_c$ に一致する。
+
+\begin{lemma}\label{lem:cover-mckay}
+$M/\langle\iota\rangle$ は式\eqref{eq:hv-quotient}の $C$ 軸だけを
+先に吹いた $\mathfrak B$ に同型である。
+この粗商の被約特異集合を吹いたものを $Y_C$ とすると、
+\[
+ Y_C\simeq\langle\iota\rangle\text{-}\operatorname{Hilb}(M),
+ \qquad Y_{\mathrm q}\dashrightarrow Y_C
+ \quad\text{は $E_2$ 一本の Atiyah フロップ}
+\]
+となる。全て $\A^2_{p,q}$ 上で $\Gm$ 同変であり、同変な核により
+$\C[p,q]$ 線形の同値
+\[
+ \Perf(Y_{\mathrm q})\ \xleftarrow{\ \sim\ }\ \Perf(Y_C)\
+       \xrightarrow{\ \sim\ }\ \Perf([M/\langle\iota\rangle])
+\]
+がある。
+\end{lemma}
+
+\begin{proof}
+\paragraph{$x$ 有限の部分と二つの無限遠の交点}
+$t=1$ で $h=v=\xi=0$ を吹く。$v=hu,\ \xi=hb$ のチャートは
+\[
+ x=1/2+iu,\qquad b^2=\gamma(1-pq^2\gamma),\qquad
+ \gamma=u^2+1/4=x(1-x).
+\]
+$\iota$ は $h,b$ を反転するので、商は $x,q,p,hb$ で記述される。
+$y-q=-i hb/(p\gamma)$ と
+$s=1/(y-q)=i hb/(1-pq^2\gamma)$ は分母が同時に消えず、
+各式から $hb$ が戻る。これは $\mathfrak B$ の $x$ 有限の部分である。
+
+$v$ のチャートで $h=va,\ \xi=vb'$ とし、$\Delta=1+a^2/4$ と置くと
+$(b')^2=\Delta(1-q^2v^2\Delta)$ である。
+$b'\ne0$ で商の座標 $a,q,v^2,vb'$ と像との対応は
+\[
+ x=1/2+i/a,\quad s=\frac{i vb'}{1-q^2v^2\Delta},\quad
+ v^2=\frac{-s^2}{\Delta(1-q^2s^2)},\quad p=a^2v^2 .
+\]
+従って $x=y=\infty$ の近傍でも同型である。
+
+\paragraph{三軸の交点を含む部分}
+$v=1$ で $W=1+h^2t^2/4$ を可逆にする。
+$\alpha=y,\ \beta=2q-y$ とすると $\alpha\beta=t^2/W$ で、
+$\iota$ はこのチャートの $h,t$ の符号を反転し、$\alpha,\beta$ を保つ。
+ここで射影座標を $v=1$ に戻すとき $\xi$ の斉次次数は二である。
+$t=\alpha=\beta=0$ を吹くと $\alpha,\beta$ の二チャートで覆われる。
+$\alpha$ のチャートでは $t=\alpha T,\ \beta=\alpha T^2/W$ なので、
+商の環は $\alpha,h^2,T^2,hT$ で生成され、$W$ を可逆にする。
+関係は $(hT)^2=h^2 T^2$ だけである。
+
+式\eqref{eq:hv-quotient}で $d\ne1,2$ とする。
+$C$ 軸のイデアル $(d,A,B)$ を吹いた $B$ のチャート
+$D=d/B,\ z=A/B,\ D^2=zC$ に対し、写像は
+\[
+ \begin{aligned}
+ d&=\frac{ht}{ht/2-i},& B&=-(1-d)\alpha,& C&=\frac{h^2}{1-d},\\
+ D&=\frac{hT}{ht/2+i},& z&=-T^2/W .
+ \end{aligned}
+\]
+逆に $d=BD$ から
+\[
+ ht=\frac{-2id}{2-d},\qquad W=\frac{4(1-d)}{(2-d)^2}
+\]
+を得るので、上の商の全生成元が正則に戻る。
+$\beta$ のチャートは $\alpha,\beta$ を交換し $A,B$ を $-B,-A$ に替えればよい。
+この二チャートで $C$ 軸のブローアップの該当部分を覆う
+（命題\ref{prop:hv-flops}の証明）。
+
+以上で両辺が覆われる。実際、標的で残る $x=\infty,\ y$ 有限の部分は
+$d=0$ に含まれる。始域では $t=1$ の第一のブローアップで $h$ の
+チャートに入らない点は $v$ のチャートの $a=0$ にあり、
+そこでは $b'\ne0$ または $v\ne0$ である。後者と $t=0$ の上は
+第三の計算で扱った。各同型と逆は共通の稠密開部分で一致するので貼り合わさる。
+
+\paragraph{四直線上の解消と核}
+粗商の特異集合は $\Sigma_0,\Sigma_1$ と $A,B$ 軸の狭義変換であり、
+四本は互いに素である。上の計算でいずれも、滑らかな固定直線に沿い
+二つの法座標を反転する横断 $A_1$ 商である。
+この商の特異直線のブローアップは群 Hilbert スキームである。
+実際、局所的に法座標を $u_1,u_2$、固定座標を $u_3$ と書くと、
+$1,u_1$ が基底のクラスターは
+$u_2=b u_1,\ u_1^2=e,\ u_3=f$ で与えられる。
+商の三つの法方向の不変量は $(e,be,b^2e)$ となり、
+$1,u_2$ のチャートと合わせてブローアップを与える。
+固定点の完備局所環でもこの計算が使える。
+従って忠実平坦降下により特異直線のイデアルの引き戻しは可逆で、
+群 Hilbert スキームからブローアップへの射を得る。
+この射は粗商上の各点の完備局所環への底変換で同型なので同型である。
+従って命題\ref{prop:hv-flops}の $C$ 軸の行を適用できる。
+
+$M$ は滑らかな準射影三様体であり、命題\ref{prop:pantsclosure}の
+留数形式は $\iota$ 不変である。従って右向きの同値は普遍族を核とする
+Bridgeland--King--Reid の定理\cite[定理1.2]{BKR}である。
+左向きには補題\ref{lem:contract}の小収縮とそのフロップに
+Chen の定理\cite[定理1.1、第1.7節]{chen}を用いる。
+核は $Y_C\times_{Y_0}Y_{\mathrm q}$ の構造層である。
+フロップの中心・収縮・普遍族は全て上の $\Gm$ 作用を保つ。
+実際、$d,A,B,C$ の重みは $0,1,1,-2$ で、ブローアップと
+二つの小解消の写像は斉次である。
+二つの核は従って自然な線形化を持ち、各対応上で $p,q$ の
+二通りの引き戻しが一致する。引き戻しと固有台での直像による
+変換を dg 関手として取れば、主張の同変性と線形性を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:cover-pants}
+補題\ref{lem:cover-mckay}で $\langle\iota\rangle$ の符号指標による
+テンソル積を $\Perf(Y_{\mathrm q})$ に運んだものを $\Sigma_{\mathrm{Mc}}$ とする。
+その二乗の同型と $\Gm$ との可換性も運ぶ。すると
+\[
+ \begin{aligned}
+ \Perf(\mathcal Z_{n,0})&\simeq\Perf(Y_{\mathrm q})^{\mu_n},\\
+ \Perf(\mathcal Z_{n,1})&\simeq
+ \bigl(\Perf(Y_{\mathrm q})^{\mu_{2n}}\bigr)^{
+        \langle\widetilde\Sigma_{\mathrm{Mc}}\otimes\chi^n\rangle}.
+ \end{aligned}
+\]
+ここで $\chi(c)=c$ とし、チルダは同変圏への作用を表す。
+\end{corollary}
+\begin{proof}
+$a=0$ の群は $\mu_n\times\langle\iota\rangle$ である。
+$a=1$ の群は $H=\mu_{2n}\times\langle\iota\rangle$ 上の指標
+$\kappa(c,\epsilon)=c^n\epsilon$ の核である。
+$[M/\ker\kappa]\to[M/H]$ は二重エタール被覆で、
+その直像代数は $\OO\oplus\OO_\kappa$ である。
+この代数の加群構造は符号直線束とのテンソル積に関する
+位数二の同変構造に等しい。代数が有限エタールなので、完全性は
+忘却後に判定できる。補題の同値で移せば両式を得る。
+\end{proof}
+
+\paragraph{余芯の標識との違い}
+第一式の右辺は定理\ref{th:quarticcover}の $a=0$ の圏である。
+第二式と式\eqref{eq:qcovertwisted}を比較するには二つの対合の関係が問題になる。
+実際、この核の選択では $\Sigma_{\mathrm{Mc}}$ は
+式\eqref{eq:qmarkedinv}の $\Sigma$ と異なる。
+$\mathfrak B$ の $x=\infty,\ y=p=0,\ q\ne0$ の一点の近傍を取り、
+特異直線を除く。ここではフロップは恒等で、McKay 対応は自由な二重被覆の
+降下だから、$\Sigma_{\mathrm{Mc}}$ は符号直線束とのテンソル積である。
+この束は点の局所環で特異直線を除いても自明にならない。
+自明なら上の固定点の局所環で固定直線の外に可逆な反不変函数が存在する。
+函数も逆数も正規性と余次元二により延長するが、反不変函数は固定点で消える。
+
+一方、$\Sigma$ は $V$ を $W'=V(D_2)$ に移す。
+$D_2$ は第一のブローアップで $E_1$ が掃く因子であり、その一般点では
+$x$ が有限で $p=0$、従って $\mathfrak B$ での像は $y=\infty$ に含まれる。
+上の近傍で $V,W'$ は同型なので、二つの作用は一致しない。
+次節では、二つの球状捻りを使って比較関手を変更する。

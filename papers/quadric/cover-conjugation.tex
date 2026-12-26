@@ -1,0 +1,230 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{二つの球状捻りによる符号作用の共役}\label{sec:conjugation}
+
+直前の相違は、McKay 対応の前に標識を換えることで取り除ける。
+この小節では定理\ref{th:quarticcover}の第二式にも商スタックによる表示を与える。
+用いるのは $p=0$ の二つの鎖に対する捻りである。
+$D_{012}=D_0+D_1+D_2$、$P=\OO_{D_3}$ と書く。
+記号 $\mathsf S,\mathsf N$ は命題\ref{prop:fourteen}のものとし、
+$\mathsf R$ を $\mathcal R=\OO_{D_3}(-F)$ による $q$ 直線上の球状捻りとする。
+$D_3$ は式\eqref{eq:bl2u}の横断 $A_1$ の例外因子であり、
+$q$ 直線上の射影直線束である。実際 $U'=U+a(1-U)^2q^2$ の座標での
+例外二次曲線は一定である。$F$ の次数は一、$D_3$ 自身の次数は $-2$ である。
+従って Cartier 分解で $\mathcal R$ の自己射は
+$\C[q]\oplus\C[q][-2]$ で、補題\ref{lem:twice}と同じ双対性と随伴の議論が使える。
+
+\begin{lemma}\label{lem:retwist}
+$J_0=\mathsf R\mathsf S^{-1}$ とする。
+式\eqref{eq:qmarkedinv}で交換する二列の像は次の通りである。
+$P_+=O,\ P_-=T$ とし、$\tau=\pm$ とする。$A$ の行のみ両辺で一つシフトした。
+\begin{equation}\label{eq:retwist}
+\begin{array}{c|cc}
+ (I,\epsilon I)&J_0 B_I&J_0 B_{\epsilon I}\\ \hline
+ (C_1^{--},C_1^{++})&0\ \text{（零因子）}&L_c+D_3\\
+ (C_1^{+-},C_1^{-+})&V&W'+D_3\\
+ (C_2^{-,\tau},C_2^{+,-\tau})&M_\tau+D_3&V+P_\tau\\
+ (C_3^{+,\tau},C_3^{-,-\tau})&F-O-S_\tau+D_3&F-T-S_{-\tau}+D_3\\
+ (A_+[1],A_-[1])&\OO_{D_{012}}(V)&\OO_{D_2}(W'+D_3)
+\end{array}
+\end{equation}
+ここで $L_c=F-O-T=D_{012}$、$M_+=F-O,\ M_-=F-T$ である。
+\end{lemma}
+
+\begin{proof}
+$\mathsf S^{-1}$ は $L_c,U^\sharp$ を順に $\OO_Y,L_c$ に移す。
+$V,W',M_\pm,Z_\pm$ は固定し、$F-T-S_{\pm}$ も
+$C_0,E_1,F_1$ 上の次数が $(0,0,-1)$ なので同様に固定する。
+$C_2^{+,-\tau}$ については
+$\mathsf S^{-1}Q_{-\tau}=\operatorname{Cone}(L_c\to M_{-\tau})=\OO_{P_\tau}$
+である。命題\ref{prop:fourteen}の生成元による拡大は $V(P_\tau)$ となる。
+ここで拡大の生成元は切断への制限による標準完全列で取れる。
+以上の直線束の $F_2$ 次数は零または一である。
+$\mathsf R$ は次数零なら固定し、次数一なら $D_3$ を加える。
+実際、Cartier 双対性で $\mathcal R$ からの射は順に零または
+$\C[q][-1]$ で、後者の評価は $D_3$ を加える標準拡大である。
+これで最初の四行を得る。
+
+最後の二対象は第一の捻り後に $\mathsf S^{-1}P,\mathsf N^{-1}P$ となる。
+$D=D_{012},D_2$ とし、それぞれ $K_D=\mathcal G,\mathcal N$ とする。
+対応する逆捻りの像 $H_D$ は
+\[
+                0\to K_D\to H_D\to P\to0
+\]
+の各切片で非分裂な拡大である。実際、両因子は $q$ 直線上の一切断で
+横断し、そこだけで拡大の一次が生じる。従って $H_D$ は
+$D+D_3$ 上の直線束となる。局所的には二つの方程式の積で割った加群が
+拡大の生成元である。その $D_3$ 上の制限は自明で、$D$ 上の制限は
+$K_D(D_3)$ である。逆順に制限すると
+\[
+             0\to\OO_{D_3}(-D)\to H_D\to K_D(D_3)\to0 .
+\]
+左端は $\mathcal R$ と同型で、この包含が $\mathsf R$ の評価である。
+実際、$H_D$ を $D_3$ に導来制限すると、零次は $\OO$、負一次は
+$\OO_{D_3}(-D-D_3)$ である。これを $F+D_3$ で捻ると
+次数は順に $-1,0$ であり、Cartier 双対性から
+$\operatorname{RHom}(\mathcal R,H_D)=\C[q]$、各切片で包含が生成元となる。
+従って第二の捻りで $K_D(D_3)$ を得る。
+$\mathcal G(D_3)$ の三成分上の次数は $(-1,1,-1)$ で $V$ と等しい。
+鎖上で次数零の差は各切片で自明であり、基底変換と評価により
+$q$ 直線から来るので自明である。これで最後の行も従う。
+\end{proof}
+
+\paragraph{比較関手}
+$Y=Y_{\mathrm q}$ から $Y_C$ へのフロップには、補題\ref{lem:cover-mckay}の
+左向きの同値の逆を使う。共通ブローアップの射影を順に $l,r$、
+例外因子を $E$ とすると、双対性によりこれは
+\[
+            \mathsf F(L)=\mathbf R r_*(\mathbf L l^*L\otimes\OO(E))
+\]
+である。右向きの McKay 同値を $\mathsf B$ と書き、
+\begin{equation}\label{eq:fourierJ}
+ J=\mathsf B\,\mathsf F\bigl((J_0\, -)\otimes\OO_Y(-S_+-S_-)\bigr)
+  :\Perf(Y)\longrightarrow\Perf([M/\langle\iota\rangle])
+\end{equation}
+と置く。これは中心の $p,q$ を保ち、$\Gm$ 同変である。
+実際、捻りに使う層は全て不変因子上で不変因子から得る直線束であり、
+評価と余評価の核に自然な線形化がある。捻りは $q$ 上相対的で、
+各捻りは $p\ne0$ で恒等である。従って中心への作用は
+$R\hookrightarrow R[p^{-1}]$ で比較して恒等となる。
+
+\begin{lemma}\label{lem:mcmarked}
+$\iota$ の符号表現を $\varepsilon$ とすると、全ての標識について
+\[
+                 J B_{\epsilon I}\simeq J B_I\otimes\varepsilon
+\]
+である。この同型には $\Gm$ 線形化の保存を課さない。
+\end{lemma}
+\begin{proof}
+表\eqref{eq:retwist}の最後の行を次の二つの単射の錐で書く。
+\begin{equation}\label{eq:twoverticalarrows}
+           V-L_c\longrightarrow V,\qquad
+           V+D_3\longrightarrow W'+D_3 .
+\end{equation}
+ここで $W'-V=D_2$ を使った。
+従って調べる直線束の対は最初の四行と、もう一対
+$(V-L_c,V+D_3)$ である。
+これらは $S_++S_-$ を引いた後も $E_2$ 上の次数 $k$ が零か一であり、
+$\mathsf F$ は各直線束を狭義変換に移す。
+実際、引き戻した直線束に $kE$ を加えると $r$ 側からの引き戻しとなる。
+残る $(1-k)E$ の直像は構造層で高次直像はない。
+
+\paragraph{四つの腕と因子の差}
+$p=0$ の一般ファイバーでの四本の腕 $C_0,F_1,G_+,G_-$ が掃く因子を
+$B_i$ ($i=0,1,+,-$) と書く。この段落での $B_i$ は標識対象とは区別する。
+$B_0=D_0,B_1=D_1$ である。因子類について
+\[
+ \operatorname{div}(p)=2D_2+2D_3+\sum_iB_i,\qquad
+ B_\pm=F-H_{E_2}+S_\mp-S_\pm
+\]
+を使う。前者は重複度から従う。後者は定理\ref{th:bundles}で次数を比べる。
+$B_\pm$ は $C_0,F_1,E_1$ と交わらず $F_2$ 上で次数一である。
+式\eqref{eq:bl3w}で $H=\pm B$ の因子と反対側の直線 $L_\mp$ は横断し、
+交点は一つだけである。従って式\eqref{eq:limits}と
+一般ファイバーの腕での次数 $0,-2$ から $E_2,L_\pm$ での次数はともに $-1$ となる。
+
+$S_++S_-$ を引いた後の各対を $L,L'$ とする。左の束の腕での次数を
+$(\ell_0,\ell_1,\ell_+,\ell_-)$、右の束の次数を $\ell'_i$ とする。
+$D_0=H'-2O,\ D_1=H'-2T,\ D_2=F+O+T-2H',\
+D_3=H_{E_2}+H'-2F$ を代入すると、
+\begin{equation}\label{eq:armdiff}
+ \ell_i+\ell'_i=-1,\qquad
+ L'-L=D_2+D_3+\sum_{i\in I}B_i,\qquad
+ I=\{i:\ell_i=0\}.
+\end{equation}
+具体的には次の通りである。$C_2^{-, -}$ では最初の二成分を、
+$C_3^{+, -}$ では最後の二成分を入れ替える。
+\[
+\begin{array}{c|c|c}
+ \text{左列の添字または元の束}&(\ell_0,\ell_1,\ell_+,\ell_-)& I\\ \hline
+ C_1^{--}&(0,0,-1,-1)&0,1\\
+ C_1^{+-}&(-1,-1,-1,-1)&\emptyset\\
+ C_2^{-,+}&(-1,0,0,0)&1,+,-\\
+ C_3^{+,+}&(-1,0,-1,0)&1,-\\
+ V-L_c&(0,0,-1,-1)&0,1
+\end{array}
+\]
+例えば第三行の差は $-D_0-D_2-D_3$ なので $\operatorname{div}(p)$ を加え、
+第四行では $O-T+S_+-S_-=D_2+D_3+D_1+B_-$ を使った。
+フロップは余次元一で同型で、一般の腕を変えないので、
+式\eqref{eq:armdiff}は狭義変換についても同じである。
+
+\paragraph{普遍族での符号}
+普遍族は $M$ の四本の固定直線を吹いた空間 $\widehat M$ である。
+射影を $b:\widehat M\to M$、$\rho:\widehat M\to Y_C$ とする。
+実際、補題\ref{lem:cover-mckay}のクラスターのチャートで
+$u_2=b' u_1,\ e=u_1^2$ と書ける。四つの例外因子を $E_i'$ とすると
+$\rho^* B_i=2E_i'$ である。ここで $B_i$ は狭義変換を表す。
+実際、$x=0,1$ 上は $C_0,F_1$ の掃く因子、$x=\infty$ の二軸上は
+$G_\pm$ の掃く因子である。これは式\eqref{eq:hv-open}からも分かる。
+
+表の各直線束の狭義変換を同じ $L$ で表すとき
+\[
+      b^*L_M=\rho^*L\Bigl(\sum_i\ell_i E_i'\Bigr)
+\]
+となる $\iota$ 同変直線束 $L_M$ がある。
+実際、右辺は各例外直線で次数零であり、ブローアップの Picard 群の公式と
+$b_*\OO_{\widehat M}=\OO_M$ により線形化も含めて降りる。
+各 $-\ell_i$ が零または一なので
+$\mathsf B(L)=\mathbf Rb_*\rho^*L=L_M$ である。
+式\eqref{eq:armdiff}により比の引き戻しを表す因子は
+\[
+ \rho^*(L'-L)+\sum_i(\ell_i'-\ell_i)E_i'
+ \ \sim\ \rho^*(D_2+D_3)+\sum_i E_i'=\operatorname{div}(h).
+\]
+線形同値は $Y_C$ からの引き戻しなので不変有理函数で実現できる。
+最後の等式は二倍を取って $p=h^2$ から従う。
+$h$ が反不変なので、同変直線束の比は符号指標となる。
+
+最後に式\eqref{eq:twoverticalarrows}の各矢は $R$ 上自由階数一の生成元である。
+一般ファイバーの函数は定数であり、各零因子が $p=0$ の全成分を含まないので、
+底のどの素因子でも極を許さないからである。
+従って始域と終域をそれぞれ符号指標で移すと、矢は単元倍を除き一致し、
+錐も対応する。これで十四対象の比較が完了する。
+\end{proof}
+
+\begin{theorem}[四次型の幾何的ミラー、証明案]\label{th:allquartic}
+$d=4,\ n>0$ とする。定理\ref{th:elliptic-hms}、系\ref{cor:full-linear}、
+命題\ref{prop:fourteen}の標識付き同値を入力とすれば、整数次数付き森田同値
+\[
+ \Cat(U)\simeq\Perf(\mathcal Z_{n,a}),\qquad
+ \mathcal Z_{n,a}=[\widetilde{\mathfrak E}/G^{(4)}_{n,a}]
+\]
+が得られる。ここで $a=a_0$、族と群は式\eqref{eq:pantsquartic}、
+\eqref{eq:pantsgroup}の通りである。
+\end{theorem}
+\begin{proof}
+一般の係数から式\eqref{eq:uspecial}への移送は定理\ref{th:quotcenter}の証明による。
+$a=0$ では式\eqref{eq:qcoverordinary}と系\ref{cor:cover-pants}を使えばよい。
+$a=1$ では $J^{-1}(-\otimes\varepsilon)J$ は中心上恒等であり、
+補題\ref{lem:mcmarked}で式\eqref{eq:qmarkedinv}を満たす。
+従って補題\ref{lem:qrigid}により $\Sigma$ と同型である。
+式\eqref{eq:fourierJ}の同変性によりこの対合と $g_c^*$ との可換性は
+$\mu_{4n}$ まで延びる。従って定理\ref{th:quarticcover}の
+合成の同型の比較が使え、式\eqref{eq:qcovertwisted}を $J$ で移せば、
+$\mu_{2n}\times\langle\iota\rangle$ の線形化の指標
+$(c,\epsilon)\mapsto c^n\epsilon$ 倍に関する同変圏となる。
+系\ref{cor:cover-pants}の証明でこの指標の核を取れば結論を得る。
+\end{proof}
+
+この証明でパンツの表示は候補を導く役割を果たした。
+命題\ref{prop:pantsclosure}の解消の同定以後は、分岐を伴う埋め戻しや
+行列因子化による深谷圏の計算を使わない。従ってその経路による
+独立の証明と、入力とした $n=1$ の全同値の独立検証が残る。
+
+\begin{corollary}[二つの二次曲面の補集合]\label{cor:twoquadrics}
+定理\ref{th:allquartic}と同じ入力の下で、$\PP^3$ の二つの滑らかで
+横断する二次曲面の補集合 $B$ について、整数次数付き森田同値
+\[
+                   \Cat(B)\simeq\Perf(\widetilde{\mathfrak E})
+\]
+がある。系\ref{cor:qcoverbase}の $D_{-1}$ は $\iota^*$ に移る。
+\end{corollary}
+\begin{proof}
+一般位置の対は連結な開集合をなすので、補題\ref{lem:transport}で
+系\ref{cor:qcoverbase}の代表を使う。その第一式で $\sigma$ に関して
+同変化する。定理\ref{th:allquartic}の証明で $J$ を用いると、これは
+$\Perf([M/\langle\iota\rangle])$ を符号指標に関して同変化することになる。
+系\ref{cor:cover-pants}の二重被覆の直像代数の議論から $\Perf(M)$ を得る。
+符号線形化の符号変更はこの代数の反不変直和因子を $-1$ 倍するので、
+被覆変換の引き戻しに対応する。
+\end{proof}
