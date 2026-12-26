@@ -218,6 +218,40 @@ def check_smoothing():
                     +16*(S+4)**2/((S+2)*(S+8))) == 0
 
 
+def check_four_nodes():
+    x,y,h,q,t,u,v,l,z,d = s.symbols('x y h q t u v l z d')
+    f = (x*x+4)*(y*y-1)/4-u-v*x-l*x*y/2+l**2*(x*x+12)/16
+    numer = x**4+12*x**2+48
+    g = numer/(16*(x**2+4))
+    assert s.cancel(f.subs(y,l*x/(x**2+4))+1+x**2/4+u+v*x-l**2*g) == 0
+    assert s.gcd(numer,(x**2+4)*s.diff(numer,x)) == 1
+    assert s.expand(f.subs({x:-2*v,l:0,y:0,u:v**2-1})) == 0
+    for rho in (2*s.I,-2*s.I):
+        Y = (x+rho)*(y*y-1)/4-v
+        Q = q*(x*y/2-q*h*(x*x+12)/16)
+        assert s.expand(f.subs(l,q*h)-(x-rho)*Y+h*Q+u+rho*v) == 0
+        assert s.simplify(Y.subs({x:rho,y**2:1+2*v/rho})) == 0
+        assert s.expand((v**2-1+rho*v)-(v+rho/2)**2) == 0
+        # Saturated closure in P^3, with l=hq=0 and W=t.
+        assert s.expand((rho*y/2)**2+y**2-(rho*t)**2/4
+                        -(1-rho*v)*t*t-v*rho*t*t) == 0
+        for sign in (1,-1):
+            jac = s.Matrix([x-rho,Y,h,Q]).jacobian([x,y,h,q])
+            assert jac.det().subs({x:rho,y:sign,q:0,h:0}) != 0
+    assert s.Matrix([[1,2*s.I],[1,-2*s.I]]).det() != 0
+    # Cech obstruction for a degree d line on the punctured formal node.
+    # On the special fibre xy=hq. In the first non-trivial layer xy=hq+z.
+    assert s.cancel(s.diff((h*q/(h*q+z))**d,z).subs(z,0)+d/(h*q)) == 0
+    assert s.cancel((-d/(x*y)+d/(h*q))/(x*y-h*q)-d/(x*h*q*y)) == 0
+    # In contrast, a pair of opposite syzygies can deform together.
+    D = s.Matrix([[x,h],[q,y]])
+    E = D.adjugate()
+    B = t*s.eye(2)
+    U = D.row_join(B).col_join(B.row_join(E))
+    V = E.row_join(-B).col_join((-B).row_join(D))
+    assert U*V == V*U == (x*y-h*q-t**2)*s.eye(4)
+
+
 def check_groups():
     for n in range(1, 61):
         N = 2*n
@@ -325,6 +359,7 @@ if __name__ == '__main__':
     check_coordinates()
     check_node_and_probes()
     check_smoothing()
+    check_four_nodes()
     check_groups()
     check_outer_labels()
-    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    print('Four marks, presentation, Massey matrices, outer and smooth dimensions, two quadrics, nodal obstruction, j-invariant, axis valuations, four-node strata, Cech class, paired syzygies, center symmetries, first exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
