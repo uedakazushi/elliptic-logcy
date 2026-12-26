@@ -1,0 +1,343 @@
+% !TeX root = ../symplectic-lines.tex
+\section{三次元超曲面の滑らかな写像類群における中間部分群}\label{sec:intermediate}
+
+この節では $X\subset\PP^4$ を任意の次数 $d\ge3$ の滑らかな超曲面とし、
+$P,H,\Lambda,G,I,J,\mathcal M$ は $X$ に対する同じ記号とする。
+$\Gamma$ を Randal-Williams の二次精密化 $\mu$ を保つ $G$ の部分群とする。
+像の一致を $\Lambda$ 上で示した後に残る自由度を求めたい。
+$d=3$ 以外では $\mathcal S\subset\Gamma$ を主張しない。
+
+\paragraph{入力}
+Kreck--Su \cite[定理2.6、6.1]{kreck-su} と
+Randal-Williams \cite[定理A、補題2.2、式(2.3)]{rw-monodromy} より
+\[
+ G/J=G_\Lambda,\qquad
+ 0\longrightarrow K\longrightarrow J\xrightarrow{v_p}H\longrightarrow0,\qquad
+ \Gamma=J\mathcal M .
+\]
+第二の列は群の中心拡大であり、$K$ は有限で $G$ の中心である。
+$v_p$ の規格化は $4v_p=\Delta_{p_1}$、ただし
+$i_!\Delta_{p_1}=p_1(TB_f)-(5-d^2)\widehat h^2$
+である \cite[補題3.6]{rw-monodromy}。従って三次では $2v_p=-\Delta$ である。
+円板に台をもつ部分を $D_*=\operatorname{im}(\Theta_7\to G)$ とすると
+\begin{equation}\label{eq:central}
+  J\cap\mathcal M=D_*\subset K,\qquad K/D_*\simeq\Z/N_d,\qquad
+  N_d=2^{[4\mid d]}3^{[3\mid d]}.
+\end{equation}
+角括弧は条件が真なら一、偽なら零とする。$K$ はこの節では群を表す。
+
+\begin{theorem}\label{th:intermediate}
+$\mathcal M\subset B\subset\Gamma$ を満たす部分群全体は
+\[
+   n\ge0,\qquad e\mid N_d,\qquad e\mid n,\qquad e>0
+\]
+なる整数対と一対一に対応する。対応は
+\[
+   v_p(B\cap J)=nH,\qquad [K:B\cap K]=e
+\]
+で定まる。$n=0$ のときは $[B:\mathcal M]=N_d/e$ で $[G:B]=\infty$、
+$n>0$ のときは $[B:\mathcal M]=\infty$ で
+\[
+                 [G:B]=[G:\Gamma]\,e\, n^{b_3(X)}
+\]
+である。ここで分類するのは $G$ の部分群そのものであり、各候補の
+シンプレクティックな実現可能性については別に判定が必要である。
+\end{theorem}
+
+\begin{lemma}\label{le:scalar}
+$\mathcal M$ 不変な $H$ の部分群は $nH$ に限る。
+さらに任意の素数 $\ell$ で $H/\ell H$ に不変な非零一次形式はない。
+\end{lemma}
+\begin{proof}
+$\mathcal M$ の $P$ 上の像は $d$ 偶数で $\Sp(P)$、
+奇数では法二の一つの二次精密化を保つ群全体である。
+実際、$\mu(\eta)$ はそれぞれ一、零であり、定理A(i)を使えばよい。
+奇素数では transvection の平方から全ての transvection が得られ、
+法二でも $d$ 偶数なら同様に全群が作用する。
+$d$ 奇数での法二表現も既約である。値一の元は第5節の議論で全体を張るので、
+非零な不変部分空間はある値一の元の transvection によりその元を含む。
+Witt の補題と法二還元の全射性から値一の全ての元を含む。
+ここでは随伴公式から $b_3=d^4-5d^3+10d^2-10d+4\ge10$ である。
+
+非零部分群の全要素の座標の最大公約数を $n$ とし、$n$ で割った部分群をとる。
+各素数でその像は非零なので全体であり、有限生成アーベル群である商は零となる。
+\end{proof}
+
+\begin{lemma}\label{le:central-action}
+$J/D_*$ はアーベル群であり、加法的分裂
+\[
+           J/D_* = H\oplus K/D_*
+\]
+を、次の二条件を満たすように選べる。
+\begin{enumerate}
+\item $\Sp(P)$ に全射し $\Lambda$ のある分裂を保つ部分群 $W\subset G$ が
+$(x,t)\mapsto (A x,t)$ で作用する。
+\item $i\in I$ の $\Lambda$ 上の平行移動を $a\in H/dH$ とすれば、
+共役は $(x,t)\mapsto(x,t+\rho(a,x))$ となる。
+$N_d$ の各素因子 $\ell$ に対し $\rho\bmod\ell$ は
+$a(x)$ の非零定数倍である。ここで $x$ は双対性により $P$ で読んだ。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$X$ を三次ホモロジーのない部分と $\#_g(S^3\times S^3)$ の連結和に分け、
+後者の穴あき部分に台をもつ写像類の像を $W$ とする。
+\cite[補題4.3、図(4.5)]{kreck-su} および
+\cite[定理6.2の証明、特に第27頁の半直積への単射]{rw-monodromy}
+より、$W$ は $\Sp(P)$ に全射し、$W\cap I\subset J$、
+$(W\cap I)/D_*\to H$ は $v_p$ で同型である。
+詳しくは、穴あき連結和でホモロジーに自明な写像類は円板に台をもつものを
+除くと安定枠の変位で $2H$ に同型に写り、延長の二成分は
+規格化前で $(0,2x)$、規格化後で $(0,x)$ となる。
+連結和の球面で $\Lambda$ を分裂させると $W$ は分裂を保つ。
+$K$ は中心なので、これで第一の主張と分裂を得る。
+
+$[I,J]\subset K$ であり、$[J,J]\subset D_*$ なので、
+交換子は $I/J\times J/K\to K/D_*$ という双加法的な $\rho$ を与える。
+これは $G$ の共役で不変である。各 $\ell$ でシンプレクティック群に
+不変な双線形形式は交叉形式の定数倍である。実際、交叉形式で一方の変数を
+双対化した準同型は全ての transvection と可換なので各直線を保つ。
+定数が零でないことを確かめる。
+
+$d$ 偶数なら $X$ は非 spin である。\cite[第11.1節、特に第55頁]{kreck-su}
+では $[a'_1,b_1]$ が $K$ を生成することを計算している。
+その $b_1$ は第二成分の基底元の持ち上げで $J$ に属する。従って
+$\rho$ は全射である。
+$d$ 奇数で考える必要があるのは $3\mid d$ の場合だけである。
+このとき $\mathcal M\cap I$ は全平行移動に全射するので
+$I=J(\mathcal M\cap I)$ である。
+$\mathcal M\cap I$ 内の交換子は $J\cap\mathcal M=D_*$ に入り、
+$J$ 内の交換子も $D_*$ に入る。一方
+\cite[命題11.1、命題4.5]{kreck-su} から $[I,I]=K$ である。
+実際、$I_{\mathrm{ab}}\to I/K$ は同型な有限生成アーベル群間の全射である。
+従ってここでも混合した交換子だけで $K/D_*$ を尽くす。
+\end{proof}
+
+\begin{proof}[定理\ref{th:intermediate}の証明]
+$B=\mathcal M(B\cap J)$ である。補題\ref{le:scalar}より $n$ が定まり、
+$K_e=B\cap K$ は $D_*$ を含む $K$ の指数 $e$ の唯一の部分群である。
+$n=0$ なら $B=\mathcal M K_e$ で尽きる。$n>0$ とする。
+求める $B\cap J$ を $K_e$ で割ると $J/K_e\to H$ の
+$nH$ 上の $\mathcal M$ 同変な加法的切断を得る。
+逆にその像の逆像を $J$ 内にとり $\mathcal M$ と掛ければよい。
+実際、その逆像は $\mathcal M$ に正規化され $D_*$ を含む。
+切断の差は $nH\to K/K_e$ の不変準同型なので、
+補題\ref{le:scalar}と $N_d$ の平方因子のなさから零である。
+
+$e\mid n$ なら任意の $x\in H$ に対し、その持ち上げの $n$ 倍は $J/K_e$ で
+一意に定まり、$nx$ をこの元に送れば切断が得られる。
+必要性を示すため $\ell\mid e$ とする。$\ell=3$ のとき
+$\mathcal M\cap I$ の平行移動は法三で全体を動く。
+実際、$d$ 偶数でも偶数倍の全ての平行移動を含む。
+補題\ref{le:central-action}を切断の像に適用すれば $3\mid n$ となる。
+
+$\ell=2$ のときは $4\mid d$ であり、$W$ の保つ分裂で
+$\mu(t,p)=t+q(p)\bmod2$ と書く。
+$g\in\mathcal M$ を同じ $P$ 作用 $A$ の $w\in W$ を使って
+$g=iw$ と書けば、$i$ の平行移動 $a$ は
+$a(Ap)=q(p)+q(Ap)\bmod2$ を満たす。
+補題\ref{le:central-action}の分裂で切断の第二成分を法二で
+$nx\mapsto l(x)$ と書く。同変性より
+\[
+           l(Ax)-l(x)=n\bigl(q(x)+q(Ax)\bigr)\pmod2.
+\]
+$n$ が奇数なら $q+l$ が全 $\Sp(P)$ 不変な二次精密化となる。
+これは全ての非零元で一をとる必要があり、直交する独立な二元の和を考えて矛盾する。
+ゆえに $2\mid n$ である。以上で $e\mid n$ が分かった。
+指数の式は $[\Gamma:B]=[J:B\cap J]$ と
+$[B:\mathcal M]=[B\cap J:D_*]$ から従う。
+\end{proof}
+
+\begin{corollary}\label{co:cubic}
+三次三様体の $\mathcal S$ は定理\ref{th:intermediate}の
+$n\in 2\Z_{\ge0}$ および $e=1$ または $3$ で指定される。
+$e=3$ なら $6\mid n$ である。特に次が成立する。
+\begin{enumerate}
+\item 変位が恒等的に零なら、滑らかな写像類で
+$\mathcal S=\mathcal M$ または $[\mathcal S:\mathcal M]=3$ である。
+この二つはそれぞれ $e=3,1$ に対応する。
+\item 変位が非零の値をとるなら $[\mathcal S:\mathcal M]=\infty$ である。
+向きを保つ微分同相による $\omega$ の引き戻しが通る
+シンプレクティック形式の道連結成分数は正確に $496\,e\,n^{10}$ である。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+定理\ref{th:main}と定理\ref{th:div}から $\mathcal S\subset\Gamma$ かつ
+$-2v_p(\mathcal S\cap J)\subset4H$ なので $n$ は偶数である。
+$\mathcal S\cap I$ の元から同じ $\Lambda$ 作用をもつ幾何的移送を除け、
+後者の変位は零なので、消滅は $n=0$ と同値である。
+また定理\ref{th:components}の Moser の議論の逆は同位を引き戻せば従う。
+従って引き戻しが通る成分数は $[G:\mathcal S]$ に等しい。
+\end{proof}
+
+この系だけでは $n,e$ は確定しない。例えば $n=0$ の下で
+問(iii)に残る判定は \cite[定理5.1]{rw-monodromy} の中心の商への
+写像が $\mathcal S$ 上で零かどうかである。
+
+
+\subsection{二次精密化を保たない場合}
+
+\begin{theorem}\label{th:outside}
+$\mathcal M\subset B\subset G$ かつ $B\not\subset\Gamma$ なら
+$\Lambda$ 上の像は $G_\Lambda$ 全体である。
+このような部分群は定理\ref{th:intermediate}と同じ不変量で
+\[
+            n\ge1\ \text{奇数},\qquad e>0,\qquad e\mid\gcd(n,N_d)
+\]
+なる対に一対一に対応し、$[G:B]=e\,n^{b_3(X)}$ である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{作用と変位}
+$T=\Hom(P,\Z/d)$ を平行移動群、$U=\Gamma/J$ とする。
+$d$ 偶数なら $U$ は $\Sp(P)$ に全射し $T\cap U=2T$ である。
+$U$ より真に大きい部分群は $T/2T$ の非零の元を含む像をもち、
+既約性により $T$ 全体を含む。$d$ 奇数なら $U$ は法二の
+直交群の全逆像である。これより真に大きい像は、もとの二次形式 $q$ と
+別の精密化 $q'$ の直交群をともに含む。$q'$ が一のベクトルで
+$q$ の値が零のものがある。実際、両形式は異なり、同じ Arf 不変量をもつので値一の元の個数は等しい。
+ゆえに $q$ の非零等方元に沿う transvection が一つ入る。
+Witt の補題により全ての等方元に沿うものが入り、値一の元に沿うものと
+合わせ法二のシンプレクティック群を生成する。どちらでも $B$ の像は全体となる。
+
+$B\cap\Gamma$ に定理\ref{th:intermediate}を適用し、$n,e$ を得る。
+$J\subset\Gamma$ なので $B$ でも同じ対である。
+$\delta=\delta^{\mathrm{hyp}}$ を第5節の別証明と同じ接構造の変位とする。
+一般の $d$ でも $\delta|_{\mathcal M}=0$、
+$\delta|_J=2v_p$、$\Gamma=\delta^{-1}(2H)$ である
+\cite[第3.2--3.4節、補題3.5、3.6、系3.10直前]{rw-monodromy}。
+$P$ に $-1$ として作用する $z\in\mathcal M$ をとる。
+$g\in B$ について
+\[
+      \delta(z^{-1}g^{-1}zg)=2\delta(g).
+\]
+この交換子は $B\cap\Gamma$ に入る。ここで $J$ に入るとは限らないが、
+同じ $\Lambda$ 作用をもつ $\mathcal M$ の元を左から除けば $B\cap J$ に入る。
+従って $2\delta(g)\in2nH$ である。$B\not\subset\Gamma$ から $n$ は正の奇数である。
+
+\paragraph{候補を中心拡大に移す}
+$G(n)=\delta^{-1}(nH)$ と置けば $B\subset G(n)$ である。
+$n$ が奇数なので $\delta(J)=2H$ より $G(n)\to G_\Lambda$ は全射であり、
+$G(n)\cap J=v_p^{-1}(nH)$ である。
+$e=1$ なら $B=G(n)$ で、これは確かに条件を満たす。
+残るのは $e=3$、すなわち $3\mid n,\ 3\mid d$ の場合である。
+$K_{(3)}$ を $D_*$ を含む $K$ の指数三の部分群とする。
+$J/K_{(3)}$ で $nx$ を $x$ の持ち上げの $n$ 倍に送る切断の像の
+$J$ での逆像を $L$ と置く。この切断は $G$ 同変なので $L$ は $G$ の正規部分群である。
+定理\ref{th:intermediate}から $B\cap J=L$ が必要である。
+従って
+\[
+     1\longrightarrow K/K_{(3)}\simeq\Z/3\longrightarrow
+       E=G(n)/L\longrightarrow G_\Lambda\longrightarrow1
+\]
+という中心拡大の分裂を求めればよい。
+
+\paragraph{分裂}
+補題\ref{le:central-action}の $W$ に対し、$W\cap G(n)$ は
+$\Sp(P)$ に全射する。実際、$W\cap J$ で変位を $2H$ だけ調整できる。
+この部分群は $\Lambda$ の分裂を保ち、$\Sp(P)$ への核は $L$ に含まれる。
+後者は $J/D_*$ の分裂で $W\cap J$ が第一因子を与えることによる。
+従って $E$ に $\Sp(P)$ の持ち上げがある。
+
+$E$ での $T$ の逆像を $\widetilde T$ とする。
+$2T\subset U$ の上では $\mathcal M$ が既に分裂を与える。
+実際、$\mathcal M\cap J=D_*\subset L$ である。
+従って $\widetilde T$ の交換子 $T\times T\to\Z/3$ は
+$2T\times 2T$ で零であり、四倍が可逆だから至る所零である。
+$\widetilde T$ を加法で書き、持ち上げた $\Sp(P)$ の $-1$ の共役作用を
+$\sigma$ とすると、$\tilde t\mapsto 2(\tilde t+\sigma\tilde t)$ は
+$\widetilde T\to\Z/3$ の同変なレトラクションである。
+実際、$T$ 上では $\sigma=-1$、中心上では $\sigma=1$ である。
+その核は $\Sp(P)$ 不変な $T$ の持ち上げである。
+よって $G_\Lambda=T\rtimes\Sp(P)$ 全体で分裂した。
+
+\paragraph{一意性と幾何的像}
+$G_\Lambda$ および $U$ から $\Z/3$ への準同型は全て零である。
+これを示せば二つの分裂の差は零であり、$U$ 上で $\mathcal M$ の定める分裂にも一致する。
+従って分裂像の逆像をとれば所望の唯一の $B$ が得られる。
+
+まず $-1$ の持ち上げによる共役で、平行移動部分からの準同型は零となる。
+$\Sp(P)$ は完全群であり \cite[定理2.7直後]{kreck-su}、残るのは $d$ 奇数での
+$U/T=\Sp(P)_q$ の場合である。
+準同型を $\xi:\Sp(P)_q\to\Z/3$ とする。
+原始元 $x$ の transvection $T_x$ について $\xi(T_x^2)$ は
+$q(x)$ のみに依存する。これは第5節と同じ法二での推移性と基底の持ち上げによる。
+整数の交叉数が零となる $x,y$ について
+\[
+       T_{x+y}^2 T_{x-y}^2=T_x^4 T_y^4 .
+\]
+まず異なる二つの双曲平面で値零の基底元を一つずつとれば、
+値零での共通値 $a$ は $2a=4a$ を満たすので零である。
+次に同じ二平面で値一の原始元を一つずつとれば、
+値一での共通値 $b$ も $0=4b$ から零となる。
+法二の双曲平面二つは $b_3\ge10$ により選べ、基底は整数に持ち上げられる。
+
+最後に $\Sp(P)_q$ は超曲面の幾何的モノドロミーで生成され、
+判別式の一般点の周りの小円の作用は transvection である。
+実際、射影空間内で閉路を張る円板を判別式の滑らかな一般部分に横断的にし、
+残りを避ければよい。一般点では通常二重点が一つだけである。
+一点を特異点に指定する条件は独立な一次ジェット条件で、二次項は自由、
+異なる二点での一次ジェット条件は $d\ge3$ で独立であるからである。
+こうした作用の平方は原始元の transvection の平方の冪なので
+$\xi$ はその作用自体でも零である。以上で主張が従う。
+指数は $[G:B]=[J:B\cap J]$ から得られる。
+\end{proof}
+
+\begin{corollary}\label{co:commensurator}
+$G$ において $\mathcal M$ を含む無限指数の部分群のうち最大のものは
+$\mathcal M K$ である。これは $\mathcal M$ の正規化群と commensurator のいずれにも等しい。
+\end{corollary}
+\begin{proof}
+最大性は二つの分類定理による。$K$ は中心なので $\mathcal M K$ は
+$\mathcal M$ を正規化する。逆に $g$ が $\mathcal M$ と有限指数で交わる
+共役群 $g\mathcal M g^{-1}$ を与えるなら、
+$\mathcal M$ の有限指数部分群の元 $u$ について
+$\delta(gug^{-1})=0$ から $u^*\delta(g)=\delta(g)$ を得る。
+各原始元に沿う transvection の正の冪がこの部分群の $P$ 上の像に入るため、
+不変ベクトルは零である。よって $\delta(g)=0$ であり、
+$\ker\delta=\mathcal M K$ から従う。最後の等式は
+$\ker\delta\subset\Gamma=\mathcal M J$ と $\delta|_J=2v_p$ による。
+\end{proof}
+
+\subsection{一つの消滅球面と延長問題}
+
+$X$ に超平面類の K\"ahler 形式を固定し、$\mathcal S$ をその
+シンプレクティック自己同型の $G$ における像とする。
+一つの通常二重点の退化から、非零のホモロジー類をもつ消滅三球面 $V$ を選び、
+$t$ をその Dehn 捻りの写像類とする。このような球面は存在する。
+実際、小円の作用が全て $P$ 上自明なら定理\ref{th:outside}の証明末尾の
+生成性と Beauville の像に矛盾する。消滅球面は相対 K\"ahler 形式で移送し、
+必要なら基点の形式を Moser の定理で揃える。
+
+\begin{corollary}\label{co:one-cycle}
+任意の $d\ge3$ で次は同値である。
+\begin{enumerate}
+\item $\Delta_{p_1}$ は $\mathcal S\cap I$ 上で消える。
+\item $\mathcal S\subset\mathcal M K$ である。
+\item 向きを保つ微分同相による固定形式の引き戻しが通る
+シンプレクティック形式の道連結成分は無限個ある。
+\item 全てのシンプレクティック自己同型 $f$ に対して、
+$f(V)$ の Dehn 捻りは $\PP^4$ の微分同相に延長できる。
+\end{enumerate}
+第四条件では $f$ を $J$ に属するものに限っても同値である。
+これらが成り立たなければ、同じ $\pi_3$ 類の球面 $f^k(V)$ を与える
+一つのシンプレクティック自己同型 $f$ を、$k\ne0$ の全てで捻りが延長できず、
+しかも捻りの滑らかな写像類が互いに異なるようにとれる。
+\end{corollary}
+\begin{proof}
+第一条件なら $v_p(\mathcal S\cap J)=0$ であり、分類から第二条件を得る。
+逆は $\ker\delta=\mathcal M K$ と $2\delta|_I=\Delta_{p_1}$
+\cite[補題3.5]{rw-monodromy} から従う。第二と第三の同値は
+系\ref{co:commensurator}と Moser の定理による。
+第二条件なら $ftf^{-1}\in\mathcal M$ である。これが延長できることは
+対の同位拡張からも、Chen \cite[定理B]{chen-extend} からも従う。
+
+第二条件が偽なら $v_p(\mathcal S\cap J)=nH$ で $n>0$ である。
+$[V]$ が非零なので $\langle\delta(f),[V]\rangle\ne0$ となる $f\in\mathcal S\cap J$
+を選べる。$f^*$ は $H$ 上恒等であり、右交差準同型の式から
+\[
+     \delta(f^k t f^{-k})=k(t^*-1)\delta(f)
+\]
+となる。Picard--Lefschetz 公式により右辺の係数は非零である。
+よって写像類は互いに異なり、$k\ne0$ なら $\mathcal M$ に入らない。
+Chen の定理Bの逆向きが非延長性を与える。
+\end{proof}

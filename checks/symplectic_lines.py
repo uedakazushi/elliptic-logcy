@@ -128,7 +128,42 @@ def arithmetic(d, arf):
           f"c1(I)={c1}, p1(TF)={p1}, divisor={divisor}, bound={bound}")
 
 
+def subgroup_checks():
+    # In two hyperbolic planes, the equivariance equation for a central
+    # F_2-valued section has a solution exactly at even level.
+    def q(x):
+        return ((x & (x >> 1) & 5).bit_count()) % 2
+
+    def pairing(x, y):
+        return q(x ^ y) ^ q(x) ^ q(y)
+
+    def linear(u, x):
+        return (u & x).bit_count() % 2
+
+    for n in (0, 1):
+        solutions = []
+        for u in range(16):
+            def fixed(x, v):
+                y = x ^ v if pairing(x, v) else x
+                return (linear(u, x) ^ linear(u, y)) == n*(q(y) ^ q(x))
+            if all(fixed(x, v) for x in range(16) for v in range(1, 16)):
+                solutions.append(u)
+        assert solutions == ([0] if n == 0 else [])
+
+    # Third roots of unity characters on squares of transvections.
+    assert [(a, b) for a, b in product(range(3), repeat=2)
+            if (2*a - 4*a) % 3 == (2*a - 4*b) % 3 == 0] == [(0, 0)]
+    # Projection 2*(1+sigma) to the order-three central kernel.
+    for d in (3, 6, 9, 12):
+        for t, x, c in product(range(d), range(3), range(3)):
+            proj = lambda v, a: 2*(2*a + c*v) % 3
+            assert proj(-t % d, (x + c*t) % 3) == proj(t, x)
+            assert proj(0, x) == x
+    print("central sections: parity obstruction, mod-3 characters and retraction")
+
+
 if __name__ == "__main__":
+    subgroup_checks()
     arithmetic(2, milnor(2, 3, 3, 20))
     arithmetic(3, milnor(3, 2, 4, 10))
     arithmetic(4, None)

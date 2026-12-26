@@ -36,7 +36,7 @@
 \renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
 \title{指数二の Fano 三様体の直線族と\\シンプレクティック写像類の作用}
 \author{}
-\date{2026年12月27日\quad v0.1（草稿）}
+\date{2026年12月27日\quad v0.2（草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,6 +50,8 @@
 同じコホモロジー類に属するシンプレクティック形式の道連結成分の下界と、
 Lagrange 三球面で実現できる原始な類の判定を与える。
 さらに変位を、臨界点をもつ球面の掃く三次サイクルで表す。
+任意の次数三以上の三次元超曲面で、幾何的モノドロミーを含む
+滑らかな写像類群の全ての部分群を分類する。
 \end{abstract}
 
 \section{序論}
@@ -141,6 +143,20 @@ Kreck--Su \cite[定理2.6、4.6]{kreck-su} の記述との比較で、
 変位の非消滅の幾何的な意味を調べる。
 \cite[序の問(ii)]{rw-monodromy} の変位の消滅そのものは未解決である。
 
+
+\paragraph{滑らかな写像類での違い}
+第\ref{sec:intermediate}節だけは任意の次数 $d\ge3$ の三次元射影超曲面を扱う。
+\cite[第11節]{kreck-su} の Torelli 群の交換子と
+\cite[定理A、補題2.2]{rw-monodromy} のモノドロミーの中心を組み合わせる。
+幾何的像を含む部分群は、二次精密化の保存の有無と
+変位の像、中心との交わりで決まる（定理\ref{th:intermediate}、\ref{th:outside}）。
+特に幾何的像を含む無限指数の部分群には最大のものが存在し、
+幾何的像に中心を加えた群に等しい（系\ref{co:commensurator}）。
+また問(ii)の消滅と、一つの消滅球面のシンプレクティック軌道に沿う全ての
+Dehn 捻りが射影空間に延長できることが同値となる（系\ref{co:one-cycle}）。
+三次の場合、仮に変位が消滅しても、
+問(iii)の像の一致にはさらに位数三の中心部分を調べる必要がある
+（系\ref{co:cubic}）。
 
 \section{三次ホモトピー群と写像トーラス}
 
@@ -300,7 +316,7 @@ $TB_f=E_{\R}\oplus\R$ は spin である。従って
 実際、第一から第三までの Wu 類は向きと spin 条件で消え、第四も
 七次元で三次の類に対する $\mathrm{Sq}^4$ が零なので消える。
 \paragraph{直線類の球面のモジュライ}
-通常の複素構造 $J_0$ から $f^*J_0$ への$\omega$ が飼い馴らす概複素構造の道を、
+通常の複素構造 $J_0$ から $f^*J_0$ への $\omega$ が飼い馴らす概複素構造の道を、
 両端の襟で一定、内部で一般に取る。両端を貼った族で、面積一の
 無標点正則球面を再径数化で割った空間を $\mathcal F$ とする。
 これは向き付けられた閉五次元多様体で、基点は $\mathcal F\to S^1$ の正則値、
@@ -414,7 +430,7 @@ $J$ では $\widehat h^2$ が $d$ で割れる。
 \paragraph{整数の一次類と積の消滅}
 任意の $x\in H^3(Z,\Z)$ の延長 $X$ を $\widehat h X=0$ となるように選べる。
 実際、$H^5(B_f,\Z)=i_! H^4(Z,\Z)$ であり、$\widehat h X$ の係数は
-$\int_{B_f}\widehat h^2 X$ で$d$ の倍数である。$X$ に $i_! h$ の整数倍を加えればよい。
+$\int_{B_f}\widehat h^2 X$ で $d$ の倍数である。$X$ に $i_! h$ の整数倍を加えればよい。
 この条件で延長は一意である。$b_x=\pi_*e^*X\in H^1(\mathcal F,\Z)$ と置く。
 $\mathcal U$ で $u^2=Du+K$ と書き、底からの引き戻しを省く。
 $u e^*X=0$ であるから
@@ -531,8 +547,23 @@ $\mathcal M$ の $\Lambda$ 上の像は標準的な Arf 不変量一の
 これらの元は空間を張る。例えば零でない等方元 $v$ に直交する値一の元 $w$ を
 $v^\perp/\langle v\rangle$ で選べば $v=w+(w+v)$ である。
 従って二つの像は一致する。
-この場合は \cite[第3.3--3.4節]{rw-monodromy} の接構造の変位でも
-交換子の議論を行える。ここでは三つの次数に共通な補題\ref{le:ks}を用いた。
+
+\paragraph{接構造による別証明}
+三次の保存だけなら補題\ref{le:ks}の交差準同型を使わずに確認できる。
+\cite[第3.2節、補題3.5、系3.10の直前]{rw-monodromy} の
+安定接構造の変位 $\delta^{\mathrm{hyp}}$ は、右作用の規約で
+$\delta^{\mathrm{hyp}}(fg)=g^*\delta^{\mathrm{hyp}}(f)+\delta^{\mathrm{hyp}}(g)$ を満たす。
+これは $\mathcal M$ で零であり、法二還元は標準の二次精密化の差である。
+同論文の $\Delta_{p_1}$ は三次では $i_!$ の向きを揃えて
+$-2\Delta$ であるから、補題3.5により
+$\delta^{\mathrm{hyp}}|_I=-\Delta$ である。
+従って $z^*=-1,\ \delta^{\mathrm{hyp}}(z)=0$ と定理\ref{th:div}から
+\[
+      2\delta^{\mathrm{hyp}}(g)
+       =\delta^{\mathrm{hyp}}(z^{-1}g^{-1}zg)\in4H
+                 \qquad(g\in\mathcal S).
+\]
+これを二で割ると保存を得る。
 
 \subsection{四次二重立体}
 
@@ -746,6 +777,8 @@ $E$ の引き戻しは Lagrange 接空間から $TS^3$ の複素化の引き戻�
 $n\langle\Delta(f),[L]\rangle=0$ を得る。従って $n=0$ であり、
 全ての冪は同じ $\pi_3$ 類をもち、互いに異なる正則ホモトピー類を与える。
 \end{proof}
+
+\input{sections/intermediate-groups}
 
 \begingroup
 \small
