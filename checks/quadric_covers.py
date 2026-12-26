@@ -57,6 +57,16 @@ def check_coordinates():
     # Transition to u'=u/z, xi'=v/z^2.  Substitute z^2 = D.
     m = (1-q**2*D)/D+q**2
     assert s.cancel(m*(1-h**2*m/4)-v**2/D**2) == 0
+    # First exceptional conic on t=1. Off the two fixed points,
+    # the quotient parameter 1/(y-q) has order one along h=0.
+    u, B = s.symbols("u B")
+    gamma = u*u+s.Rational(1,4)
+    conic = B*B - gamma*(1-q*q*h*h*gamma)
+    assert s.expand((xi**2-D*(1-q*q*D)).subs({xi:h*B,v:h*u})-h*h*conic) == 0
+    reciprocal = s.I*h*B/(1-q*q*h*h*gamma)
+    assert s.cancel(reciprocal * (-s.I*B/(h*gamma))-1-conic/(gamma*(1-q*q*h*h*gamma))) == 0
+    assert s.diff(reciprocal,h).subs(h,0) == s.I*B
+    assert s.expand(conic.subs(h,0)-(B-u)*(B+u)) == -s.Rational(1,4)
     # C-axis blow-up, alpha-chart and inverse
     t = a*T
     d = h*t/(h*t/2-s.I)
@@ -90,6 +100,12 @@ def check_node_and_probes():
     # With U instead of Lc, the first column is the shifted dualizing sheaf.
     probes[0,:] = row(0*h)
     assert probes.inv()[:,0] == s.Matrix([1,-1,-1,-1,0,0,0])
+    # With only U and V possibly nonzero, the multiplicity h of F2
+    # equals chi_V independently of chi_U. Only F2 reaches the node
+    # with potentially nonzero coefficient (the two arms have zero).
+    chi_U, chi_V = s.symbols("chi_U chi_V")
+    cycle = probes.inv()*s.Matrix([chi_U,chi_V,0,0,0,0,0])
+    assert cycle == s.Matrix([chi_U]+[chi_V-chi_U]*3+[chi_V,0,0])
     # The two charts of the simultaneous contraction.  x=h/z, y=q*z,
     # b=xi/(v*t), z=v/t.  Work away from the zeroes of z for the overlap.
     z, x, y, h, q = s.symbols("z x y h q")
@@ -192,4 +208,4 @@ if __name__ == '__main__':
     check_node_and_probes()
     check_groups()
     check_outer_labels()
-    print('Quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    print('First exceptional divisor, quarter turns through 60, outer labels and lifts, node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
