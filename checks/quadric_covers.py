@@ -26,9 +26,15 @@ def check_pairs():
     pairs.append((V-Lc, V+D3))
     def deg(v):
         return (v[0], v[1], v[4]+v[5], v[4]+v[6])
+    # F2 after the flop meets the old exceptional curve once.
+    def strict_F2_degree(line):
+        return line[3] + line[4]
+    assert all(strict_F2_degree(L) == 0 for L in arms)
     for i, (a, b) in enumerate(pairs):
         a, b = a-S-R, b-S-R
         assert {a[4], b[4]} <= {0, 1}
+        for line in (a, b):
+            assert strict_F2_degree(line) == (-1 if i == 6 else 0)
         for u, v in zip(deg(a), deg(b)):
             assert {u, v} == {-1, 0}, (i, u, v)
         # Equality in the full Picard group, including the central curve.
@@ -84,6 +90,17 @@ def check_node_and_probes():
     # With U instead of Lc, the first column is the shifted dualizing sheaf.
     probes[0,:] = row(0*h)
     assert probes.inv()[:,0] == s.Matrix([1,-1,-1,-1,0,0,0])
+    # The two charts of the simultaneous contraction.  x=h/z, y=q*z,
+    # b=xi/(v*t), z=v/t.  Work away from the zeroes of z for the overlap.
+    z, x, y, h, q = s.symbols("z x y h q")
+    D = 1+x**2/4
+    central = D*(1-y**2*D)
+    for V, T in ((z, 1), (1, 1/z)):
+        equation = (V**2+h**2*T**2/4)*(T**2-q**2*(V**2+h**2*T**2/4))
+        assert s.cancel(equation.subs(h,z*x)/(V*T)**2 - central.subs(y,z*q)) == 0
+    assert s.expand((x*y-h*q).subs({h:z*x,y:z*q})) == 0
+    assert s.expand((x*y-h*q).subs({x:h/z,q:y/z})) == 0
+    assert central.subs({x:0,y:0}) == 1 and central.subs(y,-y) == central
     # Strict bounds, uniform throughout the real deformation.
     assert 8/s.Rational(9,10)**2 < 16 < 6**3/(4*s.Rational(8,5)**2)
 
@@ -100,6 +117,12 @@ def check_groups():
             group = {(r, (n*b-r) % N) for r,b in product(range(N), (0,1))
                      if (r-a*b) % 2 == 0}
             assert len(group) == N
+            stabilizer = {(x,y) for x,y in group if (x+y) % N == 0}
+            assert stabilizer == {(2*j, (-2*j) % N) for j in range(n)}
+            if a:
+                for j in range(n):
+                    extensions = {k for k in range(N) if 2*(k-j) % N == 0}
+                    assert extensions == {j, j+n}
             assert all((2*(r+s)) % N == 0 for r,s in group)
             r = a + ((n-a) % 2)
             axes = {(x, y) for x, y in group if (x == 0) != (y == 0)}
