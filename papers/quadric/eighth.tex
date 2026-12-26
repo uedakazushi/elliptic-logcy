@@ -192,6 +192,8 @@ $\operatorname{Perf}(Y_0)$ を保ち、$\Theta(K)\simeq\mathcal O_{D'}$ とな�
 \end{lemma}
 \begin{proof}
 \paragraph{相対球状捻り}
+解消側では $\Theta$ を恒等と取る。以下では余芯側で
+$\Theta=\mathsf T^2$ と取れることを直接示す。
 $\mathcal G_0$ による $T_0$ 上の捻りを $\mathsf T$ と書く。
 この操作が使えることを確認する。
 $\operatorname{Perf}(T_0)$ から $D^b_{\mathrm{coh}}(Y_0)$ への
@@ -224,7 +226,94 @@ Anno--Logvinenko
 と余評価の錐を一つ戻した関手は互いに逆な同値になる。
 これらは表現可能加群上でも上記の有限な錐で与えられ、完全複体の部分圏も保つ。
 
-\paragraph{二つの場合の区別}
+\paragraph{七つの試験で見える錐}
+$U_-=C_1^{--}$ と置く。$U_-$ は式\eqref{eq:four-traj}の $i=1$ の関係だけで七対象の圏に入る。
+実際、$\sigma=\tau=+$ で $C_2^{++}$ を得てから $\sigma=-,\tau=+$ を使えばよい。
+$x_1$ の符号反転は $V,W'$ をそれぞれ $U_-,U$ へ移し、$X',Y',Z_\pm$ を保つ。
+従って定理\ref{th:seven}の証明で使った $T=\operatorname{Cone}(V\to W')$ の
+符号反転像 $D_-=\operatorname{Cone}(U_-\to U)$ は $p$ で殺され、
+\[
+ \operatorname{RHom}(I,D_-)=
+ \begin{cases}
+ T_0[0]&I=U,\\
+ 0&I=V,W',X',Y',Z_+,Z_- .
+ \end{cases}
+\]
+実際、$W'$ から $T$ への射は $T_0[0]$、$U,U_-$ は $V,W'$ の両方と直交する。
+$X',Y'$ からの消滅には式\eqref{eq:two-products}で $a_J$ が単元であることを使う。
+
+この試験は $\mathcal P_0$ の中で $D_-$ を $\mathcal G_0[1]$ として特徴付ける。
+$q=a$ に導来制限すると補題\ref{lem:eighth-slice}の記号で
+各コホモロジー層は $c=d=e,\ \ell_\pm=0$ を満たし、$V$ の消滅より $h=0$、
+従って $\chi_U=-e$ である。点状部分層は $W'$ の消滅から存在しない。
+$U$ の唯一の寄与は一次コホモロジーからで、次数 $-1$ の層で $e=1$ となる。
+他の層は全て消え、同補題で $G'$ を決定した議論によりこの層は $\omega_{C'}$ である。
+従って $D_-[-1]$ は $T_0$ 平坦な層である。後述の平坦降下により
+$\mathfrak C$ のイデアルはこの層を殺し、$\mathfrak C$ 上で
+$\omega_{\mathfrak C/T_0}^{-1}$ を掛けると全ファイバーが構造層となる。
+押し出しと評価で自明性が従う。
+
+\paragraph{七対象への作用}
+$W'\to T$ は $\operatorname{Hom}^0(W',T)$ を生成する。実際、
+接続写像の行先 $\operatorname{Hom}^1(W',V)=R$ は $p$ 無捩れなので、
+$\operatorname{End}^0(W')$ からの写像が全射となる。
+これを反転した $U\to D_-$ は $\operatorname{Hom}^0(U,D_-)$ の生成元である。
+従って $U_-\to U\to\mathcal G_0[1]$ は逆捻りの三角である。
+実際、右端への余評価は各ファイバーで非零であり、生成元は定数倍を除き一意である。
+また $\mathcal L_c=\mathcal O_{Y_0}(\mathfrak C)$ と置けば
+\[
+ 0\longrightarrow U\longrightarrow\mathcal L_c
+          \longrightarrow\mathcal G_0\longrightarrow0
+\]
+は随伴公式から得られ、各切片で非分裂なので $\mathsf T U=\mathcal L_c$ である。
+残る六本の $C_0,E_1,F_1$ への制限次数は $V$ で $(-1,1,-1)$、
+他は一箇所が $-1$ で残りは零である。いずれも切断がなく Euler 数零だから、
+鎖上の双対性で $\mathcal G_0$ と直交する。
+
+\paragraph{七本の直線束による直接判定}
+$p=0$ に集合論的に台を持つ $Y_0$ 上の有界連接複体 $Q$ で
+\[
+ \operatorname{RHom}(I,Q)\simeq
+ \begin{cases}
+ T_0[0]&I=V,\\
+ 0&I=\mathcal L_c,W',X',Y',Z_+,Z_-
+ \end{cases}
+\]
+を $T_0$ 上で満たすものは $\mathcal O_{D'}$ に限る。
+これを $Q=\mathsf T^2K$ に適用する。実際、捻りは $p\ne0$ で恒等であり、
+$\mathsf T^{-2}$ を試験する七本に施すと $\mathcal L_c$ だけが $U_-$ に替わる。
+従って定理\ref{th:half}と定理\ref{th:corner}がちょうど上の試験を与える。
+
+判定を証明する。$q=a$ への導来制限の各コホモロジー層 $M$ の台は
+高々一次元である。どの試験でも超コホモロジーのスペクトル系列は
+二列なので退化する。従って六本の消滅は層ごとに成立し、
+特に $W'$ の消滅から点状部分層はない。
+補題\ref{lem:eighth-slice}のサイクルの計算と
+$\mathcal L_c$ の $C_0,F_1,E_1,F_2$ 上の次数 $(-1,-1,0,1)$ から
+\[
+ c=d=e,\quad \ell_\pm=0,\quad
+ \chi_U=h-e,\quad 0=\chi_{\mathcal L_c}=\chi_U+c+d-h=e,\quad
+ \chi_V=h .
+\]
+この計算は特異な $a=0$ でも曲線の重複度しか使わない。
+$V$ の唯一の寄与が負一次の層の $H^1$ から来れば $\chi_V=-1$ となる。
+従って零次の層だけが残り、$h=1$ となる。純性から $F_2$ の
+イデアルはこの層を殺す。$\chi_U=1$ より $Q_a=\mathcal O_{F_2}$ である。
+
+\paragraph{平坦降下}
+これより $Q$ は $T_0$ 平坦な層である。実際、各コホモロジー層の
+通常のファイバーは同じ次数の導来ファイバーのコホモロジーに単射で入り、
+その余核は一次上の層の $\operatorname{Tor}_1$ である。
+中山の補題で零次以外は消え、零次は $T_0$ 上無捩れとなる。
+$D'$ のイデアルによる像は一般点で零である。
+実際、局所的にイデアルの各生成元による平坦な層の間の射が全閉ファイバーで消えれば、一般平坦性を
+像と余核に適用して一般点でも消える。従って平坦性からその像は零である。
+$D'$ の上で各ファイバーが自明な直線束なので、押し出しと評価により
+底から引き戻した直線束であり、これは自明である。
+
+\paragraph{切片での別の確認}
+直接判定に必要なのはサイクルと鎖上の層の計算だけである。
+一方、補題\ref{lem:eighth-slice}で拡大類まで調べた結果とも照合できる。
 各 $q=a$ でこの捻りを $\mathsf T_a$ と書く。
 $\operatorname{RHom}(P,G)=\C[-1]$ だから
 $\mathsf T_a^{-1}P=H$ である。実際、余評価は非零な拡大類
@@ -235,20 +324,10 @@ $\mathsf T_a G=G[-1]$ より、$\operatorname{RHom}(G,K_a)$ は
 これらは同じ完全複体 $R'(K)$ の導来ファイバーであり、
 一つの次数に一次元しかないときその次数は局所一定である。
 従って二つの場合は混在しない。
-
-$\Theta$ をそれぞれ恒等または $\mathsf T^2$ とすれば、$\Theta(K)$ の
-各 $q$ ファイバーは $\mathcal O_{F_2}$ になる。
-従って $\Theta(K)$ は $T_0$ 平坦な層である。
-$D'$ のイデアルによる像は一般点で零である。
-実際、同じファイバーの議論は幾何的一般点でも成立する。
-あるいは平坦な層の間の射が全閉ファイバーで消えれば、一般平坦性を
-像と余核に適用して一般点でも消える。従って平坦性からその像は零である。
-$D'$ の上で各ファイバーが自明な直線束なので、押し出しと評価により
-底から引き戻した直線束であり、これは自明である。
 \end{proof}
 
 \begin{proof}[定理\ref{th:elliptic-hms}の証明、全圏の同値]
-両側で $\Psi$ を補題\ref{lem:twice}の自己同値と合成し、
+余芯側で $\Psi$ を補題\ref{lem:twice}の自己同値と合成し、
 $B$ の像を $F_0=\mathcal O_{D'}$ に揃える。
 $\mathcal P_0$ は保たれるので、両側で同じ完全生成元が像になるよう
 $\mathcal P_0$ の生成元を選び直す。
@@ -275,6 +354,15 @@ $q$ 直線上の相対次元一により二次に届かない。
 より明示的には、バー複体の終端の $B$ に $q$ を作用させると、
 混合射の同定で $F_0$ への $q$ の作用になり、合成もこれを保つ。
 長完全列で商の全正次数が消えた。
+
+余芯側での最後の消滅には独立な幾何的証明もある。
+定理\ref{th:cover-node}の最初の証明を $X=X^{[1]}$ に用いる。
+式\eqref{eq:four-traj}で七余芯と全ての $C_i$ 型の厚い包は同じである。
+実球面の余接円板束への制限で、商での $B$ の自己射は
+次数 $-2$ の一変数多項式代数になる。こちらを使うと、
+余芯側で $U$ を経由する二次の積の計算はこの段階では省ける。
+
+
 従って式\eqref{eq:dg-reconstruction}の右辺が両側で同一になる。
 $B$ を保つ全圏の同値を得た。シフトを戻すと第一行左の対応になる。
 残る七行については次の系と命題\ref{prop:twist-required}の後で証明を完結する。
@@ -291,7 +379,7 @@ $B$ を保つ全圏の同値を得た。シフトを戻すと第一行左の対�
 $R$ 線形に取れる。
 \end{corollary}
 \begin{proof}
-解消側の制限米田関手には捻りを加えず、余芯側でだけ必要に応じて
+解消側の制限米田関手には捻りを加えず、余芯側でだけ
 $\Theta$ を施す。最後の式\eqref{eq:dg-reconstruction}による比較は、
 左の因子 $\operatorname{End}_{\mathcal D}(F_G)$ への射影と可換である。
 従って両側で共通の像に揃えた $\mathcal P_0$ の生成元の自己射を比べると、
@@ -322,34 +410,8 @@ $U_-=C_1^{--}$ と書けば、七対象の同値の下で
 また $\mathsf T$ は $V,W',X',Y',Z_\pm$ を一つずつ固定する。
 \end{proposition}
 \begin{proof}
-\paragraph{七つの試験で見える錐}
-$U_-$ は式\eqref{eq:four-traj}の $i=1$ の関係だけで七対象の圏に入る。
-実際、$\sigma=\tau=+$ で $C_2^{++}$ を得てから $\sigma=-,\tau=+$ を使えばよい。
-$x_1$ の符号反転は $V,W'$ をそれぞれ $U_-,U$ へ移し、$X',Y',Z_\pm$ を保つ。
-従って定理\ref{th:seven}の証明で使った $T=\operatorname{Cone}(V\to W')$ の
-符号反転像 $D_-=\operatorname{Cone}(U_-\to U)$ は $p$ で殺され、
-\[
- \operatorname{RHom}(I,D_-)=
- \begin{cases}
- T_0[0]&I=U,\\
- 0&I=V,W',X',Y',Z_+,Z_- .
- \end{cases}
-\]
-実際、$W'$ から $T$ への射は $T_0[0]$、$U,U_-$ は $V,W'$ の両方と直交する。
-$X',Y'$ からの消滅には式\eqref{eq:two-products}で $a_J$ が単元であることを使う。
-
-この試験は $\mathcal P_0$ の中で $D_-$ を $\mathcal G_0[1]$ として特徴付ける。
-$q=a$ に導来制限すると補題\ref{lem:eighth-slice}の記号で
-各コホモロジー層は $c=d=e,\ \ell_\pm=0$ を満たし、$V$ の消滅より $h=0$、
-従って $\chi_U=-e$ である。点状部分層は $W'$ の消滅から存在しない。
-$U$ の唯一の寄与は一次コホモロジーからで、次数 $-1$ の層で $e=1$ となる。
-他の層は全て消え、同補題で $G'$ を決定した議論によりこの層は $\omega_{C'}$ である。
-従って $D_-[-1]$ は $T_0$ 平坦な層である。補題\ref{lem:twice}の末尾と同じく
-$\mathfrak C$ のイデアルはこの層を殺し、$\mathfrak C$ 上で
-$\omega_{\mathfrak C/T_0}^{-1}$ を掛けると全ファイバーが構造層となる。
-押し出しと評価で自明性が従う。
-
-\paragraph{第八対象への射}
+後半は補題\ref{lem:twice}の直接判定と七対象への作用で示した。
+前半を証明する。$D_-=\operatorname{Cone}(U_-\to U)$ とする。
 定理\ref{th:half}より $U_-$ から $B=A_+[1]$ への射は零である。従って
 \[
  \operatorname{RHom}(\mathcal G_0[1],K)
@@ -357,26 +419,13 @@ $\omega_{\mathfrak C/T_0}^{-1}$ を掛けると全ファイバーが構造層と
        =\operatorname{RHom}(U,B)=T_0[0].
 \]
 一方、$\mathcal O_{D'}$ に対する同じ試験は、横断交点の計算で $T_0[-2]$ となる。
-これで補題\ref{lem:twice}の第二の場合に決まる。
+従って切片による判定でも補題\ref{lem:eighth-slice}の第二の場合に決まる。
 全八行を保つ別の同値があっても同じ矛盾を得る。
 実際、中心の同型は $B$ の自己射の零次の零化イデアル $(p)$ を保つ。
-従って $D_-$ の像は七対象の完全包に属し、同じ七試験を満たす。
+従って $D_-$ の像は七対象の完全包に属し、同じ七試験を満たす。実際、$R/(p)$ の自己同型で係数を捻っても
+その上の自由階数一の加群であることは変わらない。
 解消側の制限米田関手は $\mathbf R f_*$ であるから、
 その像から第八対象への射の次数が一致しない。
-
-\paragraph{七対象への作用}
-$U\to D_-$ は $\operatorname{Hom}^0(U,D_-)$ の生成元である。
-従って $U_-\to U\to\mathcal G_0[1]$ は逆捻りの三角である。
-実際、右端への余評価は各ファイバーで非零であり、生成元は定数倍を除き一意である。
-また
-\[
- 0\longrightarrow U\longrightarrow\mathcal L_c
-          \longrightarrow\mathcal G_0\longrightarrow0
-\]
-は随伴公式から得られ、各切片で非分裂なので $\mathsf T U=\mathcal L_c$ である。
-残る六本の $C_0,E_1,F_1$ への制限次数は $V$ で $(-1,1,-1)$、
-他は一箇所が $-1$ で残りは零である。いずれも切断がなく Euler 数零だから、
-鎖上の双対性で $\mathcal G_0$ と直交する。これで主張が従う。
 \end{proof}
 
 \begin{proof}[定理\ref{th:elliptic-hms}の証明の完結]
@@ -522,16 +571,19 @@ $p$ 倍である。一方、右辺では $R$ しかない。従って第一の�
 全同値で運べば $V\to D\to Q_\tau\to V[1]$ を得る。
 $U^\sharp$ と $V$ の直交性から
 $\operatorname{Hom}^1(Q_\tau,V)=\operatorname{Hom}^1(M_\tau,V)=R$ である。
-矢が生成元でなければ、係数の消える閉点で三角が分裂する。
-しかし $V,Q_\tau$ の両方がこの点で非零である。前者は直線束、
-後者は $Z_+$ からの射が $R$ である。
-$D$ の自己射は自由で、導来ファイバー上の零次自己射は一次元なので矛盾する。
-
-また定理\ref{th:cone-obstruction}の証明と式\eqref{eq:new-choice}により
+$\operatorname{Hom}^1(M_\tau,D)=0$ なので、三角の最後の射は
+\[
+ \operatorname{Hom}^0(M_\tau,Q_\tau)\longrightarrow
+ \operatorname{Hom}^1(M_\tau,V)=R
+\]
+を全射にする。従ってこの射の係数は単元である。
+また定理\ref{th:cone-obstruction}の証明と式\eqref{eq:new-choice}から
 $C_3^{-\tau}\to Y'\to X'|_{S_\tau}$ という三角を得る。
-第二の矢は切断への制限の定数倍である。実際、切断上の両直線束は自明であり、
-係数が単元でなければやはりある閉点で分裂してしまう。
-その核は $Y'(-S_\tau)$ である。
+第二の射は切断への制限の $R$ 倍である。
+実際、切断上の両直線束は自明である。
+$Z_\tau$ は $C_3^{+\tau}$ の像であって最初の対象と直交するから、
+$\operatorname{Hom}^0(Z_\tau,Y')\to\operatorname{Hom}^0(Z_\tau,X'|_{S_\tau})=R$
+は全射である。従ってここでも係数は単元で、核は $Y'(-S_\tau)$ である。
 
 \paragraph{もう一つの有界余芯の直像}
 $B_-$ を $A_-[1]$ の像とする。
@@ -556,22 +608,21 @@ $B'=\mathsf S^{-1}\mathsf N B_-$ とすると、七本
 $\mathcal L_c,V,W',M_\pm,Z_\pm$ から $B'$ への射は $V$ でのみ
 $T_0[0]$、他は零である。実際、試験する側に $\mathsf N^{-1}\mathsf S$ を施せば、
 $\mathcal L_c$ は $U^\sharp$ に、$W'$ は $V$ に移る。
-$V$ の場合は逆捻りの三角
+$V$ の場合は
+$\operatorname{RHom}(V,\mathcal N)=\mathbf R\Gamma(D_2,\mathcal O_{D_2}(D_2))=T_0[-1]$
+から得る逆捻りの三角
 $\mathcal N\to\mathsf N^{-1}V\to V\to\mathcal N[1]$ を使う。
 
 この七試験より $\mathbf Rf_* B'=\mathcal O_{D'}$ と分かる。
 実際、$B_-$ は $p$ で殺され、二つの捻りの核となる層も $p=0$ の上にあるので
-直像の台もそこに含まれる。$q=a$ に導来制限した各コホモロジー層に対して、
-系\ref{cor:marked-spheres}と同じく $c=d=e,\ \chi_{\mathcal L_c}=e=0$、
-$\ell_\pm=0,\ \chi_V=h$ となる。ここでは $E_2$ は既に縮約されている。
-点状部分層はなく、負一次の層があれば $\chi_V<0$ となる。
-従って零次に $F_2$ 上の階数一、Euler 数一の直線束だけが残る。
-補題\ref{lem:twice}の平坦性と降下で主張を得る。
+直像の台もそこに含まれる。七本は引き戻しであるから、
+随伴により補題\ref{lem:twice}の証明中の直接判定を直像に適用できる。
 
 \paragraph{節点での持ち上げ}
 $H=\mathsf N^{-1}\mathcal P_3,\ B_*=\mathsf S H$ と置く。
 捻りと直像の可換性から $\mathbf Rf_* B_*\simeq\mathbf Rf_* B_-$ である。
-これだけでは節点上の情報が足りないので、次の二つの三角を使う。
+この直像の同型を持ち上げるために次の二つの三角を使う。
+系\ref{cor:unique-node-lift}では中央の球面を使ってこの段階の別証明を与える。
 \[
  \mathcal N\longrightarrow H\longrightarrow\mathcal P_3
             \longrightarrow\mathcal N[1],\qquad

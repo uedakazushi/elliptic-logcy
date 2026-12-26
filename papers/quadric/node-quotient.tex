@@ -1,0 +1,182 @@
+% !TeX root = ../elliptic-logcy-mirror.tex
+\subsection{節点の商と中央の球面}\label{sec:node-quotient}
+
+最後の復元で商に残る情報を計算する。
+解消上では $B=\mathcal O_{D_3},\ P=P_m$、
+余芯側では $B=A_+[1],\ P=K_m$ と書く。
+$\mathcal A$ をそれぞれの全圏、$\mathcal P_0$ を補題\ref{lem:contract}の
+七対象の完全包とする。$\Psi$ はそれぞれ直像と制限米田関手であり、
+後者には補題\ref{lem:twice}の $\mathsf T^2$ を合成しておく。
+$\Psi$ の核にはこの選択は影響しない。
+
+\begin{proposition}\label{prop:node-quotient}
+解消側では代数幾何の計算だけで、余芯側では定理\ref{th:seven}と
+補題\ref{lem:twice}までの同定、定理\ref{th:elliptic-hms}の証明中の
+自己射と積の計算、式\eqref{eq:disktest}の下で、次が成立する。
+両側の全圏の同値を用いる必要はない。
+冪等完備な dg 商 $\mathcal Q=(\mathcal A/\mathcal P_0)^\natural$ は
+\[
+ \mathcal Q\simeq\operatorname{Perf}(\C[\beta]),\qquad
+ |\beta|=-2,\quad d\beta=0,\qquad
+ \bar B\longmapsto\C[\beta],\quad \bar P\longmapsto\C[\beta]/(\beta)[-1]
+\]
+となる。特異点圏
+$\mathcal S_0=(D^b_{\mathrm{coh}}(Y_0)/\operatorname{Perf}(Y_0))^\natural$
+への誘導関手 $\bar\Psi$ は $\bar B$ の自己射のコホモロジー上で
+$\C[\beta]\hookrightarrow\C[\beta,\beta^{-1}]$ を与える。さらに
+\[
+ \ker(\bar\Psi)=\operatorname{thick}_{\mathcal Q}(\bar P),\qquad
+ \ker(\Psi)=\mathcal P_0^\perp=\operatorname{thick}_{\mathcal A}(P).
+\]
+ここで $\operatorname{thick}$ はシフト、錐、有限直和、直和因子で閉じた包を表す。
+\end{proposition}
+
+\begin{proof}
+\paragraph{局所計算に帰着する理由}
+$F_0=\Psi B=\mathcal O_{D'}$ とする。
+補題\ref{lem:quotient-reconstruction}の証明から、自己射の比較は
+商で非正次数に同型であり、始域には正次数がない。
+従って $\mathcal S_0$ での $\bar F_0$ の自己射を計算すればよい。
+式\eqref{eq:dr-bar}を $Y_0$ で用いると、その複体は
+\[
+ \mathbf R\Gamma\bigl(Y_0,\operatorname{Cone}(
+ F_0^\vee\otimes^{\mathbf L}F_0\longrightarrow
+ \mathbf R\mathcal Hom(F_0,F_0))\bigr)
+\]
+となる。実際、完全対象を経由する二つの射のテンソルを
+まず左辺の層の大域切断に送り、評価と合成すると
+商のバー複体の合成写像になる。この記述は開制限と可換である。
+層の錐は $F_0$ が完全な開集合で消える。従って節点のアファイン近傍への
+制限は自己射で擬同型である。実際、この開集合と節点の補集合による
+二開集合の Mayer--Vietoris 三角を使えば、複体の有界性を要しない。
+
+\paragraph{二周期分解}
+補題\ref{lem:contract}の座標で
+\[
+ S=\C[r,s,u,v,(1-su)^{-1}]/(rv-su),\qquad
+ N=S/(r,s)=\C[u,v]
+\]
+とする。$N$ の自由分解の最初の微分は $(r\ s)$、第二以降は交互に
+\[
+ D=\begin{pmatrix}-s&v\\r&-u\end{pmatrix},\qquad
+ D^\#=\begin{pmatrix}-u&-v\\-r&-s\end{pmatrix}
+\]
+である。実際、関係式で割る前の環に持ち上げると、$(r\ s)$ の関係は
+第二列の倍を除けば Koszul 関係である。それ以降は両順序の積が
+$(su-rv)\mathrm{id}$ となることから従う。
+例えば $Dx=(su-rv)y$ なら左から $D^\#$ を掛けて $x=D^\#y$ を得る。
+従って $I=(r,s)$ の第二シジジーは $I$ と同型であり、
+特異点圏では $N\simeq I[1]$ に可逆な次数 $-2$ の自己射 $\beta$ がある。
+
+二つの連続する次数を求める。双対性から $N^\vee\simeq N[-1]$ である。
+$A=N^\vee\otimes_S^{\mathbf L}N$ とすれば
+\[
+\begin{array}{c|cc}
+ & H^0 & H^1\\ \hline
+ A & N^2/N(v,-u)^t\simeq(u,v) & N\\
+ \mathbf R\operatorname{Hom}_S(N,N)&N&N(u,v)^t\simeq N .
+\end{array}
+\]
+上段の同型は $(u\ v)$ による。下段の右端は $D^t$ の $N$ 上の核である。
+評価は原点外で同型なので、零次では単元倍を除きイデアルの包含、
+一次では同型である。実際、穿孔平面上の可逆関数は非零定数であり、
+二つの行先はともに無捩れである。$H^2(A)=0$ も使うと、
+錐の零次は $\C$、一次は零となる。よって周期性から自己射の
+コホモロジー代数は $\C[\beta,\beta^{-1}]$ である。
+
+\paragraph{商での標識}
+$\bar B$ は $\mathcal Q$ を生成する。その自己射 dg 代数のコホモロジーは
+上で求めた非正部分 $\C[\beta]$ である。一変数の多項式環は
+一生成元の自由結合代数なので、次数 $-2$ の閉代表を選ぶだけで
+dg 代数の擬同型を得る。
+一方、$\operatorname{RHom}(\mathcal P_0,P)=0$ である。解消側では
+$\mathbf R f_*P_m=0$、余芯側では式\eqref{eq:disktest}による。
+従って式\eqref{eq:dr-bar}から
+\[
+ \operatorname{RHom}_{\mathcal Q}(\bar B,\bar P)
+   =\operatorname{RHom}_{\mathcal A}(B,P)=\C[-1].
+\]
+最後の等式はそれぞれ $D_3$ と $E_2$ の横断交点の Cartier 分解と
+$A_+$ の試験である。零でない射 $\bar B[-1]\to\bar P$ は
+$\beta:\bar B[1]\to\bar B[-1]$ との合成が零なので、その錐からの射に延びる。
+$\bar B$ から試験すると同型であり、これで $\bar P$ の像も決まる。
+
+\paragraph{二つの核}
+$M\in\mathcal Q$ に対し、自然な写像
+\[
+ \operatorname{Hom}^*(\bar B,M)[\beta^{-1}]
+   \longrightarrow \operatorname{Hom}^*(\bar F_0,\bar\Psi M)
+\]
+は生成元で同型なので全ての $M$ で同型である。右辺で $\beta$ は始域に作用する。
+像は $\bar F_0$ の厚い部分圏に入るから、消滅はこの試験で判定できる。
+左辺が消えることは、局所化前の有限生成次数付き加群が $\beta$ の冪で
+殺されることに等しい。そのときコホモロジーの全次元は有限で、
+非正 dg 代数上の標準切断により各次数の $\C$ のシフトから作れる。
+逆にこれらは全て消える。これで商での核を得る。
+
+最後に $\Psi M=0$ は制限米田の定義から $M\in\mathcal P_0^\perp$ に等しい。
+この直交圏から $\mathcal Q$ への射影は式\eqref{eq:dr-bar}の第一項が消えるので
+充満忠実である。特に $\operatorname{thick}(P)$ の像は
+$\operatorname{thick}(\bar P)$ に一致する。直交圏の任意の対象の像は
+上で求めた核に属するので、充満忠実性から元の対象も
+$\operatorname{thick}(P)$ に入る。
+\end{proof}
+
+\begin{corollary}[節点での持ち上げの一意性]\label{cor:unique-node-lift}
+$Y_{\mathrm q}$ 上の有界連接複体 $J$ が
+\[
+ \mathbf R f_*J\simeq\mathcal O_{D'},\qquad
+ \operatorname{Hom}^{\le0}(P_m,J)=\operatorname{Hom}^{\le0}(J,P_m)=0
+\]
+を満たすなら $J\simeq\mathcal O_{D_3}$ である。従って
+命題\ref{prop:fourteen}の最後の持ち上げは、直像と中央の球面の試験だけで決まる。
+\end{corollary}
+\begin{proof}
+$E=E_2$ とする。まず命題\ref{prop:node-quotient}の直像の核を
+通常の層について精密化する。
+$\mathbf Rf_*L=0$ なる連接層 $L$ は $P_m$ の有限直和である。
+実際、$L\ne0$ なら台は $E$ に含まれる。$I$ を $E$ のイデアルとし、
+$I^k L\ne0$ なる最大の $k$ を取る。$H^1(L/IL)=0$ なので
+$L/IL$ の直線束の直和因子は次数 $-1$ 以上である。
+命題\ref{prop:axes}により
+\[
+ \operatorname{Sym}^k(\mathcal O_E(1)^{\oplus2})\otimes (L/IL)
+       \twoheadrightarrow I^kL .
+\]
+$k>0$ なら左辺は大域生成され、$H^0(L)=0$ に反する。
+従って $L$ は $E$ 上の層であり、両コホモロジーの消滅から主張を得る。
+
+$f$ のファイバー次元は高々一なので
+$\mathbf R f_*J$ のスペクトル系列は第二頁で退化する。
+$R^1f_*\mathcal H^{-1}J$ は $\mathcal O_{D'}$ の点状部分層となるので零である。
+従って $i\ne0$ では $\mathbf Rf_*\mathcal H^i J=0$ である。
+最小の非消滅次数 $i$ が負なら切断三角から
+$P_m[-i]\to J$ なる非零射を得る。
+最大の非消滅次数 $j$ が正なら同様に $J\to P_m[-j]$ なる非零射を得る。
+いずれも冒頭の消滅に反する。ゆえに $J$ は層である。
+
+通常の引き戻しに対する余単位 $f^*\mathcal O_{D'}\to J$ を考える。
+補題\ref{lem:contract}の二チャートで $D'$ のイデアル $(r,s)$ は
+それぞれ $(r,s)$ と $a(u,v)=(a)\cap(u,v)$ になるから
+$f^*\mathcal O_{D'}=\mathcal O_{D_3\cup E}$ で、
+$\mathcal O_{D_3}$ への制限の核は $P_m$ である。
+$\operatorname{Hom}^0(P_m,J)=0$ より余単位は
+$\mathcal O_{D_3}\to J$ を誘導し、その直像は恒等である。
+従って錐の導来直像は零である。上のスペクトル系列をこの錐に用いると
+核と余核はともに導来直像が零で、$P_m$ の有限直和である。
+核は $\mathcal O_{D_3}$ に $E$ 上の部分層がないので零、
+余核は $\operatorname{Hom}^0(J,P_m)=0$ より零である。
+以上で $J\simeq\mathcal O_{D_3}$ を得た。
+
+命題\ref{prop:fourteen}の $J=B'=\mathsf S^{-1}\mathsf N B_-$ に適用する。
+$\mathcal G,\mathcal N$ は $E$ と交わらないので両捻りは $P_m$ を固定する。
+系\ref{cor:marked-spheres}、式\eqref{eq:disktest}、定理\ref{th:corner}と
+固有台の一方を置いた三次元双対性より
+\[
+ \operatorname{RHom}(B',P_m)=\C[-1],\qquad
+ \operatorname{RHom}(P_m,B')=\C[-2].
+\]
+従って直像の判定から直ちに $B'\simeq\mathcal P_3$、すなわち
+$B_-\simeq\mathsf S\mathsf N^{-1}\mathcal P_3$ が従う。
+この証明は特異な切片での二次の積を用いない。
+\end{proof}

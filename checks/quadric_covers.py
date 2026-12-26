@@ -66,9 +66,35 @@ def check_coordinates():
     assert s.expand((1-q**2*z**2)*z**2-(D*(1-q**2*D)).subs(v**2,z**2-h**2/4)) == 0
 
 
+def check_node_and_probes():
+    r, t, u, v = s.symbols("r s u v")
+    D = s.Matrix([[-t, v], [r, -u]])
+    adj = s.Matrix([[-u, -v], [-r, -t]])
+    assert D*adj == adj*D == (t*u-r*v)*s.eye(2)
+    assert s.Matrix([[r,t]])*D == s.Matrix([[0,r*v-t*u]])
+    assert D.subs({r:0,t:0}).T*s.Matrix([u,v]) == s.zeros(2,1)
+    # Rows act on (Euler characteristic, C0, F1, E1, F2, L+, L-).
+    c, d, e, h, lp, lm = list(s.eye(6).columnspace())
+    def row(degree):
+        return s.Matrix([1,*(-degree)]).T
+    probes = s.Matrix.vstack(*(row(line) for line in
+        [h-c-d, e-c-d, h-e, h-c, h-d, h-c-lp, h-c-lm]))
+    assert abs(probes.det()) == 1
+    assert probes.inv()[:,1] == s.Matrix([1,0,0,0,1,0,0])
+    # With U instead of Lc, the first column is the shifted dualizing sheaf.
+    probes[0,:] = row(0*h)
+    assert probes.inv()[:,0] == s.Matrix([1,-1,-1,-1,0,0,0])
+    # Strict bounds, uniform throughout the real deformation.
+    assert 8/s.Rational(9,10)**2 < 16 < 6**3/(4*s.Rational(8,5)**2)
+
+
 def check_groups():
     for n in range(1, 61):
         N = 2*n
+        # The involution on the double cover swaps the two sphere sheets.
+        orbits = {frozenset((j, (j+n) % N)) for j in range(N)}
+        assert len(orbits) == n and all(len(orb) == 2 for orb in orbits)
+        assert {min(orb) for orb in orbits} == set(range(n))
         for a in (0, 1):
             # q,h weights in Z/(2n), kernel of chi^n epsilon for a=1.
             group = {(r, (n*b-r) % N) for r,b in product(range(N), (0,1))
@@ -96,5 +122,6 @@ def check_groups():
 if __name__ == '__main__':
     check_pairs()
     check_coordinates()
+    check_node_and_probes()
     check_groups()
-    print('Seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')
+    print('Node matrices and probes, bounds, sheets, seven pairs, both arrows, Clifford and flop charts, all character residues for n=1..60 passed.')

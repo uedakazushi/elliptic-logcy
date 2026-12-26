@@ -251,31 +251,22 @@ $t_0\in\C^\times$ について $D_A^\circ$ の $t=t_0$ 上にある有効 Cartie
 と、この上の閉ファイバーの既約成分 $J$ があれば、$F\cdot J=0$ である。
 \end{lemma}
 \begin{proof}
-$r=t-t_0$ とする。$r$ の冪で殺される $\mathcal C^\circ$ の対象 $B$ は
-$\mathcal C$ の対象に持ち上がり、その上で $p$ は既に可逆である。
-実際、$B$ は大域対象 $E$ の局所化の直和因子に取れる。
-局所化後に作った有限個の錐は射の分母を払えば大域化できるからである。
-$r^m 1_B=0$ として大域的に
-$\operatorname{Cone}(r^m:E\to E)$ を作ると、その局所化は $B$ を直和因子に持つ。
-この錐では $r^m$ は零ホモトピックであり、
-$(p,r^m)=R$ から $p$ が可逆である。従って自己射環は局所化しても変わらず、
-冪等元を分裂させれば持ち上げを得る。
-持ち上げからの射も持ち上げへの射も局所化で変わらない。
-
-全空間の滑らかさから $\mathcal O_F,\mathcal O_J$ は完全で、
-$r$ の冪で消えるのでこの議論を適用できる。
-$\mathcal O_J$ の持ち上げは固有である。実際、任意の対象への射は
-局所化後に計算でき、そこで $J$ は固有である。
-一方、移送球面は全て中心の原点に台を持つ
-（定理\ref{th:fiber}の証明）。従って $\mathcal O_F$ の持ち上げへの射は零である。
-定理\ref{th:numerical}でこれらの球面の Euler 汎関数は全ての固有対象の
-Euler 汎関数を生成する。従って $\chi(\mathcal O_J,\mathcal O_F)=0$ となる。
-逆順でも三次元双対性により零であり、Cartier 分解から
+$\mathcal C^\circ$ は命題\ref{prop:constant}の直前で用いた
+$\mathcal C_p$ と同じ圏で、$\HH_0$ の捩れは $q$ で消える。
+補題\ref{lem:marked-automorphisms}の直前の
+$\mathcal C^\circ\simeq\operatorname{Perf}(D_A^\circ)$ を使う。
+同補題より全空間が滑らかなので $\mathcal O_F,\mathcal O_J$ は完全である。
+$\mathcal O_F$ では $t-t_0$ のある冪が零であるから、
+その恒等射の Hochschild ホモロジー類も同じ冪で消える。
+$t=pq^2$ かつ $t_0\ne0$ より $(q,t-t_0)=R_p$ であり、この類は零である。
+$J$ は固有だから $\operatorname{RHom}(\mathcal O_J,-)$ を適用すれば
+$\chi(\mathcal O_J,\mathcal O_F)=0$ となる。三次元双対性と
+Cartier 分解から
 \[
  0=\chi(\mathcal O_F,\mathcal O_J)
  =\chi(\mathcal O_J)-\chi(\mathcal O_J(F))=-F\cdot J
 \]
-である。
+を得る。
 \end{proof}
 
 \begin{proof}[定理\ref{th:open-mirror}の証明]
