@@ -85,3 +85,29 @@ for g in range(2, 7):
                         assert sum(y) % 4 == sum(x) % 4
                         assert sum(a*a for a in y) == sum(a*a for a in x)
 print("g=2..6: signed transpositions preserve both glued lattices")
+
+# §6.2, g=2. Binary vectors represent subsets of six branch points.
+# [W_b-W_0] corresponds to the pair {b,0} in even subsets modulo complements.
+full = (1 << 6) - 1
+subsets = range(full + 1)
+
+
+def obstruction(mask):
+    aj = 0
+    for b in range(6):
+        if mask & (1 << b):
+            aj ^= (1 << b) ^ 1
+    return mask.bit_count() % 2, min(aj, full ^ aj)
+
+
+cases = 0
+for stationary in subsets:
+    # stationary is the union of zero-coordinate sets of the two hyperplanes
+    available = {obstruction(j) for j in subsets if not (j & ~stationary)}
+    for difference in subsets:
+        residual = difference & ~stationary
+        passes = obstruction(difference) in available
+        common_sign_possible = residual in (0, full ^ stationary)
+        assert passes == common_sign_possible
+        cases += 1
+print(f"g=2: parity and half-period obstruction on {cases} binary pairs")
