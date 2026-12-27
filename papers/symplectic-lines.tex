@@ -36,7 +36,7 @@
 \renewcommand{\paragraph}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak}
 \title{指数二の Fano 三様体の直線族と\\シンプレクティック写像類の作用}
 \author{}
-\date{2026年12月27日\quad v0.3（草稿）}
+\date{2026年12月27日\quad v0.4（草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -54,6 +54,9 @@ Lagrange 三球面で実現できる原始な類の判定を与える。
 滑らかな写像類群の全ての部分群を分類する。
 さらに超平面切断の補集合の安定枠を用い、幾何的モノドロミーを核とする
 三次ホモトピー群の商に値をとる交差準同型を構成し、その像を決定する。
+同じ二重化により、孤立超曲面特異点の三次元 Milnor ファイバーで、
+安定枠を相対的に保つ滑らかな写像類のうちどれが変形のモノドロミーに
+現れるかを決定する。特に $A,D$ 型以外では全てが現れる。
 \end{abstract}
 
 \section{序論}
@@ -174,6 +177,32 @@ Chen の定理Bは延長問題との同値を与え、本稿の計算は延長�
 三球面の管状近傍で判定する公式を与える（命題\ref{pr:local-cocycle}）。
 その結果、問(ii)の消滅はホモロジーで非零の全 Lagrange 三球面の
 捻りが幾何的像を生成することと同値になる。
+定理\ref{th:primitive-rotation}は、第\ref{sec:intermediate}節の未決定の
+整数 $n,e$ を用いて、原始な Lagrange 三球面が実現する正則ホモトピー類と、
+その捻りが生成する群の商を記述する。正則ホモトピーの判定には
+Legendrian はめ込みの既知の $h$ 原理を用いる。
+
+ここで Kreck--Su \cite{kreck-su} の中心を除いた記述や、
+Hu--Liu \cite{hu-liu-six} の一般の単連結・ホモロジーに捩れのない
+閉六次元多様体の円板固定写像類群の計算と区別したいのは、
+幾何的像を指定した上で円板の像と中心の間の有限部分を保持する点である。
+$3\nmid d$ かつ $4\nmid d$ なら有限障害はもともとない。
+
+\paragraph{局所モノドロミー}
+第\ref{sec:milnor}節はこの議論の局所版である。平面曲線では
+Portilla Cuadrado--Salter \cite[定理A]{portilla-salter} が
+種数五以上で $A,D$ 型以外の幾何的像を境界相対枠の安定化群と同定した。
+定理\ref{th:milnor}は複素次元三の滑らかな写像類群で実安定枠を使い、
+全ての孤立超曲面特異点を扱い、例外型でも正確な指数を与える。
+Janssen \cite{janssen-skew} の消滅格子の定理が扱うのはファイバー自身の
+中間ホモロジーであり、Kauffman--Krylov \cite{kauffman-krylov} は
+相対サイクルの variation が零となる群を計算した。
+本稿では二重上で両者をつなぐ。鍵はファイバーと反対側の双方に自明に作用する
+対称行列を消滅類の捻りの積で実現することである。
+円板の部分には \cite[定理4.1の証明]{rw-monodromy} の局所計算を使う。
+帰結として一般の一次摂動を一つ選べば、最高次項を変えず値のみを動かして、
+射影族の全モノドロミー像も得られる（系\ref{co:fixed-penc}）。
+ここで決定するのは滑らかな同位を法とした像である。
 
 \section{三次ホモトピー群と写像トーラス}
 
@@ -818,6 +847,7 @@ $n\langle\Delta(f),[L]\rangle=0$ を得る。従って $n=0$ であり、
 
 \input{sections/intermediate-groups}
 \input{sections/affine-framing}
+\input{sections/milnor-monodromy}
 
 \begingroup
 \small
